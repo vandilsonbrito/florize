@@ -294,10 +294,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -314,10 +314,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -334,10 +334,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -354,10 +354,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -376,10 +376,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -396,10 +396,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -416,10 +416,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -436,10 +436,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -456,10 +456,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -478,10 +478,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -498,10 +498,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -518,10 +518,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -538,10 +538,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -558,11 +558,11 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] Aparece na página com o conteúdo do documento (apoio a DSYS-115 e DSYS-116)
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] Aparece na página com o conteúdo do documento (apoio a DSYS-115 e DSYS-116)
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -581,10 +581,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -601,10 +601,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -621,10 +621,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -641,10 +641,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -661,10 +661,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -683,10 +683,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -703,10 +703,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -723,10 +723,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -743,10 +743,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Funções puras do componente com os casos de borda de `contracts.md`
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] A verificação `full` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Funções puras do componente com os casos de borda de `contracts.md`
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -763,11 +763,11 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Interface igual à de `contracts.md`
-- [ ] Exemplo com as variações do documento
-- [ ] Exemplo preenchido na página, só com dados fictícios
-- [ ] Aparece na página com o conteúdo do documento (apoio a DSYS-115 e DSYS-116)
-- [ ] A verificação `quick` passa
+- [x] Interface igual à de `contracts.md`
+- [x] Exemplo com as variações do documento
+- [x] Exemplo preenchido na página, só com dados fictícios
+- [x] Aparece na página com o conteúdo do documento (apoio a DSYS-115 e DSYS-116)
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -1172,7 +1172,7 @@ Proof: run unit | ✓ DSYS-134
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`
+**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`
 **Walked:** none
 
 ---
