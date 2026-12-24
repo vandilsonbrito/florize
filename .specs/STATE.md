@@ -242,4 +242,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-032 (active)
+- **Decision**: As specs de produto seguem `docs/architecture/ENGINEERING_GUIDE.md`. Três soluções acompanham o guia: (1) uma tabela técnica sem RLS liga o hash do link do pedido à loja e ao pedido, e entra nas exceções do `check-rls`; (2) `tenants` declara uma interface para saber se há área de entrega ativa, e `scheduling` a implementa, com as duas mudanças travando a linha da loja; (3) a web gera o `id` de um produto ou área nova, e a chave primária barra a criação repetida.
+- **Reason**: O guia responde à lista de práticas pedida pelo usuário, e as três soluções fecham lacunas entre specs e banco: o link não informa a loja, `tenants` e `scheduling` dependiam um do outro, e só `orders` tinha chave de idempotência. Resposta do usuário: "aprovo o guia de engenharia e as três soluções".
+- **Trade-off**: Mais uma tabela fora do RLS, uma interface com uma só implementação e um `id` vindo da tela, que o servidor precisa validar.
+- **Scope**: toda spec com api ou worker; acompanhamento, configuracao-da-loja, produtos e areas-de-entrega
+- **Date**: 2026-12-24
+- **Status**: active
+
 ## Handoff
