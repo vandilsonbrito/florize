@@ -4,6 +4,9 @@ packages:
 engineStrict: true
 savePrefix: ''
 
-# Install scripts allowed to run. Everything else is refused.
+# Install scripts are refused by default. Each of these works without its own.
 allowBuilds:
+  cpu-features: false
+  protobufjs: false
   sharp: false
+  ssh2: false

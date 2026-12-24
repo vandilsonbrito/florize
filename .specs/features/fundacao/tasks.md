@@ -195,8 +195,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste confirma que `florize_app` não é dono, não é superusuário e não tem `BYPASSRLS`
-- [ ] A verificação `full` passa
+- [x] Teste confirma que `florize_app` não é dono, não é superusuário e não tem `BYPASSRLS`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

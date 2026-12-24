@@ -8,5 +8,10 @@
   },
   "dependencies": {
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "12.2.3",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1"
   }
 }

@@ -200,10 +200,10 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Pending |
 | FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
 | FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
-| FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Pending |
+| FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Implementing |
 | FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
 | FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Pending |
-| FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Pending |
+| FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Implementing |
 | FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Pending |
 | FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Pending |
 | FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Pending |
