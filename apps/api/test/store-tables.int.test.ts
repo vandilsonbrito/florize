@@ -93,7 +93,9 @@ describe('tables of stores and accounts', () => {
   ])(
     '%s accepts the values at the limit of %s',
     async (_id, _constraint, create, column, values) => {
-      for (const value of values) await create({ [column]: value });
+      for (const value of values) {
+        await expect(create({ [column]: value }), String(value)).resolves.toBeDefined();
+      }
     },
   );
 
