@@ -234,4 +234,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-030 (active)
+- **Decision**: Convenções dos componentes. Um componente React por pasta, com CSS Modules e sem biblioteca de componentes. Nomes em inglês, conforme a tabela de `.specs/features/design-system/contracts.md`; textos de tela em português. Testes no navegador com Vitest e a biblioteca `playwright`, com axe. Página `/componentes` só com `COMPONENTS_PAGE=on`. Pedido de retirada pronto usa a ação "Concluir". Aba com largura mínima de 44 px. Aviso temporário fixo embaixo, no centro; fundo da janela com transparência.
+- **Reason**: Comparado em protótipo e aprovado com o design. Respostas do usuário: "vamos de css modules. use agents para ir mais rapido" e "aprovo o design e as 38 tarefas, com as recomendações".
+- **Trade-off**: Foco preso na janela, abas e envio de fotos são código próprio, e os testes só rodam no Chromium. A spec `pedidos-do-dia` diz "Entregar" (PEDI-37) e muda para "Concluir" quando for aprovada.
+- **Scope**: design-system, pedidos-do-dia e toda spec com tela
+- **Date**: 2026-12-24
+- **Status**: active
+
 ## Handoff
