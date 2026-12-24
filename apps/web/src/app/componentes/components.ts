@@ -1,0 +1,33 @@
+/** The 28 components, with their names in docs/design/design-system/componentes/. */
+export const COMPONENTS = [
+  { name: 'tabs', document: 'Abas' },
+  { name: 'alert', document: 'Alerta' },
+  { name: 'toast', document: 'AvisoTemporario' },
+  { name: 'button', document: 'Botao' },
+  { name: 'icon-button', document: 'BotaoDeIcone' },
+  { name: 'field', document: 'Campo' },
+  { name: 'cep-field', document: 'CampoCep' },
+  { name: 'loading', document: 'Carregamento' },
+  { name: 'card', document: 'Cartao' },
+  { name: 'order-card', document: 'CartaoDePedido' },
+  { name: 'product-card', document: 'CartaoDeProduto' },
+  { name: 'schedule-editor', document: 'EditorDaAgenda' },
+  { name: 'photo-upload', document: 'EnvioDeFotos' },
+  { name: 'screen-state', document: 'EstadoDeTela' },
+  { name: 'checkout-steps', document: 'Etapas' },
+  { name: 'filter-group', document: 'Filtros' },
+  { name: 'capacity-indicator', document: 'IndicadorDeCapacidade' },
+  { name: 'switch', document: 'Interruptor' },
+  { name: 'confirm-dialog', document: 'Janela' },
+  { name: 'timeline', document: 'LinhaDoTempo' },
+  { name: 'logo', document: 'Logo' },
+  { name: 'checkbox', document: 'Marcacao' },
+  { name: 'dashboard-menu', document: 'MenuDoPainel' },
+  { name: 'pagination', document: 'Paginacao' },
+  { name: 'payment-deadline', document: 'PrazoDaReserva' },
+  { name: 'time-slot-picker', document: 'SeletorDeHorario' },
+  { name: 'status-badge', document: 'Situacao' },
+  { name: 'table', document: 'Tabela' },
+] as const;
+
+export type ComponentName = (typeof COMPONENTS)[number]['name'];

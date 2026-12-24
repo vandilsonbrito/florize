@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { startBrowser, type TestBrowser } from './browser';
+import { COMPONENTS_PAGE, startBrowser, type TestBrowser } from './browser';
 
 // The last one is the answer to an address that does not exist.
-const PAGES = ['/', '/nao-existe'];
+const PAGES = ['/', COMPONENTS_PAGE, '/nao-existe'];
 
 describe('every page', () => {
   let browser: TestBrowser;
@@ -54,7 +54,7 @@ describe('every page', () => {
   });
 
   it('DSYS-54 shows the text with the next font of font-sans when DM Sans does not load', async () => {
-    const page = await browser.openPage({ block: '**/*.woff2' });
+    const page = await browser.openPage({ path: '/', block: '**/*.woff2' });
     await page.evaluate(() => {
       const sample = document.createElement('p');
       sample.id = 'fallback';

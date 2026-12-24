@@ -217,10 +217,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Sem a variável, ou com outro valor, a resposta é 404
-- [ ] Nenhum `loading.tsx` nem `<Suspense>` acima da verificação
-- [ ] Cada grupo consegue preencher os exemplos sem editar arquivo comum
-- [ ] A verificação `full` passa
+- [x] Sem a variável, ou com outro valor, a resposta é 404
+- [x] Nenhum `loading.tsx` nem `<Suspense>` acima da verificação
+- [x] Cada grupo consegue preencher os exemplos sem editar arquivo comum
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

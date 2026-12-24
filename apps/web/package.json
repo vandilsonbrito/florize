@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "COMPONENTS_PAGE=on next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit"
   },

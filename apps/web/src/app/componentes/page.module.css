@@ -1,0 +1,50 @@
+/* The measures of the captures, in a window of 1280 px. */
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-32);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--espaco-48) 56px 56px;
+}
+
+.title,
+.exampleTitle {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.title {
+  font-size: 36px;
+}
+
+.exampleTitle {
+  font-size: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  align-items: start;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .part {
+    padding: var(--espaco-24) var(--espaco-16);
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

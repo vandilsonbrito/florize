@@ -1,8 +1,13 @@
-import { chromium, type BrowserContextOptions, type Page } from 'playwright';
+import { chromium, type BrowserContextOptions, type Locator, type Page } from 'playwright';
 import { killProcesses } from '../../api/test/processes';
+import type { ComponentName } from '../src/app/componentes/components';
+import { getExampleId, type ExampleKind } from '../src/app/componentes/example';
 import { startWeb } from './web-server';
 
+export const COMPONENTS_PAGE = '/componentes';
+
 export interface PageOptions extends Omit<BrowserContextOptions, 'viewport'> {
+  /** The components page, unless another one is given. */
   path?: string;
   /** Width of the window, in pixels. */
   width?: number;
@@ -31,7 +36,13 @@ export async function startBrowser(): Promise<TestBrowser> {
 
   return {
     url,
-    async openPage({ path = '/', width = 1280, block, clockStoppedAt, ...options } = {}) {
+    async openPage({
+      path = COMPONENTS_PAGE,
+      width = 1280,
+      block,
+      clockStoppedAt,
+      ...options
+    } = {}) {
       const context = await browser.newContext({ ...options, viewport: { width, height: 720 } });
       const page = await context.newPage();
       if (block !== undefined) await page.route(block, (route) => route.abort());
@@ -40,6 +51,9 @@ export async function startBrowser(): Promise<TestBrowser> {
         await page.clock.pauseAt(clockStoppedAt);
       }
       await page.goto(`${url}${path}`);
+      if (path === COMPONENTS_PAGE) {
+        await page.locator('[data-hydrated]').waitFor({ state: 'attached' });
+      }
       return page;
     },
     async stop() {
@@ -47,4 +61,9 @@ export async function startBrowser(): Promise<TestBrowser> {
       killProcesses();
     },
   };
+}
+
+/** The example of one component. Search inside it, because names repeat in the page. */
+export function findExample(page: Page, name: ComponentName, kind: ExampleKind = 'extra'): Locator {
+  return page.locator(`#${getExampleId(name, kind)}`);
 }
