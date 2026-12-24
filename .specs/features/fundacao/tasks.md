@@ -100,6 +100,8 @@ T21 → T22
 ### Phase 5: CI e proteção
 
 ```
+T26 → T27
+T26 → T23
 T23 → T24
 T24 → T25
 ```
@@ -345,6 +347,7 @@ T24 → T25
 
 **Done when**:
 
+- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
 - [ ] Teste envia o sinal de parada com requisição em andamento e recebe a resposta
 - [ ] Requisição mais longa que o prazo não impede o código 0
 - [ ] A verificação `full` passa
@@ -364,6 +367,7 @@ T24 → T25
 
 **Done when**:
 
+- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
 - [ ] Teste inicia sem banco, liga o banco e vê o registro de pronto
 - [ ] O sinal de parada encerra com código 0, conectado ou não
 - [ ] A verificação `full` passa
@@ -525,15 +529,53 @@ T24 → T25
 
 ### Phase 5 tasks: CI e proteção
 
+#### T26: Validar o formato dos commits
+
+**What**: commitlint com o padrão Conventional Commits, executado por um hook do Git na máquina. Acrescentada em 24/12/2026, com o Git Flow
+**Where**: `commitlint.config.js`
+**Depends on**: T22
+**Requirement**: AD-029
+
+**Done when**:
+
+- [ ] Uma mensagem fora do padrão é recusada, e uma correta é aceita
+- [ ] O hook passa a valer depois do `pnpm install`, sem passo manual
+- [ ] A verificação `build` passa
+
+**Tests**: none
+**Gate**: build
+**Commit**: `chore: enforce conventional commits`
+
+---
+
+#### T27: Criar o modelo de pull request
+
+**What**: Modelo em inglês com o que mudou, por quê, validação e riscos
+**Where**: `.github/pull_request_template.md`
+**Depends on**: T26
+**Requirement**: AD-029
+
+**Done when**:
+
+- [ ] O modelo tem as quatro seções pedidas em `CONTRIBUTING.md`
+- [ ] A verificação `build` passa
+
+**Tests**: none
+**Gate**: build
+**Commit**: `docs: add pull request template`
+
+---
+
 #### T23: Verificar cada pull request
 
 **What**: Lint, tipos, testes, build, migrations em banco vazio e isolamento
 **Where**: `.github/workflows/ci.yml`
-**Depends on**: T22
+**Depends on**: T22, T26
 **Requirement**: FUND-12, FUND-13, FUND-16, FUND-19, FUND-24
 
 **Done when**:
 
+- [ ] O CI recusa commits e título de pull request fora do padrão (AD-029)
 - [ ] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
 - [ ] Um pull request com erro de tipo é reprovado, com a etapa identificada
 - [ ] A verificação `quick` passa
@@ -622,7 +664,7 @@ Proof: run stack | ✓ FUND-11
 Proof: run unit | ✓ FUND-12
 
 **C13** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL aplicar todas as migrations em um PostgreSQL vazio, na mesma versão principal do ambiente local. (FUND-13, AC 2)
-Proof: run unit | ✓ FUND-13
+Proof: run unit | ✓ FUND-13 applies every migration to an empty PostgreSQL
 
 **C14** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL executar o comando único em uma cópia limpa do repositório e confirmar que os seis serviços ficaram saudáveis. (FUND-14, AC 3)
 Proof: `gh run view $(gh run list --workflow ci.yml --branch develop --status success --limit 1 --json databaseId -q '.[0].databaseId') --json jobs -q '.jobs[] | select(.name=="stack") | .conclusion' | grep -x success`
@@ -746,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`
 **Walked:** none
 
 ---
