@@ -2,8 +2,7 @@ import type { AddressInfo } from 'node:net';
 import type { DynamicModule, INestApplication, Type } from '@nestjs/common';
 import { createHttpApp } from '../src/shared/http/create-http-app.js';
 import { createLogger } from '../src/shared/logging/logger.js';
-
-export type LogRecord = Record<string, unknown>;
+import type { LogRecord } from './processes.js';
 
 export interface TestApp {
   app: INestApplication;

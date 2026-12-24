@@ -387,9 +387,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste com servidor HTTP real confere o cabeçalho recebido
-- [ ] A página continua abrindo com a api fora
-- [ ] A verificação `full` passa
+- [x] Teste com servidor HTTP real confere o cabeçalho recebido
+- [x] A página continua abrindo com a api fora
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

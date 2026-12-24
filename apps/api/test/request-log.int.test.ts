@@ -2,7 +2,8 @@ import { request } from 'node:http';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Body, Controller, Get, HttpCode, Logger, Module, Param, Post } from '@nestjs/common';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { startHttpApp, type LogRecord, type TestApp } from './http-app.js';
+import { startHttpApp, type TestApp } from './http-app.js';
+import type { LogRecord } from './processes.js';
 
 const TOKEN = 'tok-9f8e7d6c5b4a';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;

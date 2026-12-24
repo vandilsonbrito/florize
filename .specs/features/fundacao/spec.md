@@ -225,7 +225,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-40 | P1: Investigar um problema pelos logs | T9 | Implementing |
 | FUND-41 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-42 | P1: Investigar um problema pelos logs | T10 | Implementing |
-| FUND-43 | P1: Investigar um problema pelos logs | T15 | Pending |
+| FUND-43 | P1: Investigar um problema pelos logs | T15 | Implementing |
 | FUND-44 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-45 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-46 | P1: Investigar um problema pelos logs | T11 | Implementing |

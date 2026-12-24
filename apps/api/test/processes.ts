@@ -1,9 +1,10 @@
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import type { LogRecord } from './http-app.js';
 
 const API_DIR = fileURLToPath(new URL('..', import.meta.url));
+
+export type LogRecord = Record<string, unknown>;
 
 export interface TestProcess {
   /** Everything the process wrote, to both outputs. */
@@ -20,8 +21,12 @@ export interface TestProcess {
 const running = new Set<() => void>();
 
 /** Starts a compiled entry point with only the variables given, as a container would. */
-export function startProcess(entry: string, env: Record<string, string>): TestProcess {
-  const child = spawn(process.execPath, [entry], {
+export function startProcess(
+  entry: string,
+  env: Record<string, string>,
+  args: string[] = [],
+): TestProcess {
+  const child = spawn(process.execPath, [entry, ...args], {
     cwd: API_DIR,
     env: { NODE_ENV: 'production', ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
