@@ -237,8 +237,8 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Largura igual antes e durante o salvamento
-- [ ] A verificação `full` passa
+- [x] Largura igual antes e durante o salvamento
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
