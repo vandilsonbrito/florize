@@ -1,0 +1,23 @@
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-16);
+  padding: var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--cinza-claro);
+}
+
+/* Where the capture cuts these two photos. In a store, the photo stays in the centre. */
+.sheet > :first-child img {
+  object-position: 46% 50%;
+}
+
+.sheet > :last-child img {
+  object-position: 50% 60%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  gap: var(--espaco-24) 14px;
+}
