@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startPostgres, type TestDatabase } from './postgres.js';
-import { killProcesses, startProcess } from './processes.js';
+import { killProcesses, startProcess, stopWhileLoading } from './processes.js';
 
 const WORKER = 'dist/worker.js';
 const LIMIT_MS = 10_000;
@@ -36,8 +36,8 @@ describe('worker process', () => {
     await database?.stop();
   });
 
-  const startWorker = () =>
-    startProcess(WORKER, { DATABASE_URL: database.url('florize_app'), TMPDIR: directory });
+  const startWorker = (env: Record<string, string> = {}) =>
+    startProcess(WORKER, { DATABASE_URL: database.url('florize_app'), TMPDIR: directory, ...env });
 
   /** Runs the action without a database and always brings it back. */
   async function withoutDatabase<T>(action: () => Promise<T>): Promise<T> {
@@ -129,6 +129,12 @@ describe('worker process', () => {
   });
 
   describe.each(['SIGTERM', 'SIGINT'] as const)('on %s', (signal) => {
+    it('FUND-38 ends with code 0 while it still loads its modules', async () => {
+      const worker = startWorker(stopWhileLoading(signal));
+
+      expect(await worker.waitForExit()).toBe(0);
+    });
+
     it('FUND-38 ends with code 0 while connected', async () => {
       const worker = startWorker();
       await worker.waitForLog(READY);

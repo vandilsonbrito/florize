@@ -76,6 +76,7 @@ apps/
     scripts/check-rls.ts
     src/main.ts          entrada da api
     src/worker.ts        entrada do worker
+                         as duas tratam os sinais de parada antes de carregar o resto
     src/health/
     src/shared/          config, database, http, logging
     Dockerfile           alvos: runtime (api e worker) e migrate
@@ -148,7 +149,7 @@ As portas ficam só na própria máquina (`127.0.0.1`) e podem ser trocadas por 
 ### Worker
 
 - **Purpose**: manter vivo o processo que receberá as tarefas em `equipe-e-senha`.
-- **Location**: `apps/api/src/worker.ts`
+- **Location**: `apps/api/src/run-worker.ts`, chamado por `apps/api/src/worker.ts`
 - **Comportamento**: tenta conectar a cada 2 segundos, registra que está pronto e cria um arquivo de sinal, lido pelo teste de saúde do contêiner. Não abre porta.
 
 ### Web
@@ -202,7 +203,7 @@ O repositório ainda não tem código, então a coluna de local aponta para o ar
 | O PostgreSQL 18.7 reiniciou sozinho uma vez, com 50 conexões simultâneas | `compose.yaml` | Ambiente instável | Não se repetiu em outras 900 conexões: 750 com usuário inexistente e 150 de reserva. Causa desconhecida. O contêiner reinicia sozinho e a api se reconecta; se voltar a acontecer, investigar pelo log |
 | O limite de 2 s por consulta vale para todo o serviço de banco | `apps/api/src/shared/database/database.service.ts` | Uma reserva que espera na fila de uma trava pode ser cortada antes da hora | Rever o limite no design de `checkout-e-reserva` e medir com reservas simultâneas |
 | O logger não protege dados escritos no próprio texto da mensagem | `apps/api/src/shared/logging/logger-options.ts` | Um `logger.log` com e-mail no texto quebra o FUND-46 | Mensagens de log são textos fixos, sem valores interpolados. Conferir em toda revisão de código |
-| Um sinal de parada recebido enquanto o Node ainda carrega os módulos não é tratado | `apps/api/src/shared/process/run-process.ts` | O Docker força a parada após o prazo | Aceito: dura só o início do processo, antes de existir trabalho em andamento |
+| Um sinal de parada recebido antes de o Node executar a primeira linha não é tratado | `apps/api/src/main.ts` e `apps/api/src/worker.ts` | Em contêiner, o sinal é ignorado e o Docker força a parada depois do prazo, com código 137 | Aceito: nenhum código do projeto roda antes disso. Medido em contêiner: cerca de 20 ms, e 152 ms na primeira execução. Dali em diante o sinal é tratado, também durante o carregamento dos módulos: 12 paradas entre 0 e 1 s do início saíram com 0 |
 | No `pnpm dev`, a api e a web aceitam conexões de outros aparelhos da mesma rede | `apps/web/package.json` | Expõe dados locais em uma rede pública | Hoje só há a página provisória e a saúde. Restringir a `127.0.0.1` antes de `cadastro-e-login` |
 | Testes com limite de tempo falharam uma vez com a máquina sobrecarregada (FUND-38 e FUND-39) | `apps/api/test/api-process.int.test.ts` | Reprovação falsa em um CI lento | Rodar a integração e o ambiente completo em etapas separadas do CI, e acompanhar as primeiras execuções |
 | O PostgreSQL 18 mudou a pasta de dados no Docker | `compose.yaml` | Dados perdidos ao recriar o contêiner | Montar o volume em `/var/lib/postgresql`, com teste do FUND-06 |

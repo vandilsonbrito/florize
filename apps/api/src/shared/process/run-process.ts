@@ -3,6 +3,7 @@ import type { PinoLogger } from 'nestjs-pino';
 import { InvalidEnvError, loadEnv, type Env } from '../config/env.js';
 import type { ProcessName } from '../logging/logger-options.js';
 import { createLogger } from '../logging/logger.js';
+import { keepRunningOnStopSignals, STOP_SIGNALS } from './stop-signals.js';
 
 // The process has 10 seconds to end. What is left covers the end itself.
 const SHUTDOWN_DEADLINE_MS = 9_700;
@@ -25,7 +26,7 @@ export async function runProcess<App extends INestApplicationContext>(
 
   // It also receives the promises that nobody handled.
   process.on('uncaughtException', (error) => endWithError(logger, error));
-  for (const signal of ['SIGTERM', 'SIGINT'] as const) {
+  for (const signal of STOP_SIGNALS) {
     process.once(signal, () => {
       logger.info('stopping');
       // Until the application exists there is nothing to close.
@@ -36,6 +37,7 @@ export async function runProcess<App extends INestApplicationContext>(
       }, SHUTDOWN_DEADLINE_MS);
     });
   }
+  keepRunningOnStopSignals();
 
   try {
     const env = loadEnv(process.env);

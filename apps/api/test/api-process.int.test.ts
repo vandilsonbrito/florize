@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { findFreePort } from './free-port.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
-import { killProcesses, startProcess, type TestProcess } from './processes.js';
+import { killProcesses, startProcess, stopWhileLoading, type TestProcess } from './processes.js';
 
 const API = 'dist/main.js';
 const API_WITH_TEST_ROUTES = 'test/fixtures/api-with-test-routes.mjs';
@@ -119,6 +119,16 @@ describe('api process', () => {
   });
 
   describe.each(['SIGTERM', 'SIGINT'] as const)('on %s', (signal) => {
+    it('FUND-38 ends with code 0 while it still loads its modules', async () => {
+      const api = startProcess(API, {
+        DATABASE_URL: database.url('florize_app'),
+        PORT: String(await findFreePort()),
+        ...stopWhileLoading(signal),
+      });
+
+      expect(await api.waitForExit()).toBe(0);
+    });
+
     it('FUND-38 ends with code 0', async () => {
       const { api, url } = await startApi();
       // A client that keeps its connection open must not delay the end.
