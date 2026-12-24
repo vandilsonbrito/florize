@@ -1,0 +1,24 @@
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.number {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  background: var(--branco);
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.number[aria-current='page'] {
+  border-color: var(--rosa-antigo);
+  background: var(--rosa-antigo);
+  color: var(--branco);
+}
