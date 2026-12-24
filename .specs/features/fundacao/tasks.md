@@ -615,7 +615,7 @@ T24 → T25
 
 - [ ] O GitHub mostra a regra ativa nas duas branches
 - [ ] Um envio direto de teste é recusado
-- [ ] A verificação `build` passa
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build

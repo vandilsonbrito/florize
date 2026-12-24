@@ -31,6 +31,13 @@ interface Compose {
   services: { postgres: { image: string; volumes: (string | { source: string })[] } };
 }
 
+interface Ruleset {
+  rules: {
+    type: string;
+    parameters?: { required_status_checks?: { context: string; integration_id: number }[] };
+  }[];
+}
+
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const readText = (path: string) => readFile(`${ROOT}${path}`, 'utf8');
 
@@ -96,6 +103,21 @@ describe('continuous integration', () => {
     // Any other PostgreSQL in the file has to be the same one.
     const images = text.match(/\bpostgres:[\w.-]+/g) ?? [];
     expect(images.filter((image) => image !== compose.services.postgres.image)).toEqual([]);
+  });
+
+  it('FUND-17 requires every job, by its exact name, before a merge', async () => {
+    const ruleset = JSON.parse(
+      await readText('.github/rulesets/protected-branches.json'),
+    ) as Ruleset;
+    const rule = ruleset.rules.find(({ type }) => type === 'required_status_checks');
+    const required = rule?.parameters?.required_status_checks ?? [];
+
+    // A name that no job has would leave every pull request waiting forever.
+    expect(required.map(({ context }) => context).sort()).toEqual(
+      Object.keys(workflow.jobs).sort(),
+    );
+    // 15368 is GitHub Actions: a result sent by anything else does not count.
+    for (const check of required) expect(check.integration_id, check.context).toBe(15368);
   });
 
   it('FUND-24 looks for tables without isolation after the migrations', () => {
