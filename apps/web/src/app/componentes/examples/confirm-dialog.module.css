@@ -1,0 +1,12 @@
+.backdrop {
+  padding: 28px;
+  border-radius: var(--raio-cartao);
+  background: var(--fundo-janela);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-12);
+}
