@@ -518,8 +518,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Seguir só o README em uma cópia limpa funciona
-- [ ] A verificação `build` passa
+- [x] Seguir só o README em uma cópia limpa funciona
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
