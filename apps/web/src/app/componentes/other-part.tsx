@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { COMPONENTS, type ComponentName } from './components';
-import { Example } from './example';
+import { Example, getExampleId } from './example';
 import { ExtraExample as Alert } from './examples/alert';
 import { ExtraExample as Button } from './examples/button';
 import { ExtraExample as CapacityIndicator } from './examples/capacity-indicator';
@@ -66,6 +66,7 @@ export function OtherPart() {
   return (
     <section className={styles.part}>
       <h1 className={styles.title}>Outros componentes e exemplos em funcionamento</h1>
+      <Index />
       <div className={styles.grid}>
         {COMPONENTS.map(({ name, document }) => (
           <Example key={name} name={name} kind="extra" title={document}>
@@ -74,5 +75,23 @@ export function OtherPart() {
         ))}
       </div>
     </section>
+  );
+}
+
+/** The titles of the captures are other names. Here each component has the ones to search for. */
+function Index() {
+  return (
+    <nav aria-label="Índice dos componentes">
+      <ul className={styles.index}>
+        {COMPONENTS.map(({ name, code, document }) => (
+          <li key={name}>
+            <a href={`#${getExampleId(name, 'extra')}`} className={styles.indexLink}>
+              <strong>{document}</strong>
+              <span className={styles.code}>{code}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

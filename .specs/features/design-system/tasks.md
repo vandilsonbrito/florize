@@ -824,9 +824,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Um prazo curto chega a zero no exemplo
-- [ ] Pedido de retirada e de entrega na linha do tempo
-- [ ] A verificação `full` passa
+- [x] Um prazo curto chega a zero no exemplo
+- [x] Pedido de retirada e de entrega na linha do tempo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
