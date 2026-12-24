@@ -141,6 +141,18 @@ describe('local environment', () => {
     for (const url of urls) expect(Object.keys(config.services)).toContain(url.hostname);
   });
 
+  it('FUND-20 gives the api and the worker the application role, and the migrations another one', async () => {
+    const roleOf = async (service: string, variable: string) => {
+      const { Env } = (await stack.inspect(service)).Config;
+      const url = Env.find((entry) => entry.startsWith(`${variable}=`))?.slice(variable.length + 1);
+      return new URL(url ?? '').username;
+    };
+
+    expect(await roleOf('api', 'DATABASE_URL')).toBe('florize_app');
+    expect(await roleOf('worker', 'DATABASE_URL')).toBe('florize_app');
+    expect(await roleOf('migrate', 'MIGRATION_DATABASE_URL')).toBe('florize_migrator');
+  });
+
   it('FUND-11 keeps every e-mail in Mailpit and delivers none', async () => {
     const mailpit = `http://127.0.0.1:${stack.ports.MAILPIT_UI_PORT}/api/v1`;
     await sendMail(stack.ports.MAILPIT_SMTP_PORT, 'customer@example.com', 'Order 1');

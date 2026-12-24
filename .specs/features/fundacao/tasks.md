@@ -683,6 +683,8 @@ Proof: run unit | ✓ FUND-19
 
 **C19** - The api e o worker SHALL acessar o PostgreSQL com o usuário da aplicação, diferente do usuário que executa as migrations. (FUND-20, AC 1)
 Proof: run integration | ✓ FUND-20
+Proof: run stack | ✓ FUND-20
+Proof: run unit | ✓ FUND-20
 
 **C20** - The usuário da aplicação SHALL não ser dono de tabela, não ser superusuário e não ter `BYPASSRLS`. (FUND-21, AC 2)
 Proof: run integration | ✓ FUND-21
