@@ -274,8 +274,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste lê a saída e confere os campos da api e do worker
-- [ ] A verificação `quick` passa
+- [x] Teste lê a saída e confere os campos da api e do worker
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -788,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`
 **Walked:** none
 
 ---
