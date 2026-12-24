@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+
+engineStrict: true
+savePrefix: ''
+
+# Install scripts are refused by default. The ones set to false are not needed.
+allowBuilds:
+  '@prisma/engines': true
+  cpu-features: false
+  prisma: true
+  protobufjs: false
+  sharp: false
+  ssh2: false
