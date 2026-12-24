@@ -273,9 +273,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Um código sem texto ou ícone não compila
-- [ ] Tipos comuns de situação em arquivo próprio
-- [ ] A verificação `quick` passa
+- [x] Um código sem texto ou ícone não compila
+- [x] Tipos comuns de situação em arquivo próprio
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

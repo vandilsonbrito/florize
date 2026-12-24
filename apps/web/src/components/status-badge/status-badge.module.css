@@ -1,0 +1,73 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px 0 var(--espaco-8);
+  border: 1px solid;
+  border-radius: var(--raio-etiqueta);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.pending_payment,
+.refund_pending {
+  border-color: var(--pendente-borda);
+  background: var(--pendente-fundo);
+  color: var(--pendente-texto);
+}
+
+.confirmed {
+  border-color: var(--confirmado-borda);
+  background: var(--confirmado-fundo);
+  color: var(--confirmado-texto);
+}
+
+.in_preparation {
+  border-color: var(--preparo-borda);
+  background: var(--preparo-fundo);
+  color: var(--preparo-texto);
+}
+
+.ready {
+  border-color: var(--pronto-fundo);
+  background: var(--pronto-fundo);
+  color: var(--branco);
+}
+
+.out_for_delivery {
+  border-color: var(--entrega-fundo);
+  background: var(--entrega-fundo);
+  color: var(--branco);
+}
+
+.completed,
+.refunded {
+  border-color: var(--concluido-borda);
+  background: var(--concluido-fundo);
+  color: var(--concluido-texto);
+}
+
+.expired {
+  border: 1px dashed var(--expirado-borda);
+  background: var(--branco);
+  color: var(--expirado-texto);
+}
+
+.cancelled {
+  border-color: var(--cancelado-borda);
+  background: var(--cancelado-fundo);
+  color: var(--cancelado-texto);
+}
+
+.refund_failed {
+  border-color: var(--perigo);
+  background: var(--perigo);
+  color: var(--branco);
+}

@@ -221,7 +221,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-64 | P1: Usar os componentes base | T9 | Pending |
 | DSYS-65 | P1: Usar os componentes base | T11 | Pending |
 | DSYS-66 | P1: Usar os componentes base | T12 | Pending |
-| DSYS-67 | P1: Usar os componentes base | T8 | Pending |
+| DSYS-67 | P1: Usar os componentes base | T8 | Implementing |
 | DSYS-68 | P1: Usar os componentes base | T13 | Pending |
 | DSYS-69 | P1: Usar os componentes base | T13 | Pending |
 | DSYS-70 | P1: Usar os componentes base | T14 | Pending |
