@@ -1,0 +1,25 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--rosa-antigo);
+}
+
+.skeleton {
+  border-radius: var(--raio-controle);
+  background: var(--esqueleto);
+}
