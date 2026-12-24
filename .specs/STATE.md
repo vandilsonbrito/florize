@@ -258,4 +258,60 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-033 (active)
+- **Decision**: Senha com `crypto.argon2` do Node (Argon2id, 19 MiB, 2 passagens), com `engines` em `>=24.7 <25`.
+- **Reason**: Dispensa dependência e guarda no formato padrão, que outras bibliotecas leem. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Cerca de 40 linhas nossas montam o texto guardado.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-034 (active)
+- **Decision**: A api escuta em `127.0.0.1` por padrão (`LISTEN_ADDRESS`), e o Docker abre o acesso. `WEB_ORIGIN` lista os endereços aceitos em escrita. Web e api usam o mesmo endereço.
+- **Reason**: Sem configurar nada, a api de desenvolvimento não fica aberta na rede local, e o cookie vale sem liberar acesso entre domínios. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Todo ambiente em contêiner precisa definir as duas variáveis.
+- **Scope**: ambiente local, Docker e publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-035 (active)
+- **Decision**: Guards globais no `AppModule`, com `@Access` por rota e `staff` como padrão. Ao abrir a sessão, o login confere de novo que a senha não mudou.
+- **Reason**: Esquecer a marca fecha a rota, em vez de abri-la. A segunda conferência impede uma sessão com a senha antiga. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Toda rota pública precisa ser marcada.
+- **Scope**: toda rota da api
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-036 (active)
+- **Decision**: Toda mudança que possa quebrar a RN-23 trava a linha da loja antes de qualquer outra e usa `findPublicationGaps`. As rotas da própria loja ficam em `/store/...`, sem identificador.
+- **Reason**: Uma regra em um lugar só, e nenhuma forma de pedir a loja de outra pessoa. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Mudanças simultâneas da mesma loja esperam uma pela outra por milissegundos.
+- **Scope**: configuracao-da-loja, areas-de-entrega
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-037 (active)
+- **Decision**: Outbox: consulta a cada segundo, lote de 10, reserva de 60 s e 10 tentativas, com espera que dobra a partir de 30 s. O tempo limite total de uma tarefa fica abaixo da reserva.
+- **Reason**: É simples, e uma tarefa não se perde se a api, o worker ou o banco cair. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Uma tarefa pode repetir, e a que chega ao limite só é reaberta por SQL.
+- **Scope**: toda tarefa do worker
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-038 (active)
+- **Decision**: Links por e-mail: HMAC com `LINK_TOKEN_SECRET` sobre a finalidade e o ID. O banco guarda só o hash.
+- **Reason**: Nenhum link fica legível na outbox, no banco ou no log, e a repetição leva o mesmo link. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Perder ou trocar o segredo invalida os links abertos; ele precisa ser guardado fora da máquina.
+- **Scope**: equipe-e-senha, acompanhamento, publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-039 (active)
+- **Decision**: E-mails por SMTP com `nodemailer`, atrás da interface `EmailSender`, só com texto.
+- **Reason**: Funciona com o Mailpit e com quase todo serviço real. Texto dispensa tratar HTML vindo do nome da loja. Resposta do usuário: "aprovo os três designs".
+- **Trade-off**: Sem botão nem logo no e-mail.
+- **Scope**: todos os e-mails
+- **Date**: 2026-12-24
+- **Status**: active
+
 ## Handoff
