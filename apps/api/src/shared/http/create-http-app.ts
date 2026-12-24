@@ -1,10 +1,14 @@
+import type { IncomingMessage } from 'node:http';
 import type { DynamicModule, INestApplication, Type } from '@nestjs/common';
 import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Logger, type PinoLogger } from 'nestjs-pino';
+import { NotFoundError } from '../errors/app-errors.js';
 import { requestLog } from './request-log.js';
 import { UnexpectedErrorFilter } from './unexpected-error.filter.js';
 import { keepBodyError, ReadableBodyGuard } from './unreadable-body.js';
+
+const API_PREFIX = 'api/v1';
 
 /** Creates the HTTP application with what every route needs. It does not start listening. */
 export async function createHttpApp(
@@ -16,12 +20,22 @@ export async function createHttpApp(
     // NestJS would add the parsers after everything below. They have to come before keepBodyError.
     bodyParser: false,
   });
-  app.setGlobalPrefix('api/v1');
+  app.setGlobalPrefix(API_PREFIX);
   app.use(requestLog(logger));
   app.useBodyParser('json');
   app.useBodyParser('urlencoded', { extended: true });
   app.use(keepBodyError);
+  app.use(refuseOtherAddresses);
   app.useGlobalGuards(new ReadableBodyGuard(app.get(HttpAdapterHost).httpAdapter));
   app.useGlobalFilters(new UnexpectedErrorFilter(app.getHttpAdapter()));
   return app;
+}
+
+/** NestJS answers only below the prefix. Express would answer the rest with a page of its own. */
+function refuseOtherAddresses(
+  { url = '' }: IncomingMessage,
+  _response: unknown,
+  next: (error?: Error) => void,
+): void {
+  next(url.startsWith(`/${API_PREFIX}/`) ? undefined : new NotFoundError());
 }

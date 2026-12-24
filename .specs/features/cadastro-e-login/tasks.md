@@ -176,12 +176,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Cada classe de erro responde o status e o corpo da tabela do design
-- [ ] 404 de rota inexistente e de recurso têm o mesmo corpo, sem ID de correlação
-- [ ] O 500 mantém `correlationId` no corpo, e um 502 ou 503 aparece no log
-- [ ] `health.int.test.ts` passa sem mudança
-- [ ] `request-log.int.test.ts:199` e `unexpected-error.int.test.ts:254` ajustados
-- [ ] A verificação `full` passa
+- [x] Cada classe de erro responde o status e o corpo da tabela do design
+- [x] 404 de rota inexistente e de recurso têm o mesmo corpo, sem ID de correlação
+- [x] O 500 mantém `correlationId` no corpo, e um 502 ou 503 aparece no log
+- [x] `health.int.test.ts` passa sem mudança
+- [x] `request-log.int.test.ts:199` e `unexpected-error.int.test.ts:254` ajustados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

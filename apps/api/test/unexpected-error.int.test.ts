@@ -251,11 +251,11 @@ describe('unexpected errors', () => {
     expectNoSecret(api.rawLogs());
   });
 
-  it('answers an expected error with its own status and message, without recording an error', async () => {
+  it('answers an expected error with its own status, without its message or a record of an error', async () => {
     const response = await fetch(`${api.url}/api/v1/errors/expected`);
 
     expect(response.status).toBe(404);
-    expect(await response.json()).toMatchObject({ message: 'Pedido não encontrado' });
+    expect(await response.json()).toEqual({ code: 'NOT_FOUND', message: 'Not found' });
     await api.waitForLog(({ msg }) => msg === 'request completed');
     expect(api.logs().filter(({ level }) => level === 'error')).toEqual([]);
   });
