@@ -30,7 +30,9 @@ describe('check-rls', () => {
          LOOP
            EXECUTE format('DROP TABLE IF EXISTS %I CASCADE', name);
          END LOOP;
-       END $$`,
+       END $$;
+       DROP SCHEMA IF EXISTS sales CASCADE;
+       CREATE SCHEMA sales`,
     );
   });
 
@@ -76,6 +78,23 @@ describe('check-rls', () => {
     expect(result.stderr).toContain('- partitioned\n');
   });
 
+  it('FUND-25 names a tenant table of another schema, even with the name of an exception', async () => {
+    await createTable('sales.protected', 'ENABLE ROW LEVEL SECURITY', 'FORCE ROW LEVEL SECURITY');
+    await createTable('sales.orders');
+    await createTable('sales.memberships');
+    await createTable('orders');
+
+    const result = checkRls();
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toBe(
+      'Tenant tables without enabled and forced row-level security:\n' +
+        '- orders\n' +
+        '- sales.memberships\n' +
+        '- sales.orders\n',
+    );
+  });
+
   it('FUND-25 accepts the four exceptions and tables without tenant_id', async () => {
     for (const name of EXCEPTIONS) await createTable(name);
     await database.query('florize_migrator', 'CREATE TABLE plans (id uuid)');
@@ -97,6 +116,15 @@ describe('check-rls', () => {
     expect(result.stderr).toBe(
       'Tenant tables without enabled and forced row-level security:\n- not_forced\n',
     );
+  });
+
+  it('FUND-26 names a tenant table of another schema without FORCE', async () => {
+    await createTable('sales.orders', 'ENABLE ROW LEVEL SECURITY');
+
+    const result = checkRls();
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('- sales.orders\n');
   });
 
   it('FUND-26 accepts the four exceptions without FORCE', async () => {
