@@ -203,7 +203,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
-| DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Pending |
+| DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Implementing |
 | DSYS-50 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Implementing |
 | DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Implementing |

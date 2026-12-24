@@ -862,10 +862,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Etiquetas de WCAG 2.0 a 2.2, níveis A e AA, incluindo `wcag22aa`
-- [ ] O teste falha com um defeito plantado
-- [ ] Itens que o axe não decide têm justificativa no teste
-- [ ] A verificação `full` passa
+- [x] Etiquetas de WCAG 2.0 a 2.2, níveis A e AA, incluindo `wcag22aa`
+- [x] O teste falha com um defeito plantado
+- [x] Itens que o axe não decide têm justificativa no teste
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
