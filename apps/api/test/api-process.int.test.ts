@@ -128,7 +128,7 @@ describe('api process', () => {
     const post = (path: string, body = JSON.stringify(PERSONAL)) =>
       fetch(`${url}/test/${path}?email=${PERSONAL.email}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:3000' },
         body,
       });
 

@@ -6,6 +6,7 @@ import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { AppModule } from '../../dist/app.module.js';
 import { runApi } from '../../dist/run-api.js';
 import { DatabaseService } from '../../dist/shared/database/database.service.js';
+import { Access } from '../../dist/shared/http/access.js';
 
 class TestController {
   constructor(database) {
@@ -41,6 +42,7 @@ decorate('slow', Get('slow/:milliseconds'));
 decorate('fail', Post('fail'));
 decorate('crash', Post('crash'));
 Controller('test')(TestController);
+Access('public')(TestController);
 
 class TestModule {}
 

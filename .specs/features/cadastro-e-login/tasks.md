@@ -232,10 +232,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] `POST`, `PUT`, `PATCH` e `DELETE` sem `Origin`, com `null` ou com outro domínio, porta ou protocolo respondem 403 `INVALID_ORIGIN` sem executar a rota
-- [ ] `GET` sem `Origin` continua funcionando
-- [ ] Os dois endereços de `WEB_ORIGIN` são aceitos
-- [ ] A verificação `full` passa
+- [x] `POST`, `PUT`, `PATCH` e `DELETE` sem `Origin`, com `null` ou com outro domínio, porta ou protocolo respondem 403 `INVALID_ORIGIN` sem executar a rota
+- [x] `GET` sem `Origin` continua funcionando
+- [x] Os dois endereços de `WEB_ORIGIN` são aceitos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

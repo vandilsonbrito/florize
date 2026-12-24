@@ -1,7 +1,9 @@
 import type { ServerResponse } from 'node:http';
 import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
 import { DatabaseService } from '../shared/database/database.service.js';
+import { Access } from '../shared/http/access.js';
 
+@Access('public')
 @Controller('health')
 export class HealthController {
   constructor(private readonly database: DatabaseService) {}
