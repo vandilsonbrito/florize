@@ -273,7 +273,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-116 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
 | DSYS-117 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
 | DSYS-118 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
-| DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Pending |
+| DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Implementing |
 | DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
 | DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
 | DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Pending |

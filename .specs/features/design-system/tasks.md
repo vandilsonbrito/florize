@@ -255,8 +255,8 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Sem `label`, o código não compila
-- [ ] A verificação `quick` passa
+- [x] Sem `label`, o código não compila
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
