@@ -175,8 +175,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] A web responde 200 em `/` e em `/healthz`, com a api desligada
-- [ ] A verificação `quick` passa
+- [x] A web responde 200 em `/` e em `/healthz`, com a api desligada
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

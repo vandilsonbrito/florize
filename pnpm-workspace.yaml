@@ -3,3 +3,7 @@ packages:
 
 engineStrict: true
 savePrefix: ''
+
+# Install scripts allowed to run. Everything else is refused.
+allowBuilds:
+  sharp: false

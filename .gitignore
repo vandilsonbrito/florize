@@ -9,3 +9,5 @@ coverage/
 *.tfstate
 *.tfstate.*
 .DS_Store
+next-env.d.ts
+*.tsbuildinfo
