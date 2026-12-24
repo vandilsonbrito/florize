@@ -80,7 +80,12 @@ export async function createStack(): Promise<Stack> {
     up: (extra = {}) => up(directory, { ...env, ...extra }),
     async start() {
       const { code, output } = await stack.up();
-      if (code !== 0) throw new Error(output);
+      if (code !== 0) {
+        // The containers are removed before anyone can look at them.
+        const states = await compose('ps', '--all');
+        const logs = await compose('logs', '--timestamps', '--tail', '40');
+        throw new Error([output, states, logs].join('\n'));
+      }
       return output;
     },
     async inspect(service) {

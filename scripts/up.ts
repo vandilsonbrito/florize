@@ -187,6 +187,13 @@ async function start(): Promise<void> {
       throw describeTimeout(started.length > 0 ? started : waiting);
     }
     if (code !== 0) {
+      // Docker Compose does not wait for a service that Docker already gave up on.
+      const unhealthy = waiting.find(({ health }) => health === 'unhealthy');
+      if (unhealthy) {
+        throw new ExpectedError(
+          `O serviço ${unhealthy.service} não está saudável. ${logHint(unhealthy.service)}`,
+        );
+      }
       throw new ExpectedError('Não foi possível iniciar o ambiente. O motivo está logo acima.');
     }
     await sleep(1_000);

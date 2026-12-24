@@ -63,12 +63,21 @@ describe('local environment', () => {
   });
 
   it('FUND-02 starts from a copy with only the versioned files, without creating any', async () => {
+    const versioned = await listVersionedFiles();
     const entries = await readdir(stack.directory, { recursive: true, withFileTypes: true });
-    const files = entries
-      .filter((entry) => !entry.isDirectory())
-      .map((entry) => relative(stack.directory, join(entry.parentPath, entry.name)));
+    const paths = entries.map((entry) => ({
+      path: relative(stack.directory, join(entry.parentPath, entry.name)),
+      isDirectory: entry.isDirectory(),
+    }));
+    const files = paths.filter(({ isDirectory }) => !isDirectory).map(({ path }) => path);
 
-    expect(files.sort()).toEqual(await listVersionedFiles());
+    expect(files.sort()).toEqual(versioned);
+    // Docker creates a directory in the place of a missing file.
+    const created = paths.filter(
+      ({ path, isDirectory }) =>
+        isDirectory && !versioned.some((file) => file.startsWith(`${path}/`)),
+    );
+    expect(created).toEqual([]);
     expect(files.filter((file) => /(^|\/)(\.env|node_modules|dist)/.test(file))).toEqual([]);
   });
 
@@ -258,6 +267,18 @@ describe('local environment', () => {
       });
     },
   );
+
+  it('FUND-08 fails and names a service that Docker already gave up on', async () => {
+    const healthcheck = "{ test: [CMD, 'false'], start_period: 0s, interval: 1s, retries: 1 }";
+    await withOverride(`services: { api: { healthcheck: ${healthcheck} } }`, async () => {
+      const { code, output } = await stack.up();
+
+      expect(code).toBe(1);
+      expect(output.match(/^O serviço .+$/gm)).toEqual([
+        'O serviço api não está saudável. Para ver o motivo: docker compose logs api',
+      ]);
+    });
+  });
 
   // The last one: a failed migration stays recorded in the database.
   it('FUND-09 fails and names the migration that failed, also when repeated', async () => {
