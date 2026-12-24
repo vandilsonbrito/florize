@@ -199,8 +199,8 @@ T37 → T38
 
 **Done when**:
 
-- [ ] O teste falha com uma cor fixa plantada
-- [ ] A verificação `quick` passa
+- [x] O teste falha com uma cor fixa plantada
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

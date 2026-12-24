@@ -205,7 +205,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | -------------- | ----- | ----- | ------- |
 | DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Pending |
 | DSYS-50 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Pending |
+| DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Implementing |
 | DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-53 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-54 | P1: Aplicar a identidade do Florize | T2 | Implementing |
