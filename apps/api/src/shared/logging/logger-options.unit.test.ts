@@ -61,6 +61,36 @@ describe('createLoggerOptions', () => {
     expect(records()[0]).toMatchObject({ context: 'RoutesResolver', msg: 'mapped' });
   });
 
+  it('AUTH-57 keeps the ids of the store and of the person', () => {
+    const ids = {
+      tenantId: '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2b',
+      userId: '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2c',
+    };
+    const { logger, records } = capture('api');
+
+    logger.info(ids, 'store created');
+
+    expect(records()[0]).toMatchObject({ ...ids, msg: 'store created' });
+  });
+
+  it.each([
+    ['an e-mail', 'maria@example.com'],
+    ['an id followed by something else', '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2b maria'],
+    ['an id with a line below it', '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2b\nmaria'],
+    ['a number', 5511999990000],
+    ['an object', { email: 'maria@example.com' }],
+    ['a list', ['0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2b']],
+  ])('AUTH-58 drops from the fields of the ids %s', (_case, value) => {
+    const { logger, records } = capture('api');
+
+    logger.info({ tenantId: value, userId: value }, 'saved');
+
+    const [record] = records();
+    expect(record).toMatchObject({ msg: 'saved' });
+    expect(record).not.toHaveProperty('tenantId');
+    expect(record).not.toHaveProperty('userId');
+  });
+
   it.each<[string, unknown[]]>([
     ['a field that is not allowed', [{ email: 'secret-value' }, 'saved']],
     ['a nested field', [{ user: { email: 'secret-value' } }, 'saved']],

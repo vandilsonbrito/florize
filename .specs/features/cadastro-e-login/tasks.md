@@ -250,9 +250,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Um UUID aparece no registro; e-mail, número ou objeto no mesmo campo é descartado
-- [ ] Os testes FUND-46 passam sem mudança
-- [ ] A verificação `quick` passa
+- [x] Um UUID aparece no registro; e-mail, número ou objeto no mesmo campo é descartado
+- [x] Os testes FUND-46 passam sem mudança
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
