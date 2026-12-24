@@ -223,6 +223,7 @@ O repositório ainda não tem código, então a coluna de local aponta para o ar
 | Servidor de fotos local | SeaweedFS 4.59 | Passou no envio pelo navegador com endereço assinado, recusou arquivo de outro tipo e acima do limite |
 | Cabeçalho de correlação | `X-Correlation-Id` | Traduz "ID de correlação", o termo que os documentos já usam |
 | Rota não encontrada no log | `route: "unmatched"` | O endereço digitado pode conter um token |
+| Corpo que não pode ser lido | Recusado por um guard (verificação antes da rota), e não na leitura | O Express não escolhe a rota enquanto há um erro, e o log perderia o padrão dela. A resposta não muda; em um endereço que não existe, passa a ser 404 |
 | Imagem base | `node:24.24-bookworm-slim` | As migrations rodaram nela sem instalar nada a mais |
 | Build da web | Saída `standalone` do Next.js | Leva só os arquivos necessários; 34 MB no teste |
 | Proteção das branches | Regras em arquivo, aplicadas com `gh api` | Ficam versionadas. Aplicar no GitHub exige sua autorização |

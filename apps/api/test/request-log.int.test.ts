@@ -181,6 +181,33 @@ describe('request log', () => {
     });
   });
 
+  it.each([
+    ['is not valid JSON', 400, 'application/json', '{'],
+    ['is too large', 413, 'application/json', JSON.stringify('a'.repeat(200_000))],
+    ['has an unknown charset', 415, 'application/json; charset=unknown', '{}'],
+    ['has too many form fields', 413, 'application/x-www-form-urlencoded', 'a=&'.repeat(2_000)],
+  ])(
+    'FUND-45 records the pattern of the route when the body %s',
+    async (_case, status, contentType, body) => {
+      const response = await fetch(`${api.url}/api/v1/steps/${TOKEN}`, {
+        method: 'POST',
+        headers: { 'Content-Type': contentType },
+        body,
+      });
+
+      expect(response.status).toBe(status);
+      expect(await response.json()).toMatchObject({ statusCode: status });
+      expect(await api.waitForLog(isRequestEnd)).toMatchObject({
+        method: 'POST',
+        route: '/api/v1/steps/:number',
+        statusCode: status,
+      });
+      // The route did not run.
+      expect(api.logs()).toHaveLength(1);
+      expect(api.rawLogs()).not.toContain(TOKEN);
+    },
+  );
+
   it('FUND-47 records the pattern of a route whose address has a token', async () => {
     await get(`/api/v1/orders/${TOKEN}?token=${TOKEN}`);
 
@@ -206,6 +233,18 @@ describe('request log', () => {
       expect(api.rawLogs()).not.toContain(TOKEN);
     },
   );
+
+  it('FUND-47 hides the address of a route that does not exist when the body is broken', async () => {
+    const response = await fetch(`${api.url}/api/v1/missing/${TOKEN}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{',
+    });
+
+    expect(response.status).toBe(404);
+    expect(await api.waitForLog(isRequestEnd)).toMatchObject({ route: 'unmatched' });
+    expect(api.rawLogs()).not.toContain(TOKEN);
+  });
 
   it('FUND-47 hides an address that cannot be decoded', async () => {
     const response = await get(`/api/v1/orders/${TOKEN}%E0%A4%A`);
