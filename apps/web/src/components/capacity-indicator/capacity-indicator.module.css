@@ -1,0 +1,29 @@
+.indicator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-12);
+}
+
+.text {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.petals {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+}
+
+.petals path {
+  fill: var(--branco);
+  stroke: var(--petala-vazia);
+  stroke-width: 3;
+}
+
+.petals .full {
+  fill: var(--rosa-antigo);
+  stroke: var(--rosa-antigo);
+}
