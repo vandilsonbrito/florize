@@ -251,7 +251,7 @@ Os limites de alerta serão definidos com o sistema rodando.
 | Um worker, consultando a tabela em intervalos | Atraso constante na outbox | Mais workers, já suportados por `SKIP LOCKED`; na v1.1, consumidores separados |
 | Banco em uma única zona | Uso com lojas reais | Réplica em outra zona |
 | Uma conta Asaas em sandbox | Cobrar de verdade | Repasse por loja ([ADR 0005](ADR/0005-payments-asaas.md)) |
-| Ambiente ligado por períodos ([ADR 0008](ADR/0008-aws-hosting.md)) | Demonstração permanente | Hospedagem contínua. Desligado, o webhook falha e a fila do Asaas pausa |
+| Uma máquina só para todos os processos ([ADR 0010](ADR/0010-ec2-hosting.md)) | Precisar de 2+ instâncias ou de deploy sem indisponibilidade | ECS Fargate com balanceador. Com a máquina parada, o webhook falha e a fila do Asaas pausa |
 
 ## 11. Próximas versões
 
