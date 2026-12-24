@@ -843,9 +843,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Larguras de 320, 375, 768, 1024 e 1280 px
-- [ ] Texto longo e e-mail sem espaço em cada componente de texto livre
-- [ ] A verificação `full` passa
+- [x] Larguras de 320, 375, 768, 1024 e 1280 px
+- [x] Texto longo e e-mail sem espaço em cada componente de texto livre
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -281,10 +281,10 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Implementing |
 | DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Implementing |
 | DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
-| DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
-| DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
-| DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
-| DSYS-133 | Edge Cases | T36 | Pending |
+| DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
+| DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
+| DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
+| DSYS-133 | Edge Cases | T36 | Implementing |
 | DSYS-134 | Edge Cases | T23 | Implementing |
 | DSYS-136 | P1: Usar os componentes base | T19 | Implementing |
 | DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
