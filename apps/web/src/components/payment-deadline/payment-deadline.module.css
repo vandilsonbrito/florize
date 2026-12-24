@@ -1,0 +1,25 @@
+.deadline {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-12);
+  padding: 14px var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--pendente-fundo);
+  color: var(--prazo-texto);
+}
+
+.deadline svg {
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
