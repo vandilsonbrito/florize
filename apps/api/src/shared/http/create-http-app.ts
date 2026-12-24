@@ -7,6 +7,7 @@ import { NotFoundError } from '../errors/app-errors.js';
 import { requestLog } from './request-log.js';
 import { UnexpectedErrorFilter } from './unexpected-error.filter.js';
 import { keepBodyError, ReadableBodyGuard } from './unreadable-body.js';
+import { createValidationPipe } from './validation.js';
 
 const API_PREFIX = 'api/v1';
 
@@ -27,6 +28,7 @@ export async function createHttpApp(
   app.use(keepBodyError);
   app.use(refuseOtherAddresses);
   app.useGlobalGuards(new ReadableBodyGuard(app.get(HttpAdapterHost).httpAdapter));
+  app.useGlobalPipes(createValidationPipe());
   app.useGlobalFilters(new UnexpectedErrorFilter(app.getHttpAdapter()));
   return app;
 }

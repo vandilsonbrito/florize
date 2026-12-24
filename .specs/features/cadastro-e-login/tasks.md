@@ -196,10 +196,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Todos os campos inválidos aparecem de uma vez, com `path` e `code`
-- [ ] Corpo ausente responde 422 com `INVALID`, sem frase do Zod
-- [ ] Um campo desconhecido é descartado, e não recusado
-- [ ] A verificação `full` passa
+- [x] Todos os campos inválidos aparecem de uma vez, com `path` e `code`
+- [x] Corpo ausente responde 422 com `INVALID`, sem frase do Zod
+- [x] Um campo desconhecido é descartado, e não recusado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
