@@ -3,6 +3,9 @@
 docs/
 .specs/
 
+# The same bytes as in docs/design
+apps/web/src/styles/tokens.css
+
 pnpm-lock.yaml
 dist/
 .next/

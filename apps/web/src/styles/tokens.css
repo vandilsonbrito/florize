@@ -1,0 +1,84 @@
+/* Design system do Florize: tokens. Mesmos valores de tokens.json */
+@font-face{font-family:"DM Sans";src:url("fonts/DMSans-Variable.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+:root{
+  --rosa-antigo: #B5486F;
+  --rosa-escuro: #97345A;
+  --rosa-link: #A83F65;
+  --rosa-po: #EFCBD7;
+  --rosa-claro: #F9E9EE;
+  --rosa-nevoa: #FBF2F5;
+  --destaque: var(--rosa-antigo);
+  --destaque-texto: var(--rosa-link);
+  --tinta: #16151A;
+  --texto-suave: #5B5A63;
+  --branco: #FFFFFF;
+  --cinza-claro: #F4F4F6;
+  --linha: #E3E3E8;
+  --borda-controle: #85848E;
+  --interruptor-desligado: #73727C;
+  --petala-vazia: #73727C;
+  --esqueleto: #E9E9ED;
+  --fundo-janela: #D6D5DB;
+  --trilha: #D5D5DB;
+  --trilha-futura: #A3A2AB;
+  --foco: #1C5FD6;
+  --perigo: #A11B1B;
+  --perigo-texto: #96190F;
+  --perigo-borda: #C9604F;
+  --sucesso-texto: #0E5535;
+  --pendente-fundo: #FFF0C2;
+  --pendente-texto: #694500;
+  --pendente-borda: #E3B93C;
+  --prazo-texto: #4F3400;
+  --confirmado-fundo: #DDF3E4;
+  --confirmado-texto: #0E5535;
+  --confirmado-borda: #8CCBA3;
+  --preparo-fundo: #E2ECFF;
+  --preparo-texto: #1C448F;
+  --preparo-borda: #9DB9EE;
+  --pronto-fundo: #17694A;
+  --entrega-fundo: #2456B3;
+  --concluido-fundo: #E9ECEA;
+  --concluido-texto: #404C45;
+  --concluido-borda: #C5CEC8;
+  --expirado-texto: #53615A;
+  --expirado-borda: #9BA8A0;
+  --cancelado-fundo: #FDE7E4;
+  --cancelado-texto: #96190F;
+  --cancelado-borda: #EFA79E;
+  --alerta-ok-texto: #0B4A2D;
+  --alerta-atencao-texto: #5A3B00;
+  --alerta-erro-texto: #7E140C;
+  --alerta-info-texto: #17396F;
+  --espaco-4: 4px;
+  --espaco-8: 8px;
+  --espaco-12: 12px;
+  --espaco-16: 16px;
+  --espaco-20: 20px;
+  --espaco-24: 24px;
+  --espaco-32: 32px;
+  --espaco-48: 48px;
+  --espaco-64: 64px;
+  --espaco-96: 96px;
+  --raio-controle: 4px;
+  --raio-cartao: 6px;
+  --raio-etiqueta: 13px;
+  --raio-filtro: 20px;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+.vitrine-capa{font-family:var(--font-sans);font-size:58px;line-height:1.12;font-weight:700;letter-spacing:-0.025em}
+.vitrine-capa-celular{font-family:var(--font-sans);font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.vitrine-titulo{font-family:var(--font-sans);font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.titulo-tela{font-family:var(--font-sans);font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.titulo-secao{font-family:var(--font-sans);font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.titulo-grupo{font-family:var(--font-sans);font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.titulo-cartao{font-family:var(--font-sans);font-size:18px;line-height:1.15;font-weight:700;letter-spacing:-0.02em}
+.vitrine-texto{font-family:var(--font-sans);font-size:16px;line-height:1.5;font-weight:400}
+.vitrine-chamada{font-family:var(--font-sans);font-size:17px;line-height:1.5;font-weight:400}
+.painel-texto{font-family:var(--font-sans);font-size:15px;line-height:1.45;font-weight:400}
+.apoio{font-family:var(--font-sans);font-size:14px;line-height:1.35;font-weight:400}
+.botao{font-family:var(--font-sans);font-size:15px;line-height:1.2;font-weight:600}
+.botao-grande{font-family:var(--font-sans);font-size:17px;line-height:1.2;font-weight:600}
+.rotulo{font-family:var(--font-sans);font-size:14px;line-height:1.45;font-weight:600}
+.etiqueta{font-family:var(--font-sans);font-size:13px;line-height:1.2;font-weight:600}
+.numero{font-family:var(--font-sans);font-size:24px;line-height:1;font-weight:700}

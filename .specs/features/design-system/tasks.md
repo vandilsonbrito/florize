@@ -162,9 +162,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Nomes e valores iguais aos de `docs/design/design-system/tokens.css`
-- [ ] O build passa sem acessar a internet para buscar a fonte
-- [ ] A verificação `full` passa
+- [x] Nomes e valores iguais aos de `docs/design/design-system/tokens.css`
+- [x] O build passa sem acessar a internet para buscar a fonte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
