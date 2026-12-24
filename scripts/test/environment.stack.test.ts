@@ -1,21 +1,49 @@
-import { readdir } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { connect } from 'node:net';
 import { createInterface } from 'node:readline';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
+import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createStack, ROOT, SERVICES, type Stack } from './stack.ts';
+import { createStack, listVersionedFiles, ROOT, SERVICES, type Stack } from './stack.ts';
+
+const run = promisify(execFile);
+const SLOW_IMAGE = 'florize-test-slow';
 
 describe('local environment', () => {
   let stack: Stack;
+  let firstOutput: string;
 
   beforeAll(async () => {
     stack = await createStack();
-    await stack.start();
+    firstOutput = await stack.start();
   });
 
   afterAll(async () => {
     await stack?.remove();
+    await run('docker', ['image', 'rm', '--force', SLOW_IMAGE]);
   });
+
+  /** Docker Compose reads this file together with compose.yaml. */
+  async function withOverride(yaml: string, action: () => Promise<void>): Promise<void> {
+    const file = join(stack.directory, 'compose.override.yaml');
+    await writeFile(file, yaml);
+    try {
+      await action();
+    } finally {
+      await rm(file);
+    }
+  }
+
+  async function saveData(): Promise<void> {
+    await stack.sql('CREATE TABLE IF NOT EXISTS kept (id int); INSERT INTO kept VALUES (7)');
+    await stack.s3('florize-photos/kept.txt', '--request', 'PUT', '--data-binary', 'a photo');
+  }
+
+  async function expectData(): Promise<void> {
+    expect(await stack.sql('SELECT DISTINCT id FROM kept')).toBe('7');
+    expect(await stack.s3('florize-photos/kept.txt')).toBe('a photo');
+  }
 
   it('FUND-01 starts the web, the api, the worker, PostgreSQL, Mailpit and the file server', async () => {
     const running = (await stack.compose('ps', '--services', '--status', 'running')).trim();
@@ -32,6 +60,28 @@ describe('local environment', () => {
     expect((await fetch(`http://127.0.0.1:${MAILPIT_UI_PORT}`)).status).toBe(200);
     // The file server is up and refuses a request without a signature.
     expect((await fetch(`http://127.0.0.1:${S3_PORT}`)).status).toBe(403);
+  });
+
+  it('FUND-02 starts from a copy with only the versioned files, without creating any', async () => {
+    const entries = await readdir(stack.directory, { recursive: true, withFileTypes: true });
+    const files = entries
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) => relative(stack.directory, join(entry.parentPath, entry.name)));
+
+    expect(files.sort()).toEqual(await listVersionedFiles());
+    expect(files.filter((file) => /(^|\/)(\.env|node_modules|dist)/.test(file))).toEqual([]);
+  });
+
+  it('FUND-03 shows the addresses of the web, the api and the mailbox, with the ports in use', async () => {
+    const { WEB_PORT, API_PORT, MAILPIT_UI_PORT } = stack.ports;
+    const addresses = firstOutput.match(/http:\/\/localhost:\S+/g);
+
+    expect(addresses).toEqual([
+      `http://localhost:${WEB_PORT}`,
+      `http://localhost:${API_PORT}/api/v1/health`,
+      `http://localhost:${MAILPIT_UI_PORT}`,
+    ]);
+    for (const address of addresses ?? []) expect((await fetch(address)).status, address).toBe(200);
   });
 
   it('publishes ports only on this machine and runs the project images as a common user', async () => {
@@ -137,13 +187,27 @@ describe('local environment', () => {
     expect(await listening('api')).toHaveLength(1);
   });
 
+  it('FUND-05 keeps the services running and the data when the command is repeated', async () => {
+    const readServices = () =>
+      Promise.all(
+        SERVICES.map(async (service) => {
+          const { Id, State } = await stack.inspect(service);
+          return { service, Id, StartedAt: State.StartedAt, health: State.Health?.Status };
+        }),
+      );
+    await saveData();
+    const before = await readServices();
+
+    const { code, output } = await stack.up();
+
+    expect(code, output).toBe(0);
+    expect(output).toContain(`http://localhost:${stack.ports.WEB_PORT}`);
+    expect(await readServices()).toEqual(before);
+    await expectData();
+  });
+
   it('FUND-06 keeps the database and the files after a stop, even with new containers', async () => {
-    await stack.sql('CREATE TABLE kept (id int); INSERT INTO kept VALUES (7)');
-    await stack.s3('florize-photos/kept.txt', '--request', 'PUT', '--data-binary', 'a photo');
-    const expectData = async () => {
-      expect(await stack.sql('SELECT id FROM kept')).toBe('7');
-      expect(await stack.s3('florize-photos/kept.txt')).toBe('a photo');
-    };
+    await saveData();
     await expectData();
     const before = await stack.inspect('postgres');
 
@@ -155,6 +219,59 @@ describe('local environment', () => {
     await stack.start();
     expect((await stack.inspect('postgres')).Id).not.toBe(before.Id);
     await expectData();
+  });
+
+  it('FUND-08 does not count the time to build the images', async () => {
+    const limit = 25;
+    // The comment changes each time, so the step is never taken from the cache.
+    const override = `
+      services:
+        mailpit:
+          image: ${SLOW_IMAGE}
+          build:
+            dockerfile_inline: |
+              FROM axllent/mailpit:v1.35.1
+              RUN sleep ${limit + 5} # florize ${Date.now()}
+    `;
+    await withOverride(override, async () => {
+      const start = Date.now();
+      const { code, output } = await stack.up({ UP_TIMEOUT_SECONDS: String(limit) });
+
+      expect(code, output).toBe(0);
+      expect(Date.now() - start).toBeGreaterThan(limit * 1_000);
+    });
+  });
+
+  // The web waits for the api, and nothing waits for the worker.
+  it.each(['api', 'worker'])(
+    'FUND-08 fails and names the %s when it is the one',
+    async (service) => {
+      const override = `services: { ${service}: { healthcheck: { test: [CMD, 'false'] } } }`;
+      await withOverride(override, async () => {
+        const { code, output } = await stack.up({ UP_TIMEOUT_SECONDS: '20' });
+
+        expect(code).toBe(1);
+        expect(output.match(/^O serviço .+$/gm)).toEqual([
+          `O serviço ${service} não ficou saudável em 20 segundos. Para ver o motivo: docker compose logs ${service}`,
+        ]);
+        expect(output).not.toMatch(/^\s+at /m);
+      });
+    },
+  );
+
+  // The last one: a failed migration stays recorded in the database.
+  it('FUND-09 fails and names the migration that failed, also when repeated', async () => {
+    const name = '20991231000000_broken';
+    const directory = join(stack.directory, 'apps/api/prisma/migrations', name);
+    await mkdir(directory);
+    await writeFile(join(directory, 'migration.sql'), 'SELECT * FROM missing_table;\n');
+
+    for (const attempt of ['first', 'second']) {
+      const { code, output } = await stack.up();
+      expect(code, attempt).toBe(1);
+      expect(output, attempt).toContain(`A migration ${name} falhou.`);
+      expect(output, attempt).not.toMatch(/^\s+at /m);
+    }
   });
 });
 

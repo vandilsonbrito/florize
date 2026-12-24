@@ -481,9 +481,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste em cópia limpa do repositório
-- [ ] Falha provocada em um serviço e em uma migration mostra o nome certo
-- [ ] A verificação `stack` passa
+- [x] Teste em cópia limpa do repositório
+- [x] Falha provocada em um serviço e em uma migration mostra o nome certo
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack

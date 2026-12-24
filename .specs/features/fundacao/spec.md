@@ -185,14 +185,14 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
 | FUND-01 | P1: Subir o ambiente local com um comando | T18 | Implementing |
-| FUND-02 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-03 | P1: Subir o ambiente local com um comando | T20 | Pending |
+| FUND-02 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-03 | P1: Subir o ambiente local com um comando | T20 | Implementing |
 | FUND-04 | P1: Subir o ambiente local com um comando | T18 | Implementing |
-| FUND-05 | P1: Subir o ambiente local com um comando | T20 | Pending |
+| FUND-05 | P1: Subir o ambiente local com um comando | T20 | Implementing |
 | FUND-06 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-07 | P1: Subir o ambiente local com um comando | T19 | Implementing |
-| FUND-08 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-09 | P1: Subir o ambiente local com um comando | T20 | Pending |
+| FUND-08 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-09 | P1: Subir o ambiente local com um comando | T20 | Implementing |
 | FUND-10 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-11 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
