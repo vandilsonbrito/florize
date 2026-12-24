@@ -347,10 +347,10 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
-- [ ] Teste envia o sinal de parada com requisição em andamento e recebe a resposta
-- [ ] Requisição mais longa que o prazo não impede o código 0
-- [ ] A verificação `full` passa
+- [x] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
+- [x] Teste envia o sinal de parada com requisição em andamento e recebe a resposta
+- [x] Requisição mais longa que o prazo não impede o código 0
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -220,8 +220,8 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-35 | P1: Saber se a api e o worker estão funcionando | T14 | Pending |
 | FUND-36 | P1: Saber se a api e o worker estão funcionando | T14 | Pending |
 | FUND-37 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
-| FUND-38 | P1: Saber se a api e o worker estão funcionando | T13 | Pending |
-| FUND-39 | P1: Saber se a api e o worker estão funcionando | T13 | Pending |
+| FUND-38 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
+| FUND-39 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
 | FUND-40 | P1: Investigar um problema pelos logs | T9 | Implementing |
 | FUND-41 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-42 | P1: Investigar um problema pelos logs | T10 | Implementing |
