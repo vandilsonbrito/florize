@@ -204,8 +204,8 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
 | FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Pending |
 | FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Implementing |
-| FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Pending |
-| FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Pending |
+| FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
+| FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
 | FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Pending |
 | FUND-25 | P1: Proteger o banco desde a primeira tabela | T7 | Pending |
 | FUND-26 | P1: Proteger o banco desde a primeira tabela | T7 | Pending |
@@ -234,7 +234,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-49 | P1: Investigar um problema pelos logs | T11 | Pending |
 | FUND-130 | Edge Cases | T19 | Pending |
 | FUND-131 | Edge Cases | T3 | Implementing |
-| FUND-132 | Edge Cases | T6 | Pending |
+| FUND-132 | Edge Cases | T6 | Implementing |
 | FUND-135 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
 
 O ID aparece no fim de cada critério.

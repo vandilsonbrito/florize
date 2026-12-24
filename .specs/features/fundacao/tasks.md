@@ -213,9 +213,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] `florize_app` recebe erro de permissão ao criar, alterar e remover tabela
-- [ ] Duas execuções simultâneas aplicam a migration uma vez
-- [ ] A verificação `full` passa
+- [x] `florize_app` recebe erro de permissão ao criar, alterar e remover tabela
+- [x] Duas execuções simultâneas aplicam a migration uma vez
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
