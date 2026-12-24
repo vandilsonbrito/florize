@@ -129,4 +129,22 @@ describe('Toast', () => {
       bottom: 16,
     });
   });
+
+  it('leaves space for the message when the action has a long name', async () => {
+    const { region } = await openToast(WITH_ACTION, 320);
+
+    const widths = await region.evaluate((element) => {
+      const button = element.querySelector('button');
+      const message = element.querySelector('span');
+      if (!button || !message) throw new Error('No message or no action');
+      button.textContent = 'Devolver os cravos rosa ao carrinho';
+      return {
+        message: message.getBoundingClientRect().width,
+        space: element.clientWidth - button.getBoundingClientRect().width,
+      };
+    });
+
+    expect(widths.message).toBeGreaterThan(200);
+    expect(widths.space).toBeGreaterThanOrEqual(0);
+  });
 });
