@@ -557,8 +557,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O modelo tem as quatro seções pedidas em `CONTRIBUTING.md`
-- [ ] A verificação `build` passa
+- [x] O modelo tem as quatro seções pedidas em `CONTRIBUTING.md`
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
