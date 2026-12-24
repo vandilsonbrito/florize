@@ -650,6 +650,7 @@ Proof: run stack | ✓ FUND-07
 
 **C8** - IF um serviço não fica saudável em 5 minutos, sem contar o download e a construção das imagens, THEN o comando SHALL terminar com código diferente de 0 e informar o nome do serviço. (FUND-08, AC 8)
 Proof: run stack | ✓ FUND-08
+Proof: run unit | ✓ FUND-08 waits 5 minutes
 
 **C9** - IF uma migration falha THEN o comando SHALL terminar com código diferente de 0 e informar o nome da migration. (FUND-09, AC 9)
 Proof: run stack | ✓ FUND-09
