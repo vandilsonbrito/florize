@@ -1,9 +1,20 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
+
+/** In Next.js, importing an image gives an object. In Vite, it would give only the address. */
+const nextImages: Plugin = {
+  name: 'next-images',
+  enforce: 'pre',
+  load: (path) =>
+    /\.(svg|webp|jpg|png)$/.test(path)
+      ? `export default ${JSON.stringify({ src: path, width: 100, height: 100 })}`
+      : null,
+};
 
 export default defineConfig({
   test: {
     projects: [
       {
+        plugins: [nextImages],
         test: {
           name: 'unit',
           include: ['apps/**/*.unit.test.{ts,tsx}', 'scripts/test/*.unit.test.ts'],
@@ -12,9 +23,22 @@ export default defineConfig({
       {
         test: {
           name: 'integration',
-          include: ['apps/**/*.int.test.ts'],
+          include: ['apps/api/**/*.int.test.ts'],
           testTimeout: 30_000,
           hookTimeout: 120_000,
+        },
+      },
+      {
+        test: {
+          name: 'web',
+          include: ['apps/web/**/*.int.test.ts'],
+          globalSetup: ['apps/web/test/copy-static-files.ts'],
+          testTimeout: 30_000,
+          hookTimeout: 120_000,
+          // Each file starts a server and a browser. They run after the tests of the api, some of
+          // which measure time and fail when the machine is busy.
+          sequence: { groupOrder: 1 },
+          maxWorkers: '50%',
         },
       },
       {

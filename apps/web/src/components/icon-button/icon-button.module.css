@@ -1,0 +1,25 @@
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.button svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.bordered {
+  border: 1px solid var(--borda-controle);
+  background: var(--branco);
+}

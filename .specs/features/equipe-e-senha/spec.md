@@ -1,5 +1,7 @@
 # Equipe e senha Specification
 
+**Approved**: 2026-12-24 - user: "aprovo as três specs, com as 13 escolhas"
+
 ## Problem Statement
 
 A dona ou o dono precisa dividir a operação sem entregar a própria senha, e tirar o acesso de quem saiu na mesma hora. Quem esquece a senha precisa voltar sozinho. Os dois casos dependem de e-mail, e um e-mail não pode se perder se um processo cair: por isso a outbox (tabela que funciona como fila de tarefas) e o worker (processo que as executa) nascem aqui (AD-011).
@@ -42,9 +44,9 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Limites de nome, e-mail e senha | Nome até 80, e-mail até 254, senha de 10 a 128 | É a mesma conta de `cadastro-e-login` | y - AD-024 (item 31) |
 | Prazo para apagar do banco sessões, tokens, convites e mensagens concluídas | Nada é apagado por tempo nesta versão; o prazo é definido antes de qualquer uso real | A demonstração usa dados fictícios | y - AD-024 (item 32) |
 | E-mail não confirmado no cadastro | Risco aceito: quem teve o e-mail usado por outra pessoa em um cadastro não consegue aceitar convites | Segue a AD-019 e a RN-22 | y - AD-019 |
-| Confirmação ao cancelar um convite | Pede confirmação, como em "Remover" | O link cancelado não volta a funcionar | n |
-| Número de tentativas da outbox e tempos de espera | Valores configuráveis, fixados no Design | É escolha técnica; os critérios testam o comportamento com qualquer valor | n |
-| Frases que nenhuma captura mostra, inclusive as dos e-mails | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | n |
+| Confirmação ao cancelar um convite | Pede confirmação, como em "Remover" | O link cancelado não volta a funcionar | y - aprovado com a spec |
+| Número de tentativas da outbox e tempos de espera | Valores configuráveis, fixados no Design | É escolha técnica; os critérios testam o comportamento com qualquer valor | y - aprovado com a spec |
+| Frases que nenhuma captura mostra, inclusive as dos e-mails | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | y - aprovado com a spec |
 
 **Open questions:** none - all resolved or logged above
 

@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-12);
+}
+
+/* Shows the focus in a still image. */
+.focused > button {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}

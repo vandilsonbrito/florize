@@ -99,6 +99,7 @@ As verificações são `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm te
 - [System Design](docs/architecture/SYSTEM_DESIGN.md): módulos, fluxos críticos e falhas
 - [Modelo C4](docs/architecture/C4_MODEL.md): diagramas de contexto, containers e componentes
 - [Banco de dados](docs/architecture/DATABASE_DESIGN.md): entidades, restrições e índices
+- [Guia de engenharia](docs/architecture/ENGINEERING_GUIDE.md): estrutura dos módulos, erros, validação e testes
 - [ADRs](docs/architecture/ADR/README.md): decisões técnicas e alternativas
 
 **Design**

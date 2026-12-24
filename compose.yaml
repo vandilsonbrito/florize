@@ -97,6 +97,8 @@ services:
       dockerfile: apps/web/Dockerfile
     environment:
       API_URL: http://api:3001
+      # Opens /componentes. Any other environment leaves this out, and the page answers 404.
+      COMPONENTS_PAGE: 'on'
     ports:
       - 127.0.0.1:${WEB_PORT:-3000}:3000
     depends_on:

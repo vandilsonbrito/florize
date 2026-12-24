@@ -73,6 +73,8 @@ describe('continuous integration', () => {
     ]);
     expect(commandsOf('integration')).toEqual([
       'pnpm install --frozen-lockfile',
+      // The browser of the version in the lockfile, and no other one.
+      'pnpm exec playwright install --with-deps --only-shell chromium',
       'pnpm test:integration --reporter=verbose',
     ]);
   });

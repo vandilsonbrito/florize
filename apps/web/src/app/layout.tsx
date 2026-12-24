@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
 export const metadata: Metadata = {
   title: 'Florize',

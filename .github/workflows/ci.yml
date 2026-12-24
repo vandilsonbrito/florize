@@ -60,6 +60,9 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      # The version is the one of the lockfile. Only the browser without a window is downloaded.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: Run integration tests
         run: pnpm test:integration --reporter=verbose
 
