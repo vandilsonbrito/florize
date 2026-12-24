@@ -233,7 +233,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-48 | P1: Investigar um problema pelos logs | T11 | Pending |
 | FUND-49 | P1: Investigar um problema pelos logs | T11 | Pending |
 | FUND-130 | Edge Cases | T19 | Pending |
-| FUND-131 | Edge Cases | T3 | Pending |
+| FUND-131 | Edge Cases | T3 | Implementing |
 | FUND-132 | Edge Cases | T6 | Pending |
 | FUND-135 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
 

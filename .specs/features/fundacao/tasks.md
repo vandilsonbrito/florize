@@ -156,9 +156,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste para ausente, inválida e válida
-- [ ] O valor recusado não aparece na mensagem
-- [ ] A verificação `quick` passa
+- [x] Teste para ausente, inválida e válida
+- [x] O valor recusado não aparece na mensagem
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
