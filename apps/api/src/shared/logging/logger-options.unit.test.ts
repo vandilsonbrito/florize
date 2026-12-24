@@ -1,0 +1,82 @@
+import { pino } from 'pino';
+import { describe, expect, it } from 'vitest';
+import { createLoggerOptions, type ProcessName } from './logger-options.js';
+
+function capture(processName: ProcessName) {
+  const lines: string[] = [];
+  const logger = pino(createLoggerOptions(processName), { write: (line) => lines.push(line) });
+  const records = () => lines.map((line) => JSON.parse(line) as Record<string, unknown>);
+  return { logger, lines, records };
+}
+
+describe('createLoggerOptions', () => {
+  it.each(['api', 'worker'] as const)(
+    'FUND-40 writes the UTC time, the level, the process name and the message of the %s',
+    (processName) => {
+      const { logger, records } = capture(processName);
+      const before = Date.now();
+
+      logger.info('started');
+
+      const [record] = records();
+      expect(record).toEqual({
+        time: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/),
+        level: 'info',
+        name: processName,
+        msg: 'started',
+      });
+      const time = Date.parse(String(record?.time));
+      expect(time).toBeGreaterThanOrEqual(before);
+      expect(time).toBeLessThanOrEqual(Date.now());
+    },
+  );
+
+  it('FUND-40 writes each record as exactly one line, even when the message has several', () => {
+    const { logger, lines, records } = capture('api');
+
+    logger.info('first\nsecond');
+    logger.error('third');
+
+    expect(lines).toHaveLength(2);
+    for (const line of lines) expect(line).toMatch(/^[^\n]+\n$/);
+    expect(records().map(({ level, msg }) => ({ level, msg }))).toEqual([
+      { level: 'info', msg: 'first\nsecond' },
+      { level: 'error', msg: 'third' },
+    ]);
+  });
+
+  it('FUND-40 gives a message to a record written without one', () => {
+    const { logger, records } = capture('api');
+
+    logger.info({ context: 'Test' });
+
+    expect(records()[0]?.msg).toBe('no message');
+  });
+
+  it('keeps the class that wrote the record', () => {
+    const { logger, records } = capture('api');
+
+    logger.info({ context: 'RoutesResolver' }, 'mapped');
+
+    expect(records()[0]).toMatchObject({ context: 'RoutesResolver', msg: 'mapped' });
+  });
+
+  it.each<[string, unknown[]]>([
+    ['a field that is not allowed', [{ email: 'secret-value' }, 'saved']],
+    ['a nested field', [{ user: { email: 'secret-value' } }, 'saved']],
+    ['a context that is not a class name', [{ context: 'Error: secret-value\n    at x' }, 'saved']],
+    ['a context that is an object', [{ context: { email: 'secret-value' } }, 'saved']],
+    ['a field that replaces the message', [{ msg: 'secret-value' }, 'saved']],
+    ['an extra argument', ['saved', { email: 'secret-value' }]],
+    ['an interpolated argument', ['saved %s %o', 'secret-value', { email: 'secret-value' }]],
+    ['the message of an error', [new Error('secret-value')]],
+    ['the message of an error field', [{ err: new Error('secret-value') }]],
+  ])('FUND-46 drops %s', (_case, args) => {
+    const { logger, lines } = capture('api');
+
+    Reflect.apply(logger.error, logger, args);
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).not.toContain('secret-value');
+  });
+});

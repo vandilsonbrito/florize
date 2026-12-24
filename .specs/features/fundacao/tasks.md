@@ -274,8 +274,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste lê a saída e confere os campos da api e do worker
-- [ ] A verificação `quick` passa
+- [x] Teste lê a saída e confere os campos da api e do worker
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -292,9 +292,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Casos de 64 e 65 caracteres, caractere inválido e ausência
-- [ ] Rota com token e rota inexistente não revelam o endereço
-- [ ] A verificação `full` passa
+- [x] Casos de 64 e 65 caracteres, caractere inválido e ausência
+- [x] Rota com token e rota inexistente não revelam o endereço
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -311,8 +311,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Requisição e erro com dados pessoais fictícios não deixam nenhum deles nos logs
-- [ ] A verificação `full` passa
+- [x] Requisição e erro com dados pessoais fictícios não deixam nenhum deles nos logs
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -329,8 +329,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste para o banco, mede menos de 5 s e o religa sem reiniciar a api
-- [ ] A verificação `full` passa
+- [x] Teste para o banco, mede menos de 5 s e o religa sem reiniciar a api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -347,10 +347,10 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
-- [ ] Teste envia o sinal de parada com requisição em andamento e recebe a resposta
-- [ ] Requisição mais longa que o prazo não impede o código 0
-- [ ] A verificação `full` passa
+- [x] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
+- [x] Teste envia o sinal de parada com requisição em andamento e recebe a resposta
+- [x] Requisição mais longa que o prazo não impede o código 0
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -367,10 +367,10 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
-- [ ] Teste inicia sem banco, liga o banco e vê o registro de pronto
-- [ ] O sinal de parada encerra com código 0, conectado ou não
-- [ ] A verificação `full` passa
+- [x] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
+- [x] Teste inicia sem banco, liga o banco e vê o registro de pronto
+- [x] O sinal de parada encerra com código 0, conectado ou não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -387,9 +387,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste com servidor HTTP real confere o cabeçalho recebido
-- [ ] A página continua abrindo com a api fora
-- [ ] A verificação `full` passa
+- [x] Teste com servidor HTTP real confere o cabeçalho recebido
+- [x] A página continua abrindo com a api fora
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -788,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`
 **Walked:** none
 
 ---
