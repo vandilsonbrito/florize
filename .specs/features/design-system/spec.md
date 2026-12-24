@@ -66,7 +66,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 
 **Acceptance Criteria**:
 
-1. WHEN alguém abre a página de componentes em uma janela de 1280 px THEN a parte "Componentes base" SHALL corresponder a `.specs/features/fundacao/captures/componentes-base.png`, com as diferenças da seção "Differences from the source". (DSYS-59)
+1. WHEN alguém abre a página de componentes em uma janela de 1280 px THEN a parte "Componentes base" SHALL corresponder a `.specs/features/design-system/captures/componentes-base.png`, com as diferenças da seção "Differences from the source". (DSYS-59)
 2. WHILE um botão está salvando, ele SHALL manter a largura, mostrar "Salvando" e ter `aria-busy="true"`. (DSYS-60)
 3. WHILE um botão está salvando ou indisponível, WHEN alguém o aciona o componente SHALL não disparar a ação. (DSYS-61)
 4. WHEN alguém sai de um campo com valor inválido THEN o campo SHALL mostrar abaixo dele o ícone e a mensagem de erro recebida, ligados ao campo por `aria-describedby`, e ter `aria-invalid="true"`. (DSYS-62)
@@ -104,7 +104,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 
 **Acceptance Criteria**:
 
-1. WHEN alguém abre a página de componentes em uma janela de 1280 px THEN a parte "Componentes próprios do Florize" SHALL corresponder a `.specs/features/fundacao/captures/componentes-florize.png`. (DSYS-83)
+1. WHEN alguém abre a página de componentes em uma janela de 1280 px THEN a parte "Componentes próprios do Florize" SHALL corresponder a `.specs/features/design-system/captures/componentes-florize.png`. (DSYS-83)
 2. WHEN alguém escolhe um dia com vaga no SeletorDeHorario THEN ele SHALL mostrar os horários desse dia e selecionar o primeiro que tem vagas para o carrinho inteiro. (DSYS-84)
 3. WHEN alguém escolhe um horário disponível THEN o SeletorDeHorario SHALL mostrá-lo com ícone de visto e a palavra "selecionado" e informar a escolha à tela. (DSYS-85)
 4. IF um horário tem ao menos 1 vaga, mas menos que a quantidade do carrinho, THEN o SeletorDeHorario SHALL deixá-lo indisponível e informar quantas vagas há e quantas são necessárias, como em "Só 1 vaga, você precisa de 2". (DSYS-86)
@@ -203,100 +203,100 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
-| DSYS-15 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-50 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-51 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-52 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-53 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-54 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-55 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-56 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-57 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-58 | P1: Aplicar a identidade do Florize | - | Pending |
-| DSYS-59 | P1: Usar os componentes base | - | Pending |
-| DSYS-60 | P1: Usar os componentes base | - | Pending |
-| DSYS-61 | P1: Usar os componentes base | - | Pending |
-| DSYS-62 | P1: Usar os componentes base | - | Pending |
-| DSYS-63 | P1: Usar os componentes base | - | Pending |
-| DSYS-64 | P1: Usar os componentes base | - | Pending |
-| DSYS-65 | P1: Usar os componentes base | - | Pending |
-| DSYS-66 | P1: Usar os componentes base | - | Pending |
-| DSYS-67 | P1: Usar os componentes base | - | Pending |
-| DSYS-68 | P1: Usar os componentes base | - | Pending |
-| DSYS-69 | P1: Usar os componentes base | - | Pending |
-| DSYS-70 | P1: Usar os componentes base | - | Pending |
-| DSYS-71 | P1: Usar os componentes base | - | Pending |
-| DSYS-72 | P1: Usar os componentes base | - | Pending |
-| DSYS-73 | P1: Usar os componentes base | - | Pending |
-| DSYS-74 | P1: Usar os componentes base | - | Pending |
-| DSYS-75 | P1: Usar os componentes base | - | Pending |
-| DSYS-76 | P1: Usar os componentes base | - | Pending |
-| DSYS-77 | P1: Usar os componentes base | - | Pending |
-| DSYS-78 | P1: Usar os componentes base | - | Pending |
-| DSYS-79 | P1: Usar os componentes base | - | Pending |
-| DSYS-80 | P1: Usar os componentes base | - | Pending |
-| DSYS-81 | P1: Usar os componentes base | - | Pending |
-| DSYS-82 | P1: Usar os componentes base | - | Pending |
-| DSYS-83 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-84 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-85 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-86 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-87 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-88 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-89 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-90 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-91 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-92 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-93 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-94 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-95 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-96 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-97 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-98 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-99 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-100 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-101 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-102 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-103 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-104 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-105 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-106 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-107 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-108 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-109 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-110 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-111 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-112 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-113 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-114 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-115 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-116 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-117 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-118 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-119 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-120 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-121 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-122 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-123 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-124 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-125 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-126 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-127 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-128 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-129 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-133 | Edge Cases | - | Pending |
-| DSYS-134 | Edge Cases | - | Pending |
-| DSYS-136 | P1: Usar os componentes base | - | Pending |
-| DSYS-137 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-138 | P1: Usar os componentes próprios do Florize | - | Pending |
-| DSYS-139 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-140 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-141 | P1: Consultar o catálogo completo em uma página | - | Pending |
-| DSYS-142 | P1: Consultar o catálogo completo em uma página | - | Pending |
+| DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Pending |
+| DSYS-50 | P1: Aplicar a identidade do Florize | T2 | Pending |
+| DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Pending |
+| DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Pending |
+| DSYS-53 | P1: Aplicar a identidade do Florize | T2 | Pending |
+| DSYS-54 | P1: Aplicar a identidade do Florize | T2 | Pending |
+| DSYS-55 | P1: Aplicar a identidade do Florize | T3 | Pending |
+| DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Pending |
+| DSYS-57 | P1: Aplicar a identidade do Florize | T2 | Pending |
+| DSYS-58 | P1: Aplicar a identidade do Florize | T1 | Pending |
+| DSYS-59 | P1: Usar os componentes base | T33 | Pending |
+| DSYS-60 | P1: Usar os componentes base | T6 | Pending |
+| DSYS-61 | P1: Usar os componentes base | T6 | Pending |
+| DSYS-62 | P1: Usar os componentes base | T9 | Pending |
+| DSYS-63 | P1: Usar os componentes base | T9 | Pending |
+| DSYS-64 | P1: Usar os componentes base | T9 | Pending |
+| DSYS-65 | P1: Usar os componentes base | T11 | Pending |
+| DSYS-66 | P1: Usar os componentes base | T12 | Pending |
+| DSYS-67 | P1: Usar os componentes base | T8 | Pending |
+| DSYS-68 | P1: Usar os componentes base | T13 | Pending |
+| DSYS-69 | P1: Usar os componentes base | T13 | Pending |
+| DSYS-70 | P1: Usar os componentes base | T14 | Pending |
+| DSYS-71 | P1: Usar os componentes base | T14 | Pending |
+| DSYS-72 | P1: Usar os componentes base | T14 | Pending |
+| DSYS-73 | P1: Usar os componentes base | T18 | Pending |
+| DSYS-74 | P1: Usar os componentes base | T18 | Pending |
+| DSYS-75 | P1: Usar os componentes base | T19 | Pending |
+| DSYS-76 | P1: Usar os componentes base | T19 | Pending |
+| DSYS-77 | P1: Usar os componentes base | T19 | Pending |
+| DSYS-78 | P1: Usar os componentes base | T20 | Pending |
+| DSYS-79 | P1: Usar os componentes base | T20 | Pending |
+| DSYS-80 | P1: Usar os componentes base | T20 | Pending |
+| DSYS-81 | P1: Usar os componentes base | T16 | Pending |
+| DSYS-82 | P1: Usar os componentes base | T21 | Pending |
+| DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Pending |
+| DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-87 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-88 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-89 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-90 | P1: Usar os componentes próprios do Florize | T24 | Pending |
+| DSYS-91 | P1: Usar os componentes próprios do Florize | T24 | Pending |
+| DSYS-92 | P1: Usar os componentes próprios do Florize | T24 | Pending |
+| DSYS-93 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-94 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-95 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-96 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-97 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-98 | P1: Usar os componentes próprios do Florize | T25 | Pending |
+| DSYS-99 | P1: Usar os componentes próprios do Florize | T10 | Pending |
+| DSYS-100 | P1: Usar os componentes próprios do Florize | T10 | Pending |
+| DSYS-101 | P1: Usar os componentes próprios do Florize | T10 | Pending |
+| DSYS-102 | P1: Usar os componentes próprios do Florize | T28 | Pending |
+| DSYS-103 | P1: Usar os componentes próprios do Florize | T28 | Pending |
+| DSYS-104 | P1: Usar os componentes próprios do Florize | T28 | Pending |
+| DSYS-105 | P1: Usar os componentes próprios do Florize | T28 | Pending |
+| DSYS-106 | P1: Usar os componentes próprios do Florize | T28 | Pending |
+| DSYS-107 | P1: Usar os componentes próprios do Florize | T31 | Pending |
+| DSYS-108 | P1: Usar os componentes próprios do Florize | T31 | Pending |
+| DSYS-109 | P1: Usar os componentes próprios do Florize | T31 | Pending |
+| DSYS-110 | P1: Usar os componentes próprios do Florize | T31 | Pending |
+| DSYS-111 | P1: Usar os componentes próprios do Florize | T31 | Pending |
+| DSYS-112 | P1: Usar os componentes próprios do Florize | T29 | Pending |
+| DSYS-113 | P1: Usar os componentes próprios do Florize | T29 | Pending |
+| DSYS-114 | P1: Usar os componentes próprios do Florize | T27 | Pending |
+| DSYS-115 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
+| DSYS-116 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
+| DSYS-117 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
+| DSYS-118 | P1: Consultar o catálogo completo em uma página | T5 | Pending |
+| DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Pending |
+| DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
+| DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
+| DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
+| DSYS-123 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
+| DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Pending |
+| DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Pending |
+| DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
+| DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
+| DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
+| DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
+| DSYS-133 | Edge Cases | T36 | Pending |
+| DSYS-134 | Edge Cases | T23 | Pending |
+| DSYS-136 | P1: Usar os componentes base | T19 | Pending |
+| DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-138 | P1: Usar os componentes próprios do Florize | T23 | Pending |
+| DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
+| DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
+| DSYS-141 | P1: Consultar o catálogo completo em uma página | T5 | Pending |
+| DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Pending |
 
 O ID aparece no fim de cada critério.
 
-**Coverage:** 90 total, 0 mapped to tasks, 90 unmapped (a fase Tasks ainda não começou)
+**Coverage:** 90 total, 90 mapped to tasks, 0 unmapped
 
 ---
 
@@ -306,6 +306,7 @@ O ID aparece no fim de cada critério.
 | ------------ | ------------- | --------- |
 | `componentes-base`: aviso "Pedido 1036 marcado como pronto" com o botão "Desfazer" | O mesmo aviso, sem "Desfazer". O exemplo de aviso com ação fica na terceira parte da página, com uma ação que não muda a situação de um pedido | y - AD-022 |
 | `componentes-base`: opções "Funcionário" e "Dono" no campo Papel | "Funcionária ou funcionário" e "Dona ou dono" | y - AD-024 |
+| `componentes-base`: aba "Fotos" com cerca de 40 px de largura | Largura mínima de 44 px, que desloca a aba vizinha cerca de 4 px | y - AD-030 |
 
 A captura `componentes-florize` não tem diferença.
 
