@@ -119,8 +119,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] `pnpm install` termina sem conflito de versões
-- [ ] Node.js 24 e pnpm fixados no arquivo
+- [x] `pnpm install` termina sem conflito de versões
+- [x] Node.js 24 e pnpm fixados no arquivo
 - [ ] A verificação `build` passa
 
 **Tests**: none
@@ -746,7 +746,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`
 **Walked:** none
 
 ---
