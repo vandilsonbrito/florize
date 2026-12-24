@@ -95,6 +95,25 @@ describe('TimeSlotPicker', () => {
 
     expect(lines).toBe(1);
   });
+
+  it.each([
+    [320, 'Com vaga'],
+    [320, 'Outra data'],
+    [360, 'Com vaga'],
+    [360, 'Outra data'],
+  ])('keeps, in a window of %i px, "%s" away from the border', async (width, text) => {
+    const page = await browser.openPage({ width });
+    const note = findExample(page, 'time-slot-picker', 'sheet').getByText(text).first();
+
+    const space = await note.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const button = element.closest('button')?.getBoundingClientRect();
+      return range.getBoundingClientRect().left - (button?.left ?? NaN);
+    });
+
+    expect(space).toBeGreaterThanOrEqual(6);
+  });
 });
 
 /** `innerText` breaks the line between two blocks. */
