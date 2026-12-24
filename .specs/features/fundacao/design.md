@@ -83,6 +83,7 @@ apps/
   web/                   Next.js
 infra/postgres/init/     criação dos dois usuários do banco
 scripts/up.ts            comando único
+scripts/check-*.ts       confere no GitHub a última execução do CI e as regras das branches
 compose.yaml
 .github/workflows/ci.yml
 .github/rulesets/        proteção de develop e main

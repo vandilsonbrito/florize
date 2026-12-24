@@ -675,7 +675,7 @@ Proof: `node scripts/check-ci-run.ts stack`
 Proof: walk - um pull request com erro de tipo aparece reprovado na etapa `check`
 
 **C16** - WHILE uma verificação obrigatória está reprovada ou em andamento, o GitHub SHALL impedir o merge em `develop` e em `main`. (FUND-17, AC 5)
-Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b -q '.[].type' | grep -x required_status_checks || exit 1; done`
+Proof: `node scripts/check-branch-rules.ts required_status_checks`
 
 **C17** - The testes que acessam o banco SHALL usar um PostgreSQL real, sem simulação do banco. (FUND-18, AC 6)
 Proof: run integration | ✓ FUND-18
@@ -785,7 +785,7 @@ Proof: run unit | ✓ FUND-131
 Proof: run integration | ✓ FUND-132
 
 **C52** - The branches `develop` e `main` SHALL receber mudanças só por pull request. (FUND-135, AC 8)
-Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b -q '.[].type' | grep -x pull_request || exit 1; done`
+Proof: `node scripts/check-branch-rules.ts pull_request`
 
 ---
 
