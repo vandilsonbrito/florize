@@ -137,7 +137,7 @@ As portas ficam só na própria máquina (`127.0.0.1`) e podem ser trocadas por 
   - `resolveCorrelationId(received?: string): string`
   - `createLoggerOptions(processName: 'api' | 'worker')`
   - `UnexpectedErrorFilter`
-- **Campos de uma requisição**: `time`, `level`, `name`, `msg`, `correlationId`, `method`, `route`, `statusCode`, `durationMs`. Nenhum outro dado da requisição entra.
+- **Campos de uma requisição**: `time`, `level`, `name`, `msg`, `correlationId`, `method`, `route`, `statusCode`, `durationMs`. Nenhum outro dado da requisição entra. Dois campos completam a lista: `context`, com o nome da classe, e `err`, com `type`, `code` e `stack`. O logger descarta qualquer outro campo.
 - **Dependencies**: `nestjs-pino`
 
 ### Saúde
@@ -158,6 +158,7 @@ As portas ficam só na própria máquina (`127.0.0.1`) e podem ser trocadas por 
   - `apiFetch(path, init?): Promise<Response>`, que envia o ID de correlação
   - `GET /`, página provisória com o nome do produto e a situação da api
   - `GET /healthz`, que responde 200 sem consultar a api
+- **Variável**: `API_URL`, o endereço da api visto pelo servidor da web
 
 ---
 
@@ -200,6 +201,8 @@ O repositório ainda não tem código, então a coluna de local aponta para o ar
 | A mensagem de um erro do banco pode conter dados pessoais | `apps/api/src/shared/http/` | Quebra o FUND-46 | Registrar tipo, código e pilha do erro, sem a mensagem |
 | O PostgreSQL 18.7 reiniciou sozinho uma vez, com 50 conexões simultâneas | `compose.yaml` | Ambiente instável | Não se repetiu em outras 900 conexões: 750 com usuário inexistente e 150 de reserva. Causa desconhecida. O contêiner reinicia sozinho e a api se reconecta; se voltar a acontecer, investigar pelo log |
 | O limite de 2 s por consulta vale para todo o serviço de banco | `apps/api/src/shared/database/database.service.ts` | Uma reserva que espera na fila de uma trava pode ser cortada antes da hora | Rever o limite no design de `checkout-e-reserva` e medir com reservas simultâneas |
+| O logger não protege dados escritos no próprio texto da mensagem | `apps/api/src/shared/logging/logger-options.ts` | Um `logger.log` com e-mail no texto quebra o FUND-46 | Mensagens de log são textos fixos, sem valores interpolados. Conferir em toda revisão de código |
+| Um sinal de parada recebido enquanto o Node ainda carrega os módulos não é tratado | `apps/api/src/shared/process/run-process.ts` | O Docker força a parada após o prazo | Aceito: dura só o início do processo, antes de existir trabalho em andamento |
 | O PostgreSQL 18 mudou a pasta de dados no Docker | `compose.yaml` | Dados perdidos ao recriar o contêiner | Montar o volume em `/var/lib/postgresql`, com teste do FUND-06 |
 | A saúde da api depende do banco | `apps/api/src/health/health.controller.ts` | Na AWS, uma queda do banco pode fazer o balanceador trocar contêineres sãos | Decidir no design de `publicacao-aws` qual endereço o balanceador consulta |
 | As imagens ocupam alguns GB; a do SeaweedFS tem 1,08 GB | `compose.yaml` | Primeira execução lenta e disco cheio | Informar o espaço necessário no README |

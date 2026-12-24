@@ -788,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`
 **Walked:** none
 
 ---
