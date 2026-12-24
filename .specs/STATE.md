@@ -239,6 +239,8 @@
 - **Reason**: Comparado em protótipo e aprovado com o design. Respostas do usuário: "vamos de css modules. use agents para ir mais rapido" e "aprovo o design e as 38 tarefas, com as recomendações".
 - **Trade-off**: Foco preso na janela, abas e envio de fotos são código próprio, e os testes só rodam no Chromium. A spec `pedidos-do-dia` diz "Entregar" (PEDI-37) e muda para "Concluir" quando for aprovada.
 - **Scope**: design-system, pedidos-do-dia e toda spec com tela
+- **Date**: 2026-12-24
+- **Status**: active
 
 ### AD-031 (active)
 - **Decision**: A AWS usa uma máquina EC2 com Docker Compose, criada com Terraform, no lugar de ECS Fargate, ALB e NAT Gateway (ADR 0010, que substitui o ADR 0008). A primeira publicação acontece depois da reserva de vaga (etapa 5b), antes do pagamento.
