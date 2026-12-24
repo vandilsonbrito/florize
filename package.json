@@ -7,6 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
+    "prepare": "test ! -e .git || git config core.hooksPath .githooks",
     "dev": "pnpm dev:services && pnpm --filter @florize/api migrate:local && pnpm --parallel --filter \"./apps/*\" run dev",
     "dev:services": "docker compose stop api worker web && docker compose up --detach --wait postgres mailpit seaweedfs",
     "build": "pnpm -r --if-present run build",
@@ -17,6 +18,8 @@
     "test:stack": "vitest run --project stack --no-file-parallelism"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.3",
     "@types/node": "24.19.5",

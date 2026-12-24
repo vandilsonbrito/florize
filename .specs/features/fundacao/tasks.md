@@ -538,9 +538,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Uma mensagem fora do padrão é recusada, e uma correta é aceita
-- [ ] O hook passa a valer depois do `pnpm install`, sem passo manual
-- [ ] A verificação `build` passa
+- [x] Uma mensagem fora do padrão é recusada, e uma correta é aceita
+- [x] O hook passa a valer depois do `pnpm install`, sem passo manual
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -788,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`; batch 4 (fase 5, T26, T27, T23, T24, T25) em `87c079c`
 **Walked:** none
 
 ---
