@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buquê de astromélias</title>
+<link rel="icon" href="../logo/florize-icone.svg">
+<link rel="stylesheet" href="base.css">
+<script src="interacao.js"></script>
+</head>
+<body class="celular">
+<div id="tela"></div>
+<template id="modelo">
+<div style="width:390px;min-height:844px;box-sizing:border-box;font-family:'DM Sans','Segoe UI',system-ui,sans-serif;color:#16151A;background:#fff;font-size:16px;line-height:1.5;display:flex;flex-direction:column"><div style="position:relative"><div style="background:#F4F4F6;overflow:hidden;width:100%;height:400px"><img src="../fotos/buque-astromelias-perto.webp" alt="Buquê de astromélias coloridas com eucalipto" style="display:block;width:100%;height:100%;object-fit:cover;object-position:46% 50%;mix-blend-mode:multiply"></div><a href="vitrine-01-loja-celular.html" aria-label="Voltar para a loja" style="box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:transparent;border:0;color:inherit;cursor:pointer;padding:0;position:absolute;left:14px;top:14px;background:#fff;color:#16151A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m12 19-7-7 7-7"></path> <path d="M19 12H5"></path></svg></a><div aria-label="Foto 1 de 3" role="img" style="position:absolute;right:16px;bottom:16px;background:#fff;border-radius:6px;padding:3px 12px;font-size:14px;font-weight:600">1 de 3</div></div>
+<section style="padding:24px 20px;display:flex;flex-direction:column;gap:16px;"><div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;">Buquê de astromélias</h1>
+<span style="font-size:20px;font-weight:600;font-variant-numeric:tabular-nums">R$ 189,00</span></div><p style="margin:0;text-wrap:pretty;">Astromélias em rosa, vermelho, laranja, amarelo e lilás, com folhas de eucalipto. Vai embrulhado em tecido cru, com laço de fita. Cerca de 45 cm de altura.</p>
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:600">Quantidade</span><div style="display:flex;align-items:center;border:1px solid #85848E;border-radius:6px"><button type="button" aria-label="Diminuir" onClick="{{ less }}" style="width:46px;height:46px;border:0;background:transparent;color:#16151A;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path></svg></button><span aria-live="polite" style="min-width:28px;text-align:center;font-weight:600">{{q}}</span><button type="button" aria-label="Aumentar" onClick="{{ more }}" style="width:46px;height:46px;border:0;background:transparent;color:#16151A;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path> <path d="M12 5v14"></path></svg></button></div></div></section>
+<section style="padding:24px 20px;display:flex;flex-direction:column;gap:16px;background:#F9E9EE"><h2 style="margin:0;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;">Mensagem do cartão</h2>
+<div style="display:flex;flex-direction:column;gap:8px"><label for="msg">Escrevemos à mão, do jeito que você digitar. Pode deixar em branco.</label>
+<textarea id="msg" rows="4" value="{{ msg }}" onChange="{{ type }}" style="box-sizing:border-box;width:100%;padding:14px;border-radius:6px;border:1px solid #85848E;background:#fff;color:#16151A;font:400 17px/1.5 'DM Sans',system-ui,sans-serif;resize:vertical"></textarea><span style="font-size:14px;color:#5B5A63">Restam {{left}} de 200 caracteres</span></div></section>
+<div style="margin-top:auto;padding:16px 20px 24px;border-top:1px solid #E3E3E8;background:#fff;display:flex;flex-direction:column;gap:10px"><a href="vitrine-03-carrinho.html" style="box-sizing:border-box;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 20px;border-radius:4px;font:600 17px/1.2 'DM Sans','Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#B5486F;color:#fff;border:1px solid #B5486F;" >Adicionar ao carrinho, R$ {{total}}</a></div></div>
+</template>
+<script>
+class Component extends DCLogic {
+state = { msg: 'Mãe, que seu domingo seja tão bonito quanto você. Com amor, Rafa', q: 1 };
+renderVals() {
+  const s = this.state;
+  return { msg: s.msg, q: s.q, left: 200 - s.msg.length, total: (189 * s.q).toFixed(2).replace('.', ','),
+    type: (e) => this.setState({ msg: e.target.value.slice(0, 200) }),
+    less: () => this.setState((v) => ({ q: Math.max(1, v.q - 1) })), more: () => this.setState((v) => ({ q: Math.min(10, v.q + 1) })) };
+}
+}
+</script>
+</body>
+</html>

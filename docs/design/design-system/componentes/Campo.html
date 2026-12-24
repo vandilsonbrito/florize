@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Campo</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../componentes.css"></head>
+<body>
+<div style="padding:16px">
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="fz-campo"><label class="fz-campo__rotulo" for="c1">Nome completo</label><input class="fz-campo__controle" id="c1" value="Rafael Nogueira"></div><div class="fz-campo"><label class="fz-campo__rotulo" for="c2">E-mail</label><input class="fz-campo__controle" id="c2" value="rafael@exemplo" aria-invalid="true" aria-describedby="c2d"><span class="fz-campo__erro" id="c2d"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fz-icone"><circle cx="12" cy="12" r="10"></circle> <line x1="12" x2="12" y1="8" y2="12"></line> <line x1="12" x2="12.01" y1="16" y2="16"></line></svg><span>Falta o final do e-mail, como .com.</span></span></div><div class="fz-campo"><label class="fz-campo__rotulo" for="c3">Complemento <span>(opcional)</span></label><input class="fz-campo__controle" id="c3" value="" placeholder="Apartamento, bloco"></div><div class="fz-campo"><label class="fz-campo__rotulo" for="c4">Papel</label><select class="fz-campo__controle" id="c4"><option>Funcionário</option><option>Dono</option></select></div><div class="fz-campo"><label class="fz-campo__rotulo" for="c5">Celular com DDD</label><input class="fz-campo__controle" id="c5" value="(41) 90000-0142" aria-describedby="c5d"><span class="fz-campo__ajuda" id="c5d">Só ligamos se houver problema com o pedido.</span></div><div class="fz-campo"><label class="fz-campo__rotulo" for="c6">Descrição</label><textarea class="fz-campo__controle" id="c6" rows="3">Astromélias com folhas de eucalipto.</textarea></div></div>
+</div>
+</body>
+</html>

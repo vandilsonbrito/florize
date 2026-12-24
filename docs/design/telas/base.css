@@ -1,0 +1,10 @@
+@import url("../design-system/tokens.css");
+body{margin:0;background:#fff}
+a{color:#16151A}a:hover{color:#97345A}
+:focus-visible{outline:3px solid #1C5FD6;outline-offset:2px}
+button:disabled{cursor:not-allowed}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media (prefers-reduced-motion: reduce){*{animation:none}}
+/* só para ver no computador: centraliza as telas de celular */
+.celular{display:flex;justify-content:center;background:#F4F4F6}

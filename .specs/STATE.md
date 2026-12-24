@@ -1,0 +1,229 @@
+# STATE
+
+## Decisions
+
+### AD-001 (superseded by AD-002)
+- **Decision**: A loja não tem logo própria, cor própria nem telefone na v1.0. A vitrine usa a marca e a cor do Florize, com o nome da loja em texto.
+- **Reason**: Os três campos aparecem nas telas, mas não estão nos requisitos nem no banco. Pergunta: "As telas deixam a loja editar logo, cor e telefone [...]. O que fazemos na v1.0?" Opção escolhida pelo usuário: "C) Nenhum" ("c. vamos de tlc").
+- **Trade-off**: `painel-07b-configuracoes` perde o campo Telefone e o cartão "Aparência da vitrine", e o cliente não tem um canal de contato vindo do cadastro da loja.
+- **Scope**: configuracao-da-loja, vitrine-e-carrinho, acompanhamento e toda tela que mostre contato, logo ou cor da loja
+- **Date**: 2026-12-24
+- **Status**: superseded by AD-002
+
+### AD-002 (active)
+- **Decision**: A loja tem telefone na v1.0, editável em Configurações e usado pelo botão "Falar com a loja". Logo própria e cor própria continuam fora: a vitrine usa a marca e a cor do Florize, com o nome da loja em texto.
+- **Reason**: Sem telefone, o botão "Falar com a loja" ficaria sem destino em `vitrine-07-acompanhamento`, `estado-vitrine-pago-com-atraso` e `estado-vitrine-erro`. Pergunta: "o que fazer com esse botão?" Opção escolhida pelo usuário: "B) Voltar só com o telefone" ("b").
+- **Trade-off**: Um campo novo em `tenants` e nos requisitos. `painel-07b-configuracoes` perde só o cartão "Aparência da vitrine".
+- **Scope**: configuracao-da-loja, vitrine-e-carrinho, escolha-de-horario, pagamento-asaas, acompanhamento
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-003 (active)
+- **Decision**: "Falar com a loja" abre uma conversa no WhatsApp com o telefone da loja, com o número do pedido já escrito quando houver um. O telefone é obrigatório para publicar a loja.
+- **Reason**: Funciona no celular e no computador com um link comum, sem API nem custo, e o botão nunca fica sem destino. Pergunta: "o que o botão 'Falar com a loja' abre?" Resposta do usuário: "whatsapp, e telefone obrigatório para publicar".
+- **Trade-off**: A loja precisa de um número com WhatsApp; um fixo sem WhatsApp não serve.
+- **Scope**: configuracao-da-loja, vitrine-e-carrinho, escolha-de-horario, pagamento-asaas, acompanhamento
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-004 (active)
+- **Decision**: Uma loja não pode ter horários ativos que se cruzam no mesmo dia da semana; horários encostados são aceitos. Um horário novo não é oferecido nas datas em que cruza com um horário antigo que já tenha registro próprio.
+- **Reason**: O número que a loja define precisa ser o limite real de produção. A segunda parte evita vender em dobro quando a agenda semanal muda e a data mantém os horários antigos (RN-09). Pergunta: "uma loja pode ter horários sobrepostos no mesmo dia?" Resposta do usuário: "proibir horários sobrepostos, com essa regra junto".
+- **Trade-off**: Uma loja com duas equipes no mesmo período precisa somar as vagas em um horário só.
+- **Scope**: agenda-e-capacidade, escolha-de-horario, checkout-e-reserva
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-005 (active)
+- **Decision**: A Agenda tem duas abas. "Semana padrão" mostra a grade sem números de reservas, mais a antecedência mínima. "Por data" mostra os horários de um dia com vagas e reservas, e é onde se ajusta a capacidade, bloqueia horário e fecha a data. Ao salvar a semana padrão, a tela avisa quantas datas mantêm a agenda atual por já terem registro próprio.
+- **Reason**: Pela RN-09 a grade é só o modelo e as reservas pertencem a uma data; a tela desenhada mistura os dois. Pergunta: "como separar a agenda semanal das datas?" Resposta do usuário: "duas abas na mesma tela, com esse aviso".
+- **Trade-off**: `painel-05-agenda` e `estado-painel-capacidade-menor` mudam, e a aba "Por data" não tem imagem de referência.
+- **Scope**: agenda-e-capacidade
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-006 (active)
+- **Decision**: Na v1.0, uma conta tem no máximo um vínculo ativo. Convite para e-mail com conta sem loja ativa é aceito entrando com a senha existente. Convite para e-mail com vínculo ativo em outra loja não pode ser aceito, e o motivo aparece só para a pessoa convidada, nunca para quem convidou.
+- **Reason**: As telas não preveem escolher nem trocar de loja, e a sessão acessa uma loja só. Pergunta: "a mesma conta pode participar de mais de uma loja?" Resposta do usuário: "uma loja ativa por conta na v1.0".
+- **Trade-off**: Quem trabalha em duas floriculturas precisa de dois e-mails.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-007 (active)
+- **Decision**: Limites da v1.0. Senha: mínimo de 10 caracteres. Mensagem do cartão: até 200 caracteres. Foto: JPG ou PNG, até 10 MB, até 6 por produto. Produtos: 20 por página. Aviso temporário: 8 segundos. Avisos do prazo para pagar: aos 5 minutos e a 1 minuto do fim. Arranjos por pedido: até 20. Convite: 7 dias. Link de recuperar senha: 1 hora. Login: 5 erros em 15 minutos, por e-mail e IP. Criação de pedido: 10 tentativas por hora, por IP. Pedidos do dia: a API entrega blocos de até 100 (RNF-03) e a tela carrega todos em sequência, sem botão de página.
+- **Reason**: Parte dos números estava nas telas sem confirmação e parte não estava definida; a regra dos pedidos do dia concilia o RNF-03 com o design system. Pergunta: "os limites do sistema". Resposta do usuário: "aceitar o pacote inteiro".
+- **Trade-off**: Um pedido com mais de 20 arranjos precisa ser dividido, e um IP compartilhado por muitos compradores pode atingir o limite de tentativas.
+- **Scope**: todas as specs da v1.0
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-008 (active)
+- **Decision**: Rua, bairro e cidade vêm do ViaCEP, consultado pela nossa API só com o CEP. Se ele demorar, falhar ou não souber a rua, o cliente digita o endereço e a compra continua. Taxa e atendimento vêm só das áreas de entrega da loja.
+- **Reason**: A tela `vitrine-05-dados` mostra o endereço preenchido e o Florize só guarda faixas de CEP. O serviço é gratuito e sem cadastro. Pergunta: "de onde vem a rua do cliente?" Resposta do usuário: "consultar o ViaCEP, com preenchimento manual de reserva".
+- **Trade-off**: Dependência externa sem garantia de disponibilidade; os campos manuais não têm imagem de referência.
+- **Scope**: escolha-de-horario, checkout-e-reserva
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-009 (active)
+- **Decision**: Itens das telas sem requisito. Mantidos: imprimir ficha e cartão pelo navegador; buscar produto pelo nome no painel; testar um CEP nas áreas de entrega; "Próxima vaga" na vitrine, a partir da etapa 4; ligar ou desligar a retirada na loja. Para publicar, a loja precisa ter a retirada ligada ou ao menos uma área de entrega ativa. Alterados: a seção "Mais pedidos" passa a se chamar "Nossos arranjos" e lista os produtos à venda, do mais novo ao mais antigo; o botão "Abrir o Asaas" sai de `estado-painel-estorno-com-falha`.
+- **Reason**: Ficou o que é barato e útil. Um ranking exigiria contar vendas, e a dona da loja não tem acesso à conta Asaas única da plataforma. Pergunta: "o que as telas mostram e os requisitos não preveem". Resposta do usuário: "aceitar a tabela".
+- **Trade-off**: O escopo cresce em itens pequenos, com um campo novo em `tenants` para a retirada e um ajuste na US-05, que supõe a retirada sempre disponível.
+- **Scope**: configuracao-da-loja, produtos, vitrine-e-carrinho, areas-de-entrega, escolha-de-horario, pedidos-do-dia
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-010 (active)
+- **Decision**: Telas sem imagem são especificadas pelo comportamento e montadas com os componentes do design system; o usuário avalia com a tela funcionando. Valores iniciais de uma loja nova, todos editáveis: fuso `America/Sao_Paulo`, antecedência mínima de 2 horas, limite de 30 dias futuros, retirada ligada, não publicada.
+- **Reason**: São telas simples e parecidas com outras já aprovadas. Pergunta: "como tratar as telas que faltam desenhar?" Resposta do usuário: "a".
+- **Trade-off**: O visual dessas telas só é visto depois de pronto e pode pedir ajustes.
+- **Scope**: configuracao-da-loja, equipe-e-senha, produtos, agenda-e-capacidade, checkout-e-reserva, pagamento-asaas, acompanhamento
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-011 (active)
+- **Decision**: Outbox, worker de tarefas e envio de e-mail nascem na spec `equipe-e-senha`. No ambiente local, os e-mails vão para o Mailpit e as fotos para um servidor compatível com S3, escolhido no design da fundação após conferir licença e manutenção. Teste de mutação só nas regras de reserva e de pagamento. Código e banco em inglês; telas e endereços das páginas em português. Modo escuro fora da v1.0.
+- **Reason**: O convite é o primeiro e-mail do sistema; tudo roda em Docker, sem custo. Pergunta: "a parte técnica da fundação". Resposta do usuário: "pode atualizar os docs e iniciar os cinco agentes".
+- **Trade-off**: A fundação entrega o processo worker sem tarefas de verdade até a etapa 2, e as regras fora de reserva e pagamento não têm a força dos testes medida por mutação.
+- **Scope**: todas as specs da v1.0
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-012 (active)
+- **Decision**: O repositório no GitHub é público, com `main` e `develop`. Os pull requests entram em `develop`; `main` guarda só versões prontas e é dela que sai a publicação na AWS.
+- **Reason**: Serve de portfólio, segue a regra global do usuário e permite bloquear o merge quando os testes falham. Pergunta: "o repositório". Resposta do usuário: "público, com main e develop".
+- **Trade-off**: Tudo o que for enviado fica visível, inclusive as specs.
+- **Scope**: fundacao, publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-013 (active)
+- **Decision**: Uma loja publicada não pode deixar de cumprir a RN-23: apagar o telefone, desligar a última forma de entrega ou desativar a última área sem retirada é recusado, com explicação.
+- **Reason**: A vitrine nunca fica publicada sem contato ou sem forma de receber, nem sai do ar sem a loja perceber. Pergunta: decisão 1 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Para fazer a mudança, a loja precisa despublicar antes.
+- **Scope**: configuracao-da-loja, areas-de-entrega
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-014 (active)
+- **Decision**: Com a retirada ligada, publicar exige o endereço de retirada, e uma loja publicada não pode apagá-lo. Retirada sem endereço não conta como forma de entrega.
+- **Reason**: O cliente sempre sabe onde retirar. Pergunta: decisão 2 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Um campo a mais para publicar.
+- **Scope**: configuracao-da-loja, areas-de-entrega, escolha-de-horario
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-015 (active)
+- **Decision**: Despublicar tira do ar só a vitrine e os pedidos novos. Pedidos feitos, pagamento em andamento, acompanhamento e links de pedido continuam.
+- **Reason**: Quem já comprou não perde o pedido nem o link. Pergunta: decisão 3 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: A loja despublicada ainda tem trabalho até concluir os pedidos abertos.
+- **Scope**: configuracao-da-loja, vitrine-e-carrinho, checkout-e-reserva, pagamento-asaas, acompanhamento
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-016 (active)
+- **Decision**: Se o preço ou a taxa mudou, ou um produto ficou indisponível, o sistema mostra a mudança e pede confirmação antes de cobrar. O carrinho mostra o preço antigo e o novo e exige remover o indisponível; o checkout recusa sem reservar e mostra o total novo.
+- **Reason**: O cliente nunca paga um valor que não viu. Pergunta: decisão 4 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Um toque a mais quando algo muda.
+- **Scope**: vitrine-e-carrinho, checkout-e-reserva
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-017 (active)
+- **Decision**: Comprar de novo com um pedido ainda sem pagar cria outro pedido; o primeiro expira sozinho.
+- **Reason**: É simples e cabe no diagrama de status, sem cancelamento pelo cliente. Pergunta: decisão 5 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Pode ocupar vagas em dobro por até 20 minutos, e os dois Pix ficam pagáveis.
+- **Scope**: checkout-e-reserva, pagamento-asaas
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-018 (active)
+- **Decision**: A dona ou o dono pode cancelar um convite aberto, com o botão "Cancelar convite". O link cancelado para de funcionar.
+- **Reason**: Um e-mail digitado errado daria 7 dias para um estranho entrar. Pergunta: decisão 6 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: `painel-07a-equipe` ganha um controle que não está desenhado.
+- **Scope**: equipe-e-senha
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-019 (active)
+- **Decision**: O cadastro não confirma o e-mail na v1.0. A confirmação é obrigatória antes de qualquer uso com pessoas reais.
+- **Reason**: A demonstração usa dados fictícios e a US-01 entra direto no painel. Pergunta: decisão 7 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Alguém pode cadastrar o e-mail de outra pessoa e impedi-la de aceitar convites (RN-22).
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-020 (active)
+- **Decision**: A aba "Semana padrão" tem o botão "Novo horário" (início, fim, dias e vagas), com editar e remover na grade.
+- **Reason**: A tela desenhada não tem como criar um horário, e o RF-07 exige. Pergunta: decisão 8 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: `painel-05-agenda` ganha controles que não estão desenhados.
+- **Scope**: agenda-e-capacidade
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-021 (active)
+- **Decision**: O registro próprio é de cada horário em uma data, não da data inteira. Em um sábado com reserva só das 8h às 10h, mudar as vagas das 10h às 12h na semana padrão vale também para aquele sábado.
+- **Reason**: Segue a RN-25 e o modelo do banco, e aplica a mudança onde ela não afeta reservas. Pergunta: decisão 9 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Uma mesma data pode ter horários antigos e novos.
+- **Scope**: agenda-e-capacidade, escolha-de-horario, checkout-e-reserva
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-022 (active)
+- **Decision**: Mudança de situação do pedido não tem "Desfazer". O aviso temporário só confirma a ação.
+- **Reason**: A RN-17 não tem caminho de volta, e o cliente pode já ter sido avisado. Pergunta: decisão 10 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: Um toque errado não pode ser revertido.
+- **Scope**: fundacao, pedidos-do-dia
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-023 (active)
+- **Decision**: Pedidos do dia ganha o filtro "Cancelados", fora de "Todos", com cancelados e expirados. Um aviso no topo aparece quando há estorno com falha, de qualquer data.
+- **Reason**: Dinheiro do cliente sem solução não pode ficar escondido em outra data. Pergunta: decisão 11 da tabela "decisões que mudam o produto". Resposta do usuário: "aceito as 11 recomendações".
+- **Trade-off**: `painel-02-pedidos-do-dia` ganha dois elementos que não estão desenhados.
+- **Scope**: pedidos-do-dia
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-024 (active)
+- **Decision**: O pacote de detalhes foi aceito, menos dois itens: a localização (GPS) gravada na foto não é retirada (item 42), e não haverá domínio próprio (item 75, AD-025). Os itens de comportamento estão nas specs. Os que mudam telas são: (1) "Dona ou dono" e "Funcionária ou funcionário", porque o sistema não guarda gênero. (2) Botão "Sair" no menu do painel, junto do nome da loja e da pessoa. (3) Configurações perde o cartão "Como o cliente vê", a frase sobre a marca e a palavra "aparência". (4) Rodapé da vitrine sem horário de funcionamento, que não existe no sistema. (5) Endereço no rodapé só com a retirada ligada. (6) "Contato" no menu da vitrine abre o WhatsApp da loja. (7) Foto grande e frases do topo iguais em todas as lojas. (8) "Editar cartão" para mudar a mensagem de um item que já está no carrinho. (9) "As flores de Célia estão garantidas", e "Suas flores" quando a pessoa compra para si. (10) Pix pago com atraso: "O horário não estava mais disponível" em todos os casos. (11) Nome da loja em texto nas páginas de pagamento e acompanhamento. (12) "Algo mudou? Fale com a loja antes de sair para entrega." só em entrega ainda não despachada. O botão aparece sempre. (13) Resumo dos pedidos do dia com o nome completo do produto. (14) Dia vazio: pedidos aparecem "assim que são feitos". (15) Botão "Concluir" na linha do pedido que saiu para entrega. (16) Estorno com falha: "Tente de novo mais tarde.", sem pedir para conferir o saldo no Asaas. (17) Celular de quem recebe aparece no detalhe do pedido, quando informado. (18) Horário com a antecedência vencida aparece riscado, com "Prazo encerrado". (19) Horário que caiu por bloqueio, data fechada ou antecedência: "Este horário não está mais disponível". (20) Dia sem horário possível: "Fechado" se fechado ou bloqueado; "Esgotado" nos demais casos. (21) O endereço raiz `/` leva a `/entrar`. (22) Se o pagamento não abrir em 5 minutos, o cliente volta aos horários com "nada foi cobrado" e os dados salvos.
+- **Reason**: Fecha textos, tamanhos de campo e comportamentos pequenos de uma vez. Pergunta: "Você aceita os 75 detalhes, ou quais números mudaria?" Resposta do usuário: "não precisa tirar a loc das imgs. o domínio não vai ser nada custom [...] restante tá ok".
+- **Trade-off**: Várias telas diferem das imagens aprovadas. Uma foto tirada em casa pode revelar o endereço a quem baixar o arquivo.
+- **Scope**: todas as specs da v1.0
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-025 (active)
+- **Decision**: A v1.0 não tem domínio próprio. O ambiente usa um endereço gratuito com HTTPS, dado pela hospedagem. O front pode ir para a Vercel; a escolha entre AWS e Vercel para o front fica para a etapa 8.
+- **Reason**: Evita custo em uma demonstração. Resposta do usuário: "o domínio não vai ser nada custom, qlqr coisa subo até na vercel o front".
+- **Trade-off**: O endereço é menos memorável, e sem domínio não dá para autenticar o remetente dos e-mails: a demonstração envia só a endereços verificados.
+- **Scope**: publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-026 (active)
+- **Decision**: A etapa 1 tem duas specs. `fundacao` cuida de ambiente local, CI, banco, saúde e logs. `design-system`, logo depois, cuida de tokens, fonte, logo, componentes e acessibilidade. Os critérios visuais trocaram o prefixo FUND por DSYS e mantiveram o número. Onde outra AD cita `fundacao` para componentes, vale `design-system`.
+- **Reason**: Quase dois terços dos critérios eram visuais; separar entrega o ambiente antes e deixa os PRs menores. Pergunta: "prefere A (separar o design-system) ou B (manter junto)?" Resposta do usuário: "aprovo a fundacao, separa o design-system".
+- **Trade-off**: Uma spec a mais para acompanhar.
+- **Scope**: fundacao, design-system
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-027 (active)
+- **Decision**: Versões principais da v1.0: Prisma 7, PostgreSQL 18, Node.js 24, Next.js 16, NestJS 12 e TypeScript 6. Monorepo com pnpm, em `apps/web` e `apps/api`; o worker usa o código e a imagem da api. As fotos no ambiente local usam o SeaweedFS, se passar no teste de envio direto pelo navegador.
+- **Reason**: O Prisma 8 saiu em 22/12/2026, é uma reescrita com outro sistema de migrations, e os documentos foram escritos para o 7. O `typescript-eslint` ainda não aceita o TypeScript 7. O MinIO foi arquivado. Pergunta: "qual Prisma? E mudaria algo na tabela?" Resposta do usuário: "prisma 7, tabela tá ok".
+- **Trade-off**: Haverá uma migração futura para o Prisma 8. A equipe do Prisma prometeu correções para o 7 por 12 meses.
+- **Scope**: todas as specs da v1.0
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-028 (active)
+- **Decision**: Convenções da fundação. `node scripts/up.ts` sobe tudo em contêineres e `pnpm dev` serve para editar código. O cabeçalho de correlação é `X-Correlation-Id`. Os logs registram tipo, código e pilha de um erro, nunca a mensagem. Testes com Vitest e PostgreSQL real via Testcontainers. Índice parcial em SQL manual na migration. Usuários do banco: `florize_migrator` e `florize_app`.
+- **Reason**: Medido em protótipos e aprovado com o design da `fundacao`. Resposta do usuário: "sim, ja criei o repo https://github.com/vandilsonbrito/florize.git pode fazer o restante depois de proteção."
+- **Trade-off**: Dois modos de execução, e investigar um erro exige olhar a pilha, sem o texto.
+- **Scope**: todas as specs da v1.0
+- **Date**: 2026-12-24
+- **Status**: active
+
+## Handoff

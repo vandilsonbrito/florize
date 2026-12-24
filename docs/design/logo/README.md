@@ -1,0 +1,1 @@
+Logo aprovada, versão Selo em rosa antigo. `florize-principal.svg` sobre fundos claros, `florize-negativo.svg` (branca) sobre rosa-antigo ou tinta, `florize-simbolo.svg` para espaços quadrados, `florize-icone.svg` para navegador e aplicativo.

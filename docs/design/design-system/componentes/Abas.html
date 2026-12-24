@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Abas</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../componentes.css"></head>
+<body>
+<div style="padding:16px">
+<div class="fz-abas" role="tablist" aria-label="Exemplo"><button type="button" role="tab" aria-selected="true">Dados</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Fotos</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Histórico</button></div><script>const t=[...document.querySelectorAll('[role=tab]')];const s=i=>t.forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1;if(k==i)b.focus()});t.forEach((b,i)=>{b.onclick=()=>s(i);b.onkeydown=e=>{if(e.key=='ArrowRight')s((i+1)%3);if(e.key=='ArrowLeft')s((i+2)%3)}})</script>
+</div>
+</body>
+</html>

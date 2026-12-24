@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Interruptor</title><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../componentes.css"></head>
+<body>
+<div style="padding:16px">
+<div class="fz-linha"><button type="button" class="fz-interruptor" role="switch" aria-checked="true" aria-label="Buquê de astromélias à venda"><span class="fz-interruptor__trilho"></span><span data-t>Ligado</span></button><button type="button" class="fz-interruptor" role="switch" aria-checked="false" aria-label="Astromélias lilás à venda"><span class="fz-interruptor__trilho"></span><span data-t>Desligado</span></button></div><script>document.querySelectorAll('[role=switch]').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-checked')!='true';b.setAttribute('aria-checked',o);b.querySelector('[data-t]').textContent=o?'Ligado':'Desligado'})</script>
+</div>
+</body>
+</html>
