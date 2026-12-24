@@ -38,11 +38,21 @@ describe('local environment', () => {
   async function saveData(): Promise<void> {
     await stack.sql('CREATE TABLE IF NOT EXISTS kept (id int); INSERT INTO kept VALUES (7)');
     await stack.s3('florize-photos/kept.txt', '--request', 'PUT', '--data-binary', 'a photo');
+    await sendMail(stack.ports.MAILPIT_SMTP_PORT, 'customer@example.com', 'Kept order');
   }
 
   async function expectData(): Promise<void> {
     expect(await stack.sql('SELECT DISTINCT id FROM kept')).toBe('7');
     expect(await stack.s3('florize-photos/kept.txt')).toBe('a photo');
+    expect((await readMail()).map(({ Subject }) => Subject)).toContain('Kept order');
+  }
+
+  async function readMail(): Promise<{ ID: string; Subject: string; To: { Address: string }[] }[]> {
+    const url = `http://127.0.0.1:${stack.ports.MAILPIT_UI_PORT}/api/v1/messages`;
+    const { messages } = (await (await fetch(url)).json()) as {
+      messages: { ID: string; Subject: string; To: { Address: string }[] }[];
+    };
+    return messages;
   }
 
   it('FUND-01 starts the web, the api, the worker, PostgreSQL, Mailpit and the file server', async () => {
@@ -158,9 +168,7 @@ describe('local environment', () => {
     await sendMail(stack.ports.MAILPIT_SMTP_PORT, 'customer@example.com', 'Order 1');
     await sendMail(stack.ports.MAILPIT_SMTP_PORT, 'shop@example.org', 'Order 2');
 
-    const { messages } = (await (await fetch(`${mailpit}/messages`)).json()) as {
-      messages: { ID: string; Subject: string; To: { Address: string }[] }[];
-    };
+    const messages = await readMail();
     expect(messages.map(({ Subject, To }) => [Subject, To[0]?.Address]).sort()).toEqual([
       ['Order 1', 'customer@example.com'],
       ['Order 2', 'shop@example.org'],
@@ -227,19 +235,22 @@ describe('local environment', () => {
     await expectData();
   });
 
-  it('FUND-06 keeps the database and the files after a stop, even with new containers', async () => {
+  it('FUND-06 keeps the database, the files and the e-mails after a stop, even with new containers', async () => {
     await saveData();
     await expectData();
     const before = await stack.inspect('postgres');
+    const mail = await readMail();
 
     await stack.compose('stop');
     await stack.start();
     await expectData();
+    expect(await readMail()).toEqual(mail);
 
     await stack.compose('down');
     await stack.start();
     expect((await stack.inspect('postgres')).Id).not.toBe(before.Id);
     await expectData();
+    expect(await readMail()).toEqual(mail);
   });
 
   it('FUND-08 does not count the time to build the images', async () => {

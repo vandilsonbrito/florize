@@ -659,6 +659,7 @@ Proof: run stack | ✓ FUND-10
 
 **C11** - The Mailpit SHALL reter todo e-mail enviado no ambiente local, sem entregar nenhum a um destinatário externo. (FUND-11, AC 11)
 Proof: run stack | ✓ FUND-11
+Proof: run stack | ✓ FUND-06 keeps the database, the files and the e-mails after a stop
 
 **C12** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL executar lint, verificação de tipos, testes e build da web, da api e do worker. (FUND-12, AC 1)
 Proof: run unit | ✓ FUND-12
