@@ -267,10 +267,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Um teste passa trechos ao ESLint e confere cada recusa: módulo fora da tabela, caminho diferente de `index.js`, camada errada no `domain/` e consulta fora de `*.repository.ts`
-- [ ] O mesmo teste confere um import permitido por módulo
-- [ ] `pnpm lint` passa no repositório inteiro
-- [ ] A verificação `quick` passa
+- [x] Um teste passa trechos ao ESLint e confere cada recusa: módulo fora da tabela, caminho diferente de `index.js`, camada errada no `domain/` e consulta fora de `*.repository.ts`
+- [x] O mesmo teste confere um import permitido por módulo
+- [x] `pnpm lint` passa no repositório inteiro
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

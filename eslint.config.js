@@ -4,6 +4,7 @@ import prettier from 'eslint-config-prettier/flat';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+import boundaries from './eslint.boundaries.js';
 
 export default defineConfig(
   globalIgnores([
@@ -34,5 +35,6 @@ export default defineConfig(
     extends: [next.configs['core-web-vitals'], reactHooks.configs.flat.recommended],
     settings: { next: { rootDir: 'apps/web' } },
   },
+  boundaries,
   prettier,
 );
