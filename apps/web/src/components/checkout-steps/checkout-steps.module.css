@@ -1,0 +1,15 @@
+.steps {
+  display: flex;
+  gap: 6px;
+}
+
+.steps > span {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--linha);
+}
+
+.steps > .reached {
+  background: var(--destaque);
+}
