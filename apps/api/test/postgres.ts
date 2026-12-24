@@ -1,9 +1,9 @@
 import { execFile } from 'node:child_process';
-import { createServer, type AddressInfo } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { Client, type QueryResultRow } from 'pg';
+import { findFreePort } from './free-port.js';
 
 export const POSTGRES_IMAGE = 'postgres:18.7-alpine';
 
@@ -75,12 +75,4 @@ export async function startPostgres(): Promise<TestDatabase> {
       await container.stop();
     },
   };
-}
-
-export async function findFreePort(): Promise<number> {
-  const server = createServer();
-  await new Promise<void>((resolve) => server.listen(0, resolve));
-  const { port } = server.address() as AddressInfo;
-  await new Promise((resolve) => server.close(resolve));
-  return port;
 }

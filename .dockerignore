@@ -1,0 +1,22 @@
+# Only what the images need gets into the build. Everything else, .env and .git included, stays out.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps
+
+**/.DS_Store
+**/.env*
+**/.next
+**/*.tsbuildinfo
+**/coverage
+**/dist
+**/generated
+**/next-env.d.ts
+**/node_modules
+
+# Tests may import from the other app, which is not in the build.
+**/*.test.ts
+**/*.test.tsx
+**/test

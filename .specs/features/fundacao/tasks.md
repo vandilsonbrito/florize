@@ -408,8 +408,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] As duas entradas iniciam da mesma imagem, com usuário comum em vez de root
-- [ ] A verificação `build` passa
+- [x] As duas entradas iniciam da mesma imagem, com usuário comum em vez de root
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -426,8 +426,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O contêiner responde 200 em `/healthz`
-- [ ] A verificação `build` passa
+- [x] O contêiner responde 200 em `/healthz`
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -444,8 +444,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste sobe o ambiente, para, religa e encontra os dados do banco e do servidor de arquivos
-- [ ] A verificação `stack` passa
+- [x] Teste sobe o ambiente, para, religa e encontra os dados do banco e do servidor de arquivos
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
@@ -462,9 +462,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste ocupa uma porta e lê o número na mensagem
-- [ ] Teste aponta para um Docker inexistente
-- [ ] A verificação `stack` passa
+- [x] Teste ocupa uma porta e lê o número na mensagem
+- [x] Teste aponta para um Docker inexistente
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
@@ -481,9 +481,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste em cópia limpa do repositório
-- [ ] Falha provocada em um serviço e em uma migration mostra o nome certo
-- [ ] A verificação `stack` passa
+- [x] Teste em cópia limpa do repositório
+- [x] Falha provocada em um serviço e em uma migration mostra o nome certo
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
@@ -500,8 +500,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Mudar um texto da web e uma resposta da api aparece sem reiniciar à mão
-- [ ] A verificação `build` passa
+- [x] Mudar um texto da web e uma resposta da api aparece sem reiniciar à mão
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -518,8 +518,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Seguir só o README em uma cópia limpa funciona
-- [ ] A verificação `build` passa
+- [x] Seguir só o README em uma cópia limpa funciona
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -538,9 +538,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Uma mensagem fora do padrão é recusada, e uma correta é aceita
-- [ ] O hook passa a valer depois do `pnpm install`, sem passo manual
-- [ ] A verificação `build` passa
+- [x] Uma mensagem fora do padrão é recusada, e uma correta é aceita
+- [x] O hook passa a valer depois do `pnpm install`, sem passo manual
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -557,8 +557,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O modelo tem as quatro seções pedidas em `CONTRIBUTING.md`
-- [ ] A verificação `build` passa
+- [x] O modelo tem as quatro seções pedidas em `CONTRIBUTING.md`
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -576,9 +576,9 @@ T24 → T25
 **Done when**:
 
 - [ ] O CI recusa commits e título de pull request fora do padrão (AD-029)
-- [ ] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
+- [x] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
 - [ ] Um pull request com erro de tipo é reprovado, com a etapa identificada
-- [ ] A verificação `quick` passa
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -596,7 +596,7 @@ T24 → T25
 **Done when**:
 
 - [ ] A etapa fica verde com os seis serviços saudáveis
-- [ ] A verificação `quick` passa
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -615,7 +615,7 @@ T24 → T25
 
 - [ ] O GitHub mostra a regra ativa nas duas branches
 - [ ] Um envio direto de teste é recusado
-- [ ] A verificação `build` passa
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -788,7 +788,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`; batch 4 (fase 5, T26, T27, T23, T24, T25) em `87c079c`, returned em `b602fd8`
 **Walked:** none
 
 ---

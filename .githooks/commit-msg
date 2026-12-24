@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuses a commit message outside the format of CONTRIBUTING.md.
+# `pnpm install` turns it on, through the `prepare` script of package.json.
+
+fail() {
+  printf '%s\n' "$1" >&2
+  exit 1
+}
+
+major=$(node --print 'process.versions.node.split(".")[0]' 2>/dev/null) ||
+  fail 'O commit não foi feito: o Node.js não foi encontrado. Instale ou ative o Node.js 24 e tente de novo.'
+# The project uses version 24, but commitlint also works with 22, so a terminal with it can commit.
+[ "$major" -ge 22 ] ||
+  fail "O commit não foi feito: este terminal usa o Node.js $major. Ative o Node.js 24 e tente de novo."
+[ -x node_modules/.bin/commitlint ] ||
+  fail 'O commit não foi feito: faltam as dependências do projeto. Rode pnpm install e tente de novo.'
+
+exec node_modules/.bin/commitlint --edit "$1"

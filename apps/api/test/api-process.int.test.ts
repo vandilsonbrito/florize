@@ -2,7 +2,8 @@ import { Agent, get } from 'node:http';
 import { createServer } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { findFreePort, startPostgres, type TestDatabase } from './postgres.js';
+import { findFreePort } from './free-port.js';
+import { startPostgres, type TestDatabase } from './postgres.js';
 import { killProcesses, startProcess, type TestProcess } from './processes.js';
 
 const API = 'dist/main.js';

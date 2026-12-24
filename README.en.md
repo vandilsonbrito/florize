@@ -4,7 +4,7 @@
 
 A SaaS platform that lets flower shops sell online **without accepting more orders than they can produce**. Each shop sets how many arrangements it can prepare per time window, and customers can only buy where there is room left.
 
-> **Status:** planning. There is no code yet. The documents describe what will be built. Detailed documentation is in Portuguese.
+> **Status:** planning. The foundation of the project already runs, still without the business screens. The documents describe what will be built. Detailed documentation is in Portuguese.
 >
 > Florize is a portfolio project run like a real product. It has no customers, and the demo uses fictitious data and sandbox payments.
 
@@ -33,6 +33,59 @@ On peak dates, a flower shop receives orders from several channels for the same 
 ## Planned stack
 
 Next.js, NestJS, TypeScript, PostgreSQL, Prisma, Docker, GitHub Actions, Terraform and AWS. Payments through Asaas, a Brazilian payment provider. RabbitMQ from v1.1 onwards.
+
+## Running the project
+
+What you need:
+
+- **Docker running:** Docker Engine 25 or newer, with Docker Compose 2.24 or newer. Docker Desktop 4.27 already ships Engine 25. The project was tested with Engine 27.3 and Compose 2.30.
+- **Node.js 24.**
+- **Disk space:** about 6 GB for images and build cache. Keep 8 GB free to be comfortable.
+
+In the project folder:
+
+```bash
+node scripts/up.ts
+```
+
+There is nothing to install, no file to create and no account to open. The first run downloads and builds the images, which takes a few minutes. At the end the command shows the addresses. Its messages are in Portuguese.
+
+| What it opens | Address | Variable that changes the port |
+|---|---|---|
+| Web | http://localhost:3000 | `WEB_PORT` |
+| Api | http://localhost:3001/api/v1/health | `API_PORT` |
+| Mailbox (Mailpit) | http://localhost:8025 | `MAILPIT_UI_PORT` |
+| Outgoing email (SMTP) | port 1025 | `MAILPIT_SMTP_PORT` |
+| PostgreSQL | port 5440 | `POSTGRES_PORT` |
+| Photos (SeaweedFS, S3 compatible) | port 8333 | `S3_PORT` |
+
+The ports of the containers are open only on your own machine. If one is already in use, the command tells you which. To change it: `WEB_PORT=3010 node scripts/up.ts`.
+
+Other commands:
+
+| To | Command |
+|---|---|
+| Update after changing the code | `node scripts/up.ts` |
+| See the log of a service | `docker compose logs api` |
+| Stop, keeping the data | `docker compose stop` |
+| Remove the containers and **erase the data** | `docker compose down --volumes` |
+
+### Editing the code
+
+In editing mode, the api and the web run directly on your machine and reload on every change. The database, Mailpit and the photos stay in containers.
+
+```bash
+corepack enable
+pnpm install
+pnpm dev
+```
+
+- `corepack enable` is only needed the first time. It installs the pnpm version set by the project.
+- `pnpm dev` stops the api, worker and web containers, because it uses ports 3000 and 3001. Stop it with `Ctrl+C`. To go back to the full environment, run `node scripts/up.ts`.
+- To create a migration: `pnpm --filter @florize/api migrate:dev --name migration_name`.
+- The local database connections are in `infra/local.env`. If you change `POSTGRES_PORT`, set the three variables of that file in the terminal with the new port.
+
+The checks are `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm test:integration` and `pnpm test:stack`. The last two need Docker running.
 
 ## Design
 

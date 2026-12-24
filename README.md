@@ -4,7 +4,7 @@
 
 Plataforma SaaS para floriculturas venderem online **sem aceitar mais pedidos do que conseguem produzir**. Cada loja define quantos arranjos prepara por horário, e o cliente só consegue comprar onde ainda há vaga.
 
-> **Status:** planejamento. Ainda não há código. Os documentos descrevem o que será construído.
+> **Status:** planejamento. A base do projeto já roda, ainda sem as telas de negócio. Os documentos descrevem o que será construído.
 >
 > O Florize é um projeto de portfólio conduzido como um produto real. Ele não tem clientes, e a demonstração usa dados fictícios e pagamentos em sandbox.
 
@@ -33,6 +33,59 @@ Em datas de pico, a floricultura recebe pedidos por vários canais para o mesmo 
 ## Stack planejada
 
 Next.js, NestJS, TypeScript, PostgreSQL, Prisma, Docker, GitHub Actions, Terraform e AWS. Pagamentos com Asaas. A partir da v1.1, RabbitMQ.
+
+## Como rodar
+
+O que é preciso ter:
+
+- **Docker ligado:** Docker Engine 25 ou mais novo, com Docker Compose 2.24 ou mais novo. O Docker Desktop 4.27 já traz o Engine 25. O projeto foi testado com Engine 27.3 e Compose 2.30.
+- **Node.js 24.**
+- **Espaço em disco:** cerca de 6 GB, entre imagens e cache de construção. Reserve 8 GB para ter folga.
+
+Na pasta do projeto:
+
+```bash
+node scripts/up.ts
+```
+
+Não é preciso instalar dependências, criar arquivos nem ter conta em outro serviço. A primeira vez baixa e constrói as imagens, o que leva alguns minutos. No fim, o comando mostra os endereços:
+
+| O que abre | Endereço | Variável que troca a porta |
+|---|---|---|
+| Web | http://localhost:3000 | `WEB_PORT` |
+| Api | http://localhost:3001/api/v1/health | `API_PORT` |
+| Caixa de e-mails (Mailpit) | http://localhost:8025 | `MAILPIT_UI_PORT` |
+| Envio de e-mails (SMTP) | porta 1025 | `MAILPIT_SMTP_PORT` |
+| PostgreSQL | porta 5440 | `POSTGRES_PORT` |
+| Fotos (SeaweedFS, compatível com S3) | porta 8333 | `S3_PORT` |
+
+As portas dos contêineres só abrem na própria máquina. Se uma já estiver em uso, o comando avisa qual é. Para trocá-la: `WEB_PORT=3010 node scripts/up.ts`.
+
+Outros comandos:
+
+| Para | Comando |
+|---|---|
+| Atualizar depois de mudar o código | `node scripts/up.ts` |
+| Ver o log de um serviço | `docker compose logs api` |
+| Parar, sem perder os dados | `docker compose stop` |
+| Remover os contêineres e **apagar os dados** | `docker compose down --volumes` |
+
+### Editar o código
+
+No modo de edição, a api e a web rodam direto na máquina e recarregam a cada mudança. O banco, o Mailpit e as fotos continuam em contêineres.
+
+```bash
+corepack enable
+pnpm install
+pnpm dev
+```
+
+- `corepack enable` só é preciso na primeira vez. Ele instala o pnpm na versão do projeto.
+- `pnpm dev` para os contêineres da api, do worker e da web, porque usa as portas 3000 e 3001. Pare com `Ctrl+C`. Para voltar ao ambiente completo, rode `node scripts/up.ts`.
+- Para criar uma migration: `pnpm --filter @florize/api migrate:dev --name nome_da_migration`.
+- As conexões com o banco local estão em `infra/local.env`. Se trocar a `POSTGRES_PORT`, defina no terminal as três variáveis desse arquivo com a porta nova.
+
+As verificações são `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`, `pnpm test:integration` e `pnpm test:stack`. As duas últimas precisam do Docker ligado.
 
 ## Documentação
 

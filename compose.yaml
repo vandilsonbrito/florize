@@ -1,0 +1,149 @@
+# The whole local environment. Start it with `node scripts/up.ts`.
+# Every password here is only for this environment, which is closed to the network: the ports are
+# published on 127.0.0.1.
+name: florize
+
+x-healthcheck: &healthcheck # A slow start is not a failure: scripts/up.ts decides when to give up.
+  start_period: 5m
+  start_interval: 1s
+  interval: 10s
+  timeout: 10s
+
+x-app-database: &app-database
+  DATABASE_URL: postgresql://florize_app:local-only-app@postgres:5432/florize
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    restart: on-failure
+    environment:
+      POSTGRES_DB: florize
+      POSTGRES_PASSWORD: local-only-superuser
+      FLORIZE_MIGRATOR_PASSWORD: local-only-migrator
+      FLORIZE_APP_PASSWORD: local-only-app
+    ports:
+      - 127.0.0.1:${POSTGRES_PORT:-5440}:5432
+    volumes:
+      # From version 18 on, the image keeps the data in a directory below this one.
+      - postgres-data:/var/lib/postgresql
+      # Docker would create a directory in the place of a missing file, and the database would start
+      # without what the script does.
+      - type: bind
+        source: ./infra/postgres/init/01-roles.sh
+        target: /docker-entrypoint-initdb.d/01-roles.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./infra/postgres/local/02-shadow-database.sh
+        target: /docker-entrypoint-initdb.d/02-shadow-database.sh
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      <<: *healthcheck
+      # The server that runs the init scripts does not listen on TCP, so it does not count as ready.
+      test: [CMD, pg_isready, --host=127.0.0.1, --username=florize_app, --dbname=florize]
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: migrate
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://florize_migrator:local-only-migrator@postgres:5432/florize
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    environment:
+      <<: *app-database
+    ports:
+      - 127.0.0.1:${API_PORT:-3001}:3001
+    # The process takes up to 10 seconds to stop.
+    stop_grace_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - node
+        - --eval
+        - "fetch('http://127.0.0.1:3001/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+
+  worker:
+    # The image built for the api.
+    image: ${COMPOSE_PROJECT_NAME}-api
+    pull_policy: never
+    command: [node, dist/worker.js]
+    environment:
+      <<: *app-database
+    stop_grace_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, test, -f, /tmp/florize-worker-ready]
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_URL: http://api:3001
+    ports:
+      - 127.0.0.1:${WEB_PORT:-3000}:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - node
+        - --eval
+        - "fetch('http://127.0.0.1:3000/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      # Keeps every message. The default is to delete the oldest ones after 500.
+      MP_MAX_MESSAGES: 0
+      MP_DISABLE_VERSION_CHECK: 'true'
+    ports:
+      - 127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025
+      - 127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025
+    healthcheck:
+      <<: *healthcheck
+      test: [CMD, /mailpit, readyz]
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    command: [mini, -dir=/data]
+    environment:
+      AWS_ACCESS_KEY_ID: local-only-access-key
+      AWS_SECRET_ACCESS_KEY: local-only-secret-key
+      S3_BUCKET: florize-photos
+    ports:
+      - 127.0.0.1:${S3_PORT:-8333}:8333
+    volumes:
+      - seaweedfs-data:/data
+    healthcheck:
+      <<: *healthcheck
+      # Lists the bucket, which exists only after the server has finished starting.
+      test:
+        - CMD-SHELL
+        - >-
+          curl --silent --fail --output /dev/null
+          --aws-sigv4 aws:amz:us-east-1:s3 --user "$$AWS_ACCESS_KEY_ID:$$AWS_SECRET_ACCESS_KEY"
+          "http://127.0.0.1:8333/$$S3_BUCKET?list-type=2"
+
+volumes:
+  postgres-data:
+  seaweedfs-data:

@@ -35,6 +35,7 @@ docs: explain how to run the project
 | `perf` | Melhoria de desempenho |
 | `build`, `ci`, `chore` | Imagens e dependências, CI, e manutenção |
 
+- O formato é conferido a cada commit. O `pnpm install` ativa essa verificação.
 - Cada commit traz uma única mudança, com os testes dela, e passa nas verificações.
 - Mudança incompatível leva `!` depois do tipo e uma nota `BREAKING CHANGE:` no corpo.
 

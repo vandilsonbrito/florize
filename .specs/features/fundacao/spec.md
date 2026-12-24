@@ -184,29 +184,29 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
-| FUND-01 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-02 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-03 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-04 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-05 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-06 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-07 | P1: Subir o ambiente local com um comando | T19 | Pending |
-| FUND-08 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-09 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-10 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-11 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
-| FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
-| FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Pending |
-| FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
-| FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
+| FUND-01 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-02 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-03 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-04 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-05 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-06 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-07 | P1: Subir o ambiente local com um comando | T19 | Implementing |
+| FUND-08 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-09 | P1: Subir o ambiente local com um comando | T20 | Implementing |
+| FUND-10 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-11 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
+| FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
+| FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Implementing |
+| FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
+| FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Implementing |
 | FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Implementing |
-| FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
+| FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
 | FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Implementing |
 | FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
 | FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
-| FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Pending |
+| FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Implementing |
 | FUND-25 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-26 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-27 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
@@ -215,11 +215,11 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-30 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
 | FUND-31 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
 | FUND-32 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
-| FUND-33 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
+| FUND-33 | P1: Saber se a api e o worker estão funcionando | T18 | Implementing |
 | FUND-34 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
 | FUND-35 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
 | FUND-36 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
-| FUND-37 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
+| FUND-37 | P1: Saber se a api e o worker estão funcionando | T18 | Implementing |
 | FUND-38 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
 | FUND-39 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
 | FUND-40 | P1: Investigar um problema pelos logs | T9 | Implementing |
@@ -232,10 +232,10 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-47 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-48 | P1: Investigar um problema pelos logs | T11 | Implementing |
 | FUND-49 | P1: Investigar um problema pelos logs | T11 | Implementing |
-| FUND-130 | Edge Cases | T19 | Pending |
+| FUND-130 | Edge Cases | T19 | Implementing |
 | FUND-131 | Edge Cases | T3 | Implementing |
 | FUND-132 | Edge Cases | T6 | Implementing |
-| FUND-135 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
+| FUND-135 | P1: Barrar mudanças com defeito no CI | T25 | Implementing |
 
 O ID aparece no fim de cada critério.
 
