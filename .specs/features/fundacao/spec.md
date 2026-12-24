@@ -202,14 +202,14 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
 | FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Implementing |
 | FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
-| FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Pending |
+| FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
 | FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Implementing |
 | FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
 | FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
 | FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Pending |
 | FUND-25 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-26 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
-| FUND-27 | P1: Proteger o banco desde a primeira tabela | T8 | Pending |
+| FUND-27 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
 | FUND-28 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
 | FUND-29 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
 | FUND-30 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |

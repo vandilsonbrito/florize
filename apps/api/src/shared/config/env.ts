@@ -7,6 +7,9 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
+/** Injection token for the validated environment. */
+export const ENV = Symbol('ENV');
+
 /** Carries only variable names: the values may be secrets and end up in the logs. */
 export class InvalidEnvError extends Error {
   constructor(readonly variables: string[]) {

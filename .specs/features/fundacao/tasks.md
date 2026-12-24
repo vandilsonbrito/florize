@@ -251,9 +251,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste lê o usuário e o fuso da conexão
-- [ ] `ping` devolve `false` em até 4 s com o banco congelado
-- [ ] A verificação `full` passa
+- [x] Teste lê o usuário e o fuso da conexão
+- [x] `ping` devolve `false` em até 4 s com o banco congelado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
