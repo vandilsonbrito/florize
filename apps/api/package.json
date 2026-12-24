@@ -6,7 +6,8 @@
     "generate": "prisma generate",
     "build": "pnpm generate && tsc -p tsconfig.build.json",
     "typecheck": "pnpm generate && tsc --noEmit",
-    "migrate": "prisma migrate deploy"
+    "migrate": "prisma migrate deploy",
+    "check-rls": "node scripts/check-rls.ts"
   },
   "dependencies": {
     "@prisma/client": "7.10.1",

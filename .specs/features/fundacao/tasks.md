@@ -232,9 +232,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Tabela sem RLS e tabela sem `FORCE` são reprovadas pelo nome
-- [ ] As quatro exceções passam
-- [ ] A verificação `full` passa
+- [x] Tabela sem RLS e tabela sem `FORCE` são reprovadas pelo nome
+- [x] As quatro exceções passam
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
