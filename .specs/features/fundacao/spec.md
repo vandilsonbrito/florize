@@ -195,18 +195,18 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-09 | P1: Subir o ambiente local com um comando | T20 | Implementing |
 | FUND-10 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-11 | P1: Subir o ambiente local com um comando | T18 | Implementing |
-| FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
-| FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
+| FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
+| FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Pending |
-| FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
+| FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
 | FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Implementing |
-| FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
+| FUND-19 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-20 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
 | FUND-21 | P1: Proteger o banco desde a primeira tabela | T5 | Implementing |
 | FUND-22 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
 | FUND-23 | P1: Proteger o banco desde a primeira tabela | T6 | Implementing |
-| FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Pending |
+| FUND-24 | P1: Proteger o banco desde a primeira tabela | T23 | Implementing |
 | FUND-25 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-26 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-27 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |

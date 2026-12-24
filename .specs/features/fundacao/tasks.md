@@ -576,9 +576,9 @@ T24 → T25
 **Done when**:
 
 - [ ] O CI recusa commits e título de pull request fora do padrão (AD-029)
-- [ ] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
+- [x] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
 - [ ] Um pull request com erro de tipo é reprovado, com a etapa identificada
-- [ ] A verificação `quick` passa
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
