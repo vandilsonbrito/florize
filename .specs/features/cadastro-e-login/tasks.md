@@ -136,12 +136,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Sem variável, a api não responde pelo endereço da máquina na rede, só por `127.0.0.1`
-- [ ] No contêiner, a api responde às outras partes do ambiente
-- [ ] `WEB_ORIGIN` com caminho, barra final ou texto que não é endereço impede a partida e informa só o nome da variável
-- [ ] `env.unit.test.ts:19` e `api-process.int.test.ts:83` ajustados como na tabela Foundation Tests That Change
-- [ ] A verificação `full` passa
-- [ ] A verificação `stack` passa, porque o Dockerfile e o `compose.yaml` mudam
+- [x] Sem variável, a api não responde pelo endereço da máquina na rede, só por `127.0.0.1`
+- [x] No contêiner, a api responde às outras partes do ambiente
+- [x] `WEB_ORIGIN` com caminho, barra final ou texto que não é endereço impede a partida e informa só o nome da variável
+- [x] `env.unit.test.ts:19` e `api-process.int.test.ts:83` ajustados como na tabela Foundation Tests That Change
+- [x] A verificação `full` passa
+- [x] A verificação `stack` passa, porque o Dockerfile e o `compose.yaml` mudam
 
 **Tests**: integration
 **Gate**: stack
@@ -1002,7 +1002,7 @@ Proof: run integration | ✓ AUTH-16 refuses a password changed during the sign 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** fase 1 (T1 a T8) em `a8bfe5c`
 **Walked:** none
 
 ---

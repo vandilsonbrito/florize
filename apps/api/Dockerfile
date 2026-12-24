@@ -41,6 +41,8 @@ CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
 # The api. The worker is the same image with the command `node dist/worker.js`.
 FROM node:24.24-bookworm-slim AS runtime
 ENV NODE_ENV=production
+# Inside a container, 127.0.0.1 would refuse the web and the published port.
+ENV LISTEN_ADDRESS=0.0.0.0
 WORKDIR /repo/apps/api
 COPY --from=production-dependencies /repo/node_modules /repo/node_modules
 COPY --from=production-dependencies /repo/apps/api/node_modules ./node_modules

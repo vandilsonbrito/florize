@@ -19,7 +19,18 @@ describe('loadEnv', () => {
     expect(loadEnv({ DATABASE_URL, PORT: '4000', UNRELATED: 'x' })).toEqual({
       DATABASE_URL,
       PORT: 4000,
+      LISTEN_ADDRESS: '127.0.0.1',
+      WEB_ORIGIN: ['http://localhost:3000', 'http://127.0.0.1:3000'],
     });
+  });
+
+  it('AUTH-32 reads every address of the web, in the order given', () => {
+    const WEB_ORIGIN = 'https://florize.example,http://localhost:4000';
+
+    expect(loadEnv({ DATABASE_URL, WEB_ORIGIN }).WEB_ORIGIN).toEqual([
+      'https://florize.example',
+      'http://localhost:4000',
+    ]);
   });
 
   it('FUND-131 accepts other settings in the address of the database', () => {
@@ -42,6 +53,10 @@ describe('loadEnv', () => {
     expect(error.message).toBe('Invalid environment variables: DATABASE_URL');
   });
 
+  it('FUND-131 names WEB_ORIGIN when it is empty', () => {
+    expect(catchInvalidEnv({ DATABASE_URL, WEB_ORIGIN: '' }).variables).toEqual(['WEB_ORIGIN']);
+  });
+
   it.each([
     ['is not a URL', 'DATABASE_URL', 'leaked-value'],
     ['is not a PostgreSQL URL', 'DATABASE_URL', 'https://leaked-value.test'],
@@ -57,6 +72,12 @@ describe('loadEnv', () => {
     ['is not a whole number', 'PORT', '3001.5'],
     ['is below the valid range', 'PORT', '0'],
     ['is above the valid range', 'PORT', '65536'],
+    ['is not an IP address', 'LISTEN_ADDRESS', 'leaked-value'],
+    ['is not an address', 'WEB_ORIGIN', 'leaked-value'],
+    ['is not an address of the web', 'WEB_ORIGIN', 'ftp://leaked-value.test'],
+    ['has a path', 'WEB_ORIGIN', 'https://leaked-value.test/entrar'],
+    ['ends with a slash', 'WEB_ORIGIN', 'https://leaked-value.test/'],
+    ['has one bad address', 'WEB_ORIGIN', 'http://localhost:3000,https://leaked-value.test/'],
   ])('FUND-131 names the variable that %s, without its value: %s=%s', (_case, name, value) => {
     const error = catchInvalidEnv({ DATABASE_URL, [name]: value });
 
