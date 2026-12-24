@@ -426,8 +426,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O contêiner responde 200 em `/healthz`
-- [ ] A verificação `build` passa
+- [x] O contêiner responde 200 em `/healthz`
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build

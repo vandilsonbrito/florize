@@ -15,3 +15,8 @@
 **/generated
 **/next-env.d.ts
 **/node_modules
+
+# Tests may import from the other app, which is not in the build.
+**/*.test.ts
+**/*.test.tsx
+**/test
