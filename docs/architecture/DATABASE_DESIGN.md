@@ -365,18 +365,19 @@ SELECT set_config('app.tenant_id', $1, true);
 
 O usuário da aplicação não é dono das tabelas nem tem `BYPASSRLS`. Ele não altera `order_status_history` e não apaga pedidos nem pagamentos.
 
-Um teste no CI listará tabelas com `tenant_id` sem proteção. O resultado esperado é vazio:
+Um teste no CI lista tabelas com `tenant_id` sem proteção, em todos os schemas que não são do PostgreSQL. As quatro exceções só valem no schema `public`. O resultado esperado é vazio:
 
 ```sql
 -- Tabelas da loja sem RLS
-SELECT c.relname
+SELECT n.nspname, c.relname
 FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
 JOIN pg_attribute a ON a.attrelid = c.oid AND a.attname = 'tenant_id' AND NOT a.attisdropped
 WHERE c.relkind = 'r'
-  AND c.relnamespace = 'public'::regnamespace
+  AND n.nspname NOT LIKE 'pg\_%' AND n.nspname <> 'information_schema'
   AND NOT (c.relrowsecurity AND c.relforcerowsecurity)
-  AND c.relname NOT IN
-    ('memberships', 'invitations', 'provider_checkouts', 'outbox_messages');
+  AND NOT (n.nspname = 'public' AND c.relname IN
+    ('memberships', 'invitations', 'provider_checkouts', 'outbox_messages'));
 ```
 
 ## 5. Reserva e liberação

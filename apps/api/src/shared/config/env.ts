@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const envSchema = z.object({
-  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).refine(isUsableDatabaseUrl),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
 });
 
@@ -16,6 +16,17 @@ export class InvalidEnvError extends Error {
     super(`Invalid environment variables: ${variables.join(', ')}`);
     this.name = 'InvalidEnvError';
   }
+}
+
+function isUsableDatabaseUrl(value: string): boolean {
+  const url = URL.parse(value);
+  return (
+    url !== null &&
+    url.hostname !== '' &&
+    url.pathname.length > 1 &&
+    // They would replace the options of DatabaseService, which set the time zone to UTC.
+    !url.searchParams.has('options')
+  );
 }
 
 export function loadEnv(source: NodeJS.ProcessEnv): Env {

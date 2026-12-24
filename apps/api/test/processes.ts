@@ -76,6 +76,12 @@ export function startProcess(
   };
 }
 
+/** Variables that make the process receive the signal while it still loads its modules. */
+export function stopWhileLoading(signal: NodeJS.Signals): Record<string, string> {
+  const preload = new URL('fixtures/stop-while-loading.mjs', import.meta.url).href;
+  return { NODE_OPTIONS: `--import=${preload}`, STOP_SIGNAL: signal };
+}
+
 /** Ends what a failed test left behind. */
 export function killProcesses(): void {
   for (const kill of running) kill();

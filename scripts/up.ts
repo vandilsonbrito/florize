@@ -6,14 +6,14 @@ import { connect } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { readStartLimitSeconds } from './start-limit.ts';
 
 const run = promisify(execFile);
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 const DOCKER_ANSWER_LIMIT_MS = 30_000;
-// The tests of this command use a shorter limit.
-const START_LIMIT_SECONDS = Number(process.env.UP_TIMEOUT_SECONDS) || 5 * 60;
+const START_LIMIT_SECONDS = readStartLimitSeconds(process.env);
 
 /** The variable that changes each published port, by service and port inside the container. */
 const PORT_VARIABLES: Record<string, string> = {

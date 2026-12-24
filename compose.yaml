@@ -116,9 +116,13 @@ services:
       # Keeps every message. The default is to delete the oldest ones after 500.
       MP_MAX_MESSAGES: 0
       MP_DISABLE_VERSION_CHECK: 'true'
+      # Without a path, Mailpit deletes its database each time it ends.
+      MP_DATABASE: /data/mailpit.db
     ports:
       - 127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025
       - 127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025
+    volumes:
+      - mailpit-data:/data
     healthcheck:
       <<: *healthcheck
       test: [CMD, /mailpit, readyz]
@@ -146,4 +150,5 @@ services:
 
 volumes:
   postgres-data:
+  mailpit-data:
   seaweedfs-data:

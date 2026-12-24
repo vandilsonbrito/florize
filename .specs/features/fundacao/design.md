@@ -76,12 +76,14 @@ apps/
     scripts/check-rls.ts
     src/main.ts          entrada da api
     src/worker.ts        entrada do worker
+                         as duas tratam os sinais de parada antes de carregar o resto
     src/health/
     src/shared/          config, database, http, logging
     Dockerfile           alvos: runtime (api e worker) e migrate
   web/                   Next.js
 infra/postgres/init/     criação dos dois usuários do banco
 scripts/up.ts            comando único
+scripts/check-*.ts       confere no GitHub a última execução do CI e as regras das branches
 compose.yaml
 .github/workflows/ci.yml
 .github/rulesets/        proteção de develop e main
@@ -148,7 +150,7 @@ As portas ficam só na própria máquina (`127.0.0.1`) e podem ser trocadas por 
 ### Worker
 
 - **Purpose**: manter vivo o processo que receberá as tarefas em `equipe-e-senha`.
-- **Location**: `apps/api/src/worker.ts`
+- **Location**: `apps/api/src/run-worker.ts`, chamado por `apps/api/src/worker.ts`
 - **Comportamento**: tenta conectar a cada 2 segundos, registra que está pronto e cria um arquivo de sinal, lido pelo teste de saúde do contêiner. Não abre porta.
 
 ### Web
@@ -186,7 +188,7 @@ Os usuários nascem fora das migrations, porque têm senha. As permissões ficam
 | Variável ausente ou inválida | Processo termina com código 1 | Nome da variável, sem o valor |
 | Banco fora | Saúde responde 503; o worker tenta de novo | A api continua ligada e se recupera sozinha |
 | Erro inesperado na api | 500 com `code`, `message` genérica e `correlationId` | O código serve para achar o registro |
-| Parada demora demais | Aos 9 segundos, encerra com código 0 | Requisição acima desse tempo é interrompida |
+| Parada demora demais | Aos 9,7 segundos, encerra com código 0. A folga até os 10 segundos cobre o próprio encerramento | Requisição acima desse tempo é interrompida |
 
 ---
 
@@ -201,8 +203,11 @@ O repositório ainda não tem código, então a coluna de local aponta para o ar
 | A mensagem de um erro do banco pode conter dados pessoais | `apps/api/src/shared/http/` | Quebra o FUND-46 | Registrar tipo, código e pilha do erro, sem a mensagem |
 | O PostgreSQL 18.7 reiniciou sozinho uma vez, com 50 conexões simultâneas | `compose.yaml` | Ambiente instável | Não se repetiu em outras 900 conexões: 750 com usuário inexistente e 150 de reserva. Causa desconhecida. O contêiner reinicia sozinho e a api se reconecta; se voltar a acontecer, investigar pelo log |
 | O limite de 2 s por consulta vale para todo o serviço de banco | `apps/api/src/shared/database/database.service.ts` | Uma reserva que espera na fila de uma trava pode ser cortada antes da hora | Rever o limite no design de `checkout-e-reserva` e medir com reservas simultâneas |
+| O log do PostgreSQL repete valores recusados: um e-mail convertido em data apareceu inteiro | `compose.yaml` | Dado pessoal no log do banco, fora do alcance do FUND-46, que trata da api e do worker | Rever em `publicacao-aws`, antes de guardar o log do banco |
+| O motivo da falha do banco não é registrado | `apps/api/src/shared/database/database.service.ts` | Uma senha errada parece banco fora do ar | Aceito por enquanto. Um registro futuro pode ter só o código do erro, sem a mensagem |
+| Uma `HttpException` 5xx diferente de 500 envia ao cliente a mensagem escrita no código e não gera registro de erro | `apps/api/src/shared/http/unexpected-error.filter.ts` | Um detalhe interno escrito nessa mensagem chegaria ao cliente | Nenhuma rota faz isso hoje. Usar só mensagens genéricas nesses erros e conferir em toda revisão de código |
 | O logger não protege dados escritos no próprio texto da mensagem | `apps/api/src/shared/logging/logger-options.ts` | Um `logger.log` com e-mail no texto quebra o FUND-46 | Mensagens de log são textos fixos, sem valores interpolados. Conferir em toda revisão de código |
-| Um sinal de parada recebido enquanto o Node ainda carrega os módulos não é tratado | `apps/api/src/shared/process/run-process.ts` | O Docker força a parada após o prazo | Aceito: dura só o início do processo, antes de existir trabalho em andamento |
+| Um sinal de parada recebido antes de o Node executar a primeira linha não é tratado | `apps/api/src/main.ts` e `apps/api/src/worker.ts` | Em contêiner, o sinal é ignorado e o Docker força a parada depois do prazo, com código 137 | Aceito: nenhum código do projeto roda antes disso. Medido em contêiner: cerca de 20 ms, e 152 ms na primeira execução. Dali em diante o sinal é tratado, também durante o carregamento dos módulos: 12 paradas entre 0 e 1 s do início saíram com 0 |
 | No `pnpm dev`, a api e a web aceitam conexões de outros aparelhos da mesma rede | `apps/web/package.json` | Expõe dados locais em uma rede pública | Hoje só há a página provisória e a saúde. Restringir a `127.0.0.1` antes de `cadastro-e-login` |
 | Testes com limite de tempo falharam uma vez com a máquina sobrecarregada (FUND-38 e FUND-39) | `apps/api/test/api-process.int.test.ts` | Reprovação falsa em um CI lento | Rodar a integração e o ambiente completo em etapas separadas do CI, e acompanhar as primeiras execuções |
 | O PostgreSQL 18 mudou a pasta de dados no Docker | `compose.yaml` | Dados perdidos ao recriar o contêiner | Montar o volume em `/var/lib/postgresql`, com teste do FUND-06 |
@@ -222,6 +227,7 @@ O repositório ainda não tem código, então a coluna de local aponta para o ar
 | Servidor de fotos local | SeaweedFS 4.59 | Passou no envio pelo navegador com endereço assinado, recusou arquivo de outro tipo e acima do limite |
 | Cabeçalho de correlação | `X-Correlation-Id` | Traduz "ID de correlação", o termo que os documentos já usam |
 | Rota não encontrada no log | `route: "unmatched"` | O endereço digitado pode conter um token |
+| Corpo que não pode ser lido | Recusado por um guard (verificação antes da rota), e não na leitura | O Express não escolhe a rota enquanto há um erro, e o log perderia o padrão dela. A resposta não muda; em um endereço que não existe, passa a ser 404 |
 | Imagem base | `node:24.24-bookworm-slim` | As migrations rodaram nela sem instalar nada a mais |
 | Build da web | Saída `standalone` do Next.js | Leva só os arquivos necessários; 34 MB no teste |
 | Proteção das branches | Regras em arquivo, aplicadas com `gh api` | Ficam versionadas. Aplicar no GitHub exige sua autorização |

@@ -6,21 +6,25 @@ import { Client } from 'pg';
  */
 const EXCEPTIONS = ['memberships', 'invitations', 'provider_checkouts', 'outbox_messages'];
 
-/** Lists tables, partitioned ones included, that hold tenant_id without RLS enabled and forced. */
+/**
+ * Lists tables, partitioned ones included, that hold tenant_id without RLS enabled and forced. Looks
+ * in every schema but the ones of PostgreSQL, and names the schema when it is not `public`.
+ */
 export async function findUnprotectedTables(client: Client): Promise<string[]> {
-  const { rows } = await client.query<{ relname: string }>(
-    `SELECT c.relname
+  const { rows } = await client.query<{ name: string }>(
+    `SELECT CASE n.nspname WHEN 'public' THEN '' ELSE n.nspname || '.' END || c.relname AS name
      FROM pg_class c
+     JOIN pg_namespace n ON n.oid = c.relnamespace
      JOIN pg_attribute a
        ON a.attrelid = c.oid AND a.attname = 'tenant_id' AND NOT a.attisdropped
      WHERE c.relkind IN ('r', 'p')
-       AND c.relnamespace = 'public'::regnamespace
+       AND n.nspname NOT LIKE 'pg\\_%' AND n.nspname <> 'information_schema'
        AND NOT (c.relrowsecurity AND c.relforcerowsecurity)
-       AND c.relname <> ALL ($1)
-     ORDER BY c.relname`,
+       AND NOT (n.nspname = 'public' AND c.relname = ANY ($1))
+     ORDER BY name`,
     [EXCEPTIONS],
   );
-  return rows.map((row) => row.relname);
+  return rows.map((row) => row.name);
 }
 
 if (import.meta.main) {

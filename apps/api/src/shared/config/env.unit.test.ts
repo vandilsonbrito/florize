@@ -22,6 +22,12 @@ describe('loadEnv', () => {
     });
   });
 
+  it('FUND-131 accepts other settings in the address of the database', () => {
+    const url = `${DATABASE_URL}?sslmode=require&application_name=florize`;
+
+    expect(loadEnv({ DATABASE_URL: url }).DATABASE_URL).toBe(url);
+  });
+
   it('FUND-131 uses port 3001 when PORT is not set', () => {
     expect(loadEnv({ DATABASE_URL }).PORT).toBe(3001);
   });
@@ -39,6 +45,14 @@ describe('loadEnv', () => {
   it.each([
     ['is not a URL', 'DATABASE_URL', 'leaked-value'],
     ['is not a PostgreSQL URL', 'DATABASE_URL', 'https://leaked-value.test'],
+    ['has no server and no database', 'DATABASE_URL', 'postgresql://'],
+    ['has no server', 'DATABASE_URL', 'postgresql:leaked-value'],
+    ['has no server but a user', 'DATABASE_URL', 'postgresql://leaked:value@/florize'],
+    ['has no database', 'DATABASE_URL', 'postgresql://leaked:value@localhost:5440'],
+    ['has an empty database', 'DATABASE_URL', 'postgresql://leaked:value@localhost:5440/'],
+    // They would replace the ones of the application, which set the time zone.
+    ['has options', 'DATABASE_URL', `${DATABASE_URL}?options=-c%20statement_timeout%3D5000`],
+    ['has empty options', 'DATABASE_URL', `${DATABASE_URL}?application_name=x&options`],
     ['is not a number', 'PORT', 'leaked-value'],
     ['is not a whole number', 'PORT', '3001.5'],
     ['is below the valid range', 'PORT', '0'],

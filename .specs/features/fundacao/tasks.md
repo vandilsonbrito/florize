@@ -575,9 +575,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O CI recusa commits e título de pull request fora do padrão (AD-029)
+- [x] O CI recusa commits e título de pull request fora do padrão (AD-029)
 - [x] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
-- [ ] Um pull request com erro de tipo é reprovado, com a etapa identificada
+- [x] Um pull request com erro de tipo é reprovado, com a etapa identificada
 - [x] A verificação `quick` passa
 
 **Tests**: unit
@@ -595,7 +595,7 @@ T24 → T25
 
 **Done when**:
 
-- [ ] A etapa fica verde com os seis serviços saudáveis
+- [x] A etapa fica verde com os seis serviços saudáveis
 - [x] A verificação `quick` passa
 
 **Tests**: unit
@@ -613,8 +613,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O GitHub mostra a regra ativa nas duas branches
-- [ ] Um envio direto de teste é recusado
+- [x] O GitHub mostra a regra ativa nas duas branches
+- [x] Um envio direto de teste é recusado
 - [x] A verificação `build` passa
 
 **Tests**: none
@@ -650,6 +650,7 @@ Proof: run stack | ✓ FUND-07
 
 **C8** - IF um serviço não fica saudável em 5 minutos, sem contar o download e a construção das imagens, THEN o comando SHALL terminar com código diferente de 0 e informar o nome do serviço. (FUND-08, AC 8)
 Proof: run stack | ✓ FUND-08
+Proof: run unit | ✓ FUND-08 waits 5 minutes
 
 **C9** - IF uma migration falha THEN o comando SHALL terminar com código diferente de 0 e informar o nome da migration. (FUND-09, AC 9)
 Proof: run stack | ✓ FUND-09
@@ -659,6 +660,7 @@ Proof: run stack | ✓ FUND-10
 
 **C11** - The Mailpit SHALL reter todo e-mail enviado no ambiente local, sem entregar nenhum a um destinatário externo. (FUND-11, AC 11)
 Proof: run stack | ✓ FUND-11
+Proof: run stack | ✓ FUND-06 keeps the database, the files and the e-mails after a stop
 
 **C12** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL executar lint, verificação de tipos, testes e build da web, da api e do worker. (FUND-12, AC 1)
 Proof: run unit | ✓ FUND-12
@@ -667,13 +669,13 @@ Proof: run unit | ✓ FUND-12
 Proof: run unit | ✓ FUND-13 applies every migration to an empty PostgreSQL
 
 **C14** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL executar o comando único em uma cópia limpa do repositório e confirmar que os seis serviços ficaram saudáveis. (FUND-14, AC 3)
-Proof: `gh run view $(gh run list --workflow ci.yml --branch develop --status success --limit 1 --json databaseId -q '.[0].databaseId') --json jobs -q '.jobs[] | select(.name=="stack") | .conclusion' | grep -x success`
+Proof: `node scripts/check-ci-run.ts stack`
 
 **C15** - IF uma verificação falha THEN o CI SHALL marcar o pull request como reprovado e identificar a etapa que falhou. (FUND-16, AC 4)
 Proof: walk - um pull request com erro de tipo aparece reprovado na etapa `check`
 
 **C16** - WHILE uma verificação obrigatória está reprovada ou em andamento, o GitHub SHALL impedir o merge em `develop` e em `main`. (FUND-17, AC 5)
-Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b -q '.[].type' | grep -x required_status_checks || exit 1; done`
+Proof: `node scripts/check-branch-rules.ts required_status_checks`
 
 **C17** - The testes que acessam o banco SHALL usar um PostgreSQL real, sem simulação do banco. (FUND-18, AC 6)
 Proof: run integration | ✓ FUND-18
@@ -683,6 +685,8 @@ Proof: run unit | ✓ FUND-19
 
 **C19** - The api e o worker SHALL acessar o PostgreSQL com o usuário da aplicação, diferente do usuário que executa as migrations. (FUND-20, AC 1)
 Proof: run integration | ✓ FUND-20
+Proof: run stack | ✓ FUND-20
+Proof: run unit | ✓ FUND-20
 
 **C20** - The usuário da aplicação SHALL não ser dono de tabela, não ser superusuário e não ter `BYPASSRLS`. (FUND-21, AC 2)
 Proof: run integration | ✓ FUND-21
@@ -694,7 +698,7 @@ Proof: run integration | ✓ FUND-22
 Proof: run integration | ✓ FUND-23
 
 **C23** - WHEN o CI termina de aplicar as migrations THEN a verificação de isolamento SHALL procurar tabelas com a coluna `tenant_id` sem RLS ativa ou sem `FORCE`, ignorando só `memberships`, `invitations`, `provider_checkouts` e `outbox_messages`. (FUND-24, AC 5)
-Proof: `gh run view $(gh run list --workflow ci.yml --branch develop --status success --limit 1 --json databaseId -q '.[0].databaseId') --json jobs -q '.jobs[] | select(.name=="database") | .conclusion' | grep -x success`
+Proof: `node scripts/check-ci-run.ts database`
 
 **C24** - IF existe uma tabela com `tenant_id` sem RLS ativa, fora das quatro exceções, THEN a verificação SHALL falhar e informar o nome da tabela. (FUND-25, AC 6)
 Proof: run integration | ✓ FUND-25
@@ -781,15 +785,15 @@ Proof: run unit | ✓ FUND-131
 Proof: run integration | ✓ FUND-132
 
 **C52** - The branches `develop` e `main` SHALL receber mudanças só por pull request. (FUND-135, AC 8)
-Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b -q '.[].type' | grep -x pull_request || exit 1; done`
+Proof: `node scripts/check-branch-rules.ts pull_request`
 
 ---
 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`; batch 4 (fase 5, T26, T27, T23, T24, T25) em `87c079c`, returned em `b602fd8`
-**Walked:** none
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`; batch 4 (fase 5, T26, T27, T23, T24, T25) em `87c079c`, returned em `b602fd8`; Verifier em `1165387`
+**Walked:** 2026-12-24, em `e8c7ec9`. (1) Clone limpo: `node scripts/up.ts` saiu 0 em 121 s; web, saúde da api e Mailpit responderam 200. (2) PR #6, com erro de tipo e título fora do padrão: `check` reprovou em "Check types" e `commits` em "Check the title"; merge bloqueado durante e depois do CI; PR fechado. A aprovação foi vista no PR #5, antes das regras. A recusa de uma mensagem de commit foi vista só na máquina. (3) Tabela `walk_orders` com `tenant_id` e sem RLS: `check-rls` saiu 1 com o nome dela; sem a tabela, saiu 0. (4) Banco parado: saúde 503; religado: 200; worker parado saiu com código 0. (5) Requisição com nome, e-mail, telefone, CPF, token e cookie fictícios: um registro com o ID devolvido e nenhum desses dados nos logs da api. Regras: ativas em `develop` e `main`; envio direto para a `develop` recusado com GH013; na `main`, só a regra foi conferida, sem tentar o envio.
 
 ---
 
