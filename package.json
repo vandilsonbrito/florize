@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit && pnpm -r --if-present run typecheck",
     "lint": "eslint . && prettier --check .",
     "test:unit": "vitest run --project unit",
-    "test:integration": "pnpm build && vitest run --project integration",
+    "test:integration": "pnpm build && vitest run --project integration --project web",
     "test:stack": "vitest run --project stack --no-file-parallelism"
   },
   "devDependencies": {

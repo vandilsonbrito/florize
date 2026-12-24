@@ -23,10 +23,22 @@ export default defineConfig({
       {
         test: {
           name: 'integration',
-          include: ['apps/**/*.int.test.ts'],
+          include: ['apps/api/**/*.int.test.ts'],
+          testTimeout: 30_000,
+          hookTimeout: 120_000,
+        },
+      },
+      {
+        test: {
+          name: 'web',
+          include: ['apps/web/**/*.int.test.ts'],
           globalSetup: ['apps/web/test/copy-static-files.ts'],
           testTimeout: 30_000,
           hookTimeout: 120_000,
+          // Each file starts a server and a browser. They run after the tests of the api, some of
+          // which measure time and fail when the machine is busy.
+          sequence: { groupOrder: 1 },
+          maxWorkers: '50%',
         },
       },
       {
