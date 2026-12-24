@@ -214,10 +214,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Um erro dentro de `work` desfaz tudo
-- [ ] `getViolatedConstraint` devolve o nome em chave única, chave estrangeira e `CHECK`
-- [ ] Com o banco parado e com o banco congelado, uma rota de teste responde 503 em até 5 segundos e volta a responder 200 depois
-- [ ] A verificação `full` passa
+- [x] Um erro dentro de `work` desfaz tudo
+- [x] `getViolatedConstraint` devolve o nome em chave única, chave estrangeira e `CHECK`
+- [x] Com o banco parado e com o banco congelado, uma rota de teste responde 503 em até 5 segundos e volta a responder 200 depois
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

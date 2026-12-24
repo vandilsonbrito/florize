@@ -8,6 +8,7 @@ import {
   type ExceptionFilter,
   type HttpServer,
 } from '@nestjs/common';
+import { isDatabaseUnavailable } from '../database/database-errors.js';
 import {
   AppError,
   ConflictError,
@@ -83,6 +84,7 @@ function findAnswer(error: unknown): Answer | undefined {
     const body = BODY_BY_STATUS.get(status);
     return body && { status, body };
   }
+  if (isDatabaseUnavailable(error)) return findAnswer(new UnavailableError());
   return undefined;
 }
 
