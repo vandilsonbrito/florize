@@ -156,12 +156,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Os valores iniciais da AUTH-04 vêm do banco
-- [ ] Cada `CHECK` recusa um valor fora do limite e aceita o valor no limite
-- [ ] `florize_app` só altera `password_hash` em `users`, e não apaga `tenants`
-- [ ] O Prisma não acusa diferença entre schema e migrations
-- [ ] `migrations.int.test.ts:83` lista a migration nova
-- [ ] A verificação `full` passa
+- [x] Os valores iniciais da AUTH-04 vêm do banco
+- [x] Cada `CHECK` recusa um valor fora do limite e aceita o valor no limite
+- [x] `florize_app` só altera `password_hash` em `users`, e não apaga `tenants`
+- [x] O Prisma não acusa diferença entre schema e migrations
+- [x] `migrations.int.test.ts:83` lista a migration nova
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

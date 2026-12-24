@@ -84,6 +84,11 @@ describe('migrations', () => {
         applied_steps_count: 1,
         finished: true,
       },
+      {
+        migration_name: '20261225000000_identity_and_tenants',
+        applied_steps_count: 1,
+        finished: true,
+      },
       { migration_name: '99990101000000_slow', applied_steps_count: 1, finished: true },
     ]);
   });
