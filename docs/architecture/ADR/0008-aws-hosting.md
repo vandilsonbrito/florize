@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Aceito |
+| **Status** | Substituído pelo [ADR 0010](0010-ec2-hosting.md) |
 | **Data** | 23/12/2026 |
 
 ## Contexto

@@ -1,5 +1,7 @@
 # Configuração da loja Specification
 
+**Approved**: 2026-12-24 - user: "aprovo as três specs, com as 13 escolhas"
+
 ## Problem Statement
 
 Uma loja recém-criada tem só nome e endereço online. Antes de vender, a dona ou o dono precisa informar telefone e endereço de retirada, ajustar o fuso e até quando aceita pedidos, e decidir a hora de abrir a vitrine. Publicar sem telefone ou sem forma de receber o pedido deixaria o cliente sem contato ou sem como comprar.
@@ -39,11 +41,11 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Trocar o endereço da loja online | Permitido, com confirmação: o link antigo deixa de funcionar e pode ser usado por outra loja | Redirecionar exigiria guardar endereços antigos | y - AD-024 (item 23) |
 | Cartão "Como o cliente vê", frase sobre a marca e palavra "aparência" | Saem da tela | Sem logo e cor próprias, perderam a função | y - AD-024 (item 3) |
 | Limites de entrada | Nome até 80. Endereço online de 3 a 50, com letras minúsculas de a a z, números e hífen. Telefone com DDD, 10 ou 11 números. Endereço de retirada até 200. Dias futuros de 1 a 365. Fusos do Brasil | Todo campo tem um limite testável | y - AD-024 (item 31) |
-| Lista de fusos do Brasil | Os fusos que a base IANA atribui ao país BR | É a lista padrão e já inclui `America/Sao_Paulo` | n |
-| Frases que nenhuma captura mostra | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | n |
-| Publicar com mudanças ainda não salvas na tela | Vale o que está salvo no servidor | Publicar e salvar são ações separadas | n |
-| Confirmação ao despublicar | Não pede confirmação | `Janela.md` reserva a janela para o que não dá para desfazer, e publicar de novo desfaz | n |
-| Partes que chegam depois da etapa 2: a página da vitrine, o interruptor de retirada e as áreas de entrega | A publicação é conferida pela consulta pública da api. Os casos com retirada desligada ou área ativa são conferidos pela tela quando `areas-de-entrega` for entregue | A loja nova já nasce com a retirada ligada, então a etapa 2 consegue publicar | n |
+| Lista de fusos do Brasil | Os fusos que a base IANA atribui ao país BR | É a lista padrão e já inclui `America/Sao_Paulo` | y - aprovado com a spec |
+| Frases que nenhuma captura mostra | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | y - aprovado com a spec |
+| Publicar com mudanças ainda não salvas na tela | Vale o que está salvo no servidor | Publicar e salvar são ações separadas | y - aprovado com a spec |
+| Confirmação ao despublicar | Não pede confirmação | `Janela.md` reserva a janela para o que não dá para desfazer, e publicar de novo desfaz | y - aprovado com a spec |
+| Partes que chegam depois da etapa 2: a página da vitrine, o interruptor de retirada e as áreas de entrega | A publicação é conferida pela consulta pública da api. Os casos com retirada desligada ou área ativa são conferidos pela tela quando `areas-de-entrega` for entregue | A loja nova já nasce com a retirada ligada, então a etapa 2 consegue publicar | y - aprovado com a spec |
 
 **Open questions:** none - all resolved or logged above
 

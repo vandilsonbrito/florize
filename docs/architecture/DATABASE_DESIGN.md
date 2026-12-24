@@ -565,7 +565,7 @@ BEGIN
 END $$;
 ```
 
-**Backup lógico.** Com `FORCE`, o `pg_dump` falhou quando executado pelo dono das tabelas. Isso afeta o backup feito antes de destruir o ambiente na [AWS](ADR/0008-aws-hosting.md). No teste, funcionou desligar `FORCE`, copiar e religar, o que deve ser feito com a aplicação parada.
+**Backup lógico.** Com `FORCE`, o `pg_dump` falhou quando executado pelo dono das tabelas. Isso afeta o backup feito antes de destruir o ambiente na [AWS](ADR/0010-ec2-hosting.md). No teste, funcionou desligar `FORCE`, copiar e religar, o que deve ser feito com a aplicação parada.
 
 ## 9. Dados pessoais
 
@@ -586,4 +586,4 @@ CPF e dados bancários não são armazenados (RN-20).
 
 1. **Retenção:** prazo para anonimizar pedidos e limpar sessões, tokens, convites, eventos e mensagens concluídas.
 2. **Versão do PostgreSQL:** fixar na etapa 1 e repetir os testes nela.
-3. **Backup com RLS na AWS:** confirmar o procedimento no RDS, cujo usuário principal [não é superusuário](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html).
+3. **Backup com RLS na AWS:** confirmar o procedimento no ambiente publicado. Se o banco ficar no RDS ([ADR 0010](ADR/0010-ec2-hosting.md)), considerar que o usuário principal dele [não é superusuário](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.Roles.rds_superuser.html).

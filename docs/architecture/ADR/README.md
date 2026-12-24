@@ -13,8 +13,9 @@ Um **ADR** (Architecture Decision Record) registra uma decisão técnica difíci
 | [0005](0005-payments-asaas.md) | Pagamentos com Asaas | Aceito |
 | [0006](0006-authentication.md) | Sessão no PostgreSQL, só para a equipe | Aceito |
 | [0007](0007-postgres-outbox.md) | Outbox no PostgreSQL, sem Redis na v1.0 | Aceito |
-| [0008](0008-aws-hosting.md) | AWS ligada por períodos | Aceito |
+| [0008](0008-aws-hosting.md) | AWS ligada por períodos | Substituído pelo 0010 |
 | [0009](0009-rabbitmq-messaging.md) | RabbitMQ a partir da v1.1 | Aceito |
+| [0010](0010-ec2-hosting.md) | Uma máquina EC2 com Docker Compose | Aceito |
 
 ## Status
 

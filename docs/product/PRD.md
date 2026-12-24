@@ -91,5 +91,5 @@ Como a v1.0 é uma demonstração, os critérios são verificáveis por teste, s
 | Risco | Impacto | Resposta |
 |---|---|---|
 | Escopo crescer e a v1.0 não sair | Alto | Só entra item novo se outro sair |
-| Créditos da AWS acabarem | Médio | Infraestrutura recriável por código ([ADR 0008](../architecture/ADR/0008-aws-hosting.md)) |
+| Créditos da AWS acabarem | Médio | Infraestrutura recriável por código ([ADR 0010](../architecture/ADR/0010-ec2-hosting.md)) |
 | Sandbox se comportar diferente da produção | Médio | Provedor isolado por uma interface; homologação antes de cobrar de verdade |

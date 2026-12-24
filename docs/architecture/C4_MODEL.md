@@ -165,53 +165,43 @@ flowchart TB
     asaas["Asaas"]
     viacep["ViaCEP"]
 
-    entry["Entrada HTTPS<br/>Endereço gratuito da hospedagem"]
-
     subgraph aws["AWS"]
-        subgraph vpc["VPC: rede privada do projeto"]
-            subgraph public["Subnets públicas"]
-                alb["ALB<br/>Balanceador"]
-                nat["NAT Gateway<br/>Saída para a internet"]
-            end
-            subgraph private["Subnets privadas"]
-                web["web<br/>ECS Fargate, 1 instância"]
-                api["api<br/>ECS Fargate, 1 instância"]
-                worker["worker<br/>ECS Fargate, 1 instância"]
-                rds[("RDS PostgreSQL<br/>Single-AZ")]
+        subgraph vpc["VPC: rede do projeto"]
+            subgraph ec2["Máquina EC2, com Docker Compose"]
+                proxy["Proxy reverso<br/>HTTPS"]
+                web["web"]
+                api["api"]
+                worker["worker"]
+                db[("PostgreSQL<br/>Local em aberto")]
             end
         end
         s3[("S3")]
         ses["SES<br/>E-mail"]
     end
 
-    browser -->|"HTTPS"| entry
-    asaas -->|"Webhook por HTTPS"| entry
-    entry --> alb
+    browser -->|"HTTPS"| proxy
+    asaas -->|"Webhook por HTTPS"| proxy
     browser -->|"Upload pré-assinado"| s3
-    alb -->|"/api/*"| api
-    alb -->|"Demais rotas"| web
-    api -->|"SQL"| rds
-    worker -->|"SQL"| rds
-    api -->|"Saída"| nat
-    worker -->|"Saída"| nat
-    nat -->|"HTTPS"| asaas
-    nat -->|"HTTPS"| viacep
-    nat -->|"HTTPS"| ses
+    proxy -->|"/api/*"| api
+    proxy -->|"Demais rotas"| web
+    api -->|"SQL"| db
+    worker -->|"SQL"| db
+    api -->|"HTTPS"| asaas
+    worker -->|"HTTPS"| asaas
+    api -->|"HTTPS"| viacep
+    worker -->|"HTTPS"| ses
 ```
 
 | Serviço fora do desenho | Uso |
 |---|---|
-| ECR | Imagens Docker |
-| Secrets Manager | Senhas e chaves |
-| CloudWatch | Logs, métricas e alertas |
 | Terraform e GitHub Actions | Criação do ambiente e deploy com credenciais temporárias (OIDC), sem chave fixa |
 
-- **Só o ALB recebe tráfego de fora dentro da VPC.** Aplicações e banco ficam em subnets privadas.
-- **Não há domínio próprio.** A entrada HTTPS usa um endereço gratuito. A peça exata e a hospedagem da `web`, na AWS ou na Vercel, serão escolhidas na etapa 8. O desenho mostra a opção com tudo na AWS.
-- **Uma instância de cada aplicação** significa que uma falha ou um deploy pode causar indisponibilidade. O limite de tentativas em memória também só é correto com uma instância da api.
-- **Single-AZ** significa que o banco fica em uma única zona de disponibilidade, sem réplica pronta para assumir. É uma troca aceita para reduzir custo na demonstração.
+- **Só o proxy recebe tráfego público.** As portas da api, da web e do banco não são publicadas. O SSH aceita só o IP do responsável.
+- **O PostgreSQL** pode ficar na própria máquina ou no RDS. O desenho mostra a primeira opção; a escolha está em aberto no ADR.
+- **Não há domínio próprio.** O endereço gratuito com HTTPS e a hospedagem da `web`, na máquina ou na Vercel, ainda serão escolhidos.
+- **Uma máquina e uma instância de cada aplicação** significam que uma falha ou um deploy pode causar indisponibilidade. O limite de tentativas em memória também só é correto com uma instância da api.
 - **O SES ficará em modo restrito**, enviando só a endereços verificados, porque sem domínio não dá para autenticar o remetente.
-- O ambiente será ligado por períodos. Custos, créditos e alternativas estão no [ADR 0008](ADR/0008-aws-hosting.md).
+- O ambiente ficará ligado enquanto durarem os créditos. Custos e alternativas estão no [ADR 0010](ADR/0010-ec2-hosting.md).
 
 Dois pontos ficam em aberto até a etapa 8 do [roadmap](../product/ROADMAP.md): por qual endereço o servidor do Next.js chamará a api dentro da AWS, e como as fotos serão servidas aos visitantes (bucket público, CDN ou URL assinada).
 

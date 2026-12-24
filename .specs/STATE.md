@@ -239,6 +239,20 @@
 - **Reason**: Comparado em protótipo e aprovado com o design. Respostas do usuário: "vamos de css modules. use agents para ir mais rapido" e "aprovo o design e as 38 tarefas, com as recomendações".
 - **Trade-off**: Foco preso na janela, abas e envio de fotos são código próprio, e os testes só rodam no Chromium. A spec `pedidos-do-dia` diz "Entregar" (PEDI-37) e muda para "Concluir" quando for aprovada.
 - **Scope**: design-system, pedidos-do-dia e toda spec com tela
+
+### AD-031 (active)
+- **Decision**: A AWS usa uma máquina EC2 com Docker Compose, criada com Terraform, no lugar de ECS Fargate, ALB e NAT Gateway (ADR 0010, que substitui o ADR 0008). A primeira publicação acontece depois da reserva de vaga (etapa 5b), antes do pagamento.
+- **Reason**: O custo estimado cai de cerca de US$ 116 para US$ 21 por mês, o que permite manter o link no ar durante os seis meses do plano gratuito.
+- **Trade-off**: A máquina é um ponto único de falha, e atualização e backup ficam por nossa conta. Continuam em aberto o local do PostgreSQL, o endereço com HTTPS, a região e o lembrete do item 68.
+- **Scope**: publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
+### AD-032 (active)
+- **Decision**: As specs de produto seguem `docs/architecture/ENGINEERING_GUIDE.md`. Três soluções acompanham o guia: (1) uma tabela técnica sem RLS liga o hash do link do pedido à loja e ao pedido, e entra nas exceções do `check-rls`; (2) `tenants` declara uma interface para saber se há área de entrega ativa, e `scheduling` a implementa, com as duas mudanças travando a linha da loja; (3) a web gera o `id` de um produto ou área nova, e a chave primária barra a criação repetida.
+- **Reason**: O guia responde à lista de práticas pedida pelo usuário, e as três soluções fecham lacunas entre specs e banco: o link não informa a loja, `tenants` e `scheduling` dependiam um do outro, e só `orders` tinha chave de idempotência. Resposta do usuário: "aprovo o guia de engenharia e as três soluções".
+- **Trade-off**: Mais uma tabela fora do RLS, uma interface com uma só implementação e um `id` vindo da tela, que o servidor precisa validar.
+- **Scope**: toda spec com api ou worker; acompanhamento, configuracao-da-loja, produtos e areas-de-entrega
 - **Date**: 2026-12-24
 - **Status**: active
 

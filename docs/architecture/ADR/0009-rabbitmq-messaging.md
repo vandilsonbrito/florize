@@ -41,7 +41,7 @@ A entrega continua sendo "ao menos uma vez". Os consumidores precisam aceitar me
 - **Continuar só com a outbox.** É o **mais simples** e suportaria a carga prevista, até com workers separados por tipo de tarefa. Entregar o mesmo evento a vários destinos, inclusive à api, exigiria construir parte do que o RabbitMQ já oferece.
 - **`LISTEN/NOTIFY` do PostgreSQL.** Avisa outros processos sem serviço novo, mas não guarda o aviso para quem estiver desconectado. Resolveria só o tempo real.
 - **Kafka.** Guarda um histórico de eventos que vários sistemas podem reler. É forte em alto volume e análise de dados, necessidades que o Florize não tem.
-- **Amazon SQS com SNS.** Cobre filas e distribuição sem servidor para operar. Prende a solução à AWS, que pode ser trocada após os créditos ([ADR 0008](0008-aws-hosting.md)). É a alternativa mais forte se a AWS for definitiva.
+- **Amazon SQS com SNS.** Cobre filas e distribuição sem servidor para operar. Prende a solução à AWS, que pode ser trocada após os créditos ([ADR 0010](0010-ec2-hosting.md)). É a alternativa mais forte se a AWS for definitiva.
 - **Redis com BullMQ.** Ótimo para tarefas em Node.js. Distribuir um evento a vários destinos não é o seu foco.
 
 ## Consequências

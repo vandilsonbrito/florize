@@ -1,5 +1,7 @@
 # Cadastro e login Specification
 
+**Approved**: 2026-12-24 - user: "aprovo as três specs, com as 13 escolhas"
+
 ## Problem Statement
 
 Hoje não existe como uma floricultura entrar no Florize. A dona ou o dono precisa criar a loja e a própria conta, entrar com segurança e ver só o que pertence à sua loja. Mostrar dados de uma loja para outra é a pior falha possível do produto (ADR 0003), então o mecanismo que separa as lojas nasce aqui e é usado por todas as outras specs.
@@ -43,11 +45,11 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Contagem do limite de login | Combinação de e-mail e IP | Um estranho não bloqueia a dona, e um erro não bloqueia a loja inteira | y - AD-024 (item 30) |
 | Limites de entrada | Nomes até 80, e-mail até 254, senha até 128. Endereço da loja online de 3 a 50, com letras minúsculas de a a z, números e hífen | Todo campo tem um máximo testável | y - AD-024 (item 31) |
 | Prazo para apagar do banco sessões, tokens, convites e mensagens concluídas | Nada é apagado por tempo nesta versão; o prazo é definido antes de qualquer uso real | A demonstração usa dados fictícios | y - AD-024 (item 32) |
-| Loja nova de quem já tem conta | A pessoa já entrou, então informa só o nome e o endereço da loja; a conta é a mesma | Sem isso, "Cadastrar minha loja" esbarraria no erro de e-mail já usado | n |
-| Abrir `/entrar` já conectado | Leva a `/painel/pedidos` | Evita pedir login a quem já entrou | n |
-| Frases que nenhuma captura mostra | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | n |
-| Página de uma área cuja spec ainda não foi entregue | Mostra o menu e o título da área, sem conteúdo | A etapa 2 vem antes de Pedidos, Produtos e Agenda | n |
-| `estado-painel-sem-permissao` não mostra o menu | A captura é o recorte do conteúdo; o menu continua na página | Todas as imagens `estado-painel-*` são recortes assim | n |
+| Loja nova de quem já tem conta | A pessoa já entrou, então informa só o nome e o endereço da loja; a conta é a mesma | Sem isso, "Cadastrar minha loja" esbarraria no erro de e-mail já usado | y - aprovado com a spec |
+| Abrir `/entrar` já conectado | Leva a `/painel/pedidos` | Evita pedir login a quem já entrou | y - aprovado com a spec |
+| Frases que nenhuma captura mostra | As frases entre aspas fora das capturas e das ADs são propostas, no tom do design system | Os documentos definem o tom, não o texto | y - aprovado com a spec |
+| Página de uma área cuja spec ainda não foi entregue | Mostra o menu e o título da área, sem conteúdo | A etapa 2 vem antes de Pedidos, Produtos e Agenda | y - aprovado com a spec |
+| `estado-painel-sem-permissao` não mostra o menu | A captura é o recorte do conteúdo; o menu continua na página | Todas as imagens `estado-painel-*` são recortes assim | y - aprovado com a spec |
 
 **Open questions:** none - all resolved or logged above
 
