@@ -186,7 +186,7 @@ Os usuários nascem fora das migrations, porque têm senha. As permissões ficam
 | Variável ausente ou inválida | Processo termina com código 1 | Nome da variável, sem o valor |
 | Banco fora | Saúde responde 503; o worker tenta de novo | A api continua ligada e se recupera sozinha |
 | Erro inesperado na api | 500 com `code`, `message` genérica e `correlationId` | O código serve para achar o registro |
-| Parada demora demais | Aos 9 segundos, encerra com código 0 | Requisição acima desse tempo é interrompida |
+| Parada demora demais | Aos 9,7 segundos, encerra com código 0. A folga até os 10 segundos cobre o próprio encerramento | Requisição acima desse tempo é interrompida |
 
 ---
 

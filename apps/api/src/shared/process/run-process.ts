@@ -4,8 +4,8 @@ import { InvalidEnvError, loadEnv, type Env } from '../config/env.js';
 import type { ProcessName } from '../logging/logger-options.js';
 import { createLogger } from '../logging/logger.js';
 
-// Docker kills a process 10 seconds after asking it to stop.
-const SHUTDOWN_DEADLINE_MS = 9_000;
+// The process has 10 seconds to end. What is left covers the end itself.
+const SHUTDOWN_DEADLINE_MS = 9_700;
 
 interface ProcessSteps<App> {
   create(env: Env, logger: PinoLogger): Promise<App>;

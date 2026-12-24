@@ -159,6 +159,21 @@ describe('api process', () => {
     });
   });
 
+  it('FUND-39 answers a request that ends 9.3 seconds after the signal', async () => {
+    const { api, url } = await startApi(API_WITH_TEST_ROUTES);
+    const inProgress = fetch(`${url}/test/slow/9800`);
+    await sleep(500);
+
+    const { code, elapsedMs } = await api.stop('SIGTERM');
+
+    const response = await inProgress;
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ database: true });
+    expect(code).toBe(0);
+    expect(elapsedMs).toBeGreaterThan(9_000);
+    expect(elapsedMs).toBeLessThan(LIMIT_MS);
+  });
+
   it('FUND-38 ends with code 0 within 10 seconds when a request takes longer than that', async () => {
     const { api, url } = await startApi(API_WITH_TEST_ROUTES);
     const interrupted = fetch(`${url}/test/slow/30000`).then(
