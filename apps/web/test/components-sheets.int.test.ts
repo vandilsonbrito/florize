@@ -64,4 +64,22 @@ describe('sheets of the captures', () => {
       },
     });
   });
+
+  it('DSYS-83 shows the components of Florize in the places of the capture', async () => {
+    await expectToMatch('Componentes próprios do Florize', {
+      height: 2337,
+      places: {
+        'Componentes próprios do Florize': [56, 48],
+        'Seletor de data e horário': [56, 121],
+        'Indicador de capacidade': [668, 121],
+        'Aviso de prazo para pagar': [668, 290],
+        'Campo de CEP': [668, 428],
+        'CEP fora da área': [668, 608],
+        'Cartão de pedido para a produção': [56, 785],
+        'Envio de fotos': [668, 785],
+        'Linha do tempo do pedido': [56, 1061],
+        'Cartão de produto': [668, 1061],
+      },
+    });
+  });
 });

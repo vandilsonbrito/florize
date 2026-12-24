@@ -805,9 +805,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-florize.png`
-- [ ] O teste confere a altura da parte
-- [ ] A verificação `full` passa
+- [x] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-florize.png`
+- [x] O teste confere a altura da parte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

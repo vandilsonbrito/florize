@@ -237,7 +237,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-80 | P1: Usar os componentes base | T20 | Implementing |
 | DSYS-81 | P1: Usar os componentes base | T16 | Implementing |
 | DSYS-82 | P1: Usar os componentes base | T21 | Implementing |
-| DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Pending |
+| DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Implementing |
 | DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
 | DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
 | DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
