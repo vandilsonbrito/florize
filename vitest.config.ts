@@ -21,6 +21,9 @@ export default defineConfig({
         test: {
           name: 'stack',
           include: ['scripts/test/*.stack.test.ts'],
+          testTimeout: 180_000,
+          // The first run downloads and builds every image.
+          hookTimeout: 1_200_000,
         },
       },
     ],

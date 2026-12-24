@@ -444,8 +444,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste sobe o ambiente, para, religa e encontra os dados do banco e do servidor de arquivos
-- [ ] A verificação `stack` passa
+- [x] Teste sobe o ambiente, para, religa e encontra os dados do banco e do servidor de arquivos
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack

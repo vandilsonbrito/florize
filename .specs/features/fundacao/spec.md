@@ -184,17 +184,17 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
-| FUND-01 | P1: Subir o ambiente local com um comando | T18 | Pending |
+| FUND-01 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-02 | P1: Subir o ambiente local com um comando | T20 | Pending |
 | FUND-03 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-04 | P1: Subir o ambiente local com um comando | T18 | Pending |
+| FUND-04 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-05 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-06 | P1: Subir o ambiente local com um comando | T18 | Pending |
+| FUND-06 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-07 | P1: Subir o ambiente local com um comando | T19 | Pending |
 | FUND-08 | P1: Subir o ambiente local com um comando | T20 | Pending |
 | FUND-09 | P1: Subir o ambiente local com um comando | T20 | Pending |
-| FUND-10 | P1: Subir o ambiente local com um comando | T18 | Pending |
-| FUND-11 | P1: Subir o ambiente local com um comando | T18 | Pending |
+| FUND-10 | P1: Subir o ambiente local com um comando | T18 | Implementing |
+| FUND-11 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
 | FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Pending |
 | FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Pending |
@@ -215,11 +215,11 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-30 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
 | FUND-31 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
 | FUND-32 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
-| FUND-33 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
+| FUND-33 | P1: Saber se a api e o worker estão funcionando | T18 | Implementing |
 | FUND-34 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
 | FUND-35 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
 | FUND-36 | P1: Saber se a api e o worker estão funcionando | T14 | Implementing |
-| FUND-37 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
+| FUND-37 | P1: Saber se a api e o worker estão funcionando | T18 | Implementing |
 | FUND-38 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
 | FUND-39 | P1: Saber se a api e o worker estão funcionando | T13 | Implementing |
 | FUND-40 | P1: Investigar um problema pelos logs | T9 | Implementing |

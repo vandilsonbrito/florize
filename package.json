@@ -12,7 +12,7 @@
     "lint": "eslint . && prettier --check .",
     "test:unit": "vitest run --project unit",
     "test:integration": "pnpm build && vitest run --project integration",
-    "test:stack": "vitest run --project stack"
+    "test:stack": "vitest run --project stack --no-file-parallelism"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
