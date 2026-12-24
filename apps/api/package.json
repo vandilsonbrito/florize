@@ -3,10 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "pnpm build && pnpm run \"/^dev:/\"",
+    "dev:compile": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "dev:start": "node --watch --env-file=../../infra/local.env dist/main.js",
     "generate": "prisma generate",
     "build": "pnpm generate && tsc -p tsconfig.build.json",
     "typecheck": "pnpm generate && tsc --noEmit",
     "migrate": "prisma migrate deploy",
+    "migrate:local": "node --env-file=../../infra/local.env node_modules/prisma/build/index.js migrate deploy",
+    "migrate:dev": "node --env-file=../../infra/local.env node_modules/prisma/build/index.js migrate dev",
     "check-rls": "node scripts/check-rls.ts"
   },
   "dependencies": {

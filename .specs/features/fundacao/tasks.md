@@ -500,8 +500,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Mudar um texto da web e uma resposta da api aparece sem reiniciar à mão
-- [ ] A verificação `build` passa
+- [x] Mudar um texto da web e uma resposta da api aparece sem reiniciar à mão
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build

@@ -26,7 +26,18 @@ services:
     volumes:
       # From version 18 on, the image keeps the data in a directory below this one.
       - postgres-data:/var/lib/postgresql
-      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+      # Docker would create a directory in the place of a missing file, and the database would start
+      # without what the script does.
+      - type: bind
+        source: ./infra/postgres/init/01-roles.sh
+        target: /docker-entrypoint-initdb.d/01-roles.sh
+        read_only: true
+        bind: { create_host_path: false }
+      - type: bind
+        source: ./infra/postgres/local/02-shadow-database.sh
+        target: /docker-entrypoint-initdb.d/02-shadow-database.sh
+        read_only: true
+        bind: { create_host_path: false }
     healthcheck:
       <<: *healthcheck
       # The server that runs the init scripts does not listen on TCP, so it does not count as ready.
