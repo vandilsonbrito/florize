@@ -1,0 +1,23 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+}
+
+.white {
+  background: var(--branco);
+}
+
+.rose {
+  background: var(--rosa-antigo);
+}
+
+.grey {
+  background: var(--cinza-claro);
+}
