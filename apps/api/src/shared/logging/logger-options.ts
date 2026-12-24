@@ -29,8 +29,14 @@ export function createLoggerOptions(processName: ProcessName): LoggerOptions {
   };
 }
 
-function pickAllowedFields({ context }: Record<string, unknown>): Record<string, unknown> {
+function pickAllowedFields(fields: Record<string, unknown>): Record<string, unknown> {
+  const { context, method, route, statusCode, durationMs } = fields;
   return {
     ...(typeof context === 'string' && IDENTIFIER.test(context) && { context }),
+    // Filled in by the request log, which never passes on the address.
+    ...(typeof method === 'string' && { method }),
+    ...(typeof route === 'string' && { route }),
+    ...(typeof statusCode === 'number' && { statusCode }),
+    ...(typeof durationMs === 'number' && { durationMs }),
   };
 }

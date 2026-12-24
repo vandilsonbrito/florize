@@ -292,9 +292,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Casos de 64 e 65 caracteres, caractere inválido e ausência
-- [ ] Rota com token e rota inexistente não revelam o endereço
-- [ ] A verificação `full` passa
+- [x] Casos de 64 e 65 caracteres, caractere inválido e ausência
+- [x] Rota com token e rota inexistente não revelam o endereço
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
