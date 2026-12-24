@@ -226,4 +226,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-029 (active)
+- **Decision**: Git Flow com `main`, `develop`, `release/*` e `hotfix/*`. Branches de trabalho usam o tipo do commit como prefixo, como `feat/*`. Conventional Commits em inglês, um pull request por lote de tarefas e merge commit, sem squash. As regras estão em `CONTRIBUTING.md`.
+- **Reason**: Pedido do usuário: "quero colocar para o projeto seguir com git flow, feature branchs, conventional commits, commits semanticos, prs". Sobre o prefixo: "pode continuar com feat/, é abrevição".
+- **Trade-off**: Mais passos por versão do que publicar direto da `develop`.
+- **Scope**: todas as specs
+- **Date**: 2026-12-24
+- **Status**: active
+
 ## Handoff
