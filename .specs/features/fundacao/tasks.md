@@ -575,9 +575,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O CI recusa commits e título de pull request fora do padrão (AD-029)
+- [x] O CI recusa commits e título de pull request fora do padrão (AD-029)
 - [x] O teste do arquivo confere etapas, permissões e versão do PostgreSQL igual à do ambiente local
-- [ ] Um pull request com erro de tipo é reprovado, com a etapa identificada
+- [x] Um pull request com erro de tipo é reprovado, com a etapa identificada
 - [x] A verificação `quick` passa
 
 **Tests**: unit
@@ -595,7 +595,7 @@ T24 → T25
 
 **Done when**:
 
-- [ ] A etapa fica verde com os seis serviços saudáveis
+- [x] A etapa fica verde com os seis serviços saudáveis
 - [x] A verificação `quick` passa
 
 **Tests**: unit
@@ -613,8 +613,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O GitHub mostra a regra ativa nas duas branches
-- [ ] Um envio direto de teste é recusado
+- [x] O GitHub mostra a regra ativa nas duas branches
+- [x] Um envio direto de teste é recusado
 - [x] A verificação `build` passa
 
 **Tests**: none
@@ -789,7 +789,7 @@ Proof: `for b in develop main; do gh api repos/{owner}/{repo}/rules/branches/$b 
 
 **Settled mid-build:** none
 **Dispatched:** batch 1 (fases 1 e 2, T1 a T8) em `2cac999`, returned em `9389a95`; batch 2 (fase 3, T9 a T15) em `9f445a0`, returned em `2a9987b`; batch 3 (fase 4, T16 a T22) em `42494a7`, returned em `aae60b6` com T16 e T17 (parou na T18 por falta de disco); batch 3b (T18 a T22) em `aae60b6`, returned em `2cdc487`; batch 4 (fase 5, T26, T27, T23, T24, T25) em `87c079c`, returned em `b602fd8`
-**Walked:** none
+**Walked:** 2026-12-24, em `e8c7ec9`. (1) Clone limpo: `node scripts/up.ts` saiu 0 em 121 s; web, saúde da api e Mailpit responderam 200. (2) PR #6, com erro de tipo e título fora do padrão: `check` reprovou em "Check types" e `commits` em "Check the title"; merge bloqueado durante e depois do CI; PR fechado. A aprovação foi vista no PR #5, antes das regras. A recusa de uma mensagem de commit foi vista só na máquina. (3) Tabela `walk_orders` com `tenant_id` e sem RLS: `check-rls` saiu 1 com o nome dela; sem a tabela, saiu 0. (4) Banco parado: saúde 503; religado: 200; worker parado saiu com código 0. (5) Requisição com nome, e-mail, telefone, CPF, token e cookie fictícios: um registro com o ID devolvido e nenhum desses dados nos logs da api. Regras: ativas em `develop` e `main`; envio direto para a `develop` recusado com GH013; na `main`, só a regra foi conferida, sem tentar o envio.
 
 ---
 
