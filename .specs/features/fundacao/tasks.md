@@ -121,7 +121,7 @@ T24 → T25
 
 - [x] `pnpm install` termina sem conflito de versões
 - [x] Node.js 24 e pnpm fixados no arquivo
-- [ ] A verificação `build` passa
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -138,8 +138,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] `pnpm lint` reprova um arquivo com erro e aprova a árvore limpa
-- [ ] A verificação `build` passa
+- [x] `pnpm lint` reprova um arquivo com erro e aprova a árvore limpa
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build

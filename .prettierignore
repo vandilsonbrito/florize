@@ -1,0 +1,11 @@
+# Written and formatted by hand
+*.md
+docs/
+.specs/
+
+pnpm-lock.yaml
+dist/
+.next/
+coverage/
+generated/
+next-env.d.ts
