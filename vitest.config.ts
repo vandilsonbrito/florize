@@ -13,6 +13,7 @@ export default defineConfig({
         test: {
           name: 'integration',
           include: ['apps/**/*.int.test.ts'],
+          globalSetup: ['apps/web/test/copy-static-files.ts'],
           testTimeout: 30_000,
           hookTimeout: 120_000,
         },

@@ -1,12 +1,10 @@
 import { createServer, type RequestListener, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { setTimeout as sleep } from 'node:timers/promises';
-import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { findFreePort } from '../../api/test/free-port';
 import { killProcesses, startProcess } from '../../api/test/processes';
+import { startWeb } from './web-server';
 
-const SERVER = fileURLToPath(new URL('../.next/standalone/apps/web/server.js', import.meta.url));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const UP = 'Situação da api: funcionando';
 const DOWN = 'Situação da api: fora do ar';
@@ -27,23 +25,6 @@ describe('web process', () => {
     servers.push(server);
     await new Promise<void>((resolve) => server.listen(0, resolve));
     return `http://localhost:${(server.address() as AddressInfo).port}`;
-  }
-
-  /** Starts the server that goes into the container image and returns its address. */
-  async function startWeb(apiUrl: string): Promise<string> {
-    const port = await findFreePort();
-    const web = startProcess(SERVER, { API_URL: apiUrl, PORT: String(port) });
-    const url = `http://localhost:${port}`;
-    const deadline = Date.now() + 20_000;
-    for (;;) {
-      const isUp = await fetch(`${url}/healthz`).then(
-        (response) => response.ok,
-        () => false,
-      );
-      if (isUp) return url;
-      if (Date.now() > deadline || !web.isRunning()) throw new Error(web.output());
-      await sleep(100);
-    }
   }
 
   async function openPage(url: string, correlationId?: string) {
@@ -72,7 +53,7 @@ describe('web process', () => {
       PORT: String(port),
     });
     await api.waitForLog('api ready');
-    const web = await startWeb(`http://localhost:${port}`);
+    const web = await startWeb({ API_URL: `http://localhost:${port}` });
 
     const { status, html } = await openPage(web, 'from-the-browser-1');
 
@@ -87,7 +68,7 @@ describe('web process', () => {
 
   it('FUND-43 sends a new valid id when the web received none or an invalid one', async () => {
     const api = await startFakeApi();
-    const web = await startWeb(api.url);
+    const web = await startWeb({ API_URL: api.url });
 
     const { html } = await openPage(web);
     await openPage(web, 'maria@example.com');
@@ -103,7 +84,7 @@ describe('web process', () => {
   });
 
   it('opens the page when the api is off', async () => {
-    const web = await startWeb(`http://localhost:${await findFreePort()}`);
+    const web = await startWeb({ API_URL: `http://localhost:${await findFreePort()}` });
 
     const { status, html } = await openPage(web);
 
@@ -113,7 +94,7 @@ describe('web process', () => {
   });
 
   it('opens the page when the api accepts the request and never answers', async () => {
-    const web = await startWeb(await listen(() => undefined));
+    const web = await startWeb({ API_URL: await listen(() => undefined) });
     const start = performance.now();
 
     const { status, html } = await openPage(web);

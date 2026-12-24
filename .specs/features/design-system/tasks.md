@@ -142,10 +142,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Um teste abre a página inicial no Chromium e confere o idioma
-- [ ] O CI instala só o Chromium, na versão do lockfile, e o teste do FUND-12 inclui o passo novo
-- [ ] Nenhum job novo em `ci.yml`
-- [ ] A verificação `full` passa
+- [x] Um teste abre a página inicial no Chromium e confere o idioma
+- [x] O CI instala só o Chromium, na versão do lockfile, e o teste do FUND-12 inclui o passo novo
+- [x] Nenhum job novo em `ci.yml`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -1172,7 +1172,7 @@ Proof: run unit | ✓ DSYS-134
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`
 **Walked:** none
 
 ---
