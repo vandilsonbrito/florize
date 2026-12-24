@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 12,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::teste todo limite de tempo com um valor logo abaixo dele e nao so com um valor folgado",
+      "text": "Teste todo limite de tempo com um valor logo abaixo dele, e não só com um valor folgado.",
+      "signal": "ac_gap",
+      "scope": "processos",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F1, C38, apps/api/src/shared/process/run-process.ts:8 (processos)"
+      ],
+      "created": "2026-12-24T20:10:32Z",
+      "last_seen": "2026-12-24T20:10:32Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::confira a credencial na configuracao que o servico realmente usa e nao em um endereco montado pelo teste",
+      "text": "Confira a credencial na configuração que o serviço realmente usa, e não em um endereço montado pelo teste.",
+      "signal": "weak_test",
+      "scope": "ambiente",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F2, C19, compose.yaml:13 (ambiente)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::trate os sinais de parada antes de carregar os modulos e teste um sinal durante o carregamento",
+      "text": "Trate os sinais de parada antes de carregar os módulos e teste um sinal durante o carregamento.",
+      "signal": "ac_gap",
+      "scope": "processos",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F3, C37, apps/api/src/shared/process/run-process.ts:28 (processos)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-004",
+      "key": "ac_gap::todo servico que guarda dados precisa de um volume e de um teste que confere os dados depois de parar e ligar",
+      "text": "Todo serviço que guarda dados precisa de um volume e de um teste que confere os dados depois de parar e ligar.",
+      "signal": "ac_gap",
+      "scope": "ambiente",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F4, C11, compose.yaml:113 (ambiente)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::teste os campos do log tambem nas requisicoes recusadas antes de chegar a rota",
+      "text": "Teste os campos do log também nas requisições recusadas antes de chegar à rota.",
+      "signal": "ac_gap",
+      "scope": "logs",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F5, C44, apps/api/src/shared/http/request-log.ts:43 (logs)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-006",
+      "key": "ac_gap::valide cada parte obrigatoria de um endereco de conexao e nao so o formato e o protocolo",
+      "text": "Valide cada parte obrigatória de um endereço de conexão, e não só o formato e o protocolo.",
+      "signal": "ac_gap",
+      "scope": "configuracao",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F6, C50, apps/api/src/shared/config/env.ts:4 (configuracao)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-007",
+      "key": "weak_test::quando os testes trocam um valor padrao por variavel confira o valor padrao em um teste proprio",
+      "text": "Quando os testes trocam um valor padrão por variável, confira o valor padrão em um teste próprio.",
+      "signal": "weak_test",
+      "scope": "ambiente",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F7, C8, scripts/up.ts:16 (ambiente)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-008",
+      "key": "weak_test::uma prova que consulta o ci nao filtra por sucesso e confere o commit da execucao",
+      "text": "Uma prova que consulta o CI não filtra por sucesso e confere o commit da execução.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F8, C14, C23 (ci)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-009",
+      "key": "weak_test::uma prova de regra do github compara o conteudo da regra e quem pode contorna la e nao so o tipo",
+      "text": "Uma prova de regra do GitHub compara o conteúdo da regra e quem pode contorná-la, e não só o tipo.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F9, C16, C52 (ci)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-010",
+      "key": "ac_gap::uma verificacao de seguranca do banco cobre todos os schemas que nao sao do sistema",
+      "text": "Uma verificação de segurança do banco cobre todos os schemas que não são do sistema.",
+      "signal": "ac_gap",
+      "scope": "banco",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F10, C24, C25, apps/api/scripts/check-rls.ts:17 (banco)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-011",
+      "key": "ac_gap::recuse no endereco de conexao os parametros que substituem os definidos pelo codigo",
+      "text": "Recuse no endereço de conexão os parâmetros que substituem os definidos pelo código.",
+      "signal": "ac_gap",
+      "scope": "banco",
+      "status": "candidate",
+      "features": [
+        "fundacao"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F11, C26, apps/api/src/shared/database/database.service.ts:21 (banco)"
+      ],
+      "created": "2026-12-24T20:10:33Z",
+      "last_seen": "2026-12-24T20:10:33Z"
+    }
+  ]
+}
