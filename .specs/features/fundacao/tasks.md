@@ -669,7 +669,7 @@ Proof: run unit | ✓ FUND-12
 Proof: run unit | ✓ FUND-13 applies every migration to an empty PostgreSQL
 
 **C14** - WHEN um pull request é aberto ou atualizado THEN o CI SHALL executar o comando único em uma cópia limpa do repositório e confirmar que os seis serviços ficaram saudáveis. (FUND-14, AC 3)
-Proof: `gh run view $(gh run list --workflow ci.yml --branch develop --status success --limit 1 --json databaseId -q '.[0].databaseId') --json jobs -q '.jobs[] | select(.name=="stack") | .conclusion' | grep -x success`
+Proof: `node scripts/check-ci-run.ts stack`
 
 **C15** - IF uma verificação falha THEN o CI SHALL marcar o pull request como reprovado e identificar a etapa que falhou. (FUND-16, AC 4)
 Proof: walk - um pull request com erro de tipo aparece reprovado na etapa `check`
@@ -698,7 +698,7 @@ Proof: run integration | ✓ FUND-22
 Proof: run integration | ✓ FUND-23
 
 **C23** - WHEN o CI termina de aplicar as migrations THEN a verificação de isolamento SHALL procurar tabelas com a coluna `tenant_id` sem RLS ativa ou sem `FORCE`, ignorando só `memberships`, `invitations`, `provider_checkouts` e `outbox_messages`. (FUND-24, AC 5)
-Proof: `gh run view $(gh run list --workflow ci.yml --branch develop --status success --limit 1 --json databaseId -q '.[0].databaseId') --json jobs -q '.jobs[] | select(.name=="database") | .conclusion' | grep -x success`
+Proof: `node scripts/check-ci-run.ts database`
 
 **C24** - IF existe uma tabela com `tenant_id` sem RLS ativa, fora das quatro exceções, THEN a verificação SHALL falhar e informar o nome da tabela. (FUND-25, AC 6)
 Proof: run integration | ✓ FUND-25
