@@ -1,14 +1,23 @@
 # Built from the root of the repository, where the lockfile is.
+# The scripts change often and do not affect the installation: without them, its layers stay cached.
+FROM node:24.24-bookworm-slim AS manifest
+COPY package.json /repo/
+RUN npm --prefix /repo pkg delete scripts
+
 FROM node:24.24-bookworm-slim AS base
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
+  pnpm_config_store_dir=/pnpm/store pnpm_config_cache_dir=/pnpm/cache
 WORKDIR /repo
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --from=manifest /repo/package.json ./
 # Installs the pnpm version set in package.json.
 RUN corepack enable && corepack install
 COPY apps/api/package.json apps/api/
 
+# What pnpm downloads stays out of the layers and is shared by every installation, the one of the web included.
 FROM base AS dependencies
-RUN pnpm install --frozen-lockfile --filter @florize/api
+RUN --mount=type=cache,id=florize-pnpm,target=/pnpm \
+  pnpm install --frozen-lockfile --filter @florize/api
 
 FROM dependencies AS build
 COPY tsconfig.base.json ./
@@ -17,13 +26,13 @@ RUN pnpm --filter @florize/api build
 
 FROM base AS production-dependencies
 # The Prisma CLI and TypeScript are optional peers of the client: without --no-optional they come too.
-RUN pnpm install --frozen-lockfile --filter @florize/api --prod --no-optional
+RUN --mount=type=cache,id=florize-pnpm,target=/pnpm \
+  pnpm install --frozen-lockfile --filter @florize/api --prod --no-optional
 
-# Applies the migrations and ends. It needs the Prisma CLI, a development dependency.
-FROM node:24.24-bookworm-slim AS migrate
+# Applies the migrations and ends. It needs the Prisma CLI, a development dependency, and starts from
+# the installed ones because a copy would take their space twice.
+FROM dependencies AS migrate
 WORKDIR /repo/apps/api
-COPY --from=dependencies /repo/node_modules /repo/node_modules
-COPY --from=dependencies /repo/apps/api/node_modules ./node_modules
 COPY apps/api/package.json apps/api/prisma.config.ts ./
 COPY apps/api/prisma ./prisma
 USER node
