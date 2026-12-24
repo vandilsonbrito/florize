@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
+import { findFreePort } from '../../api/test/free-port';
 import { killProcesses, startProcess } from '../../api/test/processes';
 
 const SERVER = fileURLToPath(new URL('../.next/standalone/apps/web/server.js', import.meta.url));
@@ -28,16 +29,10 @@ describe('web process', () => {
     return `http://localhost:${(server.address() as AddressInfo).port}`;
   }
 
-  async function findFreePort(): Promise<string> {
-    const url = await listen(() => undefined);
-    await new Promise((resolve) => servers.pop()?.close(resolve));
-    return new URL(url).port;
-  }
-
   /** Starts the server that goes into the container image and returns its address. */
   async function startWeb(apiUrl: string): Promise<string> {
     const port = await findFreePort();
-    const web = startProcess(SERVER, { API_URL: apiUrl, PORT: port });
+    const web = startProcess(SERVER, { API_URL: apiUrl, PORT: String(port) });
     const url = `http://localhost:${port}`;
     const deadline = Date.now() + 20_000;
     for (;;) {
@@ -74,7 +69,7 @@ describe('web process', () => {
     // The api answers 503 because nothing listens on port 1. The record is the same.
     const api = startProcess('dist/main.js', {
       DATABASE_URL: 'postgresql://florize_app:test@localhost:1/florize',
-      PORT: port,
+      PORT: String(port),
     });
     await api.waitForLog('api ready');
     const web = await startWeb(`http://localhost:${port}`);
