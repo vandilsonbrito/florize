@@ -234,4 +234,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-031 (active)
+- **Decision**: A AWS usa uma máquina EC2 com Docker Compose, criada com Terraform, no lugar de ECS Fargate, ALB e NAT Gateway (ADR 0010, que substitui o ADR 0008). A primeira publicação acontece depois da reserva de vaga (etapa 5b), antes do pagamento.
+- **Reason**: O custo estimado cai de cerca de US$ 116 para US$ 21 por mês, o que permite manter o link no ar durante os seis meses do plano gratuito.
+- **Trade-off**: A máquina é um ponto único de falha, e atualização e backup ficam por nossa conta. Continuam em aberto o local do PostgreSQL, o endereço com HTTPS, a região e o lembrete do item 68.
+- **Scope**: publicacao-aws
+- **Date**: 2026-12-24
+- **Status**: active
+
 ## Handoff

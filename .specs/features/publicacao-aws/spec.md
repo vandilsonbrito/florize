@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-O Florize precisa de um ambiente próximo ao de produção para validar rede, permissões, deploy e recuperação, e para fazer demonstrações. O orçamento são os créditos da AWS: quando eles acabam, ou depois de seis meses, a conta do plano gratuito fecha e o acesso aos dados é perdido. Por isso, o ambiente é criado para usar e destruído depois, sempre com custo vigiado e com uma cópia dos dados fora da conta.
+O Florize precisa de um ambiente próximo ao de produção para validar rede, permissões, deploy e recuperação, e para fazer demonstrações. O orçamento são os créditos da AWS: quando eles acabam, ou depois de seis meses, a conta do plano gratuito fecha e o acesso aos dados é perdido. Por isso, o ambiente roda em uma única máquina EC2 (ADR 0010), com custo vigiado, pode ser destruído e recriado por código e tem uma cópia dos dados fora da conta.
 
 ## Goals
 
@@ -18,7 +18,7 @@ O Florize precisa de um ambiente próximo ao de produção para validar rede, pe
 | ------- | ------ |
 | Domínio próprio e remetente de e-mail autenticado | A v1.0 usa um endereço gratuito (AD-025) |
 | Liberação do SES para enviar a qualquer pessoa | A demonstração envia só a endereços verificados (AD-025) |
-| Ambiente ligado o tempo todo | O ADR 0008 define uso por períodos |
+| ECS Fargate, ALB e NAT Gateway | O ADR 0010 usa uma máquina EC2; ficam como evolução |
 | Migrar para o plano pago da AWS | Passa a gerar cobrança e exige decisão explícita do usuário (ADR 0008) |
 | Hospedagem depois dos créditos | Nenhuma opção foi escolhida; será avaliada antes de os créditos acabarem |
 | Mais de uma instância da api, réplica do banco e segunda zona | Limites aceitos da v1.0 (System Design, seção 10) |
@@ -48,13 +48,15 @@ O Florize precisa de um ambiente próximo ao de produção para validar rede, pe
 | Branch que dispara o deploy | `main` | AD-012 | y |
 | Para o Design: endereço interno da api para o servidor do Next.js | Decidir no `design.md` | Ponto técnico deixado para a etapa 8 (System Design, seção 12) | y - técnico |
 | Para o Design: entrega das fotos por bucket público, CDN ou URL assinada | Decidir no `design.md`, medindo o efeito no RNF-08 | Ponto técnico deixado para a etapa 8 (C4 e System Design, seção 12) | y - técnico |
-| Para o Design: procedimento de backup com `FORCE` no RDS | Confirmar no RDS, cujo usuário principal não é superusuário | DATABASE_DESIGN.md, seções 8 e 10. No teste local, foi preciso desligar `FORCE` com a aplicação parada | y - técnico |
-| Para o Design: NAT Gateway ou subnets públicas | Manter subnets privadas, como no ADR 0008. Se o custo pesar, propor a troca ao usuário | O ADR cita as subnets públicas como primeiro corte | y - ADR 0008 |
+| Para o Design: procedimento de backup com `FORCE` | Confirmar no banco publicado. No RDS, o usuário principal não é superusuário | DATABASE_DESIGN.md, seções 8 e 10. No teste local, foi preciso desligar `FORCE` com a aplicação parada | y - técnico |
+| Rede da máquina | Um IP público, com só o proxy HTTPS aberto à internet e SSH restrito ao IP do responsável | Dispensa ALB e NAT Gateway | y - ADR 0010 |
+| Onde fica o PostgreSQL | Em aberto: na própria máquina ou no RDS | Muda custo, backup e recuperação | n - em aberto |
+| Lembrete diário depois de 3 dias ligado (AWSP-93) | Em aberto: retirar ou trocar por outro aviso | Foi definido para um ambiente ligado por períodos; com ele sempre ligado, chegaria todo dia | n - em aberto |
 | Para o Design: recursos que ficam após a destruição, guarda do estado do Terraform e prazo dos logs | Listar cada um com o custo mensal estimado | São escolhas técnicas, com efeito em custo | y - técnico |
 | Limites iniciais dos alertas técnicos | Mensagem vencida há mais de 5 minutos e estorno em `refund_pending` há mais de 24 horas | O System Design deixa os números para quando o sistema estiver rodando; estes tornam o critério testável e serão revistos com medições | y - técnico |
 | Forma de medir RNF-01 e RNF-08 | k6 por 5 minutos, com 50 usuários simultâneos; Lighthouse em perfil móvel, pela mediana de 5 execuções | Os requisitos definem a meta e a ferramenta, mas não a duração nem a repetição | y - técnico |
 
-**Open questions:** none - all resolved or logged above
+**Open questions:** local do PostgreSQL e lembrete diário (AWSP-93), registrados acima
 
 ---
 
@@ -127,8 +129,8 @@ O Florize precisa de um ambiente próximo ao de produção para validar rede, pe
 
 **Acceptance Criteria**:
 
-1. The entrada com HTTPS SHALL ser o único ponto da rede do projeto que aceita conexões vindas da internet. (AWSP-19)
-2. The api, o worker e o banco SHALL não ter endereço IP público. (AWSP-20)
+1. The máquina SHALL aceitar da internet só conexões ao proxy, por HTTPS e por HTTP para redirecionar, e SSH vindo do IP do responsável. (AWSP-19)
+2. The api, o worker e o banco SHALL não ter porta acessível pela internet. (AWSP-20)
 3. IF alguém tenta conectar ao banco pela internet THEN a conexão SHALL ser recusada ou expirar. (AWSP-21)
 4. WHEN alguém acessa o endereço público por HTTP THEN ele SHALL redirecionar para HTTPS. (AWSP-22)
 5. WHEN uma requisição chega ao endereço público em `/api/*` THEN ela SHALL ser entregue à api. (AWSP-23)
@@ -145,7 +147,7 @@ O Florize precisa de um ambiente próximo ao de produção para validar rede, pe
 16. The web e a api SHALL ter o mesmo endereço para o navegador, sem CORS (liberação de acesso entre domínios). (AWSP-105)
 17. WHEN uma pessoa com sessão usa o painel publicado THEN o navegador SHALL enviar o cookie de sessão à api. (AWSP-106)
 18. IF uma requisição vinda da internet tenta chegar à api sem passar pelo endereço público THEN ela SHALL ser recusada. (AWSP-107)
-19. WHERE a web fica na AWS, ela SHALL não ter endereço IP público. (AWSP-108)
+19. WHERE a web fica na AWS, ela SHALL ser acessível só pelo proxy. (AWSP-108)
 
 **Independent Test**: verificar de fora da AWS as portas do banco e dos processos, e repetir os testes de acesso cruzado contra o ambiente publicado.
 
@@ -430,13 +432,14 @@ O ID aparece no fim de cada critério.
 
 ## Sources
 
-- `docs/architecture/ADR/0008-aws-hosting.md` - arquitetura, custo, risco de fechamento da conta, backup e atualização de 24/12/2026, sem domínio próprio
+- `docs/architecture/ADR/0010-ec2-hosting.md` - arquitetura e custo atuais
+- `docs/architecture/ADR/0008-aws-hosting.md` - substituído; ainda vale para risco de fechamento da conta, backup e atualização de 24/12/2026, sem domínio próprio
 - `docs/architecture/SYSTEM_DESIGN.md` - seções 7, 9, 10 e 12: falhas, sinais, limites e pontos em aberto
 - `docs/architecture/C4_MODEL.md` - implantação planejada na AWS
 - `docs/architecture/DATABASE_DESIGN.md` - seções 4, 8 e 10: RLS, migrations sem parada e backup lógico
 - `docs/product/REQUIREMENTS.md` - RN-01, RNF-01, RNF-02, RNF-05, RNF-06 e RNF-08
 - `docs/product/ROADMAP.md` - escopo e definição de pronto da etapa 8
-- `.specs/STATE.md` - AD-012, AD-024 e AD-025
+- `.specs/STATE.md` - AD-012, AD-024, AD-025 e AD-031
 - [Planos da AWS](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) - fim do plano gratuito e ações que migram a conta para o plano pago
 - [Orçamentos da AWS](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) - os dados são atualizados até três vezes ao dia, com atraso
 - [Tipos de custo do orçamento](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_budgets_CostTypes.html) - por padrão, os créditos entram no cálculo e podem esconder o gasto

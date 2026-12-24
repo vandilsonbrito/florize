@@ -12,9 +12,12 @@ As etapas não têm data. Cada uma termina com algo funcionando, testado e integ
 | **3. Catálogo** | Produtos, fotos e vitrine (US-03, US-06) | Um visitante vê a loja publicada |
 | **4. Agenda** | Capacidade, bloqueios, áreas, disponibilidade e próxima vaga na vitrine (US-04, US-05, US-07) | O cliente vê apenas horários possíveis |
 | **5. Pedido e reserva** | Checkout com pagamento falso, expiração (US-08) | O teste de 50 compras para 10 vagas passa |
+| **5b. Primeira publicação** | Alerta de orçamento, máquina EC2 com Terraform, contêineres e HTTPS ([ADR 0010](../architecture/ADR/0010-ec2-hosting.md)) | A vitrine abre por HTTPS e a máquina pode ser recriada por código |
 | **6. Pagamento** | Asaas em sandbox, webhook e pagamento atrasado (US-09, US-10) | O fluxo funciona com o sandbox real |
 | **7. Operação** | Pedidos do dia, status e cancelamento (US-11 a US-13) | O teste ponta a ponta cobre a jornada inteira |
-| **8. Publicação** | AWS com Terraform, deploy automático e monitoramento | O ambiente pode ser destruído e recriado por código |
+| **8. Publicação completa** | Deploy automático, monitoramento, backup e medições, sobre a base da etapa 5b | O ambiente pode ser destruído e recriado por código |
+
+A **primeira publicação vem depois da reserva** porque o plano gratuito da AWS dura seis meses. Antes disso, o endereço público não teria o que mostrar.
 
 A **agenda vem antes do checkout** porque o pedido precisa reservar um horário. A etapa 5 usa um provedor de pagamento falso para testar a concorrência sem depender de um serviço externo.
 
