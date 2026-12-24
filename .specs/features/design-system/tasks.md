@@ -181,8 +181,8 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Desenhos iguais, byte a byte, aos de `docs/design/logo/`
-- [ ] A verificação `full` passa
+- [x] Desenhos iguais, byte a byte, aos de `docs/design/logo/`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

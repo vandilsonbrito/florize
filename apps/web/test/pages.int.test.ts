@@ -73,6 +73,17 @@ describe('every page', () => {
     expect(await page.getByRole('heading', { name: 'Florize' }).isVisible()).toBe(true);
   });
 
+  it.each(PAGES)('DSYS-56 shows florize-icone in the browser tab: %s', async (path) => {
+    const page = await browser.openPage({ path });
+    const icons = page.locator('link[rel="icon"]');
+
+    expect(await icons.count()).toBe(1);
+    const icon = await page.request.get(`${browser.url}${await icons.getAttribute('href')}`);
+    expect(icon.headers()['content-type']).toBe('image/svg+xml');
+    const original = new URL('../../../docs/design/logo/florize-icone.svg', import.meta.url);
+    expect((await icon.body()).equals(await readFile(original))).toBe(true);
+  });
+
   it.each(PAGES)(
     'DSYS-57 keeps the light theme when the system asks for dark: %s',
     async (path) => {

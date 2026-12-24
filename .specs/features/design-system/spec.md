@@ -209,8 +209,8 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-53 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-54 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-55 | P1: Aplicar a identidade do Florize | T3 | Pending |
-| DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Pending |
+| DSYS-55 | P1: Aplicar a identidade do Florize | T3 | Implementing |
+| DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Implementing |
 | DSYS-57 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-58 | P1: Aplicar a identidade do Florize | T1 | Implementing |
 | DSYS-59 | P1: Usar os componentes base | T33 | Pending |

@@ -1,9 +1,20 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
+
+/** In Next.js, importing an image gives an object. In Vite, it would give only the address. */
+const nextImages: Plugin = {
+  name: 'next-images',
+  enforce: 'pre',
+  load: (path) =>
+    /\.(svg|webp|jpg|png)$/.test(path)
+      ? `export default ${JSON.stringify({ src: path, width: 100, height: 100 })}`
+      : null,
+};
 
 export default defineConfig({
   test: {
     projects: [
       {
+        plugins: [nextImages],
         test: {
           name: 'unit',
           include: ['apps/**/*.unit.test.{ts,tsx}', 'scripts/test/*.unit.test.ts'],
