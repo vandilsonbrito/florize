@@ -329,8 +329,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste para o banco, mede menos de 5 s e o religa sem reiniciar a api
-- [ ] A verificação `full` passa
+- [x] Teste para o banco, mede menos de 5 s e o religa sem reiniciar a api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -210,11 +210,11 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-25 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-26 | P1: Proteger o banco desde a primeira tabela | T7 | Implementing |
 | FUND-27 | P1: Proteger o banco desde a primeira tabela | T8 | Implementing |
-| FUND-28 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
-| FUND-29 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
-| FUND-30 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
-| FUND-31 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
-| FUND-32 | P1: Saber se a api e o worker estão funcionando | T12 | Pending |
+| FUND-28 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
+| FUND-29 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
+| FUND-30 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
+| FUND-31 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
+| FUND-32 | P1: Saber se a api e o worker estão funcionando | T12 | Implementing |
 | FUND-33 | P1: Saber se a api e o worker estão funcionando | T18 | Pending |
 | FUND-34 | P1: Saber se a api e o worker estão funcionando | T14 | Pending |
 | FUND-35 | P1: Saber se a api e o worker estão funcionando | T14 | Pending |
