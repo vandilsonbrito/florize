@@ -1,9 +1,13 @@
 import { stdTimeFunctions, type LoggerOptions } from 'pino';
+import { describeError } from './describe-error.js';
 
 export type ProcessName = 'api' | 'worker';
 
 // Class names only. NestJS sometimes sends the stack of an error in this field.
 const IDENTIFIER = /^\w+$/;
+
+// NestJS sometimes sends the stack of an error, which contains its message, as the text to log.
+const HAS_STACK = /\n\s+at /;
 
 /**
  * Keeps only what is known to be free of personal data. Anything else given to a logger is
@@ -22,8 +26,13 @@ export function createLoggerOptions(processName: ProcessName): LoggerOptions {
         const [first, second]: unknown[] = args;
         const fields = typeof first === 'object' && first !== null ? first : {};
         const message = typeof first === 'string' ? first : second;
-        // Without a message, pino would use the one of the error.
-        method.call(this, fields, typeof message === 'string' ? message : 'no message');
+        if (typeof message === 'string' && !HAS_STACK.test(message)) {
+          method.call(this, fields, message);
+        } else {
+          // Without a message, pino would use the one of the error.
+          const hasError = fields instanceof Error || 'err' in fields;
+          method.call(this, fields, hasError ? 'unexpected error' : 'no message');
+        }
       },
     },
   };
@@ -33,6 +42,7 @@ function pickAllowedFields(fields: Record<string, unknown>): Record<string, unkn
   const { context, method, route, statusCode, durationMs } = fields;
   return {
     ...(typeof context === 'string' && IDENTIFIER.test(context) && { context }),
+    ...('err' in fields && { err: describeError(fields.err) }),
     // Filled in by the request log, which never passes on the address.
     ...(typeof method === 'string' && { method }),
     ...(typeof route === 'string' && { route }),

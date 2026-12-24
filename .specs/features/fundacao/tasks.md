@@ -311,8 +311,8 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Requisição e erro com dados pessoais fictícios não deixam nenhum deles nos logs
-- [ ] A verificação `full` passa
+- [x] Requisição e erro com dados pessoais fictícios não deixam nenhum deles nos logs
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
