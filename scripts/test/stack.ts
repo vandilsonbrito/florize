@@ -1,5 +1,8 @@
-import { execFile } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { createServer, type AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -10,8 +13,8 @@ export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const SERVICES = ['api', 'mailpit', 'postgres', 'seaweedfs', 'web', 'worker'];
 
 /** Its own name keeps the containers, volumes and images apart from the ones in use. */
-const PROJECT = 'florize-test';
-const PORT_VARIABLES = [
+export const PROJECT = 'florize-test';
+export const PORT_VARIABLES = [
   'WEB_PORT',
   'API_PORT',
   'POSTGRES_PORT',
@@ -104,6 +107,26 @@ export async function createStack(directory = ROOT): Promise<Stack> {
 async function areHealthy(stack: Stack): Promise<boolean> {
   const containers = await Promise.all(SERVICES.map((service) => stack.inspect(service)));
   return containers.every(({ State }) => State.Health?.Status === 'healthy');
+}
+
+export interface CommandResult {
+  code: number | null;
+  output: string;
+}
+
+/** Runs the single command and returns its exit code and everything it wrote. */
+export async function up(directory: string, env: NodeJS.ProcessEnv): Promise<CommandResult> {
+  const child = spawn(process.execPath, [join(directory, 'scripts/up.ts')], {
+    // From another directory, to show that the command does not depend on where it is called.
+    cwd: tmpdir(),
+    env,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let output = '';
+  child.stdout.on('data', (chunk: Buffer) => (output += chunk.toString()));
+  child.stderr.on('data', (chunk: Buffer) => (output += chunk.toString()));
+  const [code] = (await once(child, 'close')) as [number | null];
+  return { code, output };
 }
 
 async function findFreePort(): Promise<number> {

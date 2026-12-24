@@ -190,7 +190,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-04 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-05 | P1: Subir o ambiente local com um comando | T20 | Pending |
 | FUND-06 | P1: Subir o ambiente local com um comando | T18 | Implementing |
-| FUND-07 | P1: Subir o ambiente local com um comando | T19 | Pending |
+| FUND-07 | P1: Subir o ambiente local com um comando | T19 | Implementing |
 | FUND-08 | P1: Subir o ambiente local com um comando | T20 | Pending |
 | FUND-09 | P1: Subir o ambiente local com um comando | T20 | Pending |
 | FUND-10 | P1: Subir o ambiente local com um comando | T18 | Implementing |
@@ -232,7 +232,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-47 | P1: Investigar um problema pelos logs | T10 | Implementing |
 | FUND-48 | P1: Investigar um problema pelos logs | T11 | Implementing |
 | FUND-49 | P1: Investigar um problema pelos logs | T11 | Implementing |
-| FUND-130 | Edge Cases | T19 | Pending |
+| FUND-130 | Edge Cases | T19 | Implementing |
 | FUND-131 | Edge Cases | T3 | Implementing |
 | FUND-132 | Edge Cases | T6 | Implementing |
 | FUND-135 | P1: Barrar mudanças com defeito no CI | T25 | Pending |

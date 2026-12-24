@@ -462,9 +462,9 @@ T24 → T25
 
 **Done when**:
 
-- [ ] Teste ocupa uma porta e lê o número na mensagem
-- [ ] Teste aponta para um Docker inexistente
-- [ ] A verificação `stack` passa
+- [x] Teste ocupa uma porta e lê o número na mensagem
+- [x] Teste aponta para um Docker inexistente
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
