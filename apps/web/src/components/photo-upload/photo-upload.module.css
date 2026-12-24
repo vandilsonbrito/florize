@@ -1,0 +1,136 @@
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The button fills what is left beside the photos, or goes below them. */
+.row,
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-12);
+}
+
+.photos {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  position: relative;
+  width: 120px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--raio-controle);
+  background: var(--cinza-claro);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--raio-controle);
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.main,
+.remove {
+  position: absolute;
+  border-radius: var(--raio-controle);
+  background: var(--branco);
+}
+
+.main {
+  top: var(--espaco-8);
+  left: var(--espaco-8);
+  padding: 3px var(--espaco-8);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.remove {
+  right: var(--espaco-8);
+  bottom: var(--espaco-8);
+}
+
+.picker {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-8);
+  min-width: 0;
+  min-height: 140px;
+  padding: var(--espaco-12);
+  border: 2px dashed var(--borda-controle);
+  border-radius: var(--raio-controle);
+  background: var(--branco);
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dragging {
+  border-color: var(--rosa-antigo);
+  background: var(--rosa-nevoa);
+}
+
+/* Going from the button to its text while dragging would count as leaving the button. */
+.picker > * {
+  pointer-events: none;
+}
+
+.pickerIcon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.limits {
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.rejected,
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.error {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  color: var(--perigo-texto);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.errorIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.track,
+.bar {
+  height: 8px;
+  border-radius: var(--raio-controle);
+}
+
+.track {
+  background: var(--linha);
+}
+
+.bar {
+  background: var(--rosa-antigo);
+}
