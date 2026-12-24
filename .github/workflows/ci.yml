@@ -88,6 +88,38 @@ jobs:
         if: failure()
         run: docker compose logs --timestamps postgres
 
+  stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      # Nothing is installed before this point: a new clone starts with this command alone.
+      - name: Start the environment
+        run: node scripts/up.ts
+      # Asks Docker, instead of trusting the exit code of the command under test.
+      - name: Confirm the six services
+        run: |
+          diff <(printf '%s healthy\n' api mailpit postgres seaweedfs web worker) \
+            <(docker compose ps --format '{{.Service}} {{.Health}}' | sort)
+      # The tests start their own environment, and the machine is small for two.
+      - name: Stop the environment
+        run: docker compose stop
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Test the environment
+        run: pnpm test:stack --reporter=verbose
+      - name: Show the state and the logs of the containers
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --timestamps
+
   commits:
     # A push to these branches only brings commits that a pull request already checked here.
     if: github.event_name == 'pull_request'

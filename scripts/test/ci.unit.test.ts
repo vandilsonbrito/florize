@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
+import { SERVICES } from './stack.ts';
 
 interface Step {
   name?: string;
@@ -101,6 +102,28 @@ describe('continuous integration', () => {
     expect(commandsOf('database').at(-1)).toBe(
       'node --env-file=infra/local.env apps/api/scripts/check-rls.ts',
     );
+  });
+
+  it('FUND-14 starts the environment from a clean copy and confirms the six services', () => {
+    const { steps } = workflow.jobs.stack ?? { steps: [] };
+    const start = steps.findIndex((step) => step.run === 'node scripts/up.ts');
+
+    // Only the prerequisites of the README come before: the copy, Node.js and Docker.
+    expect(steps.slice(0, start).map(({ uses }) => uses?.split('@')[0])).toEqual([
+      'actions/checkout',
+      'actions/setup-node',
+    ]);
+    const confirmation = steps[start + 1]?.run ?? '';
+    expect(confirmation).toContain(`printf '%s healthy\\n' ${SERVICES.join(' ')})`);
+    expect(confirmation).toContain("docker compose ps --format '{{.Service}} {{.Health}}'");
+    expect(commandsOf('stack').slice(2)).toEqual([
+      'docker compose stop',
+      'pnpm install --frozen-lockfile',
+      'pnpm test:stack --reporter=verbose',
+    ]);
+    // Without the logs, a failure in the CI cannot be investigated.
+    const onFailure = steps.filter((step) => step.if === 'failure()').map(({ run }) => run);
+    expect(onFailure.join()).toContain('docker compose logs');
   });
 
   it('FUND-19 uses no credential and can only read the repository', () => {

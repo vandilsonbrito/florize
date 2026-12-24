@@ -596,7 +596,7 @@ T24 → T25
 **Done when**:
 
 - [ ] A etapa fica verde com os seis serviços saudáveis
-- [ ] A verificação `quick` passa
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

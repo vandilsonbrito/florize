@@ -197,7 +197,7 @@ O Florize ainda não tem código. Antes da primeira tela de negócio, é preciso
 | FUND-11 | P1: Subir o ambiente local com um comando | T18 | Implementing |
 | FUND-12 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-13 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
-| FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Pending |
+| FUND-14 | P1: Barrar mudanças com defeito no CI | T24 | Implementing |
 | FUND-16 | P1: Barrar mudanças com defeito no CI | T23 | Implementing |
 | FUND-17 | P1: Barrar mudanças com defeito no CI | T25 | Pending |
 | FUND-18 | P1: Barrar mudanças com defeito no CI | T5 | Implementing |
