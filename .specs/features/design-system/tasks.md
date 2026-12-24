@@ -786,9 +786,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-base.png`, com as diferenças aprovadas
-- [ ] O teste confere a altura da parte
-- [ ] A verificação `full` passa
+- [x] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-base.png`, com as diferenças aprovadas
+- [x] O teste confere a altura da parte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -1172,7 +1172,7 @@ Proof: run unit | ✓ DSYS-134
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`
+**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`; fase 7 (T33 a T38) em `60aa485`
 **Walked:** none
 
 ---

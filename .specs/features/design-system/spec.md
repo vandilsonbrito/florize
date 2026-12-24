@@ -213,7 +213,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Implementing |
 | DSYS-57 | P1: Aplicar a identidade do Florize | T2 | Implementing |
 | DSYS-58 | P1: Aplicar a identidade do Florize | T1 | Implementing |
-| DSYS-59 | P1: Usar os componentes base | T33 | Pending |
+| DSYS-59 | P1: Usar os componentes base | T33 | Implementing |
 | DSYS-60 | P1: Usar os componentes base | T6 | Implementing |
 | DSYS-61 | P1: Usar os componentes base | T6 | Implementing |
 | DSYS-62 | P1: Usar os componentes base | T9 | Implementing |

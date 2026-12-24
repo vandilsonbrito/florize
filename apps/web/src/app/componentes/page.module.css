@@ -32,6 +32,14 @@
   align-items: start;
 }
 
+/* Examples that share one place of the grid. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-32);
+  min-width: 0;
+}
+
 .example {
   display: flex;
   flex-direction: column;
