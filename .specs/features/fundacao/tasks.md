@@ -367,10 +367,10 @@ T24 → T25
 
 **Done when**:
 
-- [ ] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
-- [ ] Teste inicia sem banco, liga o banco e vê o registro de pronto
-- [ ] O sinal de parada encerra com código 0, conectado ou não
-- [ ] A verificação `full` passa
+- [x] O processo real, com variável inválida, encerra com código diferente de 0 e informa só o nome dela (FUND-131)
+- [x] Teste inicia sem banco, liga o banco e vê o registro de pronto
+- [x] O sinal de parada encerra com código 0, conectado ou não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
