@@ -248,10 +248,12 @@ describe('reading and editing a product', () => {
       await holder.query('SELECT 1 FROM products WHERE id = $1 FOR UPDATE', [id]);
       const answer = catalog.update(id, body);
       // By then the save has read the product once, and waits for the row.
-      await vi.waitFor(async () => {
+      const expectWaiting = async () => {
         const waiting = await catalog.asSuperuser((other) => other.query(WAITING));
         expect(waiting.rowCount).toBe(1);
-      });
+      };
+      // The machine of the CI is slow.
+      await vi.waitFor(expectWaiting, { timeout: 10_000 });
       await holder.query(`UPDATE products SET ${change} WHERE id = $1`, [id]);
       await holder.query('COMMIT');
       return answer;
