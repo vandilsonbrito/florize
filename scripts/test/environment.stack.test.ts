@@ -64,7 +64,9 @@ describe('local environment', () => {
 
     const { WEB_PORT, API_PORT, MAILPIT_UI_PORT, S3_PORT } = stack.ports;
     const page = await fetch(`http://127.0.0.1:${WEB_PORT}`);
-    expect(await page.text()).toContain('Situação da api: funcionando');
+    expect(await page.text()).toContain('Entrar no painel</h1>');
+    const healthFromWeb = await fetch(`http://127.0.0.1:${WEB_PORT}/api/v1/health`);
+    expect(await healthFromWeb.json()).toEqual({ status: 'ok', database: 'up' });
     const health = await fetch(`http://127.0.0.1:${API_PORT}/api/v1/health`);
     expect(await health.json()).toEqual({ status: 'ok', database: 'up' });
     expect((await fetch(`http://127.0.0.1:${MAILPIT_UI_PORT}`)).status).toBe(200);
