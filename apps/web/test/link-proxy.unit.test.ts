@@ -42,17 +42,18 @@ describe('the calls with a token in the address', () => {
     expect(response.headers.get('set-cookie')).toBe('session=1; Path=/');
   });
 
-  it('TEAM-70 answers without writing anything when the api does not answer', async () => {
+  it('TEAM-70 writes only the name of the error when the api does not answer', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.reject(new TypeError('fetch failed'))),
+      vi.fn(() => Promise.reject(new TypeError(`fetch failed for ${PATH}`))),
     );
-    const written = vi.spyOn(console, 'error');
+    const written = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     const response = await proxy(post());
 
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ code: 'SERVICE_UNAVAILABLE' });
-    expect(written).not.toHaveBeenCalled();
+    expect(written.mock.calls).toEqual([['proxy: the api did not answer (TypeError)']]);
+    expect(String(written.mock.calls)).not.toContain('SECRET');
   });
 });

@@ -35,7 +35,9 @@ async function forward(request: NextRequest, url: URL): Promise<Response> {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return new Response(answer.body, { status: answer.status, headers: answer.headers });
-  } catch {
+  } catch (error) {
+    // Only the name: the message and the request can carry the address, which has the token.
+    console.error(`proxy: the api did not answer (${(error as Error).name})`);
     return Response.json({ code: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
 }
