@@ -253,8 +253,11 @@ describe('public routes of the api', () => {
     expect(open.sort()).toEqual([
       'DELETE /session',
       'GET /health',
+      'GET /password-reset-links/:token',
       // Open to the customers, and answers 404 unless the store is published.
       'GET /stores/:slug',
+      'POST /password-reset-links/:token',
+      'POST /password-resets',
       'POST /session',
       'POST /signup',
     ]);

@@ -173,4 +173,30 @@ describe('AttemptLimiter', () => {
     expect([...limiter['attempts'].keys()]).toEqual(['recent']);
     expect(countKeys()).toBe(1);
   });
+
+  it('TEAM-90 does not bring back forgotten errors when an attempt in progress fails', async () => {
+    const limiter = new AttemptLimiter({ limit: 2, windowMs: 60_000 });
+    const fail = () =>
+      limiter.run('a', async (countAttempt) => {
+        countAttempt();
+      });
+    await fail();
+    let release!: () => void;
+    let started!: () => void;
+    const isStarted = new Promise<void>((resolve) => (started = resolve));
+    const inProgress = limiter.run('a', async (countAttempt) => {
+      started();
+      await new Promise<void>((resolve) => (release = resolve));
+      countAttempt();
+    });
+    await isStarted;
+
+    limiter.forget((key) => key === 'a');
+    release();
+    await inProgress;
+
+    // Only the one that was in progress counts: there is room for one more.
+    await expect(fail()).resolves.toBeUndefined();
+    await expect(fail()).rejects.toThrow('Too many attempts');
+  });
 });
