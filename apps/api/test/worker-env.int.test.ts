@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { findFreePort } from './free-port.js';
 import { killProcesses, startProcess } from './processes.js';
-import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
+import { TEST_LINK_TOKEN_SECRET, TEST_STORAGE } from './test-env.js';
 
 // Nothing listens there: these processes stop, or wait for the database, before using it.
 const DATABASE_URL = 'postgresql://florize_app:test@localhost:1/florize';
@@ -10,7 +10,8 @@ describe('environment of the processes', () => {
   afterEach(() => killProcesses());
 
   const namesOnly = async (entry: string, env: Record<string, string>, variables: string) => {
-    const child = startProcess(entry, { DATABASE_URL, ...env });
+    // The worker ignores the variables of the storage, which only the api asks for.
+    const child = startProcess(entry, { DATABASE_URL, ...TEST_STORAGE, ...env });
 
     expect(await child.waitForExit()).toBe(1);
     expect(child.logs().map(({ msg }) => msg)).toEqual([
@@ -41,6 +42,7 @@ describe('environment of the processes', () => {
     const api = startProcess('dist/main.js', {
       DATABASE_URL,
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      ...TEST_STORAGE,
       // Any free one.
       PORT: String(await findFreePort()),
     });

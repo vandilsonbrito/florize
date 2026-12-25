@@ -4,8 +4,9 @@ import { InvalidEnvError, loadEnv } from './env.js';
 
 const DATABASE_URL = 'postgresql://florize_app:s3cret@localhost:5440/florize';
 const LINK_TOKEN_SECRET = 'test-only-fake-link-token-secret';
+const STORAGE = { S3_BUCKET: 'florize-photos', S3_REGION: 'us-east-1' };
 // What every environment needs, besides what each test looks at.
-const load = (source: NodeJS.ProcessEnv) => loadEnv({ LINK_TOKEN_SECRET, ...source });
+const load = (source: NodeJS.ProcessEnv) => loadEnv({ LINK_TOKEN_SECRET, ...STORAGE, ...source });
 
 function catchInvalidEnv(source: NodeJS.ProcessEnv): InvalidEnvError {
   try {
@@ -22,6 +23,7 @@ describe('loadEnv', () => {
     expect(load({ DATABASE_URL, PORT: '4000', UNRELATED: 'x' })).toEqual({
       DATABASE_URL,
       LINK_TOKEN_SECRET,
+      ...STORAGE,
       PORT: 4000,
       LISTEN_ADDRESS: '127.0.0.1',
       WEB_ORIGIN: ['http://localhost:3000', 'http://127.0.0.1:3000'],
@@ -94,4 +96,34 @@ describe('loadEnv', () => {
   it('FUND-131 names every invalid variable at once', () => {
     expect(catchInvalidEnv({ PORT: 'abc' }).variables).toEqual(['DATABASE_URL', 'PORT']);
   });
+});
+
+describe('loadEnv, photo storage', () => {
+  it.each(['S3_BUCKET', 'S3_REGION'])('PROD-27 names %s when it is missing or empty', (name) => {
+    for (const value of [undefined, '']) {
+      const error = catchInvalidEnv({ DATABASE_URL, [name]: value });
+
+      expect(error.message).toBe(`Invalid environment variables: ${name}`);
+    }
+  });
+
+  it('PROD-27 reads the two addresses of a storage of our own', () => {
+    const addresses = {
+      S3_ENDPOINT: 'http://seaweedfs:8333',
+      S3_PUBLIC_ENDPOINT: 'http://127.0.0.1:8333',
+    };
+
+    expect(load({ DATABASE_URL, ...addresses })).toMatchObject(addresses);
+  });
+
+  it.each(['S3_ENDPOINT', 'S3_PUBLIC_ENDPOINT'])(
+    'PROD-27 names %s when it is not an address of the web, without its value',
+    (name) => {
+      for (const value of ['', 'leaked-value', 's3://leaked-value']) {
+        const error = catchInvalidEnv({ DATABASE_URL, [name]: value });
+
+        expect(error.message).toBe(`Invalid environment variables: ${name}`);
+      }
+    },
+  );
 });

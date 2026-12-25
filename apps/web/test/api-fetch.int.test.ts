@@ -55,6 +55,8 @@ describe('web process', () => {
     const api = startProcess('dist/main.js', {
       DATABASE_URL: 'postgresql://florize_app:test@localhost:1/florize',
       LINK_TOKEN_SECRET: 'test-only-fake-link-token-secret',
+      S3_BUCKET: 'test-only-bucket',
+      S3_REGION: 'us-east-1',
       PORT: String(port),
     });
     await api.waitForLog('api ready');

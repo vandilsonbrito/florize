@@ -3,9 +3,10 @@ import { InvalidEnvError, loadEnv, loadWorkerEnv } from './env.js';
 
 const SECRET = 'test-only-fake-link-token-secret';
 const DATABASE_URL = 'postgresql://florize_app:s3cret@localhost:5440/florize';
-const API = { DATABASE_URL, LINK_TOKEN_SECRET: SECRET };
+const BASE = { DATABASE_URL, LINK_TOKEN_SECRET: SECRET };
+const API = { ...BASE, S3_BUCKET: 'florize-photos', S3_REGION: 'us-east-1' };
 const WORKER = {
-  ...API,
+  ...BASE,
   SMTP_URL: 'smtp://mailpit:1025',
   EMAIL_FROM: 'nao-responda@florize.local',
 };
@@ -23,6 +24,13 @@ function refusedVariables(load: () => unknown): string[] {
 describe('environment of the links, the e-mails and the outbox', () => {
   it('TEAM-13 starts the api without the variables of the e-mails', () => {
     expect(loadEnv(API)).not.toHaveProperty('SMTP_URL');
+  });
+
+  it('PROD-27 starts the worker without the variables of the storage, and keeps none', () => {
+    const env = loadWorkerEnv({ ...WORKER, S3_BUCKET: 'florize-photos', S3_REGION: 'us-east-1' });
+
+    expect(() => loadWorkerEnv(WORKER)).not.toThrow();
+    expect(Object.keys(env).filter((name) => name.startsWith('S3_'))).toEqual([]);
   });
 
   it.each([
