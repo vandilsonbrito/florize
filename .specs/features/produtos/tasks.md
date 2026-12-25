@@ -328,11 +328,11 @@ T23
 
 **Done when**:
 
-- [ ] A tela confere com `.specs/features/produtos/captures/painel-04a-produtos.png`, com as diferenças aprovadas
-- [ ] `staff` não vê "Novo produto" nem "Editar"
-- [ ] Sem foto, há um espaço neutro e 0 em "Fotos"
-- [ ] A 320 px, só a tabela rola para o lado
-- [ ] A verificação `full` passa
+- [x] A tela confere com `.specs/features/produtos/captures/painel-04a-produtos.png`, com as diferenças aprovadas
+- [x] `staff` não vê "Novo produto" nem "Editar"
+- [x] Sem foto, há um espaço neutro e 0 em "Fotos"
+- [x] A 320 px, só a tabela rola para o lado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -347,12 +347,12 @@ T23
 
 **Done when**:
 
-- [ ] Digitar busca uma vez depois da pausa e volta à primeira página
-- [ ] Limpar mostra a lista completa
-- [ ] Sem resultado, a tela cita o texto digitado e oferece limpar
-- [ ] Voltar no navegador recupera a busca anterior
-- [ ] Uma página que não existe mais abre a última
-- [ ] A verificação `full` passa
+- [x] Digitar busca uma vez depois da pausa e volta à primeira página
+- [x] Limpar mostra a lista completa
+- [x] Sem resultado, a tela cita o texto digitado e oferece limpar
+- [x] Voltar no navegador recupera a busca anterior
+- [x] Uma página que não existe mais abre a última
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -367,10 +367,10 @@ T23
 
 **Done when**:
 
-- [ ] A mudança aparece antes da resposta, e as contagens do topo acompanham
-- [ ] Em falha, volta à posição anterior e diz que nada foi salvo
-- [ ] Sem foto, fica "Desligado" e diz o motivo
-- [ ] A verificação `full` passa
+- [x] A mudança aparece antes da resposta, e as contagens do topo acompanham
+- [x] Em falha, volta à posição anterior e diz que nada foi salvo
+- [x] Sem foto, fica "Desligado" e diz o motivo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -387,9 +387,9 @@ T23
 
 **Done when**:
 
-- [ ] Aceita "189", "189,5", "189,00" e "1.890,00"
-- [ ] Recusa vazio, texto, "0", "10.000,01", "1,999" e "189.00", com o texto de como corrigir
-- [ ] A verificação `quick` passa
+- [x] Aceita "189", "189,5", "189,00" e "1.890,00"
+- [x] Recusa vazio, texto, "0", "10.000,01", "1,999" e "189.00", com o texto de como corrigir
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -404,10 +404,10 @@ T23
 
 **Done when**:
 
-- [ ] Uma foto de 4.000×3.000 marcada como deitada sai em pé, com 1.200×1.600 e o mesmo formato
-- [ ] 1.600 px seguem byte a byte iguais; 1.601 px são reduzidos
-- [ ] Texto, GIF e JPG cortado com extensão `.jpg` são recusados com o nome
-- [ ] A verificação `full` passa
+- [x] Uma foto de 4.000×3.000 marcada como deitada sai em pé, com 1.200×1.600 e o mesmo formato
+- [x] 1.600 px seguem byte a byte iguais; 1.601 px são reduzidos
+- [x] Texto, GIF e JPG cortado com extensão `.jpg` são recusados com o nome
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -422,10 +422,10 @@ T23
 
 **Done when**:
 
-- [ ] Cada falha tem nome, motivo e "Tentar de novo" com o nome do arquivo para leitor de tela
-- [ ] A página de componentes mostra o estado novo
-- [ ] Os testes atuais do componente continuam passando
-- [ ] A verificação `full` passa
+- [x] Cada falha tem nome, motivo e "Tentar de novo" com o nome do arquivo para leitor de tela
+- [x] A página de componentes mostra o estado novo
+- [x] Os testes atuais do componente continuam passando
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -440,11 +440,11 @@ T23
 
 **Done when**:
 
-- [ ] Vários arquivos vão juntos, e as fotos entram na ordem em que foram escolhidas
-- [ ] Um arquivo recusado não interrompe os outros
-- [ ] Com 5 fotos e 3 arquivos, entra 1, e a tela cita os 2 que ficaram de fora
-- [ ] "Tentar de novo" pede uma autorização nova
-- [ ] A verificação `full` passa
+- [x] Vários arquivos vão juntos, e as fotos entram na ordem em que foram escolhidas
+- [x] Um arquivo recusado não interrompe os outros
+- [x] Com 5 fotos e 3 arquivos, entra 1, e a tela cita os 2 que ficaram de fora
+- [x] "Tentar de novo" pede uma autorização nova
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -459,12 +459,12 @@ T23
 
 **Done when**:
 
-- [ ] A tela confere com `.specs/features/produtos/captures/painel-04b-produto-formulario.png`, com as diferenças aprovadas
-- [ ] Uma nova tentativa depois de queda de conexão usa o mesmo ID
-- [ ] `isAvailable` só vai no envio se a pessoa mexeu no interruptor
-- [ ] `staff` vê o acesso negado, e a api não é consultada
-- [ ] Depois de salvar sem foto, a lista diz que o produto precisa de uma
-- [ ] A verificação `full` passa
+- [x] A tela confere com `.specs/features/produtos/captures/painel-04b-produto-formulario.png`, com as diferenças aprovadas
+- [x] Uma nova tentativa depois de queda de conexão usa o mesmo ID
+- [x] `isAvailable` só vai no envio se a pessoa mexeu no interruptor
+- [x] `staff` vê o acesso negado, e a api não é consultada
+- [x] Depois de salvar sem foto, a lista diz que o produto precisa de uma
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -479,10 +479,10 @@ T23
 
 **Done when**:
 
-- [ ] A janela cita o nome do produto e os três efeitos
-- [ ] Esc e o botão de desistir não arquivam; durante o envio, a janela não fecha
-- [ ] Um produto já arquivado mostra o aviso e a volta à lista
-- [ ] A verificação `full` passa
+- [x] A janela cita o nome do produto e os três efeitos
+- [x] Esc e o botão de desistir não arquivam; durante o envio, a janela não fecha
+- [x] Um produto já arquivado mostra o aviso e a volta à lista
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
