@@ -1,0 +1,19 @@
+import { Body, Controller, Post } from '@nestjs/common';
+import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
+import { newStoreSchema, type NewStoreInput } from './store.schemas.js';
+import { StoresService } from './stores.service.js';
+
+@Controller('stores')
+export class StoresController {
+  constructor(private readonly stores: StoresService) {}
+
+  /** For who has an account and no store. Who has no account uses `POST /signup`. */
+  @Access('session')
+  @Post()
+  async create(
+    @Current() { user }: CurrentAccess,
+    @Body({ schema: newStoreSchema }) { storeName, slug }: NewStoreInput,
+  ): Promise<void> {
+    await this.stores.createForAccount({ name: storeName, slug, ownerId: user!.id });
+  }
+}

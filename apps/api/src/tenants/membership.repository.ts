@@ -1,0 +1,43 @@
+import { Injectable } from '@nestjs/common';
+import type { Transaction } from '../shared/database/database.service.js';
+import type { Role } from '../shared/http/access.js';
+
+/** An account has one at most: `memberships_one_active_idx` refuses the second. */
+export interface ActiveMembership {
+  tenantId: string;
+  role: Role;
+}
+
+export interface StoreWithOwner {
+  name: string;
+  slug: string;
+  ownerId: string;
+}
+
+/** `memberships` has no row-level security: it is what tells which store to use. */
+@Injectable()
+export class MembershipRepository {
+  async create(
+    { client }: Transaction,
+    data: { tenantId: string; userId: string; role: Role },
+  ): Promise<void> {
+    await client.membership.create({ data, select: { tenantId: true } });
+  }
+
+  async findActive({ client }: Transaction, userId: string): Promise<ActiveMembership | null> {
+    const membership = await client.membership.findFirst({
+      where: { userId, revokedAt: null },
+      select: { tenantId: true, role: true },
+    });
+    // `memberships_role_ck` accepts only the values of Role.
+    return membership && { tenantId: membership.tenantId, role: membership.role as Role };
+  }
+
+  async findStore({ client }: Transaction, tenantId: string): Promise<StoreWithOwner> {
+    const { userId, tenant } = await client.membership.findFirstOrThrow({
+      where: { tenantId, role: 'owner', revokedAt: null },
+      select: { userId: true, tenant: { select: { name: true, slug: true } } },
+    });
+    return { ...tenant, ownerId: userId };
+  }
+}

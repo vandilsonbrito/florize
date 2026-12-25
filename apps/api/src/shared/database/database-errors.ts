@@ -15,6 +15,8 @@ const UNAVAILABLE_CODES = [
   'DatabaseNotReachable',
   'ConnectionClosed',
   'ECONNREFUSED',
+  'ECONNRESET', // The connection was cut.
+  'EPIPE', // The same, noticed when writing to it.
   '57P01', // PostgreSQL is stopping.
   '57P03', // PostgreSQL is starting.
 ];
