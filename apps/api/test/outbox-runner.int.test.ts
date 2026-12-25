@@ -14,6 +14,7 @@ const STORE = '0197a1b2-0000-7000-8000-00000000000a';
 const RECORD = '0197a1b2-0000-7000-8000-000000000001';
 const START = new Date('2027-01-10T12:00:00.000Z');
 const SECOND = 1_000;
+const MAX_ATTEMPTS = 4;
 const PERSONAL = 'maria@example.com';
 
 describe('outbox runner', () => {
@@ -47,7 +48,7 @@ describe('outbox runner', () => {
   const createRunner = (handlers: Record<string, TaskHandler['run']>, clock = () => now) =>
     new OutboxRunner(service, repository, logger, {
       handlers: Object.fromEntries(Object.entries(handlers).map(([type, run]) => [type, { run }])),
-      maxAttempts: 3,
+      maxAttempts: MAX_ATTEMPTS,
       retryBaseSeconds: 30,
       clock,
     });
@@ -94,7 +95,7 @@ describe('outbox runner', () => {
     const run = vi.fn(fail);
     const runner = createRunner({ 'test.task': run });
 
-    for (const wait of [30 * SECOND, 60 * SECOND]) {
+    for (const wait of [30 * SECOND, 60 * SECOND, 120 * SECOND]) {
       await runner.runBatch();
       const { availableAt, deadAt } = await read();
       expect(availableAt).toEqual(later(wait));
@@ -107,14 +108,14 @@ describe('outbox runner', () => {
     await runner.runBatch();
 
     expect([deadAt, processedAt]).toEqual([expect.any(Date), null]);
-    expect(run).toHaveBeenCalledTimes(3);
-    expect(logsOf('task failed')).toHaveLength(3);
+    expect(run).toHaveBeenCalledTimes(MAX_ATTEMPTS);
+    expect(logsOf('task failed')).toHaveLength(MAX_ATTEMPTS);
     expect(logsOf('task gave up')).toMatchObject([{ level: 'error', taskId: id }]);
   });
 
   it('TEAM-08 gives up, without running it, a task that kept killing the worker', async () => {
     await add();
-    await database.query('florize_app', 'UPDATE outbox_messages SET attempts = 3');
+    await database.query('florize_app', 'UPDATE outbox_messages SET attempts = $1', [MAX_ATTEMPTS]);
     const run = vi.fn(async () => {});
 
     await createRunner({ 'test.task': run }).runBatch();

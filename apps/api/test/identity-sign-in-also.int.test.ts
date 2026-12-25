@@ -6,6 +6,7 @@ import {
   AccountsService,
   hashPassword,
   IdentityModule,
+  SessionsService,
   SignInService,
 } from '../src/identity/index.js';
 import { DatabaseService, type Transaction } from '../src/shared/database/database.service.js';
@@ -85,6 +86,21 @@ describe('sign in together with another change', () => {
 
     await expect(result).rejects.toBe(failure);
     expect(await countSessions()).toBe(0);
+    expect(await service.client.user.findUniqueOrThrow({ where: { id: userId } })).toMatchObject({
+      passwordHash,
+    });
+  });
+
+  it('TEAM-38 keeps nothing of the change when the session cannot be opened', async () => {
+    const failure = new Error('database gone');
+    const open = vi.spyOn(api.app.get(SessionsService), 'open').mockRejectedValueOnce(failure);
+
+    const result = signInService.signIn(attempt(), async (tx, id) => {
+      await tx.client.user.update({ where: { id }, data: { passwordHash: 'changed' } });
+    });
+
+    await expect(result).rejects.toBe(failure);
+    open.mockRestore();
     expect(await service.client.user.findUniqueOrThrow({ where: { id: userId } })).toMatchObject({
       passwordHash,
     });

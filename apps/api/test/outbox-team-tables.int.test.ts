@@ -236,6 +236,28 @@ describe('tables of the outbox, the invitations and the password links', () => {
     });
   });
 
+  it('TEAM-23 lets the application update only the columns that change', async () => {
+    const columns = await database.query(
+      'florize_migrator',
+      `SELECT table_name || '.' || column_name AS name FROM information_schema.column_privileges
+       WHERE grantee = 'florize_app' AND privilege_type = 'UPDATE'
+         AND table_name IN ('outbox_messages', 'invitations', 'memberships')
+       ORDER BY 1`,
+    );
+
+    expect(columns.map(({ name }) => name)).toEqual([
+      'invitations.accepted_at',
+      'invitations.cancelled_at',
+      'invitations.replaced_at',
+      'memberships.revoked_at',
+      'outbox_messages.attempts',
+      'outbox_messages.available_at',
+      'outbox_messages.dead_at',
+      'outbox_messages.locked_until',
+      'outbox_messages.processed_at',
+    ]);
+  });
+
   it('TEAM-05 lets the application move a task, close an invitation and use a password link', async () => {
     const taskId = await createTask();
     const invitationId = await createInvitation();
