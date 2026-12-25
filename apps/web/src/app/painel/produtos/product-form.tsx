@@ -5,6 +5,7 @@ import { useId } from 'react';
 import { Button } from '../../../components/button/button';
 import { Switch } from '../../../components/switch/switch';
 import { useIsReady } from '../../../lib/use-is-ready';
+import { ArchiveProduct } from './archive-product';
 import { ProductFields } from './product-fields';
 import { ProductPhotos } from './product-photos';
 import type { Product } from './products';
@@ -40,6 +41,7 @@ export function ProductForm({ product }: { product?: Product }) {
           <ProductPhotos uploads={uploads} />
         </div>
       </div>
+      {product && <ArchiveProduct product={product} unavailable={isSaving} />}
     </form>
   );
 }

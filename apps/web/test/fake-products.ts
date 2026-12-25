@@ -72,6 +72,13 @@ export function listProducts(products: Product[], query: URLSearchParams) {
 /** The answer of a route about one product, or `null` when the route is another one. */
 export function followProduct(products: Product[], route: string, body: string) {
   if (route === 'POST /api/v1/products') return saveProduct(products, body);
+  const archived = /^PUT \/api\/v1\/products\/([^/]+)\/archive$/.exec(route);
+  if (archived) {
+    const index = products.findIndex(({ id }) => id === archived[1]);
+    if (index < 0) return { status: 404, body: { code: 'NOT_FOUND' } };
+    products.splice(index, 1);
+    return { status: 204 };
+  }
   const single = /^(GET|PUT) \/api\/v1\/products\/([^/?]+)$/.exec(route);
   if (single) {
     const [, method, id] = single;

@@ -100,6 +100,11 @@
   border-top: 1px solid var(--linha);
 }
 
+.archive {
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
 @media (width < 420px) {
   .photos {
     --photo-width: 120px;
