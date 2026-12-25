@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
 import { IdentityModule } from '../identity/index.js';
+import { OutboxModule } from '../shared/outbox/outbox.module.js';
+import { InvitationRepository } from './invitation.repository.js';
+import { InvitationsController } from './invitations.controller.js';
+import { InvitationsService } from './invitations.service.js';
 import { MeController } from './me.controller.js';
 import { MembershipRepository } from './membership.repository.js';
 import { MembershipsService } from './memberships.service.js';
@@ -15,13 +19,14 @@ import { TeamService } from './team.service.js';
 
 /** The stores and who takes part in each one. */
 @Module({
-  imports: [IdentityModule],
+  imports: [IdentityModule, OutboxModule],
   controllers: [
     MeController,
     SignupController,
     StoresController,
     StoreSettingsController,
     TeamController,
+    InvitationsController,
   ],
   providers: [
     StoresService,
@@ -29,6 +34,8 @@ import { TeamService } from './team.service.js';
     MembershipsService,
     SignupService,
     TeamService,
+    InvitationsService,
+    InvitationRepository,
     StoreRepository,
     MembershipRepository,
   ],

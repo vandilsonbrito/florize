@@ -2,6 +2,7 @@ export type { Contact } from './account.repository.js';
 export { newAccountSchema } from './account.schemas.js';
 export { AccountsService } from './accounts.service.js';
 export { IdentityModule } from './identity.module.js';
+export { normalizeEmail } from './normalize-email.js';
 export { hashPassword } from './password-hash.js';
 export { PasswordResetsService } from './password-resets.service.js';
 export { clearSessionCookie, readSessionCookie, writeSessionCookie } from './session-cookie.js';
