@@ -13,6 +13,7 @@ model Tenant {
   slug            String       @unique
   timezone        String       @default("America/Sao_Paulo")
   phone           String?
+  pickupAddress   String?      @map("pickup_address")
   isPickupEnabled Boolean      @default(true) @map("is_pickup_enabled")
   minLeadHours    Int          @default(2) @map("min_lead_hours")
   maxAdvanceDays  Int          @default(30) @map("max_advance_days")

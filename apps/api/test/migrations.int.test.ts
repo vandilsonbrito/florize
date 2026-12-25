@@ -89,6 +89,11 @@ describe('migrations', () => {
         applied_steps_count: 1,
         finished: true,
       },
+      {
+        migration_name: '20261226000000_store_settings',
+        applied_steps_count: 1,
+        finished: true,
+      },
       { migration_name: '99990101000000_slow', applied_steps_count: 1, finished: true },
     ]);
   });

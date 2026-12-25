@@ -50,9 +50,12 @@ describe('stores', () => {
     );
 
   const publish = (slug: string) =>
-    database.query('florize_migrator', 'UPDATE tenants SET is_published = true WHERE slug = $1', [
-      slug,
-    ]);
+    database.query(
+      'florize_migrator',
+      `UPDATE tenants SET is_published = true, phone = '41900000210', pickup_address = 'Rua A, 1'
+       WHERE slug = $1`,
+      [slug],
+    );
 
   it('AUTH-03 creates the store and the active membership of its owner', async () => {
     const { id } = await create('casa-das-flores');
