@@ -138,12 +138,12 @@ Todo erro tem o mesmo corpo. `fields` e `details` só aparecem quando existem.
 | 401 | Sem sessão; login errado; token do aviso inválido | `UNAUTHENTICATED`, `INVALID_CREDENTIALS` |
 | 403 | Papel insuficiente; vínculo revogado; `Origin` errado | `FORBIDDEN`, `NO_ACTIVE_STORE`, `INVALID_ORIGIN` |
 | 404 | Não existe, é de outra loja, loja não publicada ou ID malformado | `NOT_FOUND`, sempre igual |
-| 409 | O pedido é válido, mas o estado atual não permite | Um por motivo: `SLOT_FULL`, `SLOT_UNAVAILABLE`, `PRICES_CHANGED`, `PRODUCT_UNAVAILABLE`, `ORDER_EXPIRED`, `ORDER_CHANGED`, `SLUG_TAKEN`, `EMAIL_TAKEN`, `STORE_INCOMPLETE`, `ALREADY_IN_TEAM`, `INVITATION_OPEN`, `INVITATION_CHANGED`, `CANNOT_REMOVE_OWNER`... |
+| 409 | O pedido é válido, mas o estado atual não permite | Um por motivo: `SLOT_FULL`, `SLOT_UNAVAILABLE`, `PRICES_CHANGED`, `PRODUCT_UNAVAILABLE`, `ORDER_EXPIRED`, `ORDER_CHANGED`, `SLUG_TAKEN`, `EMAIL_TAKEN`, `STORE_INCOMPLETE`, `ALREADY_IN_TEAM`, `INVITATION_OPEN`, `INVITATION_CHANGED`, `CANNOT_REMOVE_OWNER`, `PRODUCT_ARCHIVED`, `PRODUCT_WITHOUT_PHOTO`... |
 | 413 e 415 | Corpo grande demais; formato não aceito | `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE` |
 | 422 | Campo inválido; chave de compra repetida com outros dados | `VALIDATION_FAILED`, `IDEMPOTENCY_KEY_REUSED` |
 | 429 | Limite de tentativas, com o cabeçalho `Retry-After` | `TOO_MANY_ATTEMPTS` |
 | 500 | Erro inesperado | `INTERNAL_ERROR` |
-| 503 | Asaas falhou ao abrir o pagamento; banco fora do ar | `PAYMENT_PROVIDER_UNAVAILABLE`, `SERVICE_UNAVAILABLE` |
+| 503 | Asaas falhou ao abrir o pagamento; banco ou armazenamento de fotos fora do ar | `PAYMENT_PROVIDER_UNAVAILABLE`, `SERVICE_UNAVAILABLE`, `PHOTO_STORAGE_UNAVAILABLE` |
 
 Os status vêm das specs. Os códigos também citados são `INTERNAL_ERROR` (no código) e `payment_provider_unavailable` (PAGA-11, aqui em maiúsculas); os outros nomes são propostos. A rota de saúde mantém a resposta própria.
 

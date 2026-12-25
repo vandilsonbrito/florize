@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Em construção. Existem `tenants`, `users`, `memberships` e `sessions`; as outras tabelas são proposta |
-| **Atualizado em** | 24/12/2026 |
+| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products` e `product_images`; as outras tabelas são proposta |
+| **Atualizado em** | 25/12/2026 |
 
 Os fluxos completos estão no [System Design](SYSTEM_DESIGN.md) e os motivos das escolhas, nos [ADRs](ADR/README.md). Os códigos RN, RF e RNF vêm dos [requisitos](../product/REQUIREMENTS.md).
 
@@ -92,6 +92,7 @@ erDiagram
     products {
         uuid tenant_id PK
         uuid id PK
+        text search_name
         int price_cents
         boolean is_available
         timestamptz archived_at
@@ -216,7 +217,7 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 | Tabela | Guarda | Detalhe |
 |---|---|---|
 | `products` | Arranjos à venda | Arquivar é diferente de ficar indisponível |
-| `product_images` | Fotos | Caminho no S3 e posição |
+| `product_images` | Fotos | Caminho no S3 e posição, de 0 a 5 |
 | `schedule_windows` | Agenda semanal | Dia da semana de 0 (domingo) a 6 |
 | `schedule_closures` | Datas fechadas | Uma linha por data |
 | `capacity_slots` | Registro próprio de uma data | Nasce na primeira reserva ou ajuste (RN-09) |
@@ -225,6 +226,14 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 | `order_items` | Itens comprados | Copia nome e preço (RN-11) |
 | `order_status_history` | Mudanças de status | Só recebe inserções; autor nulo é o sistema |
 | `payments` | Pagamento e estorno | Um por pedido. Guarda a URL, para repetir a compra devolver o mesmo link |
+
+`search_name` é o nome sem acentos e em minúsculas, preenchido pela aplicação, para a busca. Um produto está em uma destas situações:
+
+| Situação | No banco |
+|---|---|
+| À venda | `is_available`, com ao menos uma foto. A exigência da foto envolve duas tabelas e fica na aplicação |
+| Indisponível | `is_available` falso e `archived_at` nulo |
+| Arquivado | `archived_at` preenchido; o banco exige `is_available` falso. Não há volta |
 
 `payments` separa o valor cobrado (`amount_cents`) do recebido (`paid_amount_cents`). Se forem diferentes, o pedido é cancelado, e é preciso saber quanto estornar.
 
@@ -478,7 +487,7 @@ CREATE UNIQUE INDEX memberships_one_active_idx ON memberships (user_id) WHERE re
 CREATE UNIQUE INDEX invitations_one_open_idx ON invitations (tenant_id, email)
   WHERE accepted_at IS NULL AND cancelled_at IS NULL AND replaced_at IS NULL;
 CREATE INDEX sessions_user_idx ON sessions (user_id);
-CREATE INDEX product_images_product_idx ON product_images (tenant_id, product_id, position);
+CREATE UNIQUE INDEX product_images_product_idx ON product_images (tenant_id, product_id, position);
 CREATE INDEX capacity_slots_date_idx ON capacity_slots (tenant_id, slot_date);
 CREATE INDEX orders_slot_idx ON orders (tenant_id, slot_id);
 CREATE INDEX order_items_order_idx ON order_items (tenant_id, order_id);
@@ -493,7 +502,7 @@ CREATE INDEX outbox_messages_ready_idx ON outbox_messages (available_at)
 | `memberships_one_active_idx` | Loja do usuário após o login; também garante a RN-22 |
 | `invitations_one_open_idx` | Convites da loja no painel; também garante um convite aberto por e-mail e loja |
 | `sessions_user_idx` | Apagar todas as sessões ao trocar a senha |
-| `product_images_product_idx` | Fotos de um produto, em ordem |
+| `product_images_product_idx` | Fotos de um produto, em ordem; impede duas na mesma posição |
 | `capacity_slots_date_idx` | Disponibilidade e agenda de um período |
 | `orders_slot_idx` | Pedidos do dia: a data leva aos horários, e estes aos pedidos (RF-19) |
 | `order_items_order_idx` | Itens de um pedido |
