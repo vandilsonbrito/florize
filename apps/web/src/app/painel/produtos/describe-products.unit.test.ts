@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeSummary, formatPrice } from './describe-products';
+import { describeSummary, formatPrice, describeFound } from './describe-products';
 
 describe('describeSummary', () => {
   it.each([
@@ -18,5 +18,15 @@ describe('formatPrice', () => {
     [1_000_000, 'R$\u00a010.000,00'],
   ])('PROD-30 writes %i cents in reais', (cents, expected) => {
     expect(formatPrice(cents)).toBe(expected);
+  });
+});
+
+describe('describeFound', () => {
+  it.each([
+    [0, 'Nada encontrado para “rosa”.'],
+    [1, '1 arranjo encontrado'],
+    [2, '2 arranjos encontrados'],
+  ])('PROD-66 says what a search with %i products found', (found, message) => {
+    expect(describeFound(found, 'rosa')).toBe(message);
   });
 });

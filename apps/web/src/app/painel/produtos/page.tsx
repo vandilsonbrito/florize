@@ -58,7 +58,7 @@ async function Products({ query, isOwner }: { query: ListQuery; isOwner: boolean
           <EmptyCatalog />
         ) : (
           <>
-            <ProductSearch search={query.search} />
+            <ProductSearch search={query.search} found={query.search ? totalItems : undefined} />
             {items.length === 0 ? (
               <NoResults search={query.search} />
             ) : (
