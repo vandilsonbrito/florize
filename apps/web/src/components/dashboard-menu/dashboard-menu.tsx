@@ -14,6 +14,8 @@ export interface DashboardMenuProps {
   /** Only the pages that this person can open. */
   items: { href: string; label: string; icon: ReactNode; isCurrent: boolean }[];
   onSignOut(): void;
+  /** The button then shows "Saindo" and ignores clicks. */
+  isSigningOut?: boolean;
 }
 
 /**
@@ -26,6 +28,7 @@ export function DashboardMenu({
   roleLabel,
   items,
   onSignOut,
+  isSigningOut = false,
 }: DashboardMenuProps) {
   return (
     <aside className={styles.menu}>
@@ -52,7 +55,7 @@ export function DashboardMenu({
             {roleLabel ? `${personName}, ${roleLabel}` : personName}
           </span>
         </div>
-        <Button variant="secondary" onClick={onSignOut}>
+        <Button variant="secondary" onClick={onSignOut} saving={isSigningOut} savingText="Saindo">
           Sair
         </Button>
       </div>

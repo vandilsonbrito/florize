@@ -414,6 +414,7 @@ interface DashboardMenuProps {
   roleLabel?: string; // "dona ou dono": AUTH-51
   items: { href: string; label: string; icon: ReactNode; isCurrent: boolean }[];
   onSignOut(): void;
+  isSigningOut?: boolean; // "Saindo", sem aceitar outro clique
 }
 ```
 

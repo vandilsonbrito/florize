@@ -23,7 +23,7 @@ interface DashboardFrameProps {
 
 export function DashboardFrame({ storeName, personName, role, children }: DashboardFrameProps) {
   const currentPath = usePathname();
-  const { signOut, error } = useSignOut();
+  const { signOut, isSigningOut, error } = useSignOut();
   const items = getMenuItems(role).map(({ href, label, Icon }) => ({
     href,
     label,
@@ -39,6 +39,7 @@ export function DashboardFrame({ storeName, personName, role, children }: Dashbo
         roleLabel={ROLE_LABELS[role]}
         items={items}
         onSignOut={signOut}
+        isSigningOut={isSigningOut}
       />
       <main className={styles.content}>
         {error && <Alert tone="error" title={error} />}

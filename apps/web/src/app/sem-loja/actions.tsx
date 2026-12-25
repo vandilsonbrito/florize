@@ -6,12 +6,12 @@ import { useSignOut } from '../../lib/use-sign-out';
 import styles from './page.module.css';
 
 export function Actions() {
-  const { signOut, error } = useSignOut();
+  const { signOut, isSigningOut, error } = useSignOut();
   return (
     <>
       <div className={styles.actions}>
         <Button href="/cadastro">Cadastrar minha loja</Button>
-        <Button variant="secondary" onClick={signOut}>
+        <Button variant="secondary" onClick={signOut} saving={isSigningOut} savingText="Saindo">
           Sair
         </Button>
       </div>

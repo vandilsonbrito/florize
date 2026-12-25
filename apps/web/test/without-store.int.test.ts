@@ -104,4 +104,23 @@ describe('/sem-loja', () => {
     api.reset();
     expect(readPath(await openPage())).toBe('/painel/pedidos');
   });
+
+  it('shows "Saindo" and ignores other clicks while it signs out', async () => {
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer('DELETE /api/v1/session', { status: 503, after });
+    const page = await openPage();
+    const button = page.locator('button[aria-busy="true"]');
+
+    await page.getByRole('button', { name: 'Sair' }).click();
+    await button.waitFor({ timeout: 5_000 });
+    expect(await button.innerText()).toBe('Saindo');
+    // Without `force`, Playwright would wait for the button to be ready.
+    await button.click({ force: true });
+    answer();
+
+    await page.getByText('Não foi possível sair agora. Tente de novo.').waitFor();
+    expect(await page.getByRole('button', { name: 'Sair' }).isEnabled()).toBe(true);
+    expect(api.received('DELETE /api/v1/session')).toHaveLength(1);
+  });
 });
