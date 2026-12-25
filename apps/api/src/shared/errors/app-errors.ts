@@ -56,8 +56,14 @@ export class NotFoundError extends AppError {
 
 /** The request is valid, but the current state does not allow it. */
 export class ConflictError extends AppError {
-  constructor(code: string, extras?: ErrorExtras) {
-    super(code, 'Conflict with the current state', extras);
+  constructor(
+    code: string,
+    {
+      message = 'Conflict with the current state',
+      ...extras
+    }: ErrorExtras & { message?: string } = {},
+  ) {
+    super(code, message, extras);
   }
 }
 
