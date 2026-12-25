@@ -10,3 +10,18 @@ export function takeNotice(): string | undefined {
   notice = undefined;
   return message;
 }
+
+// The control that the person used on the form is gone on the list.
+let isTitleWaiting = false;
+
+/** Until the person does something else: the list can give way to its skeleton and come back. */
+export function askForTitleFocus(): void {
+  isTitleWaiting = true;
+  for (const type of ['keydown', 'pointerdown']) {
+    window.addEventListener(type, () => (isTitleWaiting = false), { once: true, capture: true });
+  }
+}
+
+export function isTitleFocusWaiting(): boolean {
+  return isTitleWaiting;
+}

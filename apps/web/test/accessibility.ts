@@ -31,8 +31,8 @@ const hasVisibleFocus = (page: Page) =>
   });
 
 /** Goes forward with Tab until the control. Every stop on the way shows where the focus is. */
-export async function tabTo(page: Page, control: Locator): Promise<void> {
-  for (let stops = 0; stops < 30; stops += 1) {
+export async function tabTo(page: Page, control: Locator, limit = 30): Promise<void> {
+  for (let stops = 0; stops < limit; stops += 1) {
     await page.keyboard.press('Tab');
     // Past the last control, the focus leaves the page for one stop.
     if (await page.evaluate(() => document.activeElement === document.body)) continue;

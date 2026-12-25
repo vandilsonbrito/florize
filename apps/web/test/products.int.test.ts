@@ -437,5 +437,25 @@ describe('the products', () => {
     expect(await findMain(page).getByRole('alert').innerText()).toContain(
       'Este produto foi arquivado.',
     );
+    // The switch that had the focus left the page with the row.
+    expect(await isFocused(findMain(page).getByRole('heading', { level: 1 }))).toBe(true);
+  });
+
+  it.each([
+    ['girassol', 'Nada encontrado para “girassol”.'],
+    ['tulipas', '1 arranjo encontrado'],
+    ['astrom', '2 arranjos encontrados'],
+  ])('PROD-66 announces what the search for "%s" found', async (search, message) => {
+    const page = await open();
+    const region = findMain(page)
+      .getByRole('status')
+      .filter({ hasText: /encontrad/i });
+    // The region is there before the search, or a screen reader could miss what enters it.
+    const status = await findMain(page).getByRole('status').first().elementHandle();
+
+    await findSearch(page).fill(search);
+
+    await expect.poll(() => region.allInnerTexts()).toEqual([message]);
+    expect(await status?.innerText()).toBe(message);
   });
 });

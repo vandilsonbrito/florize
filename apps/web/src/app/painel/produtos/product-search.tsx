@@ -3,12 +3,19 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Field } from '../../../components/field/field';
+import { describeFound } from './describe-products';
 import { listAddress, MAX_SEARCH } from './list-address';
 import styles from './products.module.css';
 
 const PAUSE_MS = 300;
 
-export function ProductSearch({ search }: { search: string }) {
+interface ProductSearchProps {
+  search: string;
+  /** How many products the search of the list found. */
+  found?: number;
+}
+
+export function ProductSearch({ search, found }: ProductSearchProps) {
   const router = useRouter();
   const [typed, setTyped] = useState(search);
   const [asked, setAsked] = useState(search);
@@ -51,6 +58,10 @@ export function ProductSearch({ search }: { search: string }) {
         value={typed}
         onChange={(event) => type(event.currentTarget.value)}
       />
+      {/* Always in the page, so that screen readers announce it. */}
+      <p role="status" className="visually-hidden">
+        {found !== undefined && describeFound(found, search)}
+      </p>
     </div>
   );
 }

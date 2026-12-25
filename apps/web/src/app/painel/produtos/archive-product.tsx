@@ -9,6 +9,7 @@ import { sendToApi } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import type { Product } from './products';
 import styles from './products.module.css';
+import { askForTitleFocus } from './saved-notice';
 
 interface ArchiveProductProps {
   product: Product;
@@ -35,6 +36,7 @@ export function ArchiveProduct({ product, unavailable }: ArchiveProductProps) {
       setIsSending(false);
       return setMessage(getFailureMessage(failure, 'arquivar o produto'));
     }
+    askForTitleFocus();
     // Stays busy until the list takes the place of the form.
     router.replace('/painel/produtos');
   }
