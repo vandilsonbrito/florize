@@ -638,10 +638,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Os corpos são comparados byte a byte: outra loja, inexistente e malformado
-- [ ] Depois do 404 em uma alteração, a linha da outra loja está igual no banco
-- [ ] Na vitrine, endereço inexistente e loja não publicada respondem igual
-- [ ] A verificação `full` passa
+- [x] Os corpos são comparados byte a byte: outra loja, inexistente e malformado
+- [x] Depois do 404 em uma alteração, a linha da outra loja está igual no banco
+- [x] Na vitrine, endereço inexistente e loja não publicada respondem igual
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

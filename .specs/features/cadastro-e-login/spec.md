@@ -262,13 +262,13 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Pending |
 | AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
 | AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Implementing |
-| AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Pending |
-| AUTH-37 | P1: Separar os dados de cada loja | T28 | Pending |
+| AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Implementing |
+| AUTH-37 | P1: Separar os dados de cada loja | T28 | Implementing |
 | AUTH-38 | P1: Separar os dados de cada loja | T5, T15 | Implementing |
 | AUTH-39 | P1: Separar os dados de cada loja | T15 | Implementing |
 | AUTH-40 | P1: Separar os dados de cada loja | T15 | Implementing |
 | AUTH-41 | P1: Separar os dados de cada loja | T15 | Implementing |
-| AUTH-42 | P1: Separar os dados de cada loja | T3, T16, T28 | Pending |
+| AUTH-42 | P1: Separar os dados de cada loja | T3, T16, T28 | Implementing |
 | AUTH-43 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
 | AUTH-44 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
 | AUTH-45 | P1: Separar os dados de cada loja | T15 | Implementing |
