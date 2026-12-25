@@ -1,0 +1,42 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-24);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-8);
+}
+
+.role svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--texto-suave);
+}
+
+.you {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--espaco-32);
+}

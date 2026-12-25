@@ -61,6 +61,36 @@ export const SETTINGS = {
   isPublished: false,
 };
 
+/** The items of the team lists, as in `equipe-e-senha/design.md`. */
+export interface Member {
+  userId: string;
+  name: string;
+  email: string;
+  role: 'owner' | 'staff';
+  isCurrentUser: boolean;
+}
+
+export interface Invitation {
+  id: string;
+  email: string;
+}
+
+export const MARINA: Member = {
+  userId: 'marina',
+  name: 'Marina Lopes',
+  email: 'marina@exemplo.com',
+  role: 'owner',
+  isCurrentUser: true,
+};
+
+export const staffMember = (userId: string, name: string): Member => ({
+  userId,
+  name,
+  email: `${userId}@exemplo.com`,
+  role: 'staff',
+  isCurrentUser: false,
+});
+
 interface ReceivedRequest {
   /** As in `POST /api/v1/session`. */
   route: string;
@@ -91,6 +121,9 @@ export class FakeApi {
 
   /** The settings of the store of the signed in person. */
   settings = { ...SETTINGS };
+
+  members: Member[] = [];
+  invitations: Invitation[] = [];
 
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
@@ -124,7 +157,18 @@ export class FakeApi {
     this.isOff = false;
     this.hold = undefined;
     this.settings = { ...SETTINGS };
+    this.resetTeam();
     this.answers.clear();
+  }
+
+  /** The team of the design. */
+  private resetTeam(): void {
+    this.members = [
+      MARINA,
+      staffMember('julio', 'Júlio Peres'),
+      staffMember('taina', 'Tainá Rocha'),
+    ];
+    this.invitations = [{ id: 'convite-andre', email: 'andre@exemplo.com' }];
   }
 
   /** Changes the answer of one route, as in `POST /api/v1/session`. */
@@ -181,8 +225,28 @@ export class FakeApi {
         this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
         return { status: 204 };
       default:
+        return this.followTeamContract(route);
+    }
+  }
+
+  private followTeamContract(route: string): Answer {
+    const url = new URL(route.replace('GET ', ''), 'http://localhost');
+    switch (url.pathname) {
+      case '/api/v1/team/members':
+        return this.pageOf(this.members, url.searchParams);
+      case '/api/v1/team/invitations':
+        return this.pageOf(this.invitations, url.searchParams);
+      default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }
+  }
+
+  /** A page of a list, never with more than 100 items. */
+  private pageOf(items: unknown[], query: URLSearchParams): Answer {
+    const page = Number(query.get('page') ?? 1);
+    const pageSize = Math.min(Number(query.get('pageSize') ?? 20), 100);
+    const slice = items.slice((page - 1) * pageSize, page * pageSize);
+    return { status: 200, body: { items: slice, page, pageSize, totalItems: items.length } };
   }
 
   /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */
