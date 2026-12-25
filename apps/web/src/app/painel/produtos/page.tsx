@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { getSessionHeaders, requireStore } from '../../../lib/access';
 import { apiFetch } from '../../../lib/api-fetch';
 import { DashboardShell } from '../dashboard-shell';
 import { describeSummary } from './describe-products';
 import { EmptyCatalog } from './empty-catalog';
+import { listAddress, readListQuery, type ListQuery } from './list-address';
+import { NoResults } from './no-results';
+import { ProductPages } from './product-pages';
+import { ProductSearch } from './product-search';
 import { ProductTable } from './product-table';
 import type { ProductPage } from './products';
 import { ProductsHeader } from './products-header';
@@ -18,20 +23,25 @@ export const metadata: Metadata = {
 // As in `produtos/design.md`.
 const PAGE_SIZE = 20;
 
-export default async function Page() {
+type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default async function Page({ searchParams }: PageProps) {
   const { store } = await requireStore();
+  const query = readListQuery(await searchParams);
 
   return (
     <DashboardShell>
       <Suspense fallback={<ProductsSkeleton />}>
-        <Products isOwner={store.role === 'owner'} />
+        <Products query={query} isOwner={store.role === 'owner'} />
       </Suspense>
     </DashboardShell>
   );
 }
 
-async function Products({ isOwner }: { isOwner: boolean }) {
-  const { items, summary } = await readProducts();
+async function Products({ query, isOwner }: { query: ListQuery; isOwner: boolean }) {
+  const { items, summary, totalItems } = await readProducts(query);
+  const pageCount = Math.max(Math.ceil(totalItems / PAGE_SIZE), 1);
+  if (query.page > pageCount) redirect(listAddress({ ...query, page: pageCount }));
   const isEmpty = summary.total === 0;
 
   return (
@@ -40,13 +50,27 @@ async function Products({ isOwner }: { isOwner: boolean }) {
         subtitle={isEmpty ? undefined : describeSummary(summary)}
         canCreate={isOwner}
       />
-      {isEmpty ? <EmptyCatalog /> : <ProductTable products={items} canEdit={isOwner} />}
+      {isEmpty ? (
+        <EmptyCatalog />
+      ) : (
+        <>
+          <ProductSearch search={query.search} />
+          {items.length === 0 ? (
+            <NoResults search={query.search} />
+          ) : (
+            <ProductTable products={items} canEdit={isOwner} />
+          )}
+          {pageCount > 1 && <ProductPages {...query} pageCount={pageCount} />}
+        </>
+      )}
     </div>
   );
 }
 
-async function readProducts(): Promise<ProductPage> {
-  const response = await apiFetch(`/api/v1/products?page=1&pageSize=${PAGE_SIZE}`, {
+async function readProducts({ search, page }: ListQuery): Promise<ProductPage> {
+  const params = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (search) params.set('search', search);
+  const response = await apiFetch(`/api/v1/products?${params}`, {
     headers: await getSessionHeaders(),
   });
   if (!response.ok) throw new Error(`GET /products answered ${response.status}`);

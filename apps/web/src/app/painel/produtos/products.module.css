@@ -32,3 +32,7 @@
   background: var(--cinza-claro);
   object-fit: cover;
 }
+
+.search {
+  max-width: 360px;
+}

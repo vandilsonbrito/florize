@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, SIGNED_IN, STAFF } from './fake-api';
 import { product } from './fake-products';
+import { isFocused } from './forms';
 
 const PATH = '/painel/produtos';
 const GET_PRODUCTS = 'GET /api/v1/products?page=1&pageSize=20';
@@ -188,5 +189,120 @@ describe('the products', () => {
         .getByText(row === 0 ? 'Sem foto' : 'Com foto')
         .evaluate((element) => element.getBoundingClientRect().left);
     expect(await readStart(0)).toBe(await readStart(1));
+  });
+
+  const many = () =>
+    Array.from({ length: 21 }, (_, index) =>
+      product(`p${index}`, index === 20 ? 'Tulipa solitária' : `Rosa ${index}`),
+    );
+  const findSearch = (page: Page) => page.getByLabel('Buscar produto', { exact: true });
+  const readNames = async (page: Page) => (await readRows(page)).map(([name]) => name);
+  const readSearches = () =>
+    api.requests.map(({ route }) => route).filter((route) => route.includes('search='));
+  const readAddress = (page: Page) => new URL(page.url()).search;
+
+  it('PROD-53 searches once, after a pause, from the first page', async () => {
+    api.products = many();
+    const page = await open(`${PATH}?pagina=2`);
+
+    await findSearch(page).pressSequentially('solitaria', { delay: 60 });
+
+    // The second page already had only this product, so the address says when the search is done.
+    await expect.poll(() => readAddress(page)).toBe('?busca=solitaria');
+    expect(await readNames(page)).toEqual(['Tulipa solitária']);
+    expect(readSearches()).toEqual(['GET /api/v1/products?page=1&pageSize=20&search=solitaria']);
+    expect(await findMain(page).locator('header p').innerText()).toBe('21 arranjos, 21 à venda');
+  });
+
+  it('PROD-53 shows the last search, even when an older one answers later', async () => {
+    const page = await open();
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer(`${GET_PRODUCTS}&search=tu`, { status: 500, body: {}, after });
+
+    await findSearch(page).fill('tu');
+    await expect.poll(readSearches).toHaveLength(1);
+    await findSearch(page).fill('cravos');
+    await expect.poll(() => readNames(page)).toEqual(['Cravos rosa']);
+    answer();
+    await page.waitForLoadState('networkidle');
+
+    expect(await readNames(page)).toEqual(['Cravos rosa']);
+    expect(await findSearch(page).inputValue()).toBe('cravos');
+  });
+
+  it('PROD-53 brings the earlier search back with the back button', async () => {
+    const page = await open();
+    await findSearch(page).fill('tulipas');
+    await expect.poll(() => readNames(page)).toEqual(['Tulipas']);
+    await findSearch(page).fill('cravos');
+    await expect.poll(() => readNames(page)).toEqual(['Cravos rosa']);
+
+    await page.goBack();
+
+    await expect.poll(() => readNames(page)).toEqual(['Tulipas']);
+    expect(await findSearch(page).inputValue()).toBe('tulipas');
+  });
+
+  it('PROD-53 keeps the person on another page left during the pause', async () => {
+    const page = await open();
+    await findSearch(page).fill('tulipas');
+
+    await page.getByRole('link', { name: 'Pedidos' }).click();
+    await page.getByRole('heading', { level: 1, name: 'Pedidos' }).waitFor();
+    await page.waitForTimeout(600);
+
+    expect(new URL(page.url()).pathname).toBe('/painel/pedidos');
+  });
+
+  it('PROD-54 shows the whole list again, from the first page', async () => {
+    api.products = many();
+    const page = await open(`${PATH}?busca=solitaria`);
+    expect(await findSearch(page).inputValue()).toBe('solitaria');
+
+    await findSearch(page).fill('');
+
+    await expect.poll(() => findRows(page).count()).toBe(20);
+    expect(readAddress(page)).toBe('');
+  });
+
+  it('PROD-55 says what was not found, and offers to clear the search', async () => {
+    const page = await open();
+    await findSearch(page).fill('girassol');
+    const title = findMain(page).getByRole('heading', { name: 'Nada encontrado para “girassol”' });
+    await title.waitFor();
+    expect(await findMain(page).getByRole('table').count()).toBe(0);
+
+    await findMain(page).getByRole('button', { name: 'Limpar busca' }).click();
+
+    await expect.poll(() => findRows(page).count()).toBe(7);
+    expect(await findSearch(page).inputValue()).toBe('');
+    expect(await isFocused(findSearch(page))).toBe(true);
+  });
+
+  it('PROD-56 shows 20 products by page, with the previous and the next one', async () => {
+    api.products = many();
+    const page = await open();
+    expect(await findRows(page).count()).toBe(20);
+
+    await page.getByRole('button', { name: 'Próxima página' }).click();
+    await expect.poll(() => readNames(page)).toEqual(['Tulipa solitária']);
+    expect(readAddress(page)).toBe('?pagina=2');
+
+    await page.getByRole('button', { name: 'Página anterior' }).click();
+    await expect.poll(() => findRows(page).count()).toBe(20);
+    expect(readAddress(page)).toBe('');
+  });
+
+  it.each([
+    ['?pagina=9', '?pagina=2', 1],
+    ['?busca=rosa&pagina=9', '?busca=rosa', 20],
+    ['?pagina=abc', '?pagina=abc', 20],
+  ])('PROD-56 opens the last page instead of one that is gone: %s', async (from, to, rows) => {
+    api.products = many();
+    const page = await open(`${PATH}${from}`);
+
+    await expect.poll(() => readAddress(page)).toBe(to);
+    await expect.poll(() => findRows(page).count()).toBe(rows);
   });
 });
