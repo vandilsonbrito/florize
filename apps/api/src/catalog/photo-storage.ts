@@ -14,3 +14,6 @@ export interface PhotoStorage {
   /** Where the browser reads the file, for one to two hours. */
   getUrl(key: string): Promise<string>;
 }
+
+/** Injection token for the storage. */
+export const PHOTO_STORAGE = Symbol('PHOTO_STORAGE');
