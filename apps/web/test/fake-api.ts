@@ -91,6 +91,24 @@ export const staffMember = (userId: string, name: string): Member => ({
   isCurrentUser: false,
 });
 
+/** What `GET /invitation-links/{token}` answers. */
+export interface InvitationLink {
+  status: 'new_account' | 'existing_account' | 'other_store';
+  inviterName: string;
+  storeName: string;
+  email: string;
+}
+
+export const INVITATION_TOKEN = 'token-of-the-invitation_43';
+export const ANDRE_LINK: InvitationLink = {
+  status: 'new_account',
+  inviterName: 'Marina',
+  storeName: 'Casa Jacinta',
+  email: 'andre@exemplo.com',
+};
+/** The password of who already has an account. */
+export const PASSWORD = 'senha-que-ja-usa';
+
 interface ReceivedRequest {
   /** As in `POST /api/v1/session`. */
   route: string;
@@ -125,6 +143,9 @@ export class FakeApi {
   members: Member[] = [];
   invitations: Invitation[] = [];
 
+  /** The invitation links that still work. */
+  invitationLinks = new Map<string, InvitationLink>();
+
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
     void this.receive(request).then(async (answer) => {
@@ -158,6 +179,7 @@ export class FakeApi {
     this.hold = undefined;
     this.settings = { ...SETTINGS };
     this.resetTeam();
+    this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
     this.answers.clear();
   }
 
@@ -225,8 +247,47 @@ export class FakeApi {
         this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
         return { status: 204 };
       default:
+        if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
         return this.followTeamContract(route, body);
     }
+  }
+
+  private followLinkContract(route: string, body: string): Answer {
+    const [, method, token, action] =
+      /^(\w+) \/api\/v1\/invitation-links\/([^/]+)(?:\/(\w+))?$/.exec(route) ?? [];
+    const link = this.invitationLinks.get(token ?? '');
+    if (!link) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (method === 'GET') return { status: 200, body: link };
+    return action === 'account'
+      ? this.acceptWithNewAccount(token!, link, body)
+      : this.acceptWithAccount(token!, link, body);
+  }
+
+  private acceptWithNewAccount(token: string, link: InvitationLink, body: string): Answer {
+    const { name, password } = JSON.parse(body) as { name: string; password: string };
+    const fields = [
+      ...(name.trim() ? [] : [{ path: 'name', code: 'REQUIRED' }]),
+      ...(password.length >= 10 ? [] : [{ path: 'password', code: 'TOO_SHORT' }]),
+    ];
+    if (fields.length) return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+    return this.join(token, link, name);
+  }
+
+  private acceptWithAccount(token: string, link: InvitationLink, body: string): Answer {
+    if (link.status === 'other_store') return { status: 409, body: { code: 'ALREADY_HAS_STORE' } };
+    const { password } = JSON.parse(body) as { password: string };
+    if (password !== PASSWORD) return { status: 401, body: { code: 'INVALID_CREDENTIALS' } };
+    return this.join(token, link, 'André Luz');
+  }
+
+  /** The invitation is used, and its person is signed in at the store. */
+  private join(token: string, link: InvitationLink, name: string): Answer {
+    this.invitationLinks.delete(token);
+    this.person = { user: { name }, store: { ...STAFF.store!, name: link.storeName } };
+    return {
+      status: 204,
+      headers: { 'Set-Cookie': `${SESSION_HEADER}; Max-Age=2592000; ${COOKIE_RULES}` },
+    };
   }
 
   private followTeamContract(route: string, body: string): Answer {

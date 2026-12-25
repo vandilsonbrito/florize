@@ -11,10 +11,20 @@ interface ApiFormOptions {
   nextPage: string;
   /** Completes "Não foi possível … agora." */
   action: string;
+  /** The form leaves the history, so that the back button does not bring it back. */
+  replacesPage?: boolean;
+  /** Refusals that say the page is old. It is loaded again, and shows how things are. */
+  outdatedPageCodes?: string[];
 }
 
 /** Sends a form to the api. The fields keep what the person typed, whatever the answer is. */
-export function useApiForm({ path, nextPage, action }: ApiFormOptions) {
+export function useApiForm({
+  path,
+  nextPage,
+  action,
+  replacesPage = false,
+  outdatedPageCodes = [],
+}: ApiFormOptions) {
   const form = useRef<HTMLFormElement>(null);
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
@@ -34,9 +44,15 @@ export function useApiForm({ path, nextPage, action }: ApiFormOptions) {
     setFailure(null);
     const newFailure = await sendToApi('POST', path, values);
     // A full load: nothing that was in memory before the session stays there.
-    if (!newFailure) return window.location.assign(nextPage);
+    if (!newFailure) return leave();
+    if (outdatedPageCodes.includes(newFailure.code)) return window.location.reload();
     setFailure(newFailure);
     setIsSending(false);
+  }
+
+  function leave(): void {
+    if (replacesPage) window.location.replace(nextPage);
+    else window.location.assign(nextPage);
   }
 
   const getFieldCode = (name: string) => failure?.fields.find(({ path }) => path === name)?.code;

@@ -3,11 +3,39 @@ import { getApiUrl } from './lib/api-url';
 
 export const config = { matcher: '/api/:path*' };
 
+const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset)-links\//;
+
+// They are about one connection, and not about what is sent on.
+const HOP_HEADERS = ['host', 'connection', 'keep-alive', 'transfer-encoding', 'content-length'];
+
+// More than the api takes to give up on a database that does not answer.
+const TIMEOUT_MS = 10_000;
+
 /**
  * Keeps the web and the api at one address, so the session cookie serves both. In production, the
  * reverse proxy does this before the request gets here.
  */
-export function proxy(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse | Promise<Response> {
   const { pathname, search } = request.nextUrl;
-  return NextResponse.rewrite(new URL(`${pathname}${search}`, getApiUrl()));
+  const url = new URL(`${pathname}${search}`, getApiUrl());
+  // A rewrite that fails writes the whole address in the log, and the token in it is a secret.
+  return PATHS_WITH_TOKEN.test(pathname) ? forward(request, url) : NextResponse.rewrite(url);
+}
+
+async function forward(request: NextRequest, url: URL): Promise<Response> {
+  const headers = new Headers(request.headers);
+  for (const name of HOP_HEADERS) headers.delete(name);
+
+  try {
+    const answer = await fetch(url, {
+      method: request.method,
+      headers,
+      body: request.method === 'GET' ? null : await request.arrayBuffer(),
+      redirect: 'manual',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    return new Response(answer.body, { status: answer.status, headers: answer.headers });
+  } catch {
+    return Response.json({ code: 'SERVICE_UNAVAILABLE' }, { status: 503 });
+  }
 }
