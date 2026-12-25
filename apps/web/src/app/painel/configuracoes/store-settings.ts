@@ -25,7 +25,7 @@ export function toFieldValues(settings: StoreSettings) {
 }
 
 /** What `PUT /store/settings` takes. The rules of the fields are only in the api. */
-export function readFormValues(form: HTMLFormElement) {
+export function readFormValues(form: HTMLFormElement): Record<string, unknown> {
   const values = Object.fromEntries(new FormData(form));
   // A text that is not a number becomes 0, which the api refuses as out of range.
   return { ...values, maxAdvanceDays: Number(values.maxAdvanceDays) || 0 };

@@ -8,9 +8,11 @@ import { getMissingMessage } from './publication-messages';
 import { fillForm, readFormValues, type StoreSettings } from './store-settings';
 
 /** Saves the form of the settings. The fields keep what was typed when the api refuses it. */
-export function useSaveSettings() {
+export function useSaveSettings(slug: string) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
+  const savedSlug = useRef(slug);
+  const [isAskingAboutAddress, setIsAskingAboutAddress] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   const [toast, setToast] = useState<{ id: string; message: string } | null>(null);
@@ -22,7 +24,16 @@ export function useSaveSettings() {
 
   function submit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
-    if (!isSaving) void save(event.currentTarget);
+    if (isSaving) return;
+    if (readFormValues(event.currentTarget).slug !== savedSlug.current) {
+      return setIsAskingAboutAddress(true);
+    }
+    void save(event.currentTarget);
+  }
+
+  function confirmAddress(): void {
+    setIsAskingAboutAddress(false);
+    void save(form.current!);
   }
 
   async function save(element: HTMLFormElement): Promise<void> {
@@ -33,7 +44,11 @@ export function useSaveSettings() {
       'PUT',
       '/api/v1/store/settings',
       readFormValues(element),
-      (body) => fillForm(element, body as StoreSettings),
+      (body) => {
+        const saved = body as StoreSettings;
+        savedSlug.current = saved.slug;
+        fillForm(element, saved);
+      },
     );
     setIsSaving(false);
     if (newFailure) return setFailure(newFailure);
@@ -53,6 +68,9 @@ export function useSaveSettings() {
   return {
     form,
     submit,
+    isAskingAboutAddress,
+    confirmAddress,
+    keepAddress: () => setIsAskingAboutAddress(false),
     isSaving,
     toast,
     dismissToast: () => setToast(null),

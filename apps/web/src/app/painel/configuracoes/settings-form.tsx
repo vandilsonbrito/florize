@@ -2,6 +2,7 @@
 
 import { Alert } from '../../../components/alert/alert';
 import { Button } from '../../../components/button/button';
+import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
 import { Toast } from '../../../components/toast/toast';
 import { useIsReady } from '../../../lib/use-is-ready';
 import { DateFields, StoreFields } from './settings-fields';
@@ -12,7 +13,8 @@ import { useSaveSettings } from './use-save-settings';
 
 export function SettingsForm({ settings }: { settings: StoreSettings }) {
   const isReady = useIsReady();
-  const { form, submit, isSaving, toast, dismissToast, message, getFieldError } = useSaveSettings();
+  const save = useSaveSettings(settings.slug);
+  const { form, submit, isSaving, message, getFieldError } = save;
 
   return (
     <form ref={form} method="post" noValidate className={styles.page} onSubmit={submit}>
@@ -29,7 +31,17 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
         </div>
         <div className={styles.side} />
       </div>
-      <Toast toast={toast} onDismiss={dismissToast} />
+      <ConfirmDialog
+        open={save.isAskingAboutAddress}
+        title="Trocar o endereço da loja online?"
+        confirmLabel="Trocar endereço"
+        cancelLabel="Não trocar agora"
+        onConfirm={save.confirmAddress}
+        onCancel={save.keepAddress}
+      >
+        O link antigo deixa de funcionar na hora e pode ser usado por outra loja.
+      </ConfirmDialog>
+      <Toast toast={save.toast} onDismiss={save.dismissToast} />
     </form>
   );
 }

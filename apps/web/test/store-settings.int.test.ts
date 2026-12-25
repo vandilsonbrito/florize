@@ -253,8 +253,10 @@ describe('the store settings', () => {
     refuse(409, 'SLUG_TAKEN', { slug: 'SLUG_TAKEN' });
 
     await save(page);
+    await page.getByRole('button', { name: 'Trocar endereço' }).click();
 
     await page.getByText('Este endereço já está em uso. Escolha outro.').waitFor();
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
     expect(await readError(page, 'Endereço da loja online')).toBe(
       'Este endereço já está em uso. Escolha outro.',
     );
@@ -302,5 +304,60 @@ describe('the store settings', () => {
     await page.getByText(text).waitFor();
     expect(await readError(page, label)).toContain(text);
     expect(await readField(page, label)).toBe('');
+  });
+
+  const NEW_ADDRESS = 'jacinta-flores';
+
+  async function changeAddress(page: Page) {
+    await fill(page, { 'Endereço da loja online': NEW_ADDRESS });
+    await save(page);
+    const dialog = page.getByRole('alertdialog');
+    await dialog.waitFor();
+    return dialog;
+  }
+
+  it('CONF-42 warns before changing the address', async () => {
+    const page = await open();
+
+    const dialog = await changeAddress(page);
+
+    expect(await dialog.getByRole('heading').innerText()).toBe('Trocar o endereço da loja online?');
+    expect(await dialog.innerText()).toContain(
+      'O link antigo deixa de funcionar na hora e pode ser usado por outra loja.',
+    );
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+    await dialog.getByRole('button', { name: 'Trocar endereço' }).click();
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(readSent().map(({ slug }) => slug)).toEqual([NEW_ADDRESS]);
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
+
+    // The new address is now the saved one.
+    await save(page);
+    await expect.poll(() => api.received(PUT_SETTINGS).length).toBe(2);
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
+  });
+
+  it('CONF-42 does not warn when the address stays', async () => {
+    const page = await open();
+    await fill(page, { 'Nome da loja': 'Flores Jacinta' });
+
+    await save(page);
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
+  });
+
+  it.each([
+    ['the button', (page: Page) => page.getByRole('button', { name: 'Não trocar agora' }).click()],
+    ['the Esc key', (page: Page) => page.keyboard.press('Escape')],
+  ])('CONF-44 closes the warning without saving, with %s', async (_, giveUp) => {
+    const page = await open();
+    const dialog = await changeAddress(page);
+
+    await giveUp(page);
+
+    await dialog.waitFor({ state: 'hidden' });
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+    expect(await readField(page, 'Endereço da loja online')).toBe(NEW_ADDRESS);
   });
 });
