@@ -125,6 +125,11 @@ export class CatalogApi {
     return this.api.send('PUT', path, { cookie: person?.cookie, body });
   }
 
+  requestArchive(id: string, person: Person | null = this.owner) {
+    return this.api.send('PUT', `/products/${id}/archive`, { cookie: person?.cookie });
+  }
+
+  /** Straight in the database, for tests of what comes after. */
   archive(id: string) {
     return this.asSuperuser((client) =>
       client.query('UPDATE products SET archived_at = now(), is_available = false WHERE id = $1', [

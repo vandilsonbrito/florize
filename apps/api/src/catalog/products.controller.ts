@@ -75,4 +75,11 @@ export class ProductsController {
   ): Promise<void> {
     return this.products.setAvailability(toActor(access), id, isAvailable);
   }
+
+  @Put(':id/archive')
+  @Access('owner')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  archive(@Current() access: CurrentAccess, @Param('id', idPipe) id: string): Promise<void> {
+    return this.products.archive(toActor(access), id);
+  }
 }

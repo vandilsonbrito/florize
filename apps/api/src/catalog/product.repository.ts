@@ -123,6 +123,15 @@ export class ProductRepository {
     return product ?? null;
   }
 
+  /** `false` when it was already archived: the date stays the one of the first time. */
+  async archive({ client, tenantId }: TenantTransaction, id: string): Promise<boolean> {
+    const { count } = await client.product.updateMany({
+      where: { tenantId, id, archivedAt: null },
+      data: { archivedAt: new Date(), isAvailable: false },
+    });
+    return count === 1;
+  }
+
   countPhotos({ client, tenantId }: TenantTransaction, productId: string): Promise<number> {
     return client.productImage.count({ where: { tenantId, productId } });
   }

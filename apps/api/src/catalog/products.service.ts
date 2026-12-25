@@ -94,6 +94,15 @@ export class ProductsService {
     this.log.log({ tenantId, userId, productId: id }, 'product availability changed');
   }
 
+  async archive({ tenantId, userId }: Actor, id: string): Promise<void> {
+    const isArchivedNow = await this.database.withTenant(tenantId, async (tx) => {
+      if (!(await this.products.lock(tx, id))) throw new NotFoundError();
+      return this.products.archive(tx, id);
+    });
+    if (!isArchivedNow) return;
+    this.log.log({ tenantId, userId, productId: id }, 'product archived');
+  }
+
   async get(tenantId: string, id: string): Promise<Product> {
     const product = await this.findStored(tenantId, id);
     if (!product || product.archivedAt) throw new NotFoundError();
