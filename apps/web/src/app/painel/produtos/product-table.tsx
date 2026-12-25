@@ -38,7 +38,7 @@ export function ProductTable({ products, canEdit }: { products: ProductItem[]; c
       align: 'end',
       width: '100px',
       render: ({ id, name }) => (
-        <Button href={`/painel/produtos/${id}`} variant="outline" aria-label={`Editar ${name}`}>
+        <Button href={`/painel/produtos/${id}`} variant="secondary" aria-label={`Editar ${name}`}>
           Editar
         </Button>
       ),
