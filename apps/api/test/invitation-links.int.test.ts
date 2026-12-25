@@ -80,7 +80,7 @@ describe('/invitation-links/:token', () => {
       ['existing_account', async () => void (await createInvited())],
       ['other_store', async () => void (await createInvited(stores.b))],
     ])(
-      'TEAM-29 TEAM-37 TEAM-40 answers %s without telling the other store',
+      'TEAM-29 returns only the first name of who invited, TEAM-37 TEAM-40 with %s',
       async (status, prepare) => {
         await prepare();
         const { token } = await inviteToken();
@@ -145,6 +145,20 @@ describe('/invitation-links/:token', () => {
 
       expect(answers[0]).toMatchObject({ status: 404 });
       expect(answers).toEqual(tokens.map(() => answers[0]));
+    });
+
+    it('TEAM-75 answers for the previous link of a resend as for any dead one', async () => {
+      const first = await inviteToken();
+
+      const { id } = await api.app.app
+        .get(InvitationsService)
+        .resend({ tenantId: stores.a, id: first.id }, owner.userId);
+
+      const [previous, dead] = [await open(first.token), await open('nothing')];
+      expect(previous.status).toBe(404);
+      expect(previous.text).toBe(dead.text);
+      const next = createLinkToken(TEST_LINK_TOKEN_SECRET, 'invitation', id);
+      expect((await open(next)).status).toBe(200);
     });
 
     it('TEAM-68 changes nothing when opened ten times', async () => {
