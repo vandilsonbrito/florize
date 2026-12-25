@@ -418,4 +418,17 @@ describe('the form of a product', () => {
     expect(await page.getByRole('textbox').count()).toBe(0);
     expect(api.requests.filter(({ route }) => route.includes('/product'))).toEqual([]);
   });
+
+  it('PROD-66 breaks a long name instead of widening the page', async () => {
+    api.products = [product('tulipas', 'a'.repeat(80))];
+    const page = await browser.openPage({ ...SIGNED_IN, path: EDIT, width: 320 });
+    pages.push(page);
+    await waitForForm(page);
+
+    const isWider = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+
+    expect(isWider).toBe(false);
+  });
 });

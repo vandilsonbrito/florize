@@ -12,6 +12,11 @@
   gap: var(--espaco-12) var(--espaco-24);
 }
 
+.header > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .subtitle {
   margin: var(--espaco-4) 0 0;
   color: var(--texto-suave);
