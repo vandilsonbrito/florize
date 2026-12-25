@@ -192,60 +192,60 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| CONF-01 | P1: Editar os dados da loja | T11 | Pending |
+| CONF-01 | P1: Editar os dados da loja | T11 | Implementing |
 | CONF-02 | P1: Editar os dados da loja | T2, T11 | Implementing |
-| CONF-03 | P1: Editar os dados da loja | T6, T12, T15 | Pending |
-| CONF-04 | P1: Editar os dados da loja | T12 | Pending |
+| CONF-03 | P1: Editar os dados da loja | T6, T12, T15 | Implementing |
+| CONF-04 | P1: Editar os dados da loja | T12 | Implementing |
 | CONF-05 | P1: Editar os dados da loja | T3, T6, T12 | Implementing |
-| CONF-06 | P1: Editar os dados da loja | T6, T12 | Pending |
-| CONF-07 | P1: Editar os dados da loja | T5 | Pending |
-| CONF-08 | P1: Editar os dados da loja | T5, T6, T9, T12 | Pending |
-| CONF-09 | P1: Editar os dados da loja | T11 | Pending |
-| CONF-10 | P1: Editar os dados da loja | T6 | Pending |
-| CONF-11 | P1: Editar os dados da loja | T12, T15 | Pending |
-| CONF-12 | P1: Editar os dados da loja | T12 | Pending |
-| CONF-13 | P1: Editar os dados da loja | T11 | Pending |
-| CONF-14 | P1: Editar os dados da loja | T11 | Pending |
-| CONF-15 | P1: Editar os dados da loja | T11 | Pending |
+| CONF-06 | P1: Editar os dados da loja | T6, T12 | Implementing |
+| CONF-07 | P1: Editar os dados da loja | T5 | Implementing |
+| CONF-08 | P1: Editar os dados da loja | T5, T6, T9, T12 | Implementing |
+| CONF-09 | P1: Editar os dados da loja | T11 | Implementing |
+| CONF-10 | P1: Editar os dados da loja | T6 | Implementing |
+| CONF-11 | P1: Editar os dados da loja | T12, T15 | Implementing |
+| CONF-12 | P1: Editar os dados da loja | T12 | Implementing |
+| CONF-13 | P1: Editar os dados da loja | T11 | Implementing |
+| CONF-14 | P1: Editar os dados da loja | T11 | Implementing |
+| CONF-15 | P1: Editar os dados da loja | T11 | Implementing |
 | CONF-16 | P1: Editar os dados da loja | T2, T6 | Implementing |
 | CONF-17 | P1: Editar os dados da loja | T2, T6 | Implementing |
 | CONF-18 | P1: Definir fuso e limite de dias futuros | T2, T10, T11 | Implementing |
-| CONF-19 | P1: Definir fuso e limite de dias futuros | T5, T6, T10, T15 | Pending |
+| CONF-19 | P1: Definir fuso e limite de dias futuros | T5, T6, T10, T15 | Implementing |
 | CONF-20 | P1: Definir fuso e limite de dias futuros | T1, T6 | Implementing |
 | CONF-21 | P1: Definir fuso e limite de dias futuros | T3, T5, T6 | Implementing |
-| CONF-22 | P1: Definir fuso e limite de dias futuros | T6 | Pending |
-| CONF-23 | P1: Definir fuso e limite de dias futuros | T6 | Pending |
-| CONF-24 | P1: Publicar e despublicar a loja | T14 | Pending |
-| CONF-25 | P1: Publicar e despublicar a loja | T7, T14, T15 | Pending |
-| CONF-26 | P1: Publicar e despublicar a loja | T4 | Pending |
-| CONF-27 | P1: Publicar e despublicar a loja | T4, T7, T14 | Pending |
-| CONF-28 | P1: Publicar e despublicar a loja | T4, T7, T14 | Pending |
-| CONF-29 | P1: Publicar e despublicar a loja | T4, T7, T14 | Pending |
-| CONF-30 | P1: Publicar e despublicar a loja | T8 | Pending |
-| CONF-31 | P1: Publicar e despublicar a loja | T8, T15 | Pending |
-| CONF-32 | P1: Publicar e despublicar a loja | T7 | Pending |
-| CONF-33 | P1: Publicar e despublicar a loja | T7 | Pending |
-| CONF-34 | Edge Cases | T4, T7 | Pending |
-| CONF-35 | Edge Cases | T6 | Pending |
-| CONF-36 | Edge Cases | T7 | Pending |
+| CONF-22 | P1: Definir fuso e limite de dias futuros | T6 | Implementing |
+| CONF-23 | P1: Definir fuso e limite de dias futuros | T6 | Implementing |
+| CONF-24 | P1: Publicar e despublicar a loja | T14 | Implementing |
+| CONF-25 | P1: Publicar e despublicar a loja | T7, T14, T15 | Implementing |
+| CONF-26 | P1: Publicar e despublicar a loja | T4 | Implementing |
+| CONF-27 | P1: Publicar e despublicar a loja | T4, T7, T14 | Implementing |
+| CONF-28 | P1: Publicar e despublicar a loja | T4, T7, T14 | Implementing |
+| CONF-29 | P1: Publicar e despublicar a loja | T4, T7, T14 | Implementing |
+| CONF-30 | P1: Publicar e despublicar a loja | T8 | Implementing |
+| CONF-31 | P1: Publicar e despublicar a loja | T8, T15 | Implementing |
+| CONF-32 | P1: Publicar e despublicar a loja | T7 | Implementing |
+| CONF-33 | P1: Publicar e despublicar a loja | T7 | Implementing |
+| CONF-34 | Edge Cases | T4, T7 | Implementing |
+| CONF-35 | Edge Cases | T6 | Implementing |
+| CONF-36 | Edge Cases | T7 | Implementing |
 | CONF-37 | Edge Cases | T1, T6 | Implementing |
 | CONF-38 | Edge Cases | T16 | Pending |
-| CONF-39 | P1: Editar os dados da loja | T5, T6 | Pending |
+| CONF-39 | P1: Editar os dados da loja | T5, T6 | Implementing |
 | CONF-40 | P1: Editar os dados da loja | T1, T3, T5, T6 | Implementing |
 | CONF-41 | P1: Editar os dados da loja | T1, T5, T6 | Implementing |
-| CONF-42 | P1: Editar os dados da loja | T13 | Pending |
-| CONF-43 | P1: Editar os dados da loja | T8, T15 | Pending |
-| CONF-44 | P1: Editar os dados da loja | T13 | Pending |
-| CONF-45 | P1: Editar os dados da loja | T6 | Pending |
-| CONF-46 | P1: Manter a loja publicada dentro da regra | T6, T12 | Pending |
-| CONF-47 | P1: Manter a loja publicada dentro da regra | T6, T12 | Pending |
-| CONF-48 | P1: Manter a loja publicada dentro da regra | T4 | Pending |
-| CONF-49 | P1: Manter a loja publicada dentro da regra | T6 | Pending |
-| CONF-50 | P1: Manter a loja publicada dentro da regra | T6 | Pending |
+| CONF-42 | P1: Editar os dados da loja | T13 | Implementing |
+| CONF-43 | P1: Editar os dados da loja | T8, T15 | Implementing |
+| CONF-44 | P1: Editar os dados da loja | T13 | Implementing |
+| CONF-45 | P1: Editar os dados da loja | T6 | Implementing |
+| CONF-46 | P1: Manter a loja publicada dentro da regra | T6, T12 | Implementing |
+| CONF-47 | P1: Manter a loja publicada dentro da regra | T6, T12 | Implementing |
+| CONF-48 | P1: Manter a loja publicada dentro da regra | T4 | Implementing |
+| CONF-49 | P1: Manter a loja publicada dentro da regra | T6 | Implementing |
+| CONF-50 | P1: Manter a loja publicada dentro da regra | T6 | Implementing |
 | CONF-51 | P1: Manter a loja publicada dentro da regra | T1, T7 | Implementing |
-| CONF-52 | P1: Publicar e despublicar a loja | T4, T7, T14 | Pending |
-| CONF-53 | P1: Publicar e despublicar a loja | T7 | Pending |
-| CONF-54 | P1: Publicar e despublicar a loja | T7 | Pending |
+| CONF-52 | P1: Publicar e despublicar a loja | T4, T7, T14 | Implementing |
+| CONF-53 | P1: Publicar e despublicar a loja | T7 | Implementing |
+| CONF-54 | P1: Publicar e despublicar a loja | T7 | Implementing |
 
 **Coverage:** 54 total, 0 mapped to tasks, 54 unmapped (as tarefas ainda não existem)
 

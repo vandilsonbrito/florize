@@ -161,9 +161,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] As 16 combinações de telefone, endereço, retirada e área são testadas
-- [ ] Todas as pendências vêm juntas
-- [ ] A verificação `quick` passa
+- [x] As 16 combinações de telefone, endereço, retirada e área são testadas
+- [x] Todas as pendências vêm juntas
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -178,11 +178,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cada limite é testado no valor aceito e no seguinte
-- [ ] `(41) 90000-0210`, `41 90000 0210` e `41900000210` viram o mesmo valor
-- [ ] Telefone e endereço só com espaços viram nulo
-- [ ] `minLeadHours`, `isPickupEnabled` e `isPublished` são descartados
-- [ ] A verificação `quick` passa
+- [x] Cada limite é testado no valor aceito e no seguinte
+- [x] `(41) 90000-0210`, `41 90000 0210` e `41900000210` viram o mesmo valor
+- [x] Telefone e endereço só com espaços viram nulo
+- [x] `minLeadHours`, `isPickupEnabled` e `isPublished` são descartados
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -197,13 +197,13 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Um campo inválido no meio de campos válidos não grava nenhum
-- [ ] Com a antecedência e a retirada mudadas por SQL depois da leitura, as duas continuam como estavam
-- [ ] Edição contra edição e edição contra cadastro, com o mesmo endereço ao mesmo tempo, terminam com um 409 em 20 rodadas
-- [ ] Uma comparação de todas as tabelas, antes e depois, mostra diferença só na linha da loja
-- [ ] A outra loja continua igual em todos os testes
-- [ ] O log não contém telefone nem endereço após 200, 409 e 422
-- [ ] A verificação `full` passa
+- [x] Um campo inválido no meio de campos válidos não grava nenhum
+- [x] Com a antecedência e a retirada mudadas por SQL depois da leitura, as duas continuam como estavam
+- [x] Edição contra edição e edição contra cadastro, com o mesmo endereço ao mesmo tempo, terminam com um 409 em 20 rodadas
+- [x] Uma comparação de todas as tabelas, antes e depois, mostra diferença só na linha da loja
+- [x] A outra loja continua igual em todos os testes
+- [x] O log não contém telefone nem endereço após 200, 409 e 422
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -218,11 +218,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Com a linha da loja travada por outra conexão, publicar e apagar o telefone esperam; depois, um é aceito e o outro recebe 409, e nunca 500, em 20 rodadas
-- [ ] Repetir o mesmo estado responde 204 e não cria outro registro no log
-- [ ] O registro traz a loja, a pessoa e o ID de correlação, e nada mais da loja
-- [ ] Com a loja despublicada, `/me` e as configurações continuam respondendo
-- [ ] A verificação `full` passa
+- [x] Com a linha da loja travada por outra conexão, publicar e apagar o telefone esperam; depois, um é aceito e o outro recebe 409, e nunca 500, em 20 rodadas
+- [x] Repetir o mesmo estado responde 204 e não cria outro registro no log
+- [x] O registro traz a loja, a pessoa e o ID de correlação, e nada mais da loja
+- [x] Com a loja despublicada, `/me` e as configurações continuam respondendo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -237,10 +237,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Publicar, despublicar e trocar o endereço valem na requisição seguinte
-- [ ] Loja despublicada, endereço antigo e endereço inexistente respondem o mesmo corpo
-- [ ] A resposta não contém telefone, endereço nem ID
-- [ ] A verificação `full` passa
+- [x] Publicar, despublicar e trocar o endereço valem na requisição seguinte
+- [x] Loja despublicada, endereço antigo e endereço inexistente respondem o mesmo corpo
+- [x] A resposta não contém telefone, endereço nem ID
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -257,9 +257,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] `41900000210` vira "(41) 90000-0210", e `4130000210`, "(41) 3000-0210"
-- [ ] Nulo vira texto vazio
-- [ ] A verificação `quick` passa
+- [x] `41900000210` vira "(41) 90000-0210", e `4130000210`, "(41) 3000-0210"
+- [x] Nulo vira texto vazio
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -274,9 +274,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Os 16 fusos têm nome, sem repetição, em ordem alfabética
-- [ ] Todos são aceitos por `Intl.DateTimeFormat`
-- [ ] A verificação `quick` passa
+- [x] Os 16 fusos têm nome, sem repetição, em ordem alfabética
+- [x] Todos são aceitos por `Intl.DateTimeFormat`
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -291,10 +291,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] O cartão "Loja" e o topo correspondem a `.specs/features/configuracao-da-loja/captures/painel-07b-configuracoes.png`, com as diferenças da spec
-- [ ] Enquanto a api de teste não responde, aparecem os blocos; se ela falha, "Tentar de novo" carrega a página
-- [ ] Para `staff`, a api de teste não recebe consulta às configurações
-- [ ] A verificação `full` passa
+- [x] O cartão "Loja" e o topo correspondem a `.specs/features/configuracao-da-loja/captures/painel-07b-configuracoes.png`, com as diferenças da spec
+- [x] Enquanto a api de teste não responde, aparecem os blocos; se ela falha, "Tentar de novo" carrega a página
+- [x] Para `staff`, a api de teste não recebe consulta às configurações
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -309,11 +309,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Depois de qualquer erro, tudo o que foi digitado continua nos campos
-- [ ] Dois cliques fazem uma requisição só
-- [ ] O nome novo aparece no menu sem recarregar a página
-- [ ] As recusas de loja publicada dizem o que informar ou despublicar
-- [ ] A verificação `full` passa
+- [x] Depois de qualquer erro, tudo o que foi digitado continua nos campos
+- [x] Dois cliques fazem uma requisição só
+- [x] O nome novo aparece no menu sem recarregar a página
+- [x] As recusas de loja publicada dizem o que informar ou despublicar
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -328,10 +328,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Sem mudança no endereço, a janela não abre
-- [ ] "Não trocar agora" e Esc não fazem requisição e mantêm o que foi digitado
-- [ ] Um 409 depois de confirmar fecha a janela e mostra o erro no campo
-- [ ] A verificação `full` passa
+- [x] Sem mudança no endereço, a janela não abre
+- [x] "Não trocar agora" e Esc não fazem requisição e mantêm o que foi digitado
+- [x] Um 409 depois de confirmar fecha a janela e mostra o erro no campo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -346,11 +346,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] As pendências de telefone e de endereço aparecem nos campos e no cartão
-- [ ] A falta de forma de receber leva a `/painel/areas`
-- [ ] Um valor digitado e não salvo continua no campo depois da recusa
-- [ ] Se a api não responde, a situação mostrada não muda
-- [ ] A verificação `full` passa
+- [x] As pendências de telefone e de endereço aparecem nos campos e no cartão
+- [x] A falta de forma de receber leva a `/painel/areas`
+- [x] Um valor digitado e não salvo continua no campo depois da recusa
+- [x] Se a api não responde, a situação mostrada não muda
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
