@@ -516,6 +516,45 @@ describe('store settings', () => {
     });
   });
 
+  describe('found by its address', () => {
+    const visit = (slug: string) => api.send('GET', `/stores/${slug}`);
+
+    beforeEach(async () => {
+      await save(owner);
+    });
+
+    it('CONF-30 finds the store right after publishing', async () => {
+      await setPublished(owner, true);
+
+      const answer = await visit(COMPLETE.slug);
+
+      // Only the name: no phone, address or id.
+      expect(answer.status).toBe(200);
+      expect(answer.body).toEqual({ name: COMPLETE.name });
+    });
+
+    it('CONF-31 answers 404 right after unpublishing', async () => {
+      await setPublished(owner, true);
+      expect((await visit(COMPLETE.slug)).status).toBe(200);
+
+      await setPublished(owner, false);
+
+      expect(await visit(COMPLETE.slug)).toMatchObject({ status: 404, body: NOT_FOUND });
+    });
+
+    it('CONF-43 finds the store only by the new address', async () => {
+      await setPublished(owner, true);
+
+      await save(owner, { slug: 'jacinta-flores' });
+
+      expect((await visit('jacinta-flores')).body).toEqual({ name: COMPLETE.name });
+      const [old, unknown] = [await visit(COMPLETE.slug), await visit('nao-existe')];
+      const unpublished = await visit('loja-b');
+      expect(old).toMatchObject({ status: 404, body: NOT_FOUND });
+      expect([unknown.text, unpublished.text]).toEqual([old.text, old.text]);
+    });
+  });
+
   describe('between two stores', () => {
     let ana: Person;
 

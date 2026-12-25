@@ -53,6 +53,11 @@ export class StoresService {
     return store && { tenantId: store.id };
   }
 
+  /** What the storefront shows about the store. */
+  findPublicProfile(tenantId: string): Promise<{ name: string }> {
+    return this.stores.findName(this.database, tenantId);
+  }
+
   private async refuseIfTaken({ slug, ownerId }: NewStore): Promise<void> {
     if (await this.memberships.findActive(this.database, ownerId)) {
       throw new ConflictError('ALREADY_HAS_STORE');

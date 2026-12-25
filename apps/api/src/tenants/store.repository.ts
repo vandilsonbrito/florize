@@ -78,4 +78,8 @@ export class StoreRepository {
       select: { id: true },
     });
   }
+
+  findName({ client }: Transaction, id: string): Promise<{ name: string }> {
+    return client.tenant.findUniqueOrThrow({ where: { id }, select: { name: true } });
+  }
 }
