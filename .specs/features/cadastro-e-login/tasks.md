@@ -980,13 +980,14 @@ Proof: run integration | ✓ AUTH-71
 Proof: run integration | ✓ AUTH-48
 
 **C73** - A api SHALL aceitar conexões só em `127.0.0.1` quando `LISTEN_ADDRESS` não é informada. (risco da `fundacao`)
-Proof: run integration | ✓ listens only on the loopback address by default
+Proof: run integration | ✓ answers only on this machine when no address is set
 
 **C74** - O script `dev` da web SHALL fixar o endereço `127.0.0.1`. (risco da `fundacao`)
 Proof: run unit | ✓ starts the development server only on the loopback address
 
 **C75** - O lint SHALL recusar import entre módulos fora da tabela do guia e consulta fora de um repositório. (guia, seções 2 e 10)
-Proof: run unit | ✓ refuses an import outside the module table
+Proof: run unit | ✓ refuses a module outside the table
+Proof: run unit | ✓ refuses a query in
 
 **C76** - Todo 404 SHALL ter o mesmo corpo, sem ID de correlação. (AUTH-36 e AUTH-42; guia, seção 6)
 Proof: run integration | ✓ answers every 404 with the same body
@@ -1002,7 +1003,7 @@ Proof: run integration | ✓ AUTH-16 refuses a password changed during the sign 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** fase 1 (T1 a T8) em `a8bfe5c`
+**Dispatched:** fase 1 (T1 a T8) em `a8bfe5c`; fases 2 a 6 (T9 a T34); Verifier e telas em `13f1862`
 **Walked:** none
 
 ---
