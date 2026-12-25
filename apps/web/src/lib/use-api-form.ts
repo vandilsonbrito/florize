@@ -7,8 +7,8 @@ import { getFailureMessage, getFieldMessage } from './error-messages';
 interface ApiFormOptions {
   /** Where the values go, by `POST`. The name of each field is its name in the api. */
   path: string;
-  /** Opens when the api accepts the values. */
-  nextPage: string;
+  /** Opens when the api accepts the values. Without it, the form stays, with `isSent`. */
+  nextPage?: string;
   /** Completes "Não foi possível … agora." */
   action: string;
   /** The form leaves the history, so that the back button does not bring it back. */
@@ -28,6 +28,7 @@ export function useApiForm({
   const form = useRef<HTMLFormElement>(null);
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
+  const [isSent, setIsSent] = useState(false);
 
   // Safari does not focus a clicked button, so the focus cannot depend on where it was.
   useEffect(() => {
@@ -42,16 +43,20 @@ export function useApiForm({
   async function send(values: object): Promise<void> {
     setIsSending(true);
     setFailure(null);
+    setIsSent(false);
     const newFailure = await sendToApi('POST', path, values);
     // A full load: nothing that was in memory before the session stays there.
-    if (!newFailure) return leave();
+    if (!newFailure) return accept();
     if (outdatedPageCodes.includes(newFailure.code)) return window.location.reload();
     setFailure(newFailure);
     setIsSending(false);
   }
 
-  function leave(): void {
-    if (replacesPage) window.location.replace(nextPage);
+  function accept(): void {
+    if (nextPage === undefined) {
+      setIsSending(false);
+      setIsSent(true);
+    } else if (replacesPage) window.location.replace(nextPage);
     else window.location.assign(nextPage);
   }
 
@@ -60,6 +65,7 @@ export function useApiForm({
   return {
     form,
     isSending,
+    isSent,
     failure,
     /** What is wrong with the form as a whole. The errors of the fields appear in each one. */
     message: failure?.fields.length === 0 ? getFailureMessage(failure, action) : undefined,

@@ -246,10 +246,20 @@ export class FakeApi {
       case 'PUT /api/v1/store/publication':
         this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
         return { status: 204 };
+      case 'POST /api/v1/password-resets':
+        return this.askForLink(body);
       default:
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
         return this.followTeamContract(route, body);
     }
+  }
+
+  /** The same answer with and without an account. */
+  private askForLink(body: string): Answer {
+    const email = (JSON.parse(body) as { email: string }).email.trim();
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { status: 204 };
+    const fields = [{ path: 'email', code: email ? 'INVALID_EMAIL' : 'REQUIRED' }];
+    return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
   }
 
   private followLinkContract(route: string, body: string): Answer {

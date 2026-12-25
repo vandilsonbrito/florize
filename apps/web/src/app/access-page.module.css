@@ -14,10 +14,6 @@
   margin: 0;
 }
 
-.logo {
-  margin-bottom: var(--espaco-4);
-}
-
 .logo img {
   display: block;
 }
