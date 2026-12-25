@@ -51,10 +51,11 @@ export class InvitationRepository {
   async end(
     { client }: Transaction,
     { tenantId, id }: { tenantId: string; id: string },
-    ending: { cancelledAt: Date } | { replacedAt: Date },
+    ending: { acceptedAt: Date } | { cancelledAt: Date } | { replacedAt: Date },
   ): Promise<boolean> {
-    // Only one that has not expired can be replaced, and any open one can be cancelled.
-    const expiresAt = 'replacedAt' in ending ? { gt: ending.replacedAt } : undefined;
+    // Any open one can be cancelled. To be accepted or replaced, it must not have expired.
+    const [end] = Object.values<Date>(ending);
+    const expiresAt = 'cancelledAt' in ending ? undefined : { gt: end };
     const { count } = await client.invitation.updateMany({
       where: { id, tenantId, ...OPEN, expiresAt },
       data: ending,

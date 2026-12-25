@@ -255,6 +255,7 @@ describe('public routes of the api', () => {
       'GET /health',
       'GET /invitation-links/:token',
       'GET /password-reset-links/:token',
+      'POST /invitation-links/:token/account',
       'POST /password-reset-links/:token',
       'POST /password-resets',
       'POST /session',

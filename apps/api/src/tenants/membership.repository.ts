@@ -24,6 +24,16 @@ export class MembershipRepository {
     await client.membership.create({ data, select: { tenantId: true } });
   }
 
+  /** Takes part as staff. Who was removed from this store before comes back. */
+  async join({ client }: Transaction, tenantId: string, userId: string): Promise<void> {
+    await client.membership.upsert({
+      where: { tenantId_userId: { tenantId, userId } },
+      create: { tenantId, userId, role: 'staff' },
+      update: { revokedAt: null },
+      select: { tenantId: true },
+    });
+  }
+
   async findActive({ client }: Transaction, userId: string): Promise<ActiveMembership | null> {
     const membership = await client.membership.findFirst({
       where: { userId, revokedAt: null },

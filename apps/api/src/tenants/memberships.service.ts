@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { DatabaseService } from '../shared/database/database.service.js';
+import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
 import {
   MembershipRepository,
   type ActiveMembership,
@@ -12,6 +12,10 @@ export class MembershipsService {
     private readonly database: DatabaseService,
     private readonly memberships: MembershipRepository,
   ) {}
+
+  join(tx: Transaction, tenantId: string, userId: string): Promise<void> {
+    return this.memberships.join(tx, tenantId, userId);
+  }
 
   /** Read in every request, so that a new role or a revoked access counts right away. */
   findActive(userId: string): Promise<ActiveMembership | null> {

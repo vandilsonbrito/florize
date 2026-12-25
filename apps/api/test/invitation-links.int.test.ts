@@ -1,6 +1,9 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Client } from 'pg';
+import { AccountsService, SessionsService } from '../src/identity/index.js';
 import { createLinkToken } from '../src/shared/links/link-token.js';
 import { InvitationsService } from '../src/tenants/invitations.service.js';
+import { MembershipsService } from '../src/tenants/memberships.service.js';
 import { StoreApi, type Person } from './store-api.js';
 import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
@@ -162,6 +165,147 @@ describe('/invitation-links/:token', () => {
       expect(api.app.rawLogs()).toContain('/api/v1/invitation-links/:token');
       expect(api.app.rawLogs()).not.toContain(token);
       expect(api.app.rawLogs()).not.toContain(EMAIL);
+    });
+  });
+
+  const accept = (token: string, body: object = {}) =>
+    api.send('POST', `/invitation-links/${token}/account`, {
+      body: { name: 'André Lima', password: 'girassol amarelo', ...body },
+    });
+  const readInvitation = (id: string) =>
+    api.service.client.invitation.findUniqueOrThrow({ where: { id } });
+  const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND' } };
+
+  /** Holds the invitation, so that the requests wait for it in the order they are sent. */
+  async function inOrder<T>(id: string, requests: (() => Promise<T>)[]): Promise<T[]> {
+    const holder = new Client({ connectionString: api.database.url('florize_app') });
+    await holder.connect();
+    try {
+      await holder.query('BEGIN');
+      await holder.query('SELECT 1 FROM invitations WHERE id = $1 FOR UPDATE', [id]);
+      const answers: Promise<T>[] = [];
+      for (const send of requests) {
+        answers.push(send());
+        await vi.waitFor(
+          async () => {
+            const waiting = await api.database.query(
+              'florize_app',
+              'SELECT 1 FROM pg_locks WHERE NOT granted',
+            );
+            expect(waiting).toHaveLength(answers.length);
+          },
+          { timeout: 1_500, interval: 10 },
+        );
+      }
+      await holder.query('COMMIT');
+      return await Promise.all(answers);
+    } finally {
+      await holder.end();
+    }
+  }
+
+  describe('accepting with a new account', () => {
+    it('TEAM-30 TEAM-31 creates the account and the staff membership, and signs in', async () => {
+      const { id, token } = await inviteToken();
+
+      const answer = await accept(token, { email: 'intrusa@example.com' });
+
+      expect(answer).toMatchObject({ status: 204, text: '' });
+      const cookie = answer.setCookie!.split(';')[0]!;
+      const me = await api.send('GET', '/me', { cookie });
+      expect(me.body).toMatchObject({ store: { name: 'Loja A', role: 'staff' } });
+      // TEAM-36: the e-mail of the invitation, not the one sent.
+      const account = await api.service.client.user.findUniqueOrThrow({ where: { email: EMAIL } });
+      expect(account.name).toBe('André Lima');
+      expect(await api.service.client.user.count()).toBe(3);
+      expect((await readInvitation(id)).acceptedAt).not.toBeNull();
+    });
+
+    it('TEAM-34 creates one account, membership and session for five acceptances at once', async () => {
+      const { token } = await inviteToken();
+      const before = await readState();
+
+      const answers = await Promise.all([1, 2, 3, 4, 5].map(() => accept(token)));
+
+      expect(answers.map(({ status }) => status).sort()).toEqual([204, 404, 404, 404, 404]);
+      const after = await readState();
+      expect(after.accounts).toHaveLength(before.accounts.length + 1);
+      expect(after.memberships).toHaveLength(before.memberships.length + 1);
+      expect(after.sessions).toBe(before.sessions + 1);
+    });
+
+    const failure = new Error('failed');
+    it.each([
+      [
+        'the account',
+        () => vi.spyOn(api.app.app.get(AccountsService), 'create').mockRejectedValue(failure),
+      ],
+      [
+        'the membership',
+        () => vi.spyOn(api.app.app.get(MembershipsService), 'join').mockRejectedValue(failure),
+      ],
+      [
+        'the session',
+        () => vi.spyOn(api.app.app.get(SessionsService), 'open').mockRejectedValue(failure),
+      ],
+    ])('TEAM-30 leaves nothing when %s fails', async (_step, breakStep) => {
+      const { token } = await inviteToken();
+      const before = await readState();
+      breakStep();
+
+      expect((await accept(token)).status).toBe(500);
+
+      expect(await readState()).toEqual(before);
+    });
+
+    const cancel = (id: string) =>
+      api.send('DELETE', `/team/invitations/${id}`, { cookie: owner.cookie });
+
+    it('TEAM-84 keeps the acceptance that comes before the cancellation', async () => {
+      const { id, token } = await inviteToken();
+
+      const [accepted, cancelled] = await inOrder(id, [() => accept(token), () => cancel(id)]);
+
+      expect([accepted!.status, cancelled!.status]).toEqual([204, 409]);
+      expect(await readInvitation(id)).toMatchObject({ cancelledAt: null });
+    });
+
+    it('TEAM-35 TEAM-84 keeps the cancellation that comes before the acceptance', async () => {
+      const { id, token } = await inviteToken();
+      const accounts = await api.service.client.user.count();
+
+      const [cancelled, accepted] = await inOrder(id, [() => cancel(id), () => accept(token)]);
+
+      expect(cancelled!.status).toBe(204);
+      expect(accepted).toMatchObject(NOT_FOUND);
+      expect(await api.service.client.user.count()).toBe(accounts);
+      expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
+    });
+
+    it('TEAM-35 answers 409 and keeps the invitation when the account appeared meanwhile', async () => {
+      const { id, token } = await inviteToken();
+      await createInvited();
+
+      expect(await accept(token)).toMatchObject({ status: 409, body: { code: 'EMAIL_TAKEN' } });
+      expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
+    });
+
+    it.each([
+      [{ name: '' }],
+      [{ name: 'a'.repeat(81) }],
+      [{ password: 'curta' }],
+      [{ password: 'a'.repeat(129) }],
+    ])('TEAM-33 refuses %o and keeps the invitation open', async (body) => {
+      const { token } = await inviteToken();
+      const before = await readState();
+
+      expect((await accept(token, body)).status).toBe(422);
+
+      expect(await readState()).toEqual(before);
+    });
+
+    it('TEAM-32 answers 404 to a link that does not work', async () => {
+      expect(await accept('nothing')).toMatchObject(NOT_FOUND);
     });
   });
 });
