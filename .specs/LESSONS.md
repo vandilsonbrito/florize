@@ -80,6 +80,78 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: F11, C26, apps/api/src/shared/database/database.service.ts:21 (banco)
 - last seen: 2026-12-24T20:10:33Z
 
+### L-012 - Teste o que acontece quando um item já escolhido deixa de estar disponível com a página aberta.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F1, C40, time-slot-picker.tsx:33 (web)
+- last seen: 2026-12-25T01:57:06Z
+
+### L-013 - Teste campos com um valor que chega sem foco, como o do preenchimento automático.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F2, C13, field.tsx:48 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-014 - Teste o arraste de arquivos sobre cada parte do componente, e não só sobre o botão.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F4, C59, photo-upload.tsx:108 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-015 - Teste colar um texto novo sobre um campo já preenchido, e não só com o campo vazio.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F5, C51, cep.ts:37 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-016 - Em campos com máscara, teste as teclas Backspace e Delete dos dois lados do separador.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F6, C51, cep.ts:21 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-017 - Teste a troca de um elemento por outro com o mouse já em cima dele.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F7, C27, toast.tsx:32 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-018 - Um teste que proíbe um valor no código procura em todos os tipos de arquivo que podem ter esse valor.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F8, C2, component-styles.unit.test.ts:13 (web)
+- last seen: 2026-12-25T01:57:07Z
+
+### L-019 - A prova de um critério aponta para o teste que confere o critério inteiro.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `provas` · harmful: 0
+- features: design-system
+- evidence: F9, C68, C84, tasks.md (provas)
+- last seen: 2026-12-25T01:57:08Z
+
+### L-020 - Confira o que um comando do CI executa, e não só que o CI chama o comando.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `ci` · harmful: 0
+- features: design-system
+- evidence: F10, C87, ci.unit.test.ts:78 (ci)
+- last seen: 2026-12-25T01:57:08Z
+
+### L-021 - Todo texto livre entra no teste de palavra longa em 320 px.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F11, C89, time-slot-picker.module.css (web)
+- last seen: 2026-12-25T01:57:08Z
+
+### L-022 - Confira o foco pelo teclado também nos motores do Safari e do Firefox.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: design-system
+- evidence: F12, C81, base.css (web)
+- last seen: 2026-12-25T01:57:08Z
+
+### L-023 - Ligue o relógio falso antes do instante em que ele vai parar, para o teste não depender da velocidade da máquina.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `testes` · harmful: 0
+- features: design-system
+- evidence: C49, apps/web/test/browser.ts:50 (testes)
+- last seen: 2026-12-25T01:57:08Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

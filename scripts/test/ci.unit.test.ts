@@ -79,6 +79,16 @@ describe('continuous integration', () => {
     ]);
   });
 
+  it('DSYS-15 includes the tests of the pages, with the accessibility ones, in the integration', async () => {
+    const { scripts } = JSON.parse(await readText('package.json')) as {
+      scripts: Record<string, string>;
+    };
+
+    expect(scripts['test:integration']).toBe(
+      'pnpm build && vitest run --project integration --project web',
+    );
+  });
+
   it('FUND-12 skips no job in a pull request and forgives no failure', () => {
     // GitHub counts a skipped job as a success, so a condition could let a defect in.
     const conditions = jobs.flatMap(([name, job]) => (job.if ? [[name, job.if]] : []));

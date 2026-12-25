@@ -32,11 +32,48 @@
   align-items: start;
 }
 
+/* Examples that share one place of the grid. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-32);
+  min-width: 0;
+}
+
 .example {
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-width: 0;
+  /* The space above the title, for who comes from the index. */
+  scroll-margin-top: var(--espaco-16);
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--espaco-8) var(--espaco-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indexLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--destaque-texto);
+  text-decoration: none;
+}
+
+.indexLink strong {
+  text-decoration: underline;
+}
+
+.code {
+  color: var(--texto-suave);
+  font-size: 13px;
 }
 
 @media (max-width: 899px) {

@@ -22,7 +22,7 @@ export interface PickerDay {
   slots: PickerSlot[];
 }
 
-interface SlotState {
+export interface SlotState {
   available: boolean;
   note: string;
 }
@@ -31,6 +31,9 @@ interface DayState {
   available: boolean;
   note: 'Com vaga' | 'Esgotado' | 'Fechado';
 }
+
+/** Of a closed day, and of every slot in it, whatever its vacancies. */
+export const CLOSED = { available: false, note: 'Fechado' } as const;
 
 /** Each arrangement takes one vacancy, so a slot only serves if it has room for all of them. */
 export function getSlotState(slot: PickerSlot, quantity: number): SlotState {
@@ -49,7 +52,7 @@ export function findFirstAvailableSlot(slots: PickerSlot[], quantity: number): s
 }
 
 export function getDayState(day: PickerDay, quantity: number): DayState {
-  if (day.isClosed) return { available: false, note: 'Fechado' };
+  if (day.isClosed) return CLOSED;
   if (findFirstAvailableSlot(day.slots, quantity) === null) {
     return { available: false, note: 'Esgotado' };
   }

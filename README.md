@@ -53,6 +53,7 @@ Não é preciso instalar dependências, criar arquivos nem ter conta em outro se
 | O que abre | Endereço | Variável que troca a porta |
 |---|---|---|
 | Web | http://localhost:3000 | `WEB_PORT` |
+| Componentes da interface | http://localhost:3000/componentes | `WEB_PORT` |
 | Api | http://localhost:3001/api/v1/health | `API_PORT` |
 | Caixa de e-mails (Mailpit) | http://localhost:8025 | `MAILPIT_UI_PORT` |
 | Envio de e-mails (SMTP) | porta 1025 | `MAILPIT_SMTP_PORT` |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Proposto. Nenhuma tabela existe no projeto ainda |
+| **Status** | Em construção. Existem `tenants`, `users`, `memberships` e `sessions`; as outras tabelas são proposta |
 | **Atualizado em** | 24/12/2026 |
 
 Os fluxos completos estão no [System Design](SYSTEM_DESIGN.md) e os motivos das escolhas, nos [ADRs](ADR/README.md). Os códigos RN, RF e RNF vêm dos [requisitos](../product/REQUIREMENTS.md).

@@ -105,4 +105,23 @@ describe('ScheduleEditor', () => {
 
     expect(await cell.boundingBox()).toMatchObject({ width: 60, height: 44 });
   });
+
+  it('scrolls to show the whole outline of the focus, and not only the field', async () => {
+    const page = await browser.openPage();
+    const region = findExample(page, 'schedule-editor').getByRole('region').first();
+    const fields = region.getByRole('textbox');
+    await fields.first().focus();
+
+    for (let i = 1; i < (await fields.count()); i++) {
+      await page.keyboard.press('Tab');
+      const space = await region.evaluate((element) => {
+        const limit = element.getBoundingClientRect();
+        const field = document.activeElement?.getBoundingClientRect();
+        if (!field) throw new Error('No focus');
+        return Math.min(field.left - limit.left, limit.right - field.right);
+      });
+      // The outline has 3 px, 2 px away from the field.
+      expect(space).toBeGreaterThanOrEqual(5);
+    }
+  });
 });

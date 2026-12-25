@@ -248,6 +248,7 @@ function showAddresses(ports: Port[]): void {
 O ambiente está pronto:
 
   Web               ${address('WEB_PORT')}
+  Componentes       ${address('WEB_PORT')}/componentes
   Api               ${address('API_PORT')}/api/v1/health
   Caixa de e-mails  ${address('MAILPIT_UI_PORT')}
 

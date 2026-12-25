@@ -32,6 +32,7 @@ describe('PhotoUpload', () => {
     const example = findExample(page, 'photo-upload');
     const picker = example.getByRole('button', { name: 'Enviar fotos' });
     return {
+      page,
       picker,
       example,
       readReceived: () => example.getByRole('status').innerText(),
@@ -84,6 +85,36 @@ describe('PhotoUpload', () => {
 
     await expect.poll(readReceived).toBe('Arquivos recebidos: tulipas.jpg, zinias.png');
     expect(await readBorder()).toBe(border);
+  });
+
+  it('DSYS-107 takes, only once, a file dropped in any place of the component', async () => {
+    const { example, picker, readReceived } = await openUpload();
+    const photo = example.getByRole('img').first();
+    const outside = example.getByRole('list').locator('../..');
+
+    for (const place of [photo, picker, outside]) {
+      expect(await drag(place, 'dragover', [TULIPS])).toBe(false);
+      expect(await drag(place, 'drop', [TULIPS])).toBe(false);
+    }
+
+    await expect
+      .poll(readReceived)
+      .toBe('Arquivos recebidos: tulipas.jpg, tulipas.jpg, tulipas.jpg');
+  });
+
+  it('does not take one of its own photos as a new file', async () => {
+    const { page, example } = await openUpload();
+    // The browser puts the file of an image in the drag, unless the image cannot be dragged.
+    await page.evaluate(() => {
+      window.addEventListener('dragstart', () => (document.title = 'dragged'));
+    });
+
+    await example.getByRole('img').first().hover();
+    await page.mouse.down();
+    await example.getByRole('img').last().hover();
+    await page.mouse.up();
+
+    expect(await page.title()).not.toBe('dragged');
   });
 
   it('DSYS-108 refuses what is not JPG or PNG, with the name and the reason', async () => {

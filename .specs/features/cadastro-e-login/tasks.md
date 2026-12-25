@@ -287,10 +287,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O texto guardado segue o formato padrão, e dois hashes da mesma senha são diferentes
-- [ ] Espaços nas pontas fazem diferença; a mesma letra acentuada em duas formas, não
-- [ ] Um texto guardado malformado é recusado com erro, e não aceito
-- [ ] A verificação `quick` passa
+- [x] O texto guardado segue o formato padrão, e dois hashes da mesma senha são diferentes
+- [x] Espaços nas pontas fazem diferença; a mesma letra acentuada em duas formas, não
+- [x] Um texto guardado malformado é recusado com erro, e não aceito
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -305,11 +305,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Em 14 min 59 s do erro mais antigo ainda recusa; em 15 min aceita uma tentativa
-- [ ] Dez tentativas erradas simultâneas executam só cinco
-- [ ] Tentativa recusada não aumenta a contagem, e uma chave não afeta outra
-- [ ] Chaves vencidas saem da memória
-- [ ] A verificação `quick` passa
+- [x] Em 14 min 59 s do erro mais antigo ainda recusa; em 15 min aceita uma tentativa
+- [x] Dez tentativas erradas simultâneas executam só cinco
+- [x] Tentativa recusada não aumenta a contagem, e uma chave não afeta outra
+- [x] Chaves vencidas saem da memória
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -324,9 +324,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O e-mail é gravado em minúsculas e sem espaços nas pontas
-- [ ] Nenhum método devolve o hash da senha
-- [ ] A verificação `full` passa
+- [x] O e-mail é gravado em minúsculas e sem espaços nas pontas
+- [x] Nenhum método devolve o hash da senha
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -341,10 +341,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O banco guarda 32 bytes de hash, e nunca o token
-- [ ] Um segundo antes de 7 e de 30 dias a sessão vale; no instante exato, não
-- [ ] Duas requisições juntas após uma hora gravam o último uso uma vez
-- [ ] A verificação `full` passa
+- [x] O banco guarda 32 bytes de hash, e nunca o token
+- [x] Um segundo antes de 7 e de 30 dias a sessão vale; no instante exato, não
+- [x] Duas requisições juntas após uma hora gravam o último uso uma vez
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -359,12 +359,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] 401 e 429 têm corpo idêntico com e sem conta
-- [ ] A api chama a conferência da senha também para e-mail sem conta
-- [ ] Com o banco parado responde 503
-- [ ] Com a senha trocada entre a conferência e a sessão, responde 401 e não cria sessão
-- [ ] O log de um login recusado não contém e-mail, senha nem token
-- [ ] A verificação `full` passa
+- [x] 401 e 429 têm corpo idêntico com e sem conta
+- [x] A api chama a conferência da senha também para e-mail sem conta
+- [x] Com o banco parado responde 503
+- [x] Com a senha trocada entre a conferência e a sessão, responde 401 e não cria sessão
+- [x] O log de um login recusado não contém e-mail, senha nem token
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -379,9 +379,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] A linha some do banco e a outra sessão da pessoa continua
-- [ ] Sem sessão, responde 204 do mesmo jeito
-- [ ] A verificação `full` passa
+- [x] A linha some do banco e a outra sessão da pessoa continua
+- [x] Sem sessão, responde 204 do mesmo jeito
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -398,11 +398,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O teste confere que as duas lojas usaram a mesma conexão (`pg_backend_pid`)
-- [ ] Com 50 transações simultâneas de duas lojas, nenhuma vê linha da outra
-- [ ] Uma tarefa de teste traz o `tenant_id`, e o código do worker lê só a loja dela
-- [ ] O apoio explica em um comentário como uma spec nova o usa
-- [ ] A verificação `full` passa
+- [x] O teste confere que as duas lojas usaram a mesma conexão (`pg_backend_pid`)
+- [x] Com 50 transações simultâneas de duas lojas, nenhuma vê linha da outra
+- [x] Uma tarefa de teste traz o `tenant_id`, e o código do worker lê só a loja dela
+- [x] O apoio explica em um comentário como uma spec nova o usa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -417,9 +417,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Loja e vínculo `owner` são gravados na transação recebida
-- [ ] A busca devolve `null` para endereço inexistente e para loja não publicada
-- [ ] A verificação `full` passa
+- [x] Loja e vínculo `owner` são gravados na transação recebida
+- [x] A busca devolve `null` para endereço inexistente e para loja não publicada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -434,9 +434,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Vínculo revogado não é devolvido
-- [ ] Duas gravações simultâneas de vínculo para a mesma conta deixam um só ativo
-- [ ] A verificação `full` passa
+- [x] Vínculo revogado não é devolvido
+- [x] Duas gravações simultâneas de vínculo para a mesma conta deixam um só ativo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -618,12 +618,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Uma rota de teste sem `@Access` responde 401 sem sessão
-- [ ] `staff` recebe o mesmo 403 com ID existente, inexistente e malformado
-- [ ] ID de loja em corpo, query e cabeçalho não muda a loja usada
-- [ ] Um teste percorre as rotas da api e lista as públicas: saúde, cadastro, entrar e sair
-- [ ] `api-with-test-routes.mjs` e `api-process.int.test.ts:100` ajustados
-- [ ] A verificação `full` passa
+- [x] Uma rota de teste sem `@Access` responde 401 sem sessão
+- [x] `staff` recebe o mesmo 403 com ID existente, inexistente e malformado
+- [x] ID de loja em corpo, query e cabeçalho não muda a loja usada
+- [x] Um teste percorre as rotas da api e lista as públicas: saúde, cadastro, entrar e sair
+- [x] `api-with-test-routes.mjs` e `api-process.int.test.ts:100` ajustados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -638,10 +638,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Os corpos são comparados byte a byte: outra loja, inexistente e malformado
-- [ ] Depois do 404 em uma alteração, a linha da outra loja está igual no banco
-- [ ] Na vitrine, endereço inexistente e loja não publicada respondem igual
-- [ ] A verificação `full` passa
+- [x] Os corpos são comparados byte a byte: outra loja, inexistente e malformado
+- [x] Depois do 404 em uma alteração, a linha da outra loja está igual no banco
+- [x] Na vitrine, endereço inexistente e loja não publicada respondem igual
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -656,11 +656,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Uma falha provocada em cada gravação deixa as quatro tabelas vazias
-- [ ] Dois cadastros simultâneos com o mesmo endereço, e com o mesmo e-mail, criam exatamente um
-- [ ] Cada limite é testado no valor aceito e no seguinte
-- [ ] A resposta não contém senha nem hash
-- [ ] A verificação `full` passa
+- [x] Uma falha provocada em cada gravação deixa as quatro tabelas vazias
+- [x] Dois cadastros simultâneos com o mesmo endereço, e com o mesmo e-mail, criam exatamente um
+- [x] Cada limite é testado no valor aceito e no seguinte
+- [x] A resposta não contém senha nem hash
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -675,10 +675,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Com vínculo ativo responde 409 `ALREADY_HAS_STORE`
-- [ ] Duas chamadas simultâneas da mesma conta criam uma loja e um vínculo
-- [ ] A criação junto com um vínculo `staff` gravado por SQL deixa um só ativo e nenhuma loja sem dono
-- [ ] A verificação `full` passa
+- [x] Com vínculo ativo responde 409 `ALREADY_HAS_STORE`
+- [x] Duas chamadas simultâneas da mesma conta criam uma loja e um vínculo
+- [x] A criação junto com um vínculo `staff` gravado por SQL deixa um só ativo e nenhuma loja sem dono
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -693,9 +693,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Sem vínculo ativo, `store` é `null`
-- [ ] A resposta não contém e-mail, IDs nem dados da sessão
-- [ ] A verificação `full` passa
+- [x] Sem vínculo ativo, `store` é `null`
+- [x] A resposta não contém e-mail, IDs nem dados da sessão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

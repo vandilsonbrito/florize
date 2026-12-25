@@ -58,6 +58,12 @@ export function findFixedValues(css: string, scale: Scale): string[] {
     .map(({ property, value }) => `${property}: ${value}`);
 }
 
+/** The colours written by hand in the code of a component, as in `fill="#fff"`. */
+export function findFixedColours(tsx: string): string[] {
+  const code = tsx.replace(/\/\*[\s\S]*?\*\/|(?<!:)\/\/.*/g, '');
+  return [...code.matchAll(new RegExp(COLOUR, 'gi'))].map(([colour]) => colour);
+}
+
 function isFixed(property: string, value: string, { spaces, radii }: Scale): boolean {
   if (property === 'font-family') return !/^(inherit|var\(--font-sans\))$/.test(value);
   if (property === 'font') return value !== 'inherit' && !/ var\(--font-sans\)$/.test(value);

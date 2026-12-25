@@ -2,11 +2,12 @@
 
 import { Ban, Calendar, Circle, CircleCheck } from 'lucide-react';
 import {
+  CLOSED,
   findFirstAvailableSlot,
   getDayState,
   getSlotState,
   type PickerDay,
-  type PickerSlot,
+  type SlotState,
 } from './availability';
 import styles from './time-slot-picker.module.css';
 
@@ -112,8 +113,8 @@ export function SlotList({ day, quantity, selectedSlotId, onSelect }: SlotListPr
       {day.slots.map((slot) => (
         <SlotButton
           key={slot.id}
-          slot={slot}
-          quantity={quantity}
+          label={slot.label}
+          state={day.isClosed ? CLOSED : getSlotState(slot, quantity)}
           isSelected={slot.id === selectedSlotId}
           onClick={() => onSelect({ date: day.date, slotId: slot.id })}
         />
@@ -123,14 +124,14 @@ export function SlotList({ day, quantity, selectedSlotId, onSelect }: SlotListPr
 }
 
 interface SlotButtonProps {
-  slot: PickerSlot;
-  quantity: number;
+  label: string;
+  state: SlotState;
   isSelected: boolean;
   onClick(): void;
 }
 
-function SlotButton({ slot, quantity, isSelected, onClick }: SlotButtonProps) {
-  const { available, note } = getSlotState(slot, quantity);
+function SlotButton({ label, state, isSelected, onClick }: SlotButtonProps) {
+  const { available, note } = state;
   // The chosen slot may have sold out since: then nothing is selected.
   const isPressed = available && isSelected;
   return (
@@ -143,7 +144,7 @@ function SlotButton({ slot, quantity, isSelected, onClick }: SlotButtonProps) {
     >
       <SlotIcon available={available} isPressed={isPressed} />
       <span className={styles.slotText}>
-        <b>{slot.label} </b>
+        <b>{label} </b>
         <span>{isPressed ? `${note}, selecionado` : note}</span>
       </span>
     </button>

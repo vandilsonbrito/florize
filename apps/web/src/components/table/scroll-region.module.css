@@ -1,3 +1,5 @@
 .region {
   overflow-x: auto;
+  /* Room for the outline of the focus, when a field at the side scrolls into view. */
+  scroll-padding-inline: var(--espaco-8);
 }

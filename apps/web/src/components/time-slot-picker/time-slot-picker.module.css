@@ -6,12 +6,20 @@
 
 .heading {
   font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .days {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--espaco-8);
+}
+
+/* With four columns, "Com vaga" would touch the border of the button. */
+@media (max-width: 359px) {
+  .days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .day,
@@ -53,6 +61,7 @@
 
 .otherDate {
   gap: 6px;
+  padding-inline: var(--espaco-4);
   font-size: 13px;
   font-weight: 600;
 }

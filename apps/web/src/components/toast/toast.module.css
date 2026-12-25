@@ -8,10 +8,12 @@
   margin: 0 auto;
 }
 
+/* An action with a long name goes below the message. */
 .toast {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--espaco-12);
+  gap: 0 var(--espaco-12);
   max-width: 464px;
   min-height: 56px;
   padding: var(--espaco-8) var(--espaco-8) var(--espaco-8) var(--espaco-16);
@@ -27,13 +29,12 @@
 }
 
 .message {
-  flex: 1;
+  flex: 1 1 120px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .toast button {
-  flex: none;
   padding: 0 var(--espaco-12);
   color: var(--branco);
 }

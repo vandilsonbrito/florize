@@ -53,6 +53,7 @@ There is nothing to install, no file to create and no account to open. The first
 | What it opens | Address | Variable that changes the port |
 |---|---|---|
 | Web | http://localhost:3000 | `WEB_PORT` |
+| Interface components | http://localhost:3000/componentes | `WEB_PORT` |
 | Api | http://localhost:3001/api/v1/health | `API_PORT` |
 | Mailbox (Mailpit) | http://localhost:8025 | `MAILPIT_UI_PORT` |
 | Outgoing email (SMTP) | port 1025 | `MAILPIT_SMTP_PORT` |

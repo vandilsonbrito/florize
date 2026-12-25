@@ -21,6 +21,9 @@ export async function createHttpApp(
     // NestJS would add the parsers after everything below. They have to come before keepBodyError.
     bodyParser: false,
   });
+  // The reverse proxy writes the address of the browser at the end of X-Forwarded-For. Only it is
+  // trusted: the rest of the header comes from the client.
+  app.set('trust proxy', 1);
   app.setGlobalPrefix(API_PREFIX);
   app.use(requestLog(logger));
   app.useBodyParser('json');
