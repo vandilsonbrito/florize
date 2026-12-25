@@ -36,3 +36,14 @@
 .search {
   max-width: 360px;
 }
+
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-12);
+}
+
+.photos h2 {
+  margin: 0;
+  font-size: 18px;
+}
