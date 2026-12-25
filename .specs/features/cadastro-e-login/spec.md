@@ -251,17 +251,17 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-22 | P1: Entrar no painel | T19, T21 | Pending |
 | AUTH-23 | P1: Entrar no painel | T21 | Pending |
 | AUTH-24 | P1: Manter a sessão e sair | T2, T12, T18, T34 | Implementing |
-| AUTH-25 | P1: Manter a sessão e sair | T12 | Pending |
-| AUTH-26 | P1: Manter a sessão e sair | T12 | Pending |
+| AUTH-25 | P1: Manter a sessão e sair | T12 | Implementing |
+| AUTH-26 | P1: Manter a sessão e sair | T12 | Implementing |
 | AUTH-27 | P1: Manter a sessão e sair | T12 | Implementing |
 | AUTH-28 | P1: Manter a sessão e sair | T14, T24, T32 | Pending |
-| AUTH-29 | P1: Manter a sessão e sair | T12, T14 | Pending |
+| AUTH-29 | P1: Manter a sessão e sair | T12, T14 | Implementing |
 | AUTH-30 | P1: Manter a sessão e sair | T12, T14 | Implementing |
 | AUTH-31 | P1: Manter a sessão e sair | T20 | Pending |
 | AUTH-32 | P1: Manter a sessão e sair | T1, T6, T18, T34 | Implementing |
 | AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Pending |
-| AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Pending |
-| AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Pending |
+| AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
+| AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Implementing |
 | AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Pending |
 | AUTH-37 | P1: Separar os dados de cada loja | T28 | Pending |
 | AUTH-38 | P1: Separar os dados de cada loja | T5, T15 | Implementing |
@@ -269,13 +269,13 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-40 | P1: Separar os dados de cada loja | T15 | Implementing |
 | AUTH-41 | P1: Separar os dados de cada loja | T15 | Implementing |
 | AUTH-42 | P1: Separar os dados de cada loja | T3, T16, T28 | Pending |
-| AUTH-43 | P1: Separar os dados de cada loja | T17, T27 | Pending |
-| AUTH-44 | P1: Separar os dados de cada loja | T17, T27 | Pending |
+| AUTH-43 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
+| AUTH-44 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
 | AUTH-45 | P1: Separar os dados de cada loja | T15 | Implementing |
 | AUTH-46 | P1: Ver o painel conforme o papel | T24 | Pending |
 | AUTH-47 | P1: Ver o painel conforme o papel | T24 | Pending |
 | AUTH-48 | P1: Ver o painel conforme o papel | T25, T31 | Pending |
-| AUTH-49 | P1: Ver o painel conforme o papel | T27 | Pending |
+| AUTH-49 | P1: Ver o painel conforme o papel | T27 | Implementing |
 | AUTH-50 | P1: Ver o painel conforme o papel | T25 | Pending |
 | AUTH-51 | P1: Ver o painel conforme o papel | T24, T25, T31 | Pending |
 | AUTH-52 | P1: Ver o painel conforme o papel | T33 | Pending |

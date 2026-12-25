@@ -3,6 +3,8 @@ import { DatabaseService, type Transaction } from '../shared/database/database.s
 import { MembershipRepository } from './membership.repository.js';
 import { StoreRepository } from './store.repository.js';
 
+const SLUG_CHARACTERS = /^[a-z0-9-]+$/;
+
 export interface NewStore {
   name: string;
   slug: string;
@@ -26,6 +28,8 @@ export class StoresService {
 
   /** The same `null` for a store that does not exist and for one that is not published. */
   async findPublishedBySlug(slug: string): Promise<{ tenantId: string } | null> {
+    // It comes from the address of the page, and the database refuses some characters with an error.
+    if (!SLUG_CHARACTERS.test(slug)) return null;
     const store = await this.stores.findPublishedBySlug(this.database, slug);
     return store && { tenantId: store.id };
   }

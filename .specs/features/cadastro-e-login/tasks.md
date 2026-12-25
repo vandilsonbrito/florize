@@ -618,12 +618,12 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Uma rota de teste sem `@Access` responde 401 sem sessão
-- [ ] `staff` recebe o mesmo 403 com ID existente, inexistente e malformado
-- [ ] ID de loja em corpo, query e cabeçalho não muda a loja usada
-- [ ] Um teste percorre as rotas da api e lista as públicas: saúde, cadastro, entrar e sair
-- [ ] `api-with-test-routes.mjs` e `api-process.int.test.ts:100` ajustados
-- [ ] A verificação `full` passa
+- [x] Uma rota de teste sem `@Access` responde 401 sem sessão
+- [x] `staff` recebe o mesmo 403 com ID existente, inexistente e malformado
+- [x] ID de loja em corpo, query e cabeçalho não muda a loja usada
+- [x] Um teste percorre as rotas da api e lista as públicas: saúde, cadastro, entrar e sair
+- [x] `api-with-test-routes.mjs` e `api-process.int.test.ts:100` ajustados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

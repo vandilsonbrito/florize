@@ -127,4 +127,11 @@ describe('stores', () => {
     expect(await stores.findPublishedBySlug('casa-das-flores')).toBeNull();
     expect(await stores.findPublishedBySlug('nao-existe')).toBeNull();
   });
+
+  it.each(['', 'casa das flores', 'casa\0'])(
+    'AUTH-42 finds nothing for an address that no store can have: %j',
+    async (slug) => {
+      expect(await stores.findPublishedBySlug(slug)).toBeNull();
+    },
+  );
 });
