@@ -4,7 +4,7 @@ import { AccountsService, normalizeEmail } from '../identity/index.js';
 import { ENV, type Env } from '../shared/config/env.js';
 import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
-import { ConflictError } from '../shared/errors/app-errors.js';
+import { ConflictError, NotFoundError } from '../shared/errors/app-errors.js';
 import type { Page, PageQuery } from '../shared/http/pagination.js';
 import { createLinkToken, hashLinkToken } from '../shared/links/link-token.js';
 import { OutboxService } from '../shared/outbox/outbox.service.js';
@@ -54,6 +54,28 @@ export class InvitationsService {
       const fields = [{ path: 'email', code: 'INVITATION_OPEN' }];
       throw new ConflictError('INVITATION_OPEN', { fields });
     }
+  }
+
+  /** A new invitation, with a new link: the previous one stops working. */
+  resend(key: { tenantId: string; id: string }, invitedBy: string): Promise<InvitationSummary> {
+    return this.database.inTransaction(async (tx) => {
+      const invitation = await this.invitations.find(tx, key);
+      if (!invitation) throw new NotFoundError();
+      const now = new Date();
+      const isReplaced = await this.invitations.end(tx, key, { replacedAt: now });
+      if (!isReplaced) throw new ConflictError('INVITATION_CHANGED');
+      const { tenantId } = key;
+      return this.create(tx, { tenantId, email: invitation.email, invitedBy }, now);
+    });
+  }
+
+  async cancel(key: { tenantId: string; id: string }): Promise<void> {
+    const cancelledAt = new Date();
+    if (await this.invitations.end(this.database, key, { cancelledAt })) return;
+    // Nothing was open: tells apart a repetition from an acceptance or a resend.
+    const invitation = await this.invitations.find(this.database, key);
+    if (!invitation) throw new NotFoundError();
+    if (!invitation.cancelledAt) throw new ConflictError('INVITATION_CHANGED');
   }
 
   async list(tenantId: string, query: PageQuery): Promise<Page<InvitationSummary>> {

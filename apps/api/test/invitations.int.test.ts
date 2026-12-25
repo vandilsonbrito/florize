@@ -226,4 +226,151 @@ describe('invitations of a store', () => {
     vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 7 * DAY });
     expect(await invitations.findEmail(stores.a, id)).toBeNull();
   });
+
+  const inviteId = async (email = EMAIL, person = owner) =>
+    ((await invite(email, person)).body as { id: string }).id;
+  const resend = (id: string, person = owner) =>
+    api.send('POST', `/team/invitations/${id}/resend`, { cookie: person.cookie });
+  const cancel = (id: string, person = owner) =>
+    api.send('DELETE', `/team/invitations/${id}`, { cookie: person.cookie });
+  const readRow = (id: string) =>
+    api.service.client.invitation.findUniqueOrThrow({ where: { id } });
+  const end = (id: string, data: { acceptedAt?: Date; cancelledAt?: Date; replacedAt?: Date }) =>
+    api.service.client.invitation.update({ where: { id }, data });
+  /** An invitation created already expired, as one of days ago. */
+  const inviteExpired = async () => {
+    const id = '0197a1b2-0000-7000-8000-000000000009';
+    const createdAt = new Date(Date.now() - 8 * DAY);
+    await api.service.client.invitation.create({
+      data: {
+        id,
+        tenantId: stores.a,
+        email: EMAIL,
+        invitedBy: owner.userId,
+        tokenHash: new Uint8Array(32),
+        createdAt,
+        expiresAt: new Date(createdAt.getTime() + 7 * DAY),
+      },
+    });
+    return id;
+  };
+  const CHANGED = { status: 409, body: { code: 'INVITATION_CHANGED' } };
+
+  it('TEAM-24 TEAM-74 resends as a new invitation of 7 days from now, with a task', async () => {
+    const first = await inviteExpired();
+    await api.database.query(
+      'florize_migrator',
+      `UPDATE invitations SET expires_at = now() + interval '1 hour'`,
+    );
+    const before = Date.now();
+
+    const answer = await resend(first);
+
+    const { id } = answer.body as { id: string };
+    expect(answer).toMatchObject({ status: 201, body: { email: EMAIL } });
+    expect(Object.keys(answer.body as object)).toEqual(['id', 'email']);
+    expect(id).not.toBe(first);
+    const row = await readRow(id);
+    expect(row.createdAt.getTime()).toBeGreaterThanOrEqual(before);
+    expect(row.expiresAt.getTime() - row.createdAt.getTime()).toBe(7 * DAY);
+    expect((await readRow(first)).replacedAt).not.toBeNull();
+    expect(await readTasks()).toMatchObject([{ type: 'invitation.email', recordId: id }]);
+    expect((await readList()).items).toEqual([{ id, email: EMAIL }]);
+  });
+
+  it('TEAM-24 creates one invitation when two resends arrive together, 20 times', async () => {
+    for (let round = 0; round < 20; round += 1) {
+      const id = await inviteId(`pessoa-${round}@example.com`);
+
+      const statuses = await Promise.all([resend(id), resend(id)]);
+
+      expect(statuses.map(({ status }) => status).sort(), `round ${round}`).toEqual([201, 409]);
+    }
+    expect(await readRows()).toHaveLength(40);
+    expect(await readTasks()).toHaveLength(40);
+  });
+
+  it.each(['acceptedAt', 'cancelledAt', 'replacedAt', 'expiry'])(
+    'TEAM-80 does not resend an invitation ended by %s',
+    async (ending) => {
+      const id = ending === 'expiry' ? await inviteExpired() : await inviteId();
+      if (ending !== 'expiry') await end(id, { [ending]: new Date() });
+      const tasks = await readTasks();
+      const rows = await readRows();
+
+      expect(await resend(id)).toMatchObject(CHANGED);
+
+      expect(await readTasks()).toEqual(tasks);
+      expect(await readRows()).toEqual(rows);
+    },
+  );
+
+  it('TEAM-83 TEAM-85 cancels, takes out of the list and answers the same when repeated', async () => {
+    const id = await inviteId();
+
+    const first = await cancel(id);
+    const { cancelledAt } = await readRow(id);
+    const again = await cancel(id);
+
+    expect([first.status, again.status]).toEqual([204, 204]);
+    expect(cancelledAt).not.toBeNull();
+    expect((await readRow(id)).cancelledAt).toEqual(cancelledAt);
+    expect((await readList()).totalItems).toBe(0);
+  });
+
+  it('TEAM-83 cancels an expired invitation too', async () => {
+    const id = await inviteExpired();
+
+    expect((await cancel(id)).status).toBe(204);
+    expect((await readRow(id)).cancelledAt).not.toBeNull();
+  });
+
+  it.each(['acceptedAt', 'replacedAt'])(
+    'TEAM-84 does not cancel an invitation ended by %s',
+    async (ending) => {
+      const id = await inviteId();
+      await end(id, { [ending]: new Date() });
+
+      expect(await cancel(id)).toMatchObject(CHANGED);
+      expect((await readRow(id)).cancelledAt).toBeNull();
+    },
+  );
+
+  it('TEAM-28 answers the same 404 to an invitation of another store, to none and to a bad id', async () => {
+    const ofB = await inviteId(EMAIL, ownerOfB);
+    const row = await readRow(ofB);
+    const tasks = await readTasks();
+
+    for (const act of [resend, cancel]) {
+      const answers = [];
+      for (const id of [ofB, '0197a1b2-0000-7000-8000-000000000000', 'andre']) {
+        const { status, text } = await act(id);
+        answers.push({ status, text });
+      }
+      expect(answers[0]).toMatchObject({ status: 404 });
+      expect(answers).toEqual([answers[0], answers[0], answers[0]]);
+    }
+
+    expect(await readRow(ofB)).toEqual(row);
+    expect(await readTasks()).toEqual(tasks);
+  });
+
+  it('TEAM-88 cancels the same way whatever account the e-mail has', async () => {
+    const withoutStore = await readEmail(await api.signUp('Sem Loja'));
+    const answers = [];
+    for (const email of ['ninguem@example.com', withoutStore, await readEmail(ownerOfB)]) {
+      const { status, text } = await cancel(await inviteId(email));
+      answers.push({ status, text });
+    }
+
+    expect(answers).toEqual([1, 2, 3].map(() => ({ status: 204, text: '' })));
+  });
+
+  it('TEAM-27 does not let staff resend or cancel', async () => {
+    const id = await inviteId();
+
+    expect((await resend(id, staff)).status).toBe(403);
+    expect((await cancel(id, staff)).status).toBe(403);
+    expect((await readList()).totalItems).toBe(1);
+  });
 });

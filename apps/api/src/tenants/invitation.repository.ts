@@ -27,6 +27,34 @@ export class InvitationRepository {
     await client.invitation.create({ data, select: { id: true } });
   }
 
+  find(
+    { client }: Transaction,
+    { tenantId, id }: { tenantId: string; id: string },
+  ): Promise<{ email: string; cancelledAt: Date | null } | null> {
+    return client.invitation.findFirst({
+      where: { id, tenantId },
+      select: { email: true, cancelledAt: true },
+    });
+  }
+
+  /**
+   * Ends an open invitation, and tells whether it did. The condition makes the database choose
+   * between an acceptance, a cancellation and a resend that arrive together.
+   */
+  async end(
+    { client }: Transaction,
+    { tenantId, id }: { tenantId: string; id: string },
+    ending: { cancelledAt: Date } | { replacedAt: Date },
+  ): Promise<boolean> {
+    // Only one that has not expired can be replaced, and any open one can be cancelled.
+    const expiresAt = 'replacedAt' in ending ? { gt: ending.replacedAt } : undefined;
+    const { count } = await client.invitation.updateMany({
+      where: { id, tenantId, ...OPEN, expiresAt },
+      data: ending,
+    });
+    return count === 1;
+  }
+
   /** An expired one still holds the place of the only open invitation of the e-mail. */
   async replaceExpired(
     { client }: Transaction,
