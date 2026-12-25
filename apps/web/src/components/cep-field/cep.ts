@@ -1,5 +1,5 @@
 const CEP_LENGTH = 8;
-const NUMBERS_BEFORE_HYPHEN = 5;
+export const NUMBERS_BEFORE_HYPHEN = 5;
 
 const keepNumbers = (text: string) => text.replace(/\D/g, '');
 

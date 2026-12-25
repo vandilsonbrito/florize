@@ -1,11 +1,18 @@
 'use client';
 
 import { CircleCheck } from 'lucide-react';
-import { useId, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
+import {
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from 'react';
 import { joinClasses } from '../../lib/join-classes';
 import { FieldError } from '../field/field';
 import fieldStyles from '../field/field.module.css';
-import { applyCepInput, formatCep } from './cep';
+import { applyCepInput, formatCep, NUMBERS_BEFORE_HYPHEN } from './cep';
 import styles from './cep-field.module.css';
 
 interface CepResult {
@@ -54,6 +61,15 @@ export function CepField({
     if (next.isNewComplete) onComplete(next.digits);
   }
 
+  /** The hyphen comes back by itself, so Delete goes past it, to the number that it must delete. */
+  function skipHyphenOnDelete({ key, currentTarget }: KeyboardEvent<HTMLInputElement>) {
+    const { selectionStart, selectionEnd } = currentTarget;
+    const isBeforeHyphen =
+      selectionStart === NUMBERS_BEFORE_HYPHEN && selectionEnd === NUMBERS_BEFORE_HYPHEN;
+    if (key !== 'Delete' || !isBeforeHyphen) return;
+    currentTarget.setSelectionRange(selectionStart + 1, selectionStart + 1);
+  }
+
   return (
     <div className={joinClasses(fieldStyles.field, size === 'large' && fieldStyles.large)}>
       <label htmlFor={id} className={fieldStyles.label}>
@@ -67,6 +83,7 @@ export function CepField({
         autoComplete="postal-code"
         value={formatCep(value)}
         onChange={handleChange}
+        onKeyDown={skipHyphenOnDelete}
         aria-invalid={result?.tone === 'error' || undefined}
         aria-describedby={resultId}
       />
