@@ -124,7 +124,7 @@ describe('/password-reset-links/:token', () => {
     }
   });
 
-  it('TEAM-64 ends also the session that is being opened at that moment', async () => {
+  it('TEAM-64 leaves no session opened with the old password, even one being opened', async () => {
     const token = await requestToken();
     const signingIn = new Client({ connectionString: database.url('florize_app') });
     await signingIn.connect();

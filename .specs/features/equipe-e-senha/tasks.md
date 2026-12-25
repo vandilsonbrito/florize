@@ -747,13 +747,13 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O teste não usa api falsa
-- [ ] Convidar, aceitar pelo link do Mailpit, chegar ao painel e ser removido
-- [ ] Com o Mailpit parado, o convite é aceito pela api, e o e-mail chega quando ele volta
-- [ ] Com o worker morto no meio do envio, o e-mail chega em dez de dez execuções
-- [ ] Trocar a senha pelo link encerra as sessões de dois navegadores
-- [ ] Nenhum log da jornada contém e-mail, nome, senha ou token
-- [ ] A verificação `full` passa
+- [x] O teste não usa api falsa
+- [x] Convidar, aceitar pelo link do Mailpit, chegar ao painel e ser removido
+- [x] Com o Mailpit parado, o convite é aceito pela api, e o e-mail chega quando ele volta
+- [x] Com o worker morto no meio do envio, o e-mail chega em dez de dez execuções
+- [x] Trocar a senha pelo link encerra as sessões de dois navegadores
+- [x] Nenhum log da jornada contém e-mail, nome, senha ou token
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -1098,8 +1098,8 @@ Proof: run integration | ✓ TEAM-91 opens the password recovery from the invita
 
 ## Handoff
 
-**Settled mid-build:** none
-**Dispatched:** none
+**Settled mid-build:** "pode liberar na hora sim" (TEAM-90, AD-041); "pode manter 54 e incluir o link" (AD-042 e TEAM-91)
+**Dispatched:** fase 1 (T1 a T9) no PR #17; T10 a T30 e T32 a T35 no PR #18; T31, Verifier e telas em `e25cde1`
 **Walked:** none
 
 ---

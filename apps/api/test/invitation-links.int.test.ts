@@ -80,7 +80,7 @@ describe('/invitation-links/:token', () => {
       ['existing_account', async () => void (await createInvited())],
       ['other_store', async () => void (await createInvited(stores.b))],
     ])(
-      'TEAM-29 TEAM-37 TEAM-40 answers %s without telling the other store',
+      'TEAM-29 returns only the first name of who invited, TEAM-37 TEAM-40 with %s',
       async (status, prepare) => {
         await prepare();
         const { token } = await inviteToken();
@@ -147,6 +147,20 @@ describe('/invitation-links/:token', () => {
       expect(answers).toEqual(tokens.map(() => answers[0]));
     });
 
+    it('TEAM-75 answers for the previous link of a resend as for any dead one', async () => {
+      const first = await inviteToken();
+
+      const { id } = await api.app.app
+        .get(InvitationsService)
+        .resend({ tenantId: stores.a, id: first.id }, owner.userId);
+
+      const [previous, dead] = [await open(first.token), await open('nothing')];
+      expect(previous.status).toBe(404);
+      expect(previous.text).toBe(dead.text);
+      const next = createLinkToken(TEST_LINK_TOKEN_SECRET, 'invitation', id);
+      expect((await open(next)).status).toBe(200);
+    });
+
     it('TEAM-68 changes nothing when opened ten times', async () => {
       const { token } = await inviteToken();
       const before = await readState();
@@ -205,7 +219,7 @@ describe('/invitation-links/:token', () => {
   }
 
   describe('accepting with a new account', () => {
-    it('TEAM-30 TEAM-31 creates the account and the staff membership, and signs in', async () => {
+    it('TEAM-30 TEAM-31 TEAM-36 joins as staff with a new account of the invited e-mail, whatever was sent', async () => {
       const { id, token } = await inviteToken();
 
       const answer = await accept(token, { email: 'intrusa@example.com' });
@@ -214,7 +228,7 @@ describe('/invitation-links/:token', () => {
       const cookie = answer.setCookie!.split(';')[0]!;
       const me = await api.send('GET', '/me', { cookie });
       expect(me.body).toMatchObject({ store: { name: 'Loja A', role: 'staff' } });
-      // TEAM-36: the e-mail of the invitation, not the one sent.
+      // The e-mail of the invitation, and not the one sent.
       const account = await api.service.client.user.findUniqueOrThrow({ where: { email: EMAIL } });
       expect(account.name).toBe('André Lima');
       expect(await api.service.client.user.count()).toBe(3);
@@ -414,6 +428,7 @@ describe('/invitation-links/:token', () => {
       const person = await createAccount(stores.b);
       const { id, token } = await inviteToken();
       const list = await readOwnerList();
+      const tasks = await api.service.client.outboxMessage.findMany();
 
       const statuses = [];
       for (let index = 0; index < 6; index += 1) {
@@ -423,8 +438,22 @@ describe('/invitation-links/:token', () => {
       expect(statuses).toEqual([409, 409, 409, 409, 409, 409]);
       expect((await join(token)).body).toMatchObject({ code: 'ALREADY_HAS_STORE' });
       expect(await readOwnerList()).toEqual(list);
+      // Nor an e-mail about the refusal.
+      expect(await api.service.client.outboxMessage.findMany()).toEqual(tasks);
       expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
       expect(await readMemberships(person.userId)).toMatchObject([{ tenantId: stores.b }]);
+    });
+
+    it('TEAM-43 accepts the refused invitation once the other store lets the person go', async () => {
+      const person = await createAccount(stores.b);
+      const { token } = await inviteToken();
+      expect((await join(token)).status).toBe(409);
+
+      await api.changeMembership(person, 'revoked_at = now()');
+
+      expect((await join(token)).status).toBe(204);
+      const active = (await readMemberships(person.userId)).filter(({ revokedAt }) => !revokedAt);
+      expect(active).toMatchObject([{ tenantId: stores.a, role: 'staff' }]);
     });
 
     it('TEAM-44 leaves one membership when two stores are accepted at once, 20 times', async () => {

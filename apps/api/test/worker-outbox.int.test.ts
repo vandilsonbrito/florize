@@ -116,7 +116,7 @@ describe('worker and the outbox', () => {
     expect((await readTask()).attempts).toBe(2);
   });
 
-  it('TEAM-05 ends the task in hand before it stops on SIGTERM', async () => {
+  it('TEAM-05 finishes the running task on SIGTERM, and only then stops', async () => {
     await addTask();
     const worker = startWorker(TEST_WORKER, { TEST_TASK_MS: '2000' });
     await waitForTask(isClaimed);

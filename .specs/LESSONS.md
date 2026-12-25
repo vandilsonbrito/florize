@@ -200,6 +200,42 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: CONF-38 (apps/web, testes com axe)
 - last seen: 2026-12-25T14:38:45Z
 
+### L-032 - Para provar que uma espera dobra, meça pelo menos três: nas duas primeiras, dobrar e somar dão o mesmo valor.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `testes de espera e repetição` · harmful: 0
+- features: equipe-e-senha
+- evidence: TEAM-07 (testes de espera e repetição)
+- last seen: 2026-12-25T17:54:03Z
+
+### L-033 - Prove que duas gravações são uma só fazendo falhar a última, e não só a primeira.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/api, transações` · harmful: 0
+- features: equipe-e-senha
+- evidence: TEAM-38 (apps/api, transações)
+- last seen: 2026-12-25T17:54:03Z
+
+### L-034 - Teste de isolamento precisa de um registro parecido em outra loja ou conta: com um só, tirar o filtro não faz nenhum teste falhar.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/api, isolamento` · harmful: 0
+- features: equipe-e-senha
+- evidence: TEAM-52 (apps/api, isolamento)
+- last seen: 2026-12-25T17:54:03Z
+
+### L-035 - Enquanto o pedido é enviado, a janela de confirmação não fecha: desistir depois de enviar engana a pessoa e esconde a falha.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, janelas de confirmação` · harmful: 0
+- features: equipe-e-senha
+- evidence: TEAM-49 (apps/web, janelas de confirmação)
+- last seen: 2026-12-25T17:54:03Z
+
+### L-036 - Página com segredo no endereço manda Referrer-Policy por cabeçalho HTTP: a marca meta chega depois dos primeiros arquivos.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, links com segredo` · harmful: 0
+- features: equipe-e-senha
+- evidence: TEAM-70 (apps/web, links com segredo)
+- last seen: 2026-12-25T17:54:03Z
+
+### L-037 - Antes de cronometrar um processo recém-iniciado, faça uma requisição de aquecimento: a primeira é muito mais lenta.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `testes com limite de tempo` · harmful: 0
+- features: equipe-e-senha
+- evidence: FUND-39 (testes com limite de tempo)
+- last seen: 2026-12-25T17:54:03Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
