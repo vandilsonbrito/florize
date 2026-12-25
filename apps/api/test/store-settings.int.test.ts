@@ -343,9 +343,13 @@ describe('store settings', () => {
 
     it('CONF-37 keeps the phone and the address out of the logs', async () => {
       expect((await save(owner)).status).toBe(200);
-      await publish();
+      expect((await setPublished(owner, true)).status).toBe(204);
       expect((await save(owner, { phone: '' })).status).toBe(409);
       expect((await save(owner, { slug: 'loja-b' })).status).toBe(409);
+      expect((await setPublished(owner, false)).status).toBe(204);
+      // Refused with the pickup address still there.
+      expect((await save(owner, { phone: '' })).status).toBe(200);
+      expect((await setPublished(owner, true)).status).toBe(409);
       expect((await save(owner, { maxAdvanceDays: 0 })).status).toBe(422);
       await api.app.waitForLog(({ statusCode }) => statusCode === 422);
 
