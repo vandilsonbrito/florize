@@ -300,9 +300,9 @@ T31 → T33
 
 **Done when**:
 
-- [ ] `ALREADY_IN_TEAM` e `INVITATION_OPEN` têm o texto exato da spec
-- [ ] Os textos existentes continuam iguais
-- [ ] A verificação `quick` passa
+- [x] `ALREADY_IN_TEAM` e `INVITATION_OPEN` têm o texto exato da spec
+- [x] Os textos existentes continuam iguais
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -319,13 +319,13 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Status, cabeçalhos e corpo são iguais com e sem conta, também no 429, sem contar o ID de correlação
-- [ ] Uma conta sem loja ativa também recebe a tarefa
-- [ ] Cinco pedidos simultâneos da mesma conta deixam uma linha
-- [ ] Uma falha ao gravar a tarefa desfaz também o link
-- [ ] Um e-mail malformado não conta no limite
-- [ ] O log não contém e-mail nem token
-- [ ] A verificação `full` passa
+- [x] Status, cabeçalhos e corpo são iguais com e sem conta, também no 429, sem contar o ID de correlação
+- [x] Uma conta sem loja ativa também recebe a tarefa
+- [x] Cinco pedidos simultâneos da mesma conta deixam uma linha
+- [x] Uma falha ao gravar a tarefa desfaz também o link
+- [x] Um e-mail malformado não conta no limite
+- [x] O log não contém e-mail nem token
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -340,12 +340,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Um segundo antes de 1 hora o link vale; no instante exato, não
-- [ ] Link usado, vencido, trocado, alterado e de convite têm o mesmo 404
-- [ ] As sessões de dois navegadores param de valer, e o cookie é removido
-- [ ] Dois envios simultâneos com senhas diferentes: só uma senha entra, em 20 rodadas
-- [ ] Abrir o link dez vezes não o usa
-- [ ] A verificação `full` passa
+- [x] Um segundo antes de 1 hora o link vale; no instante exato, não
+- [x] Link usado, vencido, trocado, alterado e de convite têm o mesmo 404
+- [x] As sessões de dois navegadores param de valer, e o cookie é removido
+- [x] Dois envios simultâneos com senhas diferentes: só uma senha entra, em 20 rodadas
+- [x] Abrir o link dez vezes não o usa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -360,11 +360,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O e-mail chega ao Mailpit com remetente, assunto e texto acentuado corretos
-- [ ] Um servidor que aceita a conexão e não responde é cortado em 8 s
-- [ ] Uma quebra de linha no assunto não cria cabeçalho
-- [ ] Um erro do servidor que cita o e-mail não leva esse e-mail ao log
-- [ ] A verificação `full` passa
+- [x] O e-mail chega ao Mailpit com remetente, assunto e texto acentuado corretos
+- [x] Um servidor que aceita a conexão e não responde é cortado em 8 s
+- [x] Uma quebra de linha no assunto não cria cabeçalho
+- [x] Um erro do servidor que cita o e-mail não leva esse e-mail ao log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -379,11 +379,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O link do e-mail abre `GET /password-reset-links/:token` com 204
-- [ ] Executada duas vezes, envia o mesmo link e deixa o banco igual
-- [ ] Link usado, vencido ou trocado: conclui sem enviar
-- [ ] Durante o envio não há transação aberta
-- [ ] A verificação `full` passa
+- [x] O link do e-mail abre `GET /password-reset-links/:token` com 204
+- [x] Executada duas vezes, envia o mesmo link e deixa o banco igual
+- [x] Link usado, vencido ou trocado: conclui sem enviar
+- [x] Durante o envio não há transação aberta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -398,11 +398,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Depois de cinco erros, criar a senha pelo link deixa entrar na hora com a senha nova, também de outro IP
-- [ ] Um link que não vale ou uma senha recusada não zera nada
-- [ ] Os erros de outros e-mails continuam contados
-- [ ] Um erro que estava sendo conferido durante a troca não traz de volta os erros antigos
-- [ ] A verificação `full` passa
+- [x] Depois de cinco erros, criar a senha pelo link deixa entrar na hora com a senha nova, também de outro IP
+- [x] Um link que não vale ou uma senha recusada não zera nada
+- [x] Os erros de outros e-mails continuam contados
+- [x] Um erro que estava sendo conferido durante a troca não traz de volta os erros antigos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -419,11 +419,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Só vínculos ativos da própria loja aparecem, com a pessoa `owner` primeiro
-- [ ] Com 101 pessoas, a primeira página traz 100, e a segunda, 1
-- [ ] `pageSize` de 500 vira 100
-- [ ] `staff` recebe 403 sem dados, e quem não tem sessão, 401
-- [ ] A verificação `full` passa
+- [x] Só vínculos ativos da própria loja aparecem, com a pessoa `owner` primeiro
+- [x] Com 101 pessoas, a primeira página traz 100, e a segunda, 1
+- [x] `pageSize` de 500 vira 100
+- [x] `staff` recebe 403 sem dados, e quem não tem sessão, 401
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -438,11 +438,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Com a sessão já aberta, a pessoa removida recebe 403 na requisição seguinte, em leitura e em escrita
-- [ ] Repetir responde 204 e mantém a primeira data
-- [ ] Pessoa de outra loja, inexistente e ID malformado têm o mesmo 404
-- [ ] A conta e os convites feitos continuam no banco
-- [ ] A verificação `full` passa
+- [x] Com a sessão já aberta, a pessoa removida recebe 403 na requisição seguinte, em leitura e em escrita
+- [x] Repetir responde 204 e mantém a primeira data
+- [x] Pessoa de outra loja, inexistente e ID malformado têm o mesmo 404
+- [x] A conta e os convites feitos continuam no banco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -457,13 +457,13 @@ T31 → T33
 
 **Done when**:
 
-- [ ] As três situações da TEAM-21 têm a mesma resposta, byte a byte, sem contar e-mail e IDs
-- [ ] Dois convites simultâneos para o mesmo e-mail criam um, em 20 rodadas
-- [ ] No instante exato de 7 dias, o convite sai da lista e da contagem, e o mesmo e-mail pode ser convidado
-- [ ] Nenhuma resposta contém token ou link
-- [ ] Uma falha ao gravar a tarefa desfaz o convite
-- [ ] O mesmo e-mail pode ter convites abertos em duas lojas
-- [ ] A verificação `full` passa
+- [x] As três situações da TEAM-21 têm a mesma resposta, byte a byte, sem contar e-mail e IDs
+- [x] Dois convites simultâneos para o mesmo e-mail criam um, em 20 rodadas
+- [x] No instante exato de 7 dias, o convite sai da lista e da contagem, e o mesmo e-mail pode ser convidado
+- [x] Nenhuma resposta contém token ou link
+- [x] Uma falha ao gravar a tarefa desfaz o convite
+- [x] O mesmo e-mail pode ter convites abertos em duas lojas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -478,12 +478,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O reenvio cria outro ID, com 7 dias a partir de agora, e uma tarefa
-- [ ] Dois reenvios simultâneos criam um convite
-- [ ] Reenviar um aceito, vencido, cancelado ou trocado responde 409 e não cria tarefa
-- [ ] Cancelar um trocado responde 409, e um já cancelado, 204
-- [ ] O ID de um convite de outra loja responde 404, e o convite continua igual
-- [ ] A verificação `full` passa
+- [x] O reenvio cria outro ID, com 7 dias a partir de agora, e uma tarefa
+- [x] Dois reenvios simultâneos criam um convite
+- [x] Reenviar um aceito, vencido, cancelado ou trocado responde 409 e não cria tarefa
+- [x] Cancelar um trocado responde 409, e um já cancelado, 204
+- [x] O ID de um convite de outra loja responde 404, e o convite continua igual
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -498,12 +498,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Os três valores de `status` são conferidos, e a resposta não cita a outra loja
-- [ ] Convite usado, vencido, cancelado, trocado, alterado e inexistente têm o mesmo 404
-- [ ] Só o primeiro nome de quem convidou é devolvido
-- [ ] Abrir o link dez vezes não muda o banco
-- [ ] O log mostra `/invitation-links/:token`, sem o token
-- [ ] A verificação `full` passa
+- [x] Os três valores de `status` são conferidos, e a resposta não cita a outra loja
+- [x] Convite usado, vencido, cancelado, trocado, alterado e inexistente têm o mesmo 404
+- [x] Só o primeiro nome de quem convidou é devolvido
+- [x] Abrir o link dez vezes não muda o banco
+- [x] O log mostra `/invitation-links/:token`, sem o token
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -518,12 +518,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Cinco aceites simultâneos criam uma conta, um vínculo e uma sessão
-- [ ] Uma falha em qualquer passo deixa o banco sem conta, vínculo e aceite
-- [ ] O teste força o aceite e o cancelamento a esperarem um pelo outro nas duas ordens: vale sempre o primeiro
-- [ ] Um e-mail enviado no corpo é ignorado
-- [ ] Se a conta surgiu depois de abrir a página, responde 409 e mantém o convite aberto
-- [ ] A verificação `full` passa
+- [x] Cinco aceites simultâneos criam uma conta, um vínculo e uma sessão
+- [x] Uma falha em qualquer passo deixa o banco sem conta, vínculo e aceite
+- [x] O teste força o aceite e o cancelamento a esperarem um pelo outro nas duas ordens: vale sempre o primeiro
+- [x] Um e-mail enviado no corpo é ignorado
+- [x] Se a conta surgiu depois de abrir a página, responde 409 e mantém o convite aberto
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -538,12 +538,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Cinco senhas erradas aqui também bloqueiam `POST /session` para o mesmo e-mail e IP
-- [ ] Com vínculo em outra loja, responde 409 sem conferir a senha
-- [ ] A lista vista por quem convidou é igual antes e depois da recusa
-- [ ] A mesma conta aceitando duas lojas ao mesmo tempo fica com um vínculo, em 20 rodadas; o outro convite continua aberto
-- [ ] Nome e hash da senha ficam iguais
-- [ ] A verificação `full` passa
+- [x] Cinco senhas erradas aqui também bloqueiam `POST /session` para o mesmo e-mail e IP
+- [x] Com vínculo em outra loja, responde 409 sem conferir a senha
+- [x] A lista vista por quem convidou é igual antes e depois da recusa
+- [x] A mesma conta aceitando duas lojas ao mesmo tempo fica com um vínculo, em 20 rodadas; o outro convite continua aberto
+- [x] Nome e hash da senha ficam iguais
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -560,12 +560,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] A tela corresponde a `.specs/features/equipe-e-senha/captures/painel-07a-equipe.png`, com as diferenças da spec
-- [ ] "1 pessoa", "2 pessoas", "1 convite aberto" e "2 convites abertos" são testados; sem convites, o subtítulo mostra só as pessoas
-- [ ] Com 101 pessoas na api de teste, a tela mostra 101 linhas
-- [ ] Para `staff`, a api de teste não recebe consulta à equipe
-- [ ] Se a api falha, "Tentar de novo" carrega a lista
-- [ ] A verificação `full` passa
+- [x] A tela corresponde a `.specs/features/equipe-e-senha/captures/painel-07a-equipe.png`, com as diferenças da spec
+- [x] "1 pessoa", "2 pessoas", "1 convite aberto" e "2 convites abertos" são testados; sem convites, o subtítulo mostra só as pessoas
+- [x] Com 101 pessoas na api de teste, a tela mostra 101 linhas
+- [x] Para `staff`, a api de teste não recebe consulta à equipe
+- [x] Se a api falha, "Tentar de novo" carrega a lista
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -580,10 +580,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Um clique duplo faz uma requisição só
-- [ ] Depois de um erro, o e-mail digitado continua no campo
-- [ ] A linha "Convite enviado" e a contagem aparecem sem recarregar a página
-- [ ] A verificação `full` passa
+- [x] Um clique duplo faz uma requisição só
+- [x] Depois de um erro, o e-mail digitado continua no campo
+- [x] A linha "Convite enviado" e a contagem aparecem sem recarregar a página
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -598,10 +598,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] A janela mostra o nome e o aviso de perda imediata
-- [ ] Esc e "Não remover agora" não fazem requisição e devolvem o foco ao botão
-- [ ] Depois de remover, a contagem muda e o foco vai para o título
-- [ ] A verificação `full` passa
+- [x] A janela mostra o nome e o aviso de perda imediata
+- [x] Esc e "Não remover agora" não fazem requisição e devolvem o foco ao botão
+- [x] Depois de remover, a contagem muda e o foco vai para o título
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -616,10 +616,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O reenvio mostra "Convite reenviado." e a linha continua
-- [ ] A janela mostra o e-mail e avisa que o link para de funcionar
-- [ ] Um 409 mostra o aviso e recarrega a lista
-- [ ] A verificação `full` passa
+- [x] O reenvio mostra "Convite reenviado." e a linha continua
+- [x] A janela mostra o e-mail e avisa que o link para de funcionar
+- [x] Um 409 mostra o aviso e recarrega a lista
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -634,11 +634,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] A tela corresponde a `.specs/features/equipe-e-senha/captures/painel-01c-convite.png`, com as diferenças da spec
-- [ ] Um convite que não vale tem status HTTP 404
-- [ ] Um 404 no envio leva à mesma página
-- [ ] A página pede `no-referrer`, e o `next dev` não registra o endereço dela
-- [ ] A verificação `full` passa
+- [x] A tela corresponde a `.specs/features/equipe-e-senha/captures/painel-01c-convite.png`, com as diferenças da spec
+- [x] Um convite que não vale tem status HTTP 404
+- [x] Um 404 no envio leva à mesma página
+- [x] A página pede `no-referrer`, e o `next dev` não registra o endereço dela
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -653,11 +653,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Não há campo de nome nem de senha nova
-- [ ] Uma senha errada mostra o erro e mantém a página
-- [ ] Com outra loja, não há formulário nem botão de aceitar
-- [ ] Um 409 no envio troca o formulário pela explicação
-- [ ] A verificação `full` passa
+- [x] Não há campo de nome nem de senha nova
+- [x] Uma senha errada mostra o erro e mantém a página
+- [x] Com outra loja, não há formulário nem botão de aceitar
+- [x] Um 409 no envio troca o formulário pela explicação
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -672,10 +672,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Depois do envio, a tela corresponde a `.specs/features/equipe-e-senha/captures/painel-01d-recuperar-senha.png`
-- [ ] Ao abrir, não há aviso
-- [ ] O 429 mostra os minutos de espera
-- [ ] A verificação `full` passa
+- [x] Depois do envio, a tela corresponde a `.specs/features/equipe-e-senha/captures/painel-01d-recuperar-senha.png`
+- [x] Ao abrir, não há aviso
+- [x] O 429 mostra os minutos de espera
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -690,11 +690,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Um link que não vale tem status HTTP 404 e leva a `/recuperar-senha`
-- [ ] Uma senha curta mostra o erro no campo
-- [ ] `/entrar` mostra a confirmação, e não o aviso de sessão encerrada
-- [ ] A página pede `no-referrer`
-- [ ] A verificação `full` passa
+- [x] Um link que não vale tem status HTTP 404 e leva a `/recuperar-senha`
+- [x] Uma senha curta mostra o erro no campo
+- [x] `/entrar` mostra a confirmação, e não o aviso de sessão encerrada
+- [x] A página pede `no-referrer`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -709,9 +709,9 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O link abre `/recuperar-senha`, e o convite continua valendo
-- [ ] Quem cria a conta agora não vê o link
-- [ ] A verificação `full` passa
+- [x] O link abre `/recuperar-senha`, e o convite continua valendo
+- [x] Quem cria a conta agora não vê o link
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -728,11 +728,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O e-mail traz quem convidou, a loja, o link e o prazo
-- [ ] Executada duas vezes, envia o mesmo link e deixa o banco igual
-- [ ] Convite aceito, cancelado, trocado ou vencido: conclui sem enviar
-- [ ] O link do e-mail abre `GET /invitation-links/:token` com 200
-- [ ] A verificação `full` passa
+- [x] O e-mail traz quem convidou, a loja, o link e o prazo
+- [x] Executada duas vezes, envia o mesmo link e deixa o banco igual
+- [x] Convite aceito, cancelado, trocado ou vencido: conclui sem enviar
+- [x] O link do e-mail abre `GET /invitation-links/:token` com 200
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -768,11 +768,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Sem rolagem horizontal da página, com nome de 80 e e-mail de 254 caracteres
-- [ ] A tabela rola dentro do próprio espaço, também pelo teclado
-- [ ] O axe não acusa violação WCAG 2.2 AA em nenhum estado
-- [ ] Convidar, cancelar, remover e aceitar funcionam só com o teclado, com foco visível
-- [ ] A verificação `full` passa
+- [x] Sem rolagem horizontal da página, com nome de 80 e e-mail de 254 caracteres
+- [x] A tabela rola dentro do próprio espaço, também pelo teclado
+- [x] O axe não acusa violação WCAG 2.2 AA em nenhum estado
+- [x] Convidar, cancelar, remover e aceitar funcionam só com o teclado, com foco visível
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -787,8 +787,8 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O link do e-mail começa com o endereço da web do ambiente e abre a página
-- [ ] A verificação `stack` passa
+- [x] O link do e-mail começa com o endereço da web do ambiente e abre a página
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
