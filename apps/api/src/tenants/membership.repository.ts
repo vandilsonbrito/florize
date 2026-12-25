@@ -52,6 +52,23 @@ export class MembershipRepository {
     return client.membership.count({ where: { tenantId, revokedAt: null } });
   }
 
+  /** The membership of the person in this store, active or not. */
+  async findRole({ client }: Transaction, tenantId: string, userId: string): Promise<Role | null> {
+    const membership = await client.membership.findUnique({
+      where: { tenantId_userId: { tenantId, userId } },
+      select: { role: true },
+    });
+    return membership && (membership.role as Role);
+  }
+
+  /** The condition keeps the date of the first removal. */
+  async revoke({ client }: Transaction, tenantId: string, userId: string): Promise<void> {
+    await client.membership.updateMany({
+      where: { tenantId, userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
+  }
+
   async findStore({ client }: Transaction, tenantId: string): Promise<StoreWithOwner> {
     const { userId, tenant } = await client.membership.findFirstOrThrow({
       where: { tenantId, role: 'owner', revokedAt: null },

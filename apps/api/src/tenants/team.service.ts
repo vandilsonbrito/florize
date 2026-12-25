@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { AccountsService } from '../identity/index.js';
 import { DatabaseService } from '../shared/database/database.service.js';
+import { ConflictError, NotFoundError } from '../shared/errors/app-errors.js';
 import type { Role } from '../shared/http/access.js';
 import { toSkipTake, type Page, type PageQuery } from '../shared/http/pagination.js';
 import { MembershipRepository } from './membership.repository.js';
@@ -15,11 +16,22 @@ export interface TeamMember {
 
 @Injectable()
 export class TeamService {
+  private readonly log = new Logger(TeamService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly memberships: MembershipRepository,
     private readonly accounts: AccountsService,
   ) {}
+
+  /** The account stays: only its access to this store ends, from the next request on. */
+  async remove(tenantId: string, userId: string): Promise<void> {
+    const role = await this.memberships.findRole(this.database, tenantId, userId);
+    if (!role) throw new NotFoundError();
+    if (role === 'owner') throw new ConflictError('CANNOT_REMOVE_OWNER');
+    await this.memberships.revoke(this.database, tenantId, userId);
+    this.log.log({ tenantId, userId }, 'member removed');
+  }
 
   /** Name and e-mail come from `identity`, in one query for the whole page. */
   async list(tenantId: string, userId: string, query: PageQuery): Promise<Page<TeamMember>> {
