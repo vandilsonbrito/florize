@@ -3,6 +3,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { startBrowser, type TestBrowser } from './browser';
 import { ANDRE_LINK, FakeApi, INVITATION_TOKEN, PASSWORD } from './fake-api';
 import { isFocused, readDescription } from './forms';
+import { readReferers } from './referers';
 
 const PATH = `/convite/${INVITATION_TOKEN}`;
 const POST_ACCOUNT = `POST /api/v1/invitation-links/${INVITATION_TOKEN}/account`;
@@ -47,8 +48,8 @@ describe('the invitation link', () => {
   const findField = (page: Page, label: string) => page.getByLabel(label, { exact: true });
   const findAccept = (page: Page) => page.getByRole('button', { name: 'Aceitar convite' });
   const readTitle = (page: Page) => page.getByRole('heading', { level: 1 }).innerText();
-  const readReferrerRule = (page: Page) =>
-    page.locator('meta[name="referrer"]').getAttribute('content');
+  const readReferrerRule = async (path = PATH) =>
+    (await fetch(`${browser.url}${path}`)).headers.get('referrer-policy');
 
   async function accept(name = 'André Luz', password = 'uma-senha-longa'): Promise<Page> {
     const page = await open();
@@ -114,7 +115,7 @@ describe('the invitation link', () => {
     const page = await open(path);
     expect(await readTitle(page)).toBe('Este convite não vale mais');
     expect(await page.getByRole('main').innerText()).toContain('Peça um novo convite à loja.');
-    expect(await readReferrerRule(page)).toBe('no-referrer');
+    expect(await readReferrerRule(path)).toBe('no-referrer');
   });
 
   it.each([
@@ -265,5 +266,16 @@ describe('the invitation link', () => {
     await page.getByRole('heading', { name: 'Recuperar a senha' }).waitFor();
     const { pathname, search } = new URL(page.url());
     expect([pathname, search]).toEqual(['/recuperar-senha', '']);
+  });
+
+  it.each([
+    ['works', PATH],
+    ['does not work', '/convite/nao-existe'],
+  ])('TEAM-70 keeps a link that %s out of the referrer of its files', async (_, path) => {
+    const requests = await readReferers(await open(path));
+
+    const types = requests.map(({ type }) => type);
+    expect(types).toEqual(expect.arrayContaining(['document', 'stylesheet', 'script', 'image']));
+    expect(requests.filter(({ referer }) => referer.includes(path))).toEqual([]);
   });
 });
