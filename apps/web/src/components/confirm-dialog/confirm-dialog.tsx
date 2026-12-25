@@ -15,6 +15,8 @@ interface ContentProps {
   cancelLabel: string;
   confirmVariant?: 'primary' | 'danger';
   saving?: boolean;
+  /** What the button of the action says while `saving`. */
+  savingText?: string;
 }
 
 export interface ConfirmDialogProps extends ContentProps {
@@ -95,6 +97,7 @@ export function ConfirmDialogContent({
   cancelLabel,
   confirmVariant,
   saving,
+  savingText,
   cancelRef,
   onConfirm,
   onCancel,
@@ -106,7 +109,12 @@ export function ConfirmDialogContent({
       </h2>
       <div id={`${id}-text`}>{children}</div>
       <div className={styles.actions}>
-        <Button variant={confirmVariant} saving={saving} onClick={onConfirm}>
+        <Button
+          variant={confirmVariant}
+          saving={saving}
+          savingText={savingText}
+          onClick={onConfirm}
+        >
           {confirmLabel}
         </Button>
         <Button ref={cancelRef} variant="secondary" unavailable={saving} onClick={onCancel}>

@@ -1,0 +1,112 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+
+.photo {
+  flex: none;
+  width: 52px;
+  height: 60px;
+  border-radius: var(--raio-controle);
+  background: var(--cinza-claro);
+  object-fit: cover;
+}
+
+.search {
+  max-width: 360px;
+}
+
+.photos {
+  /* The size of the design, larger than the one of the design system. */
+  --photo-width: 153px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-12);
+}
+
+.photos h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+/* Takes a whole line of the header, and no space without the text. */
+.wait {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+.wait:empty {
+  position: absolute;
+}
+
+/* Two halves, one below the other when they get too narrow. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 18px;
+  min-width: min(100%, 360px);
+}
+
+.price {
+  max-width: 200px;
+}
+
+.sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12);
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+.archive {
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+@media (width < 420px) {
+  .photos {
+    --photo-width: 120px;
+  }
+}

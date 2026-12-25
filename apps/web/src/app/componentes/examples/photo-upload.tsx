@@ -32,15 +32,26 @@ const PHOTOS = [
 export function ExtraExample() {
   const [photos, setPhotos] = useState(PHOTOS);
   const [received, setReceived] = useState<string[]>([]);
+  const [isRetrying, setIsRetrying] = useState(false);
+  const [leftOut, setLeftOut] = useState<string[]>([]);
 
   return (
     <>
       <PhotoUpload
         photos={photos.map((photo, index) => ({ ...photo, isMain: index === 0 }))}
-        uploads={[]}
-        onFilesAccepted={(files) =>
-          setReceived((previous) => [...previous, ...files.map((file) => file.name)])
+        uploads={isRetrying ? [{ id: 'carnations', fileName: 'cravos.jpg', percent: 10 }] : []}
+        failures={
+          isRetrying
+            ? []
+            : [{ id: 'carnations', fileName: 'cravos.jpg', reason: 'A conexão caiu.' }]
         }
+        onRetry={() => setIsRetrying(true)}
+        leftOut={leftOut}
+        onFilesAccepted={(files) => {
+          setReceived((previous) => [...previous, ...files.map((file) => file.name)]);
+          // A product takes 6 photos.
+          setLeftOut(files.slice(6 - photos.length).map((file) => file.name));
+        }}
         onRemove={(photoId) => setPhotos(photos.filter(({ id }) => id !== photoId))}
       />
       <span role="status">{`Arquivos recebidos: ${received.join(', ') || 'nenhum'}`}</span>
