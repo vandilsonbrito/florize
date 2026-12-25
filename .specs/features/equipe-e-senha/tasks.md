@@ -1098,8 +1098,8 @@ Proof: run integration | ✓ TEAM-91 opens the password recovery from the invita
 
 ## Handoff
 
-**Settled mid-build:** none
-**Dispatched:** none
+**Settled mid-build:** "pode liberar na hora sim" (TEAM-90, AD-041); "pode manter 54 e incluir o link" (AD-042 e TEAM-91)
+**Dispatched:** fase 1 (T1 a T9) no PR #17; T10 a T30 e T32 a T35 no PR #18; T31, Verifier e telas em `e25cde1`
 **Walked:** none
 
 ---
