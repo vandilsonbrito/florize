@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
-import { requireStore } from '../../../lib/access';
+import { DashboardShell } from '../dashboard-shell';
 
 export const metadata: Metadata = {
   title: 'Pedidos',
 };
 
-export default async function Page() {
-  await requireStore();
+export default function Page() {
   return (
-    <main>
+    <DashboardShell>
       <h1>Pedidos</h1>
-    </main>
+    </DashboardShell>
   );
 }
