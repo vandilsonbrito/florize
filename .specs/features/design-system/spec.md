@@ -203,96 +203,96 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------- |
-| DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Implementing |
-| DSYS-50 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Implementing |
-| DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-53 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-54 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-55 | P1: Aplicar a identidade do Florize | T3 | Implementing |
-| DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Implementing |
-| DSYS-57 | P1: Aplicar a identidade do Florize | T2 | Implementing |
-| DSYS-58 | P1: Aplicar a identidade do Florize | T1 | Implementing |
-| DSYS-59 | P1: Usar os componentes base | T33 | Implementing |
-| DSYS-60 | P1: Usar os componentes base | T6 | Implementing |
-| DSYS-61 | P1: Usar os componentes base | T6 | Implementing |
-| DSYS-62 | P1: Usar os componentes base | T9 | Implementing |
-| DSYS-63 | P1: Usar os componentes base | T9 | Implementing |
-| DSYS-64 | P1: Usar os componentes base | T9 | Implementing |
-| DSYS-65 | P1: Usar os componentes base | T11 | Implementing |
-| DSYS-66 | P1: Usar os componentes base | T12 | Implementing |
-| DSYS-67 | P1: Usar os componentes base | T8 | Implementing |
-| DSYS-68 | P1: Usar os componentes base | T13 | Implementing |
-| DSYS-69 | P1: Usar os componentes base | T13 | Implementing |
-| DSYS-70 | P1: Usar os componentes base | T14 | Implementing |
-| DSYS-71 | P1: Usar os componentes base | T14 | Implementing |
-| DSYS-72 | P1: Usar os componentes base | T14 | Implementing |
-| DSYS-73 | P1: Usar os componentes base | T18 | Implementing |
-| DSYS-74 | P1: Usar os componentes base | T18 | Implementing |
-| DSYS-75 | P1: Usar os componentes base | T19 | Implementing |
-| DSYS-76 | P1: Usar os componentes base | T19 | Implementing |
-| DSYS-77 | P1: Usar os componentes base | T19 | Implementing |
-| DSYS-78 | P1: Usar os componentes base | T20 | Implementing |
-| DSYS-79 | P1: Usar os componentes base | T20 | Implementing |
-| DSYS-80 | P1: Usar os componentes base | T20 | Implementing |
-| DSYS-81 | P1: Usar os componentes base | T16 | Implementing |
-| DSYS-82 | P1: Usar os componentes base | T21 | Implementing |
-| DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Implementing |
-| DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-87 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-88 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-89 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-90 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
-| DSYS-91 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
-| DSYS-92 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
-| DSYS-93 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-94 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-95 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-96 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-97 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-98 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
-| DSYS-99 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
-| DSYS-100 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
-| DSYS-101 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
-| DSYS-102 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
-| DSYS-103 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
-| DSYS-104 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
-| DSYS-105 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
-| DSYS-106 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
-| DSYS-107 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
-| DSYS-108 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
-| DSYS-109 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
-| DSYS-110 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
-| DSYS-111 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
-| DSYS-112 | P1: Usar os componentes próprios do Florize | T29 | Implementing |
-| DSYS-113 | P1: Usar os componentes próprios do Florize | T29 | Implementing |
-| DSYS-114 | P1: Usar os componentes próprios do Florize | T27 | Implementing |
-| DSYS-115 | P1: Consultar o catálogo completo em uma página | T35 | Implementing |
-| DSYS-116 | P1: Consultar o catálogo completo em uma página | T35 | Implementing |
-| DSYS-117 | P1: Consultar o catálogo completo em uma página | T35 | Implementing |
-| DSYS-118 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
-| DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Implementing |
-| DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
-| DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
-| DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
-| DSYS-123 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
-| DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Implementing |
-| DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Implementing |
-| DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
-| DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
-| DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
-| DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Implementing |
-| DSYS-133 | Edge Cases | T36 | Implementing |
-| DSYS-134 | Edge Cases | T23 | Implementing |
-| DSYS-136 | P1: Usar os componentes base | T19 | Implementing |
-| DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-138 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
-| DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
-| DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
-| DSYS-141 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
-| DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Implementing |
+| DSYS-15 | P1: Consultar o catálogo completo em uma página | T37 | Verified |
+| DSYS-50 | P1: Aplicar a identidade do Florize | T2 | Verified |
+| DSYS-51 | P1: Aplicar a identidade do Florize | T4 | Verified |
+| DSYS-52 | P1: Aplicar a identidade do Florize | T2 | Verified |
+| DSYS-53 | P1: Aplicar a identidade do Florize | T2 | Verified |
+| DSYS-54 | P1: Aplicar a identidade do Florize | T2 | Verified |
+| DSYS-55 | P1: Aplicar a identidade do Florize | T3 | Verified |
+| DSYS-56 | P1: Aplicar a identidade do Florize | T3 | Verified |
+| DSYS-57 | P1: Aplicar a identidade do Florize | T2 | Verified |
+| DSYS-58 | P1: Aplicar a identidade do Florize | T1 | Verified |
+| DSYS-59 | P1: Usar os componentes base | T33 | Verified |
+| DSYS-60 | P1: Usar os componentes base | T6 | Verified |
+| DSYS-61 | P1: Usar os componentes base | T6 | Verified |
+| DSYS-62 | P1: Usar os componentes base | T9 | Verified |
+| DSYS-63 | P1: Usar os componentes base | T9 | Verified |
+| DSYS-64 | P1: Usar os componentes base | T9 | Verified |
+| DSYS-65 | P1: Usar os componentes base | T11 | Verified |
+| DSYS-66 | P1: Usar os componentes base | T12 | Verified |
+| DSYS-67 | P1: Usar os componentes base | T8 | Verified |
+| DSYS-68 | P1: Usar os componentes base | T13 | Verified |
+| DSYS-69 | P1: Usar os componentes base | T13 | Verified |
+| DSYS-70 | P1: Usar os componentes base | T14 | Verified |
+| DSYS-71 | P1: Usar os componentes base | T14 | Verified |
+| DSYS-72 | P1: Usar os componentes base | T14 | Verified |
+| DSYS-73 | P1: Usar os componentes base | T18 | Verified |
+| DSYS-74 | P1: Usar os componentes base | T18 | Verified |
+| DSYS-75 | P1: Usar os componentes base | T19 | Verified |
+| DSYS-76 | P1: Usar os componentes base | T19 | Verified |
+| DSYS-77 | P1: Usar os componentes base | T19 | Verified |
+| DSYS-78 | P1: Usar os componentes base | T20 | Verified |
+| DSYS-79 | P1: Usar os componentes base | T20 | Verified |
+| DSYS-80 | P1: Usar os componentes base | T20 | Verified |
+| DSYS-81 | P1: Usar os componentes base | T16 | Verified |
+| DSYS-82 | P1: Usar os componentes base | T21 | Verified |
+| DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Verified |
+| DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-87 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-88 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-89 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-90 | P1: Usar os componentes próprios do Florize | T24 | Verified |
+| DSYS-91 | P1: Usar os componentes próprios do Florize | T24 | Verified |
+| DSYS-92 | P1: Usar os componentes próprios do Florize | T24 | Verified |
+| DSYS-93 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-94 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-95 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-96 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-97 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-98 | P1: Usar os componentes próprios do Florize | T25 | Verified |
+| DSYS-99 | P1: Usar os componentes próprios do Florize | T10 | Verified |
+| DSYS-100 | P1: Usar os componentes próprios do Florize | T10 | Verified |
+| DSYS-101 | P1: Usar os componentes próprios do Florize | T10 | Verified |
+| DSYS-102 | P1: Usar os componentes próprios do Florize | T28 | Verified |
+| DSYS-103 | P1: Usar os componentes próprios do Florize | T28 | Verified |
+| DSYS-104 | P1: Usar os componentes próprios do Florize | T28 | Verified |
+| DSYS-105 | P1: Usar os componentes próprios do Florize | T28 | Verified |
+| DSYS-106 | P1: Usar os componentes próprios do Florize | T28 | Verified |
+| DSYS-107 | P1: Usar os componentes próprios do Florize | T31 | Verified |
+| DSYS-108 | P1: Usar os componentes próprios do Florize | T31 | Verified |
+| DSYS-109 | P1: Usar os componentes próprios do Florize | T31 | Verified |
+| DSYS-110 | P1: Usar os componentes próprios do Florize | T31 | Verified |
+| DSYS-111 | P1: Usar os componentes próprios do Florize | T31 | Verified |
+| DSYS-112 | P1: Usar os componentes próprios do Florize | T29 | Verified |
+| DSYS-113 | P1: Usar os componentes próprios do Florize | T29 | Verified |
+| DSYS-114 | P1: Usar os componentes próprios do Florize | T27 | Verified |
+| DSYS-115 | P1: Consultar o catálogo completo em uma página | T35 | Verified |
+| DSYS-116 | P1: Consultar o catálogo completo em uma página | T35 | Verified |
+| DSYS-117 | P1: Consultar o catálogo completo em uma página | T35 | Verified |
+| DSYS-118 | P1: Consultar o catálogo completo em uma página | T5 | Verified |
+| DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Verified |
+| DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Verified |
+| DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Verified |
+| DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Verified |
+| DSYS-123 | P1: Consultar o catálogo completo em uma página | T17 | Verified |
+| DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Verified |
+| DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Verified |
+| DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Verified |
+| DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Verified |
+| DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Verified |
+| DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Verified |
+| DSYS-133 | Edge Cases | T36 | Verified |
+| DSYS-134 | Edge Cases | T23 | Verified |
+| DSYS-136 | P1: Usar os componentes base | T19 | Verified |
+| DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-138 | P1: Usar os componentes próprios do Florize | T23 | Verified |
+| DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Verified |
+| DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Verified |
+| DSYS-141 | P1: Consultar o catálogo completo em uma página | T5 | Verified |
+| DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Verified |
 
 O ID aparece no fim de cada critério.
 

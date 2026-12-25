@@ -1172,8 +1172,8 @@ Proof: run unit | ✓ DSYS-134
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`; fase 7 (T33 a T38) em `60aa485`
-**Walked:** `/componentes` em `30c9023`, com a web compilada, `API_URL=http://localhost:1` e `COMPONENTS_PAGE=on`. As duas capturas ficam nas partes 1 e 2, ao abrir a página em uma janela de 1280 px, escala 1,5, com `reducedMotion: 'reduce'` e o relógio parado em `2027-05-07T16:13:20Z`; nenhuma ação é necessária. Os 163 testes de tela rodaram também nos motores do Firefox (159 passam; os outros 4 leem o nome da fonte com aspas) e do Safari (144 passam). No do Safari, o Tab pula botões e links por padrão e o clique não dá foco a botões, o que os testes supõem. Conferido à parte nele: a tabela rola pelas setas, e a janela prende o foco e o devolve a quem a abriu pelo teclado. Defeito encontrado: ao trocar de opção pelas setas, o motor do Safari não mostra o contorno do foco
+**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`; fase 7 (T33 a T38) em `60aa485`; Verifier e agente de telas, em paralelo, em `f5c7adf`
+**Walked:** `/componentes` em `30c9023`, com a web compilada, `API_URL=http://localhost:1` e `COMPONENTS_PAGE=on`. As duas capturas ficam nas partes 1 e 2, ao abrir a página em uma janela de 1280 px, escala 1,5, com `reducedMotion: 'reduce'` e o relógio parado em `2027-05-07T16:13:20Z`; nenhuma ação é necessária. Os 163 testes de tela rodaram também nos motores do Firefox (159 passam; os outros 4 leem o nome da fonte com aspas) e do Safari (144 passam). No do Safari, o Tab pula botões e links por padrão e o clique não dá foco a botões, o que os testes supõem. Conferido à parte nele: a tabela rola pelas setas, e a janela prende o foco e o devolve a quem a abriu pelo teclado. Defeito encontrado: ao trocar de opção pelas setas, o motor do Safari não mostrava o contorno do foco; corrigido em `3710d2e` e conferido no mesmo motor
 
 ---
 
