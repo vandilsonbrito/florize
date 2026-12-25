@@ -693,9 +693,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Sem vínculo ativo, `store` é `null`
-- [ ] A resposta não contém e-mail, IDs nem dados da sessão
-- [ ] A verificação `full` passa
+- [x] Sem vínculo ativo, `store` é `null`
+- [x] A resposta não contém e-mail, IDs nem dados da sessão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
