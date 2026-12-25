@@ -1,0 +1,161 @@
+import { Injectable } from '@nestjs/common';
+import type { TenantTransaction } from '../shared/database/database.service.js';
+
+export interface ProductRow {
+  name: string;
+  searchName: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+}
+
+export interface StoredPhoto {
+  id: string;
+  s3Key: string;
+}
+
+export interface StoredProduct {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+  archivedAt: Date | null;
+  images: StoredPhoto[];
+}
+
+export interface LockedProduct {
+  isAvailable: boolean;
+  isArchived: boolean;
+}
+
+export interface ListedProduct {
+  id: string;
+  name: string;
+  priceCents: number;
+  isAvailable: boolean;
+  photoCount: number;
+  firstPhotoKey: string | null;
+}
+
+const LISTED = {
+  id: true,
+  name: true,
+  priceCents: true,
+  isAvailable: true,
+  images: { select: { s3Key: true }, orderBy: { position: 'asc' }, take: 1 },
+  _count: { select: { images: true } },
+} as const;
+
+// The database reads them as "any text" and as the escape of the other two.
+const PATTERN_CHARACTERS = /[\\%_]/g;
+
+/** The products of the store that were not archived and whose name has the text. */
+const kept = (tenantId: string, search: string) => ({
+  tenantId,
+  archivedAt: null,
+  searchName: { contains: search.replace(PATTERN_CHARACTERS, '\\$&') },
+});
+
+const PRODUCT = {
+  id: true,
+  name: true,
+  description: true,
+  priceCents: true,
+  isAvailable: true,
+  archivedAt: true,
+  images: { select: { id: true, s3Key: true }, orderBy: { position: 'asc' } },
+} as const;
+
+@Injectable()
+export class ProductRepository {
+  /** From the newest to the oldest. */
+  async list(
+    { client, tenantId }: TenantTransaction,
+    search: string,
+    page: { skip: number; take: number },
+  ): Promise<ListedProduct[]> {
+    const rows = await client.product.findMany({
+      where: kept(tenantId, search),
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: LISTED,
+      ...page,
+    });
+    return rows.map(({ images, _count, ...product }) => ({
+      ...product,
+      photoCount: _count.images,
+      firstPhotoKey: images[0]?.s3Key ?? null,
+    }));
+  }
+
+  count({ client, tenantId }: TenantTransaction, search: string): Promise<number> {
+    return client.product.count({ where: kept(tenantId, search) });
+  }
+
+  countOnSale({ client, tenantId }: TenantTransaction): Promise<number> {
+    const where = { ...kept(tenantId, ''), isAvailable: true };
+    return client.product.count({ where });
+  }
+
+  find({ client, tenantId }: TenantTransaction, id: string): Promise<StoredProduct | null> {
+    return client.product.findUnique({
+      where: { tenantId_id: { tenantId, id } },
+      select: PRODUCT,
+    });
+  }
+
+  /** `false` when the store already has this id. One at the same time waits and gets `false`. */
+  async insertIfMissing(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    row: ProductRow,
+  ): Promise<boolean> {
+    const data = [{ ...row, tenantId, id }];
+    const { count } = await client.product.createMany({ data, skipDuplicates: true });
+    return count === 1;
+  }
+
+  /** Another change to the same product waits here until this transaction ends. */
+  async lock({ client, tenantId }: TenantTransaction, id: string): Promise<LockedProduct | null> {
+    const [product] = await client.$queryRaw<LockedProduct[]>`
+      SELECT is_available AS "isAvailable", archived_at IS NOT NULL AS "isArchived"
+      FROM products WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
+    return product ?? null;
+  }
+
+  /** `false` when it was already archived: the date stays the one of the first time. */
+  async archive({ client, tenantId }: TenantTransaction, id: string): Promise<boolean> {
+    const { count } = await client.product.updateMany({
+      where: { tenantId, id, archivedAt: null },
+      data: { archivedAt: new Date(), isAvailable: false },
+    });
+    return count === 1;
+  }
+
+  countPhotos({ client, tenantId }: TenantTransaction, productId: string): Promise<number> {
+    return client.productImage.count({ where: { tenantId, productId } });
+  }
+
+  async update(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    data: Partial<ProductRow>,
+  ): Promise<void> {
+    await client.product.update({
+      where: { tenantId_id: { tenantId, id } },
+      data,
+      select: { id: true },
+    });
+  }
+
+  /** The photos of a product are few: all of them are written again, each in its position. */
+  async replacePhotos(
+    { client, tenantId }: TenantTransaction,
+    productId: string,
+    photos: StoredPhoto[],
+  ): Promise<void> {
+    await client.productImage.deleteMany({ where: { tenantId, productId } });
+    const data = photos.map((photo, position) => ({ ...photo, tenantId, productId, position }));
+    await client.productImage.createMany({ data });
+  }
+}

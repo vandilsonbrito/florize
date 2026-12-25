@@ -37,10 +37,13 @@ export class StoreApi {
     readonly app: TestApp,
   ) {}
 
-  static async start(controllers: Type[] = []): Promise<StoreApi> {
+  static async start(
+    controllers: Type[] = [],
+    variables: NodeJS.ProcessEnv = {},
+  ): Promise<StoreApi> {
     const database = await startPostgres();
     await migrate(database.url('florize_migrator'));
-    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app'), ...variables });
 
     @Module({ imports: [AppModule.forRoot(env)], controllers })
     class TestModule {}
