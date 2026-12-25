@@ -50,6 +50,17 @@ export const SIGNED_IN = {
   },
 };
 
+/** What the store settings routes answer, as in `configuracao-da-loja/design.md`. */
+export const SETTINGS = {
+  name: 'Casa Jacinta',
+  slug: 'casa-jacinta',
+  phone: '41900000210' as string | null,
+  pickupAddress: 'Rua das Camélias, 210' as string | null,
+  timezone: 'America/Sao_Paulo',
+  maxAdvanceDays: 30,
+  isPublished: false,
+};
+
 interface ReceivedRequest {
   /** As in `POST /api/v1/session`. */
   route: string;
@@ -66,7 +77,7 @@ interface Answer {
   after?: Promise<void>;
 }
 
-/** Follows the contract of `.specs/features/cadastro-e-login/design.md`, without a database. */
+/** Follows the contracts of the `design.md` of the specs, without a database. */
 export class FakeApi {
   url = '';
   requests: ReceivedRequest[] = [];
@@ -77,6 +88,9 @@ export class FakeApi {
 
   /** Every answer waits for this, and still follows the contract. */
   hold?: Promise<void>;
+
+  /** The settings of the store of the signed in person. */
+  settings = { ...SETTINGS };
 
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
@@ -109,6 +123,7 @@ export class FakeApi {
     this.person = OWNER;
     this.isOff = false;
     this.hold = undefined;
+    this.settings = { ...SETTINGS };
     this.answers.clear();
   }
 
@@ -153,6 +168,8 @@ export class FakeApi {
       case 'POST /api/v1/stores':
         this.createStore(body, this.person?.user.name ?? '');
         return { status: 201, body: {} };
+      case 'GET /api/v1/store/settings':
+        return { status: 200, body: this.settings };
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }

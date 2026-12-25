@@ -1,0 +1,49 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+/* Three parts to two, as in the design. A column goes below when it gets too narrow. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espaco-24);
+}
+
+.main,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-24);
+}
+
+.main {
+  flex: 3 1 0;
+  min-width: min(100%, 440px);
+}
+
+.side {
+  flex: 2 1 0;
+  min-width: min(100%, 280px);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--espaco-16);
+}
