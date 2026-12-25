@@ -250,7 +250,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | O que as outras specs podem contar | Regra |
 | --- | --- |
-| Gravar uma tarefa | Na mesma transação da mudança, com loja (quando houver), tipo, ID do registro e `available_at` opcional |
+| Gravar uma tarefa | Na mesma transação da mudança, com loja (quando houver), tipo, ID do registro, ID de correlação e `available_at` opcional |
 | Entrega | Ao menos uma vez e sem ordem garantida. Quem consome confere o estado atual antes de agir |
 | Falha | Nova tentativa com espera crescente; no limite, `dead_at` e log de erro |
 | E-mail | Uma porta de envio única. A mensagem leva só o ID; os dados e o link são montados no envio |

@@ -138,7 +138,7 @@ Todo erro tem o mesmo corpo. `fields` e `details` só aparecem quando existem.
 | 401 | Sem sessão; login errado; token do aviso inválido | `UNAUTHENTICATED`, `INVALID_CREDENTIALS` |
 | 403 | Papel insuficiente; vínculo revogado; `Origin` errado | `FORBIDDEN`, `NO_ACTIVE_STORE`, `INVALID_ORIGIN` |
 | 404 | Não existe, é de outra loja, loja não publicada ou ID malformado | `NOT_FOUND`, sempre igual |
-| 409 | O pedido é válido, mas o estado atual não permite | Um por motivo: `SLOT_FULL`, `SLOT_UNAVAILABLE`, `PRICES_CHANGED`, `PRODUCT_UNAVAILABLE`, `ORDER_EXPIRED`, `ORDER_CHANGED`, `SLUG_TAKEN`, `EMAIL_TAKEN`, `STORE_INCOMPLETE`... |
+| 409 | O pedido é válido, mas o estado atual não permite | Um por motivo: `SLOT_FULL`, `SLOT_UNAVAILABLE`, `PRICES_CHANGED`, `PRODUCT_UNAVAILABLE`, `ORDER_EXPIRED`, `ORDER_CHANGED`, `SLUG_TAKEN`, `EMAIL_TAKEN`, `STORE_INCOMPLETE`, `ALREADY_IN_TEAM`, `INVITATION_OPEN`, `INVITATION_CHANGED`, `CANNOT_REMOVE_OWNER`... |
 | 413 e 415 | Corpo grande demais; formato não aceito | `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE` |
 | 422 | Campo inválido; chave de compra repetida com outros dados | `VALIDATION_FAILED`, `IDEMPOTENCY_KEY_REUSED` |
 | 429 | Limite de tentativas, com o cabeçalho `Retry-After` | `TOO_MANY_ATTEMPTS` |
@@ -182,7 +182,7 @@ Escreva o teste antes do código e veja-o falhar pelo motivo certo. *Motivo: pro
 - Agregado, evento de domínio, CQRS ou repositório genérico por formalidade. *Motivo: custo sem problema que o justifique neste tamanho.*
 - Interface com uma só implementação, ou opção "para o futuro". *Motivo: é código que ninguém usa e todos leem.*
 - Dependência nova sem dizer custo, licença e alternativa. *Motivo: tudo que entra precisa ser mantido por uma pessoa.*
-- Dado pessoal ou valor interpolado em log. IDs como `tenantId` e `userId` podem, só se forem um UUID. *Motivo: o logger descarta campos fora da lista, mas não protege o texto da mensagem.*
+- Dado pessoal ou valor interpolado em log. IDs como `tenantId`, `userId` e `taskId` podem, só se forem um UUID. *Motivo: o logger descarta campos fora da lista, mas não protege o texto da mensagem.*
 - Exclusão em cascata, ou apagar produto, pedido ou pagamento. *Motivo: o histórico da venda se perderia.*
 
 ## 10. Peças de `shared` que ainda não existem

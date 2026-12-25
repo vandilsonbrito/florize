@@ -207,7 +207,7 @@ São lidas antes de a loja ser conhecida. Só o módulo responsável as acessa.
 | `memberships` | Vínculo e papel | `owner` ou `staff`; `revoked_at` remove o acesso |
 | `invitations` | Convite para `staff` | E-mail, hash, validade e aceite |
 | `sessions` | Sessão da equipe | `expires_at` é o limite de 30 dias. Sem uso por 7 dias, `last_used_at` a invalida; ele é atualizado no máximo uma vez por hora |
-| `password_reset_tokens` | Recuperação de senha | Hash, validade e uso |
+| `password_reset_tokens` | Recuperação de senha | Hash e validade. Uma linha por conta: pedir de novo a troca, e usar a apaga |
 
 Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuário ([ADR 0006](ADR/0006-authentication.md)).
 
@@ -234,7 +234,7 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 |---|---|---|
 | `provider_checkouts` | De qual loja é cada checkout | O webhook (aviso enviado pelo provedor) não informa a loja |
 | `payment_events` | Avisos recebidos | O ID do evento é a chave e barra repetições. `outcome` diz se foi processado, ignorado ou não associado |
-| `outbox_messages` | Tarefas para o worker | `tenant_id` pode ser nulo: o aviso chega antes de se saber a loja |
+| `outbox_messages` | Tarefas para o worker | Só IDs, com o `correlation_id` da requisição. `tenant_id` pode ser nulo: o aviso chega antes de se saber a loja |
 
 ## 4. Restrições que protegem as regras
 
@@ -475,9 +475,9 @@ Chaves primárias e restrições `UNIQUE` já criam índices. Além delas:
 ```sql
 -- Índices adicionais
 CREATE UNIQUE INDEX memberships_one_active_idx ON memberships (user_id) WHERE revoked_at IS NULL;
-CREATE INDEX invitations_tenant_idx ON invitations (tenant_id);
+CREATE UNIQUE INDEX invitations_one_open_idx ON invitations (tenant_id, email)
+  WHERE accepted_at IS NULL AND cancelled_at IS NULL AND replaced_at IS NULL;
 CREATE INDEX sessions_user_idx ON sessions (user_id);
-CREATE INDEX password_reset_tokens_user_idx ON password_reset_tokens (user_id);
 CREATE INDEX product_images_product_idx ON product_images (tenant_id, product_id, position);
 CREATE INDEX capacity_slots_date_idx ON capacity_slots (tenant_id, slot_date);
 CREATE INDEX orders_slot_idx ON orders (tenant_id, slot_id);
@@ -491,9 +491,8 @@ CREATE INDEX outbox_messages_ready_idx ON outbox_messages (available_at)
 | Índice | Consulta que o justifica |
 |---|---|
 | `memberships_one_active_idx` | Loja do usuário após o login; também garante a RN-22 |
-| `invitations_tenant_idx` | Convites da loja no painel |
+| `invitations_one_open_idx` | Convites da loja no painel; também garante um convite aberto por e-mail e loja |
 | `sessions_user_idx` | Apagar todas as sessões ao trocar a senha |
-| `password_reset_tokens_user_idx` | Invalidar pedidos anteriores de recuperação |
 | `product_images_product_idx` | Fotos de um produto, em ordem |
 | `capacity_slots_date_idx` | Disponibilidade e agenda de um período |
 | `orders_slot_idx` | Pedidos do dia: a data leva aos horários, e estes aos pedidos (RF-19) |
@@ -501,7 +500,7 @@ CREATE INDEX outbox_messages_ready_idx ON outbox_messages (available_at)
 | `order_status_history_order_idx` | Linha do tempo do pedido |
 | `outbox_messages_ready_idx` | Próximo lote do worker; mensagens concluídas saem do índice |
 
-As restrições únicas atendem outras buscas, como `slug`, `email`, `code` e hashes de token. `provider_payment_id` localiza a loja quando o aviso de estorno não traz o checkout.
+As restrições únicas atendem outras buscas, como `slug`, `email`, `code`, hashes de token e a conta de um link de senha. `provider_payment_id` localiza a loja quando o aviso de estorno não traz o checkout.
 
 **Sem índice próprio, de propósito:** status do pedido, porque a data já reduz a lista; produtos, janelas e áreas de entrega, porque a chave primária já separa a loja e se esperam poucas linhas (hipótese).
 
@@ -582,7 +581,7 @@ END $$;
 | `invitations` | E-mail do convidado | Apagar após aceite ou vencimento |
 | `tenants` | Telefone e endereço de retirada, que podem ser pessoais | Ficam públicos na vitrine; a tela avisa a loja |
 | `order_status_history` | Autor da mudança | Visível só à equipe |
-| `outbox_messages`, `payment_events` | Nenhum | Só IDs; `last_error` não guarda o corpo da resposta |
+| `outbox_messages`, `payment_events` | Nenhum | Só IDs; a outbox não guarda o erro, que vai para o log sem a mensagem |
 
 CPF e dados bancários não são armazenados (RN-20).
 

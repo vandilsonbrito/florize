@@ -94,6 +94,11 @@ describe('migrations', () => {
         applied_steps_count: 1,
         finished: true,
       },
+      {
+        migration_name: '20261226000100_outbox_and_team',
+        applied_steps_count: 1,
+        finished: true,
+      },
       { migration_name: '99990101000000_slow', applied_steps_count: 1, finished: true },
     ]);
   });
