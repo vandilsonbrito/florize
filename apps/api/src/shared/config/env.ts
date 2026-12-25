@@ -3,6 +3,14 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).refine(isUsableDatabaseUrl),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
+  // Closed to the network by default. The image of the api opens it inside the containers.
+  LISTEN_ADDRESS: z.ipv4().default('127.0.0.1'),
+  // The first one is the official address of the web.
+  WEB_ORIGIN: z
+    .string()
+    .default('http://localhost:3000,http://127.0.0.1:3000')
+    .transform((value) => value.split(','))
+    .pipe(z.array(z.string().refine(isWebOrigin))),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -27,6 +35,11 @@ function isUsableDatabaseUrl(value: string): boolean {
     // They would replace the options of DatabaseService, which set the time zone to UTC.
     !url.searchParams.has('options')
   );
+}
+
+/** Written as a browser writes it in the `Origin` header, or no request would ever match. */
+function isWebOrigin(value: string): boolean {
+  return /^https?:/.test(value) && URL.parse(value)?.origin === value;
 }
 
 export function loadEnv(source: NodeJS.ProcessEnv): Env {

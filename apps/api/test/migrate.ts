@@ -16,6 +16,16 @@ export async function migrate(url: string, configPath = 'prisma.config.ts'): Pro
   });
 }
 
+/** Compares the migrated database with the Prisma schema. Rejects when they differ. */
+export async function checkSchemaDrift(url: string): Promise<string> {
+  const { stdout } = await run(
+    'node_modules/.bin/prisma',
+    'migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code'.split(' '),
+    { cwd: API_DIR, env: { ...process.env, MIGRATION_DATABASE_URL: url } },
+  );
+  return stdout;
+}
+
 /**
  * Copies the project's migrations to a temporary directory and adds one more, as a future
  * change would. Returns the Prisma configuration that applies all of them.

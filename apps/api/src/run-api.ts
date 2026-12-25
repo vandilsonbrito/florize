@@ -7,7 +7,7 @@ export async function runApi(createRootModule: (env: Env) => DynamicModule): Pro
   await runProcess('api', {
     create: (env, logger) => createHttpApp(createRootModule(env), logger),
     start: async (app, env, logger) => {
-      await app.listen(env.PORT);
+      await app.listen(env.PORT, env.LISTEN_ADDRESS);
       logger.info('api ready');
     },
   });

@@ -1,5 +1,6 @@
 import { Agent, get } from 'node:http';
 import { createServer } from 'node:net';
+import { networkInterfaces } from 'node:os';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { findFreePort } from './free-port.js';
@@ -28,20 +29,25 @@ describe('api process', () => {
     await database?.stop();
   });
 
-  async function startApi(entry = API): Promise<{ api: TestProcess; url: string }> {
+  async function startApi(
+    entry = API,
+    env: Record<string, string> = {},
+  ): Promise<{ api: TestProcess; url: string; port: number }> {
     const port = await findFreePort();
     const api = startProcess(entry, {
       DATABASE_URL: database.url('florize_app'),
       PORT: String(port),
+      ...env,
     });
     await api.waitForLog('api ready');
-    return { api, url: `http://localhost:${port}/api/v1` };
+    return { api, url: `http://localhost:${port}/api/v1`, port };
   }
 
   it.each([
     ['DATABASE_URL', 'is missing', undefined],
     ['DATABASE_URL', 'is invalid', 'mysql://florize:leaked-value@localhost/florize'],
     ['PORT', 'is invalid', 'leaked-value'],
+    ['WEB_ORIGIN', 'has a path', 'http://leaked-value.test/entrar'],
   ])('FUND-131 ends with an error that names %s when it %s', async (name, _case, value) => {
     const env: Record<string, string> = { DATABASE_URL: database.url('florize_app') };
     delete env[name];
@@ -67,6 +73,27 @@ describe('api process', () => {
     expect((await fetch(`${url}/health`)).status).toBe(200);
   });
 
+  /** The address that the other devices of the same network use. */
+  function networkAddress(): string {
+    const addresses = Object.values(networkInterfaces()).flatMap((entries) => entries ?? []);
+    const external = addresses.find(({ family, internal }) => family === 'IPv4' && !internal);
+    if (!external) throw new Error('This test needs a network');
+    return external.address;
+  }
+
+  it('answers only on this machine when no address is set', async () => {
+    const { port } = await startApi();
+
+    expect((await fetch(`http://127.0.0.1:${port}/api/v1/health`)).status).toBe(200);
+    await expect(fetch(`http://${networkAddress()}:${port}/api/v1/health`)).rejects.toThrow();
+  });
+
+  it('answers on the network when LISTEN_ADDRESS opens it', async () => {
+    const { port } = await startApi(API, { LISTEN_ADDRESS: '0.0.0.0' });
+
+    expect((await fetch(`http://${networkAddress()}:${port}/api/v1/health`)).status).toBe(200);
+  });
+
   it('FUND-46 ends without the message of the error when the api cannot be created', async () => {
     const api = startProcess('test/fixtures/api-that-cannot-start.mjs', {
       DATABASE_URL: database.url('florize_app'),
@@ -83,7 +110,7 @@ describe('api process', () => {
   it('ends with an error that has its code when the port is taken', async () => {
     const other = createServer();
     const port = await findFreePort();
-    await new Promise<void>((resolve) => other.listen(port, resolve));
+    await new Promise<void>((resolve) => other.listen(port, '127.0.0.1', resolve));
 
     const api = startProcess(API, {
       DATABASE_URL: database.url('florize_app'),
@@ -101,7 +128,7 @@ describe('api process', () => {
     const post = (path: string, body = JSON.stringify(PERSONAL)) =>
       fetch(`${url}/test/${path}?email=${PERSONAL.email}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:3000' },
         body,
       });
 

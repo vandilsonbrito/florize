@@ -9,6 +9,8 @@ const IDENTIFIER = /^\w+$/;
 // NestJS sometimes sends the stack of an error, which contains its message, as the text to log.
 const HAS_STACK = /\n\s+at /;
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
 /**
  * Keeps only what is known to be free of personal data. Anything else given to a logger is
  * dropped: other fields, error messages and the values interpolated into a message.
@@ -48,5 +50,18 @@ function pickAllowedFields(fields: Record<string, unknown>): Record<string, unkn
     ...(typeof route === 'string' && { route }),
     ...(typeof statusCode === 'number' && { statusCode }),
     ...(typeof durationMs === 'number' && { durationMs }),
+    ...pickIds(fields),
   };
+}
+
+/** Any other text in these fields could be an e-mail or a name. */
+function pickIds({ tenantId, userId }: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...(isUuid(tenantId) && { tenantId }),
+    ...(isUuid(userId) && { userId }),
+  };
+}
+
+function isUuid(value: unknown): boolean {
+  return typeof value === 'string' && UUID.test(value);
 }

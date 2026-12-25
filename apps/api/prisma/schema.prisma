@@ -6,3 +6,57 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Tenant {
+  id              String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name            String
+  slug            String       @unique
+  timezone        String       @default("America/Sao_Paulo")
+  phone           String?
+  isPickupEnabled Boolean      @default(true) @map("is_pickup_enabled")
+  minLeadHours    Int          @default(2) @map("min_lead_hours")
+  maxAdvanceDays  Int          @default(30) @map("max_advance_days")
+  isPublished     Boolean      @default(false) @map("is_published")
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  memberships     Membership[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name         String
+  email        String       @unique
+  passwordHash String       @map("password_hash")
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  memberships  Membership[]
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Membership {
+  tenantId  String    @map("tenant_id") @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  role      String
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, userId])
+  @@map("memberships")
+}
+
+model Session {
+  id         String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  tokenHash  Bytes    @unique @map("token_hash")
+  createdAt  DateTime @map("created_at") @db.Timestamptz(3)
+  lastUsedAt DateTime @map("last_used_at") @db.Timestamptz(3)
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(3)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId], map: "sessions_user_idx")
+  @@map("sessions")
+}

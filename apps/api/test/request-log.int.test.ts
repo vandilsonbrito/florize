@@ -182,13 +182,31 @@ describe('request log', () => {
   });
 
   it.each([
-    ['is not valid JSON', 400, 'application/json', '{'],
-    ['is too large', 413, 'application/json', JSON.stringify('a'.repeat(200_000))],
-    ['has an unknown charset', 415, 'application/json; charset=unknown', '{}'],
-    ['has too many form fields', 413, 'application/x-www-form-urlencoded', 'a=&'.repeat(2_000)],
+    ['is not valid JSON', 400, 'BAD_REQUEST', 'application/json', '{'],
+    [
+      'is too large',
+      413,
+      'PAYLOAD_TOO_LARGE',
+      'application/json',
+      JSON.stringify('a'.repeat(200_000)),
+    ],
+    [
+      'has an unknown charset',
+      415,
+      'UNSUPPORTED_MEDIA_TYPE',
+      'application/json; charset=unknown',
+      '{}',
+    ],
+    [
+      'has too many form fields',
+      413,
+      'PAYLOAD_TOO_LARGE',
+      'application/x-www-form-urlencoded',
+      'a=&'.repeat(2_000),
+    ],
   ])(
     'FUND-45 records the pattern of the route when the body %s',
-    async (_case, status, contentType, body) => {
+    async (_case, status, code, contentType, body) => {
       const response = await fetch(`${api.url}/api/v1/steps/${TOKEN}`, {
         method: 'POST',
         headers: { 'Content-Type': contentType },
@@ -196,7 +214,7 @@ describe('request log', () => {
       });
 
       expect(response.status).toBe(status);
-      expect(await response.json()).toMatchObject({ statusCode: status });
+      expect(await response.json()).toMatchObject({ code });
       expect(await api.waitForLog(isRequestEnd)).toMatchObject({
         method: 'POST',
         route: '/api/v1/steps/:number',
