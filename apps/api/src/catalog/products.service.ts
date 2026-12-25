@@ -104,10 +104,14 @@ export class ProductsService {
     return this.database.withTenant(tenantId, (tx) => this.products.find(tx, id));
   }
 
-  private async toProduct({ images, archivedAt: _, ...product }: StoredProduct): Promise<Product> {
+  private async toProduct(stored: StoredProduct): Promise<Product> {
+    const { id, name, description, priceCents, isAvailable } = stored;
     const photos = await Promise.all(
-      images.map(async ({ id, s3Key }) => ({ id, url: await this.photos.getUrl(s3Key) })),
+      stored.images.map(async (photo) => ({
+        id: photo.id,
+        url: await this.photos.getUrl(photo.s3Key),
+      })),
     );
-    return { ...product, photos };
+    return { id, name, description, priceCents, isAvailable, photos };
   }
 }
