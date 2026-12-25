@@ -291,7 +291,8 @@ No ESLint, o último bloco que casa com um arquivo substitui a mesma regra dos a
 
 - **Purpose**: contas, senhas e sessões.
 - **Interfaces** (`index.ts`):
-  - `AccountsService.create(tx, { name, email, password }): Promise<{ id: string }>` e `isEmailTaken(email)`
+  - `hashPassword(password): Promise<string>`, chamada antes de abrir a transação, porque o cálculo é lento
+  - `AccountsService.create(tx, { name, email, passwordHash }): Promise<{ id: string }>` e `isEmailTaken(email)`
   - `AccountsService.findName(userId): Promise<string>`
   - `SignInService.signIn({ email, password, ip }): Promise<{ token: string }>`, com a senha, o limite e a sessão
   - `SessionsService.open(tx, userId): Promise<{ token: string }>`
