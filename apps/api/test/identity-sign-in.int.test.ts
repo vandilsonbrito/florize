@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Module } from '@nestjs/common';
-import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Client } from 'pg';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppModule } from '../src/app.module.js';
@@ -54,8 +53,6 @@ describe('POST /session', () => {
     class TestModule {}
 
     api = await startHttpApp(TestModule);
-    // As behind the reverse proxy, which tells the address of the browser.
-    (api.app as NestExpressApplication).set('trust proxy', 1);
 
     const passwordHash = await hashPassword(PASSWORD);
     const account = { name: NAME, email: EMAIL, passwordHash };
@@ -88,6 +85,7 @@ describe('POST /session', () => {
       headers: {
         'Content-Type': 'application/json',
         Origin: 'http://localhost:3000',
+        // Written by the reverse proxy in front of the api.
         'X-Forwarded-For': from,
       },
       body: JSON.stringify(body),
@@ -235,6 +233,14 @@ describe('POST /session', () => {
     await failTimes(1, { email: UNKNOWN_EMAIL });
     // The way of typing the e-mail does not make it another one.
     expect((await signIn({ email: ' MARINA@example.com' })).status).toBe(429);
+  });
+
+  it('AUTH-17 counts by the address that the proxy wrote, and not by one that the client sent', async () => {
+    // The proxy adds the real address after whatever the client wrote in the header.
+    for (let i = 1; i <= 5; i++) await failTimes(1, { ip: `198.51.100.${i}, ${ip}` });
+
+    expect((await signIn({ ip: `198.51.100.6, ${ip}` })).status).toBe(429);
+    expect((await signIn({ ip: `${ip}, 198.51.100.7` })).status).toBe(204);
   });
 
   it('AUTH-54 compares the password with the spaces around it', async () => {
