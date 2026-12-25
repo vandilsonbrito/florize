@@ -305,4 +305,137 @@ describe('the products', () => {
     await expect.poll(() => readAddress(page)).toBe(to);
     await expect.poll(() => findRows(page).count()).toBe(rows);
   });
+
+  const findSwitch = (page: Page, name: string) =>
+    page.getByRole('switch', { name: `${name} à venda`, exact: true });
+  const readSwitch = (page: Page, name: string) => findSwitch(page, name).innerText();
+  const readSubtitle = (page: Page) => findMain(page).locator('header p').innerText();
+  const putAvailability = (id: string) => `PUT /api/v1/products/${id}/availability`;
+  const readSent = (id: string) =>
+    api.received(putAvailability(id)).map(({ body }) => JSON.parse(body) as unknown);
+
+  /** An answer that waits until the test lets it go. */
+  function holdAnswer(route: string, status: number, body?: unknown): () => void {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(route, { status, body, after });
+    return release;
+  }
+
+  it.each([
+    ['PROD-32', 'owner'],
+    ['PROD-34', 'staff'],
+  ])('%s turns a product off before the answer: %s', async (_id, role) => {
+    if (role === 'staff') api.person = STAFF;
+    const page = await open();
+    const release = holdAnswer(putAvailability('tulipas'), 204);
+
+    await findSwitch(page, 'Tulipas').click();
+
+    expect(await readSwitch(page, 'Tulipas')).toBe('Desligado');
+    expect(await readSubtitle(page)).toBe('7 arranjos, 5 à venda');
+    await expect.poll(() => readSent('tulipas')).toEqual([{ isAvailable: false }]);
+    release();
+  });
+
+  it.each(['owner', 'staff'])('PROD-33 turns a product on, for the %s', async (role) => {
+    if (role === 'staff') api.person = STAFF;
+    const page = await open();
+
+    await findSwitch(page, 'Astromélias lilás').click();
+
+    // The list is read again, so what others changed shows up.
+    await expect.poll(() => api.received(GET_PRODUCTS)).toHaveLength(2);
+    await page.waitForLoadState('networkidle');
+    expect(await readSwitch(page, 'Astromélias lilás')).toBe('Ligado');
+    expect(await readSubtitle(page)).toBe('7 arranjos, 7 à venda');
+    expect(api.products.find(({ id }) => id === 'lilas')?.isAvailable).toBe(true);
+  });
+
+  it('PROD-32 ends at the last thing asked, after several clicks', async () => {
+    const page = await open();
+    const release = holdAnswer(putAvailability('tulipas'), 204);
+
+    await findSwitch(page, 'Tulipas').click();
+    await findSwitch(page, 'Tulipas').click();
+    expect(await readSwitch(page, 'Tulipas')).toBe('Ligado');
+    await findSwitch(page, 'Tulipas').click();
+    await expect.poll(() => readSent('tulipas')).toHaveLength(1);
+    api.followContractOn(putAvailability('tulipas'));
+    release();
+    await page.waitForLoadState('networkidle');
+
+    // The held answer did not change the fake, so the last request is the one that does.
+    expect(await readSwitch(page, 'Tulipas')).toBe('Desligado');
+    expect(readSent('tulipas')).toEqual([{ isAvailable: false }]);
+  });
+
+  it('PROD-32 sends the change asked while another one was on the way, after it', async () => {
+    const page = await open();
+    const release = holdAnswer(putAvailability('tulipas'), 204);
+
+    await findSwitch(page, 'Tulipas').click();
+    await expect.poll(() => readSent('tulipas')).toHaveLength(1);
+    await findSwitch(page, 'Tulipas').click();
+    // Not sent while the first one has no answer: they could arrive in the other order.
+    await page.waitForTimeout(300);
+    expect(readSent('tulipas')).toHaveLength(1);
+    api.followContractOn(putAvailability('tulipas'));
+    release();
+
+    await expect
+      .poll(() => readSent('tulipas'))
+      .toEqual([{ isAvailable: false }, { isAvailable: true }]);
+    await page.waitForLoadState('networkidle');
+    expect(await readSwitch(page, 'Tulipas')).toBe('Ligado');
+  });
+
+  it.each([
+    ['an error of the server', () => api.answer(putAvailability('tulipas'), { status: 500 })],
+    ['an api that does not answer', () => (api.isOff = true)],
+  ])('PROD-37 goes back and says that nothing was saved: %s', async (_name, fail) => {
+    const page = await open();
+    fail();
+
+    await findSwitch(page, 'Tulipas').click();
+
+    const alert = findMain(page).getByRole('alert');
+    await alert.waitFor();
+    expect(await alert.innerText()).toContain('A mudança em Tulipas não foi salva');
+    expect(await readSwitch(page, 'Tulipas')).toBe('Ligado');
+    expect(await readSubtitle(page)).toBe('7 arranjos, 6 à venda');
+
+    api.isOff = false;
+    api.followContractOn(putAvailability('tulipas'));
+    await findSwitch(page, 'Tulipas').click();
+    await expect.poll(() => alert.count()).toBe(0);
+  });
+
+  it('PROD-77 keeps a product without a photo off, and says why', async () => {
+    api.products = [product('sem', 'Sem foto', { photos: [], isAvailable: false })];
+    const page = await open();
+
+    await findSwitch(page, 'Sem foto').click();
+
+    const alert = findMain(page).getByRole('alert');
+    await alert.waitFor();
+    expect(await alert.innerText()).toContain(
+      'Este produto precisa de uma foto para ficar à venda.',
+    );
+    expect(await readSwitch(page, 'Sem foto')).toBe('Desligado');
+    expect(await readSubtitle(page)).toBe('1 arranjo, 0 à venda');
+  });
+
+  it('PROD-51 says that the product was archived, and takes it from the list', async () => {
+    const page = await open();
+    api.products = api.products.filter(({ id }) => id !== 'tulipas');
+    api.answer(putAvailability('tulipas'), { status: 409, body: { code: 'PRODUCT_ARCHIVED' } });
+
+    await findSwitch(page, 'Tulipas').click();
+
+    await expect.poll(() => findRows(page).count()).toBe(6);
+    expect(await findMain(page).getByRole('alert').innerText()).toContain(
+      'Este produto foi arquivado.',
+    );
+  });
 });

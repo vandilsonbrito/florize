@@ -1,5 +1,6 @@
 import { Button } from '../../../components/button/button';
 import { Table, type TableProps } from '../../../components/table/table';
+import { AvailabilitySwitch } from './availability-switch';
 import { formatPrice } from './describe-products';
 import type { ProductItem } from './products';
 import styles from './products.module.css';
@@ -25,7 +26,9 @@ export function ProductTable({ products, canEdit }: { products: ProductItem[]; c
       id: 'sale',
       header: 'À venda',
       width: '180px',
-      render: (product) => (product.isAvailable ? 'Ligado' : 'Desligado'),
+      render: ({ id, name, isAvailable }) => (
+        <AvailabilitySwitch id={id} name={name} isAvailable={isAvailable} />
+      ),
     },
   ];
   if (canEdit) {

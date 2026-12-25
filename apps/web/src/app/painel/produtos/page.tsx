@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { getSessionHeaders, requireStore } from '../../../lib/access';
 import { apiFetch } from '../../../lib/api-fetch';
 import { DashboardShell } from '../dashboard-shell';
-import { describeSummary } from './describe-products';
+import { AvailabilityProvider } from './availability';
 import { EmptyCatalog } from './empty-catalog';
 import { listAddress, readListQuery, type ListQuery } from './list-address';
 import { NoResults } from './no-results';
@@ -14,6 +14,7 @@ import { ProductTable } from './product-table';
 import type { ProductPage } from './products';
 import { ProductsHeader } from './products-header';
 import { ProductsSkeleton } from './products-skeleton';
+import { SaleSummary } from './sale-summary';
 import styles from './products.module.css';
 
 export const metadata: Metadata = {
@@ -46,23 +47,25 @@ async function Products({ query, isOwner }: { query: ListQuery; isOwner: boolean
 
   return (
     <div className={styles.page}>
-      <ProductsHeader
-        subtitle={isEmpty ? undefined : describeSummary(summary)}
-        canCreate={isOwner}
-      />
-      {isEmpty ? (
-        <EmptyCatalog />
-      ) : (
-        <>
-          <ProductSearch search={query.search} />
-          {items.length === 0 ? (
-            <NoResults search={query.search} />
-          ) : (
-            <ProductTable products={items} canEdit={isOwner} />
-          )}
-          {pageCount > 1 && <ProductPages {...query} pageCount={pageCount} />}
-        </>
-      )}
+      <AvailabilityProvider address={listAddress(query)}>
+        <ProductsHeader
+          subtitle={isEmpty ? undefined : <SaleSummary summary={summary} items={items} />}
+          canCreate={isOwner}
+        />
+        {isEmpty ? (
+          <EmptyCatalog />
+        ) : (
+          <>
+            <ProductSearch search={query.search} />
+            {items.length === 0 ? (
+              <NoResults search={query.search} />
+            ) : (
+              <ProductTable products={items} canEdit={isOwner} />
+            )}
+            {pageCount > 1 && <ProductPages {...query} pageCount={pageCount} />}
+          </>
+        )}
+      </AvailabilityProvider>
     </div>
   );
 }

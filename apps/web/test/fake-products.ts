@@ -68,3 +68,17 @@ export function listProducts(products: Product[], query: URLSearchParams) {
     body: { items, page, pageSize, totalItems: found.length, summary },
   };
 }
+
+/** The answer of a route that changes one product, or `null` when the route is another one. */
+export function changeProduct(products: Product[], route: string, body: string) {
+  const availability = /^PUT \/api\/v1\/products\/([^/]+)\/availability$/.exec(route);
+  if (!availability) return null;
+  const item = products.find(({ id }) => id === availability[1]);
+  if (!item) return { status: 404, body: { code: 'NOT_FOUND' } };
+  const { isAvailable } = JSON.parse(body) as { isAvailable: boolean };
+  if (isAvailable && item.photos.length === 0) {
+    return { status: 409, body: { code: 'PRODUCT_WITHOUT_PHOTO' } };
+  }
+  item.isAvailable = isAvailable;
+  return { status: 204 };
+}

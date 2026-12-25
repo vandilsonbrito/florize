@@ -1,7 +1,7 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { text } from 'node:stream/consumers';
-import { catalog, listProducts, type Product } from './fake-products';
+import { catalog, changeProduct, listProducts, type Product } from './fake-products';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
@@ -262,17 +262,18 @@ export class FakeApi {
       default:
         if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
-        if (route.includes('/products')) return this.followProductContract(route);
+        if (route.includes('/products')) return this.followProductContract(route, body);
         return this.followTeamContract(route, body);
     }
   }
 
-  private followProductContract(route: string): Answer {
+  private followProductContract(route: string, body: string): Answer {
     const url = new URL(route.replace('GET ', ''), 'http://localhost');
     if (route.startsWith('GET ') && url.pathname === '/api/v1/products') {
       return listProducts(this.products, url.searchParams);
     }
-    return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+    const changed = changeProduct(this.products, route, body);
+    return changed ?? { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
   }
 
   /** The same answer with and without an account. */

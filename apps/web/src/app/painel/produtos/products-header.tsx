@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Button } from '../../../components/button/button';
 import styles from './products.module.css';
 
@@ -6,7 +7,7 @@ export function ProductsHeader({
   subtitle,
   canCreate,
 }: {
-  subtitle?: string;
+  subtitle?: ReactNode;
   canCreate?: boolean;
 }) {
   return (

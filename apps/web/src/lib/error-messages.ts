@@ -9,6 +9,8 @@ const FAILURE_MESSAGES = new Map([
   ['VALIDATION_FAILED', 'Confira os dados e tente de novo.'],
   ['INVITATION_CHANGED', 'Este convite mudou. A lista foi atualizada.'],
   ['CANNOT_REMOVE_OWNER', 'Não dá para remover a dona ou o dono da loja.'],
+  ['PRODUCT_WITHOUT_PHOTO', 'Este produto precisa de uma foto para ficar à venda.'],
+  ['PRODUCT_ARCHIVED', 'Este produto foi arquivado.'],
 ]);
 
 /** `action` completes the general text, as in "Não foi possível entrar agora." */
