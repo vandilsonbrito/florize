@@ -38,8 +38,8 @@ describe('the photos of a product', () => {
     api.stop();
   });
 
-  async function open(): Promise<Page> {
-    const page = await browser.openPage({ ...SIGNED_IN, path: PATH });
+  async function open(options: { clockStoppedAt?: string } = {}): Promise<Page> {
+    const page = await browser.openPage({ ...SIGNED_IN, ...options, path: PATH });
     pages.push(page);
     // Before React answers, a chosen file would be lost.
     await waitForForm(page);
@@ -217,5 +217,77 @@ describe('the photos of a product', () => {
     await page.getByRole('button', { name: 'Tentar de novo rosas.jpg' }).click();
 
     await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg', 'Foto lirios.jpg']);
+  });
+
+  const STOPPED_CLOCK = { clockStoppedAt: '2027-05-07T13:00:00Z' };
+  const findSave = (page: Page) => page.getByRole('button', { name: 'Salvar produto' });
+  const findFailure = (page: Page) =>
+    page.getByText('rosas.jpg não foi enviada. A conexão caiu ou o armazenamento não respondeu.');
+
+  it('PROD-25 PROD-26 gives up an upload that stopped for one minute', async () => {
+    const page = await open(STOPPED_CLOCK);
+    // The storage takes the file and never answers, with the connection open.
+    hold('PUT /storage/photo-1');
+    await choose(page, jpg('rosas.jpg'));
+    await expect.poll(() => api.received('PUT /storage/photo-1').length).toBe(1);
+
+    await page.clock.runFor(59_000);
+    expect(await findFailure(page).count()).toBe(0);
+    expect(await findSave(page).getAttribute('aria-disabled')).toBe('true');
+    await page.clock.runFor(1_000);
+
+    await findFailure(page).waitFor({ timeout: 5_000 });
+    expect(await findSave(page).getAttribute('aria-disabled')).toBeNull();
+    await page.getByRole('button', { name: 'Tentar de novo rosas.jpg' }).click();
+    await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg']);
+  });
+
+  /** In the place of the request to the storage, so that the test says when the upload moves. */
+  interface FakeUpload {
+    upload: { onprogress(event: { loaded: number; total: number }): void };
+    status: number;
+    onloadend(): void;
+  }
+  type FakeWindow = Window & { sent?: FakeUpload };
+
+  const replaceUpload = (page: Page) =>
+    page.evaluate(() => {
+      window.XMLHttpRequest = class {
+        upload = {};
+        status = 0;
+        onloadend = () => {};
+        open() {}
+        setRequestHeader() {}
+        send() {
+          (window as FakeWindow).sent = this as unknown as FakeUpload;
+        }
+        abort() {
+          this.onloadend();
+        }
+      } as unknown as typeof XMLHttpRequest;
+    });
+
+  it('PROD-25 PROD-26 keeps an upload that moves, however long it takes', async () => {
+    const page = await open(STOPPED_CLOCK);
+    await replaceUpload(page);
+    await choose(page, jpg('rosas.jpg'));
+    await page.waitForFunction(() => (window as FakeWindow).sent !== undefined);
+
+    for (const loaded of [1, 2, 3]) {
+      await page.clock.runFor(50_000);
+      await page.evaluate(
+        (sent) => (window as FakeWindow).sent!.upload.onprogress({ loaded: sent, total: 4 }),
+        loaded,
+      );
+    }
+
+    expect(await findFailure(page).count()).toBe(0);
+    await page.getByText('Enviando rosas.jpg, 75%').waitFor({ timeout: 5_000 });
+    await page.evaluate(() => {
+      const sent = (window as FakeWindow).sent!;
+      sent.status = 200;
+      sent.onloadend();
+    });
+    await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg']);
   });
 });
