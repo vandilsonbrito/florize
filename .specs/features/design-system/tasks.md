@@ -1099,7 +1099,7 @@ Proof: run integration | ✓ DSYS-114
 Proof: run unit | ✓ DSYS-137
 
 **C68** - IF a tela informa que a antecedência de um horário venceu THEN o SeletorDeHorario SHALL mostrá-lo riscado e indisponível, com o texto "Prazo encerrado". (DSYS-138, AC 34)
-Proof: run unit | ✓ DSYS-138
+Proof: run integration | ✓ DSYS-138
 
 **C69** - The página de componentes SHALL mostrar os 28 componentes de `docs/design/design-system/componentes/`, cada um identificado pelo nome. (DSYS-115, AC 1)
 Proof: run integration | ✓ DSYS-115
@@ -1147,7 +1147,7 @@ Proof: run integration | ✓ DSYS-128
 Proof: run integration | ✓ DSYS-129
 
 **C84** - The MenuDoPainel SHALL mostrar o nome da loja, o nome da pessoa e o botão "Sair". (DSYS-139, AC 16)
-Proof: run unit | ✓ DSYS-139
+Proof: run integration | ✓ DSYS-139
 
 **C85** - WHEN alguém aciona "Sair" THEN o MenuDoPainel SHALL informar o pedido à tela, que encerra a sessão em `cadastro-e-login`. (DSYS-140, AC 17)
 Proof: run integration | ✓ DSYS-140
