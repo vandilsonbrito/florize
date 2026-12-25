@@ -152,7 +152,7 @@ describe('/entrar', () => {
     expect(await page.getByRole('main').getByRole('alert').count()).toBe(0);
   });
 
-  it('sends the form once, even with a second click', async () => {
+  it('shows "Entrando" and sends the form once, even with a second click', async () => {
     let answer = () => {};
     const after = new Promise<void>((resolve) => (answer = resolve));
     api.answer(SIGN_IN, { status: 401, body: { code: 'INVALID_CREDENTIALS' }, after });
@@ -160,6 +160,7 @@ describe('/entrar', () => {
     await signIn(page);
     const button = page.locator('button[type="submit"]');
     await expect.poll(() => button.getAttribute('aria-busy')).toBe('true');
+    expect(await button.innerText()).toBe('Entrando');
 
     // Without `force`, Playwright would wait for the button to be ready.
     await button.click({ force: true });

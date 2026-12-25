@@ -38,7 +38,7 @@ export function SignInForm() {
         autoComplete="current-password"
         error={getFieldError('password')}
       />
-      <Button type="submit" size="large" fullWidth saving={isSending}>
+      <Button type="submit" size="large" fullWidth saving={isSending} savingText="Entrando">
         Entrar
       </Button>
     </form>

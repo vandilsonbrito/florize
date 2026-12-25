@@ -82,7 +82,7 @@ interface ButtonBaseProps {
 }
 type ButtonProps = ButtonBaseProps & (
   | { href: string }
-  | ({ href?: undefined; saving?: boolean } & Pick<
+  | ({ href?: undefined; saving?: boolean; savingText?: string } & Pick<
       ComponentProps<'button'>,
       'type' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'
     >)
