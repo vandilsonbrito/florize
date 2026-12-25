@@ -28,7 +28,8 @@ export function readProductForm(typed: {
 
   if (!name) errors.name = 'Informe o nome do arranjo.';
   if (countCharacters(name) > MAX_NAME) errors.name = 'Use até 80 caracteres.';
-  if (countCharacters(description) > MAX_DESCRIPTION) errors.description = 'Use até 1.000 caracteres.';
+  if (countCharacters(description) > MAX_DESCRIPTION)
+    errors.description = 'Use até 1.000 caracteres.';
   if ('error' in price) errors.price = price.error;
 
   if ('error' in price || Object.keys(errors).length > 0) return { errors };
