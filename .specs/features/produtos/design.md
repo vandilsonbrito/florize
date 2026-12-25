@@ -344,6 +344,7 @@ CREATE UNIQUE INDEX product_images_product_idx ON product_images (tenant_id, pro
 | A foto pequena mantém a localização do celular | AD-024, item 42 | Pode revelar um endereço | Já aceito |
 | Calcular o SHA-256 exige HTTPS ou `localhost` | `prepare-photo.ts` | Não envia fotos por um endereço HTTP comum | O ambiente publicado usa HTTPS (AD-025) |
 | O teste de integração baixa a imagem do SeaweedFS, de 1,08 GB | `ci.yml` | O job `integration` fica mais lento | Limite atual de 15 min; medir no primeiro PR |
+| No S3 real, sem a permissão `s3:ListBucket`, um arquivo inexistente responde 403, e não 404 | `s3-photo-storage.ts` | Uma foto não enviada daria 503 em vez de 422 | `publicacao-aws` dá essa permissão à api, só no bucket das fotos |
 | Safari e Firefox | `prepare-photo.ts` | A redução foi conferida só no Chromium | Conferir no Safari real antes de publicar |
 
 ---

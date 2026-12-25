@@ -116,11 +116,11 @@ T23
 
 **Done when**:
 
-- [ ] Cada `CHECK` aceita o valor no limite e recusa o seguinte: nome, descrição, preço, posição da foto e arquivado à venda
-- [ ] `florize_app` não apaga produto nem altera `id`, `tenant_id` e `created_at`; apaga linhas de `product_images`
-- [ ] Uma foto não aponta para o produto de outra loja
-- [ ] `check-rls` aprova as duas tabelas, e o Prisma não acusa diferença entre schema e migrations
-- [ ] A verificação `full` passa
+- [x] Cada `CHECK` aceita o valor no limite e recusa o seguinte: nome, descrição, preço, posição da foto e arquivado à venda
+- [x] `florize_app` não apaga produto nem altera `id`, `tenant_id` e `created_at`; apaga linhas de `product_images`
+- [x] Uma foto não aponta para o produto de outra loja
+- [x] `check-rls` aprova as duas tabelas, e o Prisma não acusa diferença entre schema e migrations
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -135,10 +135,10 @@ T23
 
 **Done when**:
 
-- [ ] A api não inicia sem `S3_BUCKET` e diz só o nome da variável
-- [ ] O worker inicia sem nenhuma variável do armazenamento
-- [ ] O ambiente em contêineres sobe com a porta `S3_PORT` padrão e com outra
-- [ ] A verificação `stack` passa
+- [x] A api não inicia sem `S3_BUCKET` e diz só o nome da variável
+- [x] O worker inicia sem nenhuma variável do armazenamento
+- [x] O ambiente em contêineres sobe com a porta `S3_PORT` padrão e com outra
+- [x] A verificação `stack` passa
 
 **Tests**: unit
 **Gate**: stack
@@ -153,11 +153,11 @@ T23
 
 **Done when**:
 
-- [ ] O envio autorizado de 10.485.760 bytes é aceito
-- [ ] São recusados: outro arquivo do mesmo tamanho, outro tamanho, outro tipo e uma autorização vencida
-- [ ] `readStart` devolve os primeiros bytes, `null` para arquivo inexistente e erro em até 7 s com o serviço parado
-- [ ] O endereço de leitura não muda dentro da mesma hora; sem assinatura, a leitura é recusada
-- [ ] A verificação `full` passa
+- [x] O envio autorizado de 10.485.760 bytes é aceito
+- [x] São recusados: outro arquivo do mesmo tamanho, outro tamanho, outro tipo e uma autorização vencida
+- [x] `readStart` devolve os primeiros bytes, `null` para arquivo inexistente e erro em até 7 s com o serviço parado
+- [x] O endereço de leitura não muda dentro da mesma hora; sem assinatura, a leitura é recusada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
