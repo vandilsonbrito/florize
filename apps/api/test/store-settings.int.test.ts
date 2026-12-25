@@ -1,4 +1,5 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { Client } from 'pg';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StoreApi, type Person } from './store-api.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
 
@@ -101,6 +102,38 @@ describe('store settings', () => {
         ? [{ table, ids: [...new Set(differ.map((row) => JSON.parse(row).row.id))] }]
         : [];
     });
+  }
+
+  const setPublished = ({ cookie }: Person, isPublished: unknown) =>
+    api.send('PUT', '/store/publication', { cookie, body: { isPublished } });
+
+  /**
+   * Holds the row of store A, sends the two requests one after the other and lets them go only when
+   * the database has both waiting. So they overlap for sure, in the order given.
+   */
+  async function sendWhileLocked<T>(first: () => Promise<T>, second: () => Promise<T>) {
+    const holder = new Client({ connectionString: api.database.url('florize_migrator') });
+    await holder.connect();
+    const waitFor = (count: number) =>
+      vi.waitFor(
+        async () => {
+          const { rows } = await holder.query('SELECT 1 FROM pg_locks WHERE NOT granted');
+          expect(rows).toHaveLength(count);
+        },
+        { timeout: 1_500, interval: 10 },
+      );
+    try {
+      await holder.query('BEGIN');
+      await holder.query('SELECT 1 FROM tenants WHERE id = $1 FOR UPDATE', [stores.a]);
+      const one = first();
+      await waitFor(1);
+      const two = second();
+      await waitFor(2);
+      await holder.query('COMMIT');
+      return await Promise.all([one, two]);
+    } finally {
+      await holder.end();
+    }
   }
 
   describe('of the store of who asks', () => {
@@ -318,6 +351,167 @@ describe('store settings', () => {
 
       for (const personal of [COMPLETE.phone, COMPLETE.pickupAddress, 'Camélias']) {
         expect(api.app.rawLogs()).not.toContain(personal);
+      }
+    });
+
+    it('CONF-25 publishes a store with phone and pickup address', async () => {
+      await save(owner);
+
+      const answer = await setPublished(owner, true);
+
+      expect(answer).toMatchObject({ status: 204, text: '' });
+      expect((await read(owner)).body).toMatchObject({ isPublished: true });
+    });
+
+    it.each([
+      ['CONF-27', 'without a phone', { phone: null }, true, ['phone']],
+      [
+        'CONF-52',
+        'with pickup on and no address',
+        { pickupAddress: null },
+        true,
+        ['pickupAddress'],
+      ],
+      [
+        'CONF-28',
+        'without a way to receive the order',
+        { pickupAddress: null },
+        false,
+        ['deliveryMethod'],
+      ],
+      [
+        'CONF-29',
+        'and lists everything that is missing',
+        { phone: null, pickupAddress: null },
+        true,
+        ['phone', 'pickupAddress'],
+      ],
+    ])('%s refuses to publish %s', async (_id, _case, missing, isPickupEnabled, gaps) => {
+      await save(owner, missing);
+      await api.database.query(
+        'florize_migrator',
+        'UPDATE tenants SET is_pickup_enabled = $2 WHERE id = $1',
+        [stores.a, isPickupEnabled],
+      );
+
+      const answer = await setPublished(owner, true);
+
+      expect(answer.status).toBe(409);
+      expect(answer.body).toEqual(incomplete(...gaps));
+      expect(await readRow(stores.a)).toMatchObject({ isPublished: false });
+    });
+
+    it.each([undefined, null, 'true', 1])(
+      'CONF-05 refuses the publication state %j',
+      async (state) => {
+        expect(await setPublished(owner, state)).toMatchObject({
+          status: 422,
+          body: { fields: [{ path: 'isPublished', code: 'REQUIRED' }] },
+        });
+      },
+    );
+
+    it('CONF-32 accepts the same state twice and records it once', async () => {
+      await save(owner);
+      for (const state of [true, true, false, false]) {
+        expect((await setPublished(owner, state)).status).toBe(204);
+        expect(await readRow(stores.a)).toMatchObject({ isPublished: state });
+      }
+      await api.app.waitForLog(({ msg }) => msg === 'store unpublished');
+
+      const records = api.app.logs().map(({ msg }) => msg);
+      expect(records.filter((msg) => msg === 'store published')).toHaveLength(1);
+      expect(records.filter((msg) => msg === 'store unpublished')).toHaveLength(1);
+    });
+
+    it('CONF-33 answers 403 to staff who publishes or unpublishes', async () => {
+      await publish();
+
+      for (const state of [true, false]) {
+        expect(await setPublished(staff, state)).toMatchObject({ status: 403 });
+      }
+      expect((await api.send('PUT', '/store/publication', { body: {} })).status).toBe(401);
+      expect(await readRow(stores.a)).toMatchObject({ isPublished: true });
+    });
+
+    // There are no products yet, so every published store of this test has none.
+    it('CONF-34 keeps a store without products published', async () => {
+      await save(owner);
+      await setPublished(owner, true);
+
+      expect((await save(owner)).body).toMatchObject({ isPublished: true });
+    });
+
+    it.each([
+      ['store published', true],
+      ['store unpublished', false],
+    ])('CONF-36 logs who did it: %s', async (msg, state) => {
+      await publish();
+      await api.service.client.tenant.update({
+        where: { id: stores.a },
+        data: { isPublished: !state },
+      });
+
+      await setPublished(owner, state);
+
+      expect(await api.app.waitForLog((record) => record.msg === msg)).toEqual({
+        level: 'info',
+        time: expect.any(String),
+        name: 'api',
+        context: 'StoreSettingsService',
+        correlationId: expect.any(String),
+        tenantId: stores.a,
+        userId: owner.userId,
+        msg,
+      });
+    });
+
+    it('CONF-53 changes only the store row when unpublishing', async () => {
+      await publish();
+
+      const changes = await changesMadeBy(() => setPublished(owner, false));
+
+      expect(changes).toEqual([{ table: 'tenants', ids: [stores.a] }]);
+    });
+
+    it('CONF-54 keeps the dashboard working while unpublished', async () => {
+      await publish();
+      await setPublished(owner, false);
+
+      for (const person of [owner, staff]) {
+        expect(await api.send('GET', '/me', person)).toMatchObject({
+          status: 200,
+          body: { store: { slug: COMPLETE.slug } },
+        });
+      }
+      expect((await read(owner)).status).toBe(200);
+      expect((await save(owner, { name: 'Outro nome' })).status).toBe(200);
+    });
+
+    it('CONF-51 never leaves a published store without a phone', async () => {
+      for (let round = 0; round < 20; round += 1) {
+        await api.service.client.tenant.update({
+          where: { id: stores.a },
+          data: { ...COMPLETE, isPublished: false },
+        });
+        const publishStore = () => setPublished(owner, true);
+        const removePhone = () => save(owner, { phone: '' });
+        const isPublishFirst = round % 2 === 0;
+
+        const answers = isPublishFirst
+          ? await sendWhileLocked(publishStore, removePhone)
+          : await sendWhileLocked(removePhone, publishStore);
+
+        // The first one is accepted, and the second one finds what it left.
+        expect(
+          answers.map(({ status }) => status),
+          `round ${round}`,
+        ).toEqual([isPublishFirst ? 204 : 200, 409]);
+        expect(await readRow(stores.a)).toMatchObject(
+          isPublishFirst
+            ? { isPublished: true, phone: COMPLETE.phone }
+            : { isPublished: false, phone: null },
+        );
       }
     });
   });

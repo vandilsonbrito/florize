@@ -67,4 +67,15 @@ export class StoreRepository {
   ): Promise<StoreSettings> {
     return client.tenant.update({ where: { id: tenantId }, data, select: SETTINGS });
   }
+
+  async updatePublication(
+    { client, tenantId }: TenantTransaction,
+    isPublished: boolean,
+  ): Promise<void> {
+    await client.tenant.update({
+      where: { id: tenantId },
+      data: { isPublished },
+      select: { id: true },
+    });
+  }
 }

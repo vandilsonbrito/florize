@@ -30,3 +30,7 @@ export const storeSettingsSchema = z.object({
 });
 
 export type StoreSettingsInput = z.infer<typeof storeSettingsSchema>;
+
+export const publicationSchema = z.object({ isPublished: z.boolean({ error: 'REQUIRED' }) });
+
+export type PublicationInput = z.infer<typeof publicationSchema>;

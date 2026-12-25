@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService } from '../shared/database/database.service.js';
 import { ConflictError } from '../shared/errors/app-errors.js';
@@ -8,6 +8,8 @@ import { StoreRepository, type LockedStore, type StoreSettings } from './store.r
 
 @Injectable()
 export class StoreSettingsService {
+  private readonly log = new Logger(StoreSettingsService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly stores: StoreRepository,
@@ -30,6 +32,21 @@ export class StoreSettingsService {
       if (getViolatedConstraint(error) !== 'tenants_slug_key') throw error;
       throw new ConflictError('SLUG_TAKEN', { fields: [{ path: 'slug', code: 'SLUG_TAKEN' }] });
     }
+  }
+
+  async setPublished(tenantId: string, userId: string, isPublished: boolean): Promise<void> {
+    const hasChanged = await this.database.withTenant(tenantId, async (tx) => {
+      const store = await this.stores.lock(tx);
+      // Asking again for the same state is not an error: it may be a double click.
+      if (store.isPublished === isPublished) return false;
+      if (isPublished) assertPublishable(store);
+      await this.stores.updatePublication(tx, isPublished);
+      return true;
+    });
+    if (!hasChanged) return;
+
+    const message = isPublished ? 'store published' : 'store unpublished';
+    this.log.log({ tenantId, userId }, message);
   }
 }
 
