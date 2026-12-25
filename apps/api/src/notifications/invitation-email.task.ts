@@ -7,9 +7,15 @@ import { EmailSender } from './email-sender.js';
 
 // Spaces, line breaks and control characters, some of which also break a line.
 const BLANKS = /[\s\p{Cc}]+/gu;
+// Such as U+202E, which shows what comes after it from right to left.
+const DIRECTION_CONTROLS = /\p{Bidi_Control}/gu;
 
-/** People choose these names, and a line break in one would let them write lines of the e-mail. */
-const inOneLine = (name: string) => name.replace(BLANKS, ' ').trim();
+/**
+ * People choose these names: a line break in one would let them write lines of the e-mail, and a
+ * direction control would turn around how the rest of the line is read.
+ */
+const inOneLine = (name: string) =>
+  name.replace(DIRECTION_CONTROLS, '').replace(BLANKS, ' ').trim();
 
 function writeEmail({ inviterName, storeName }: InvitationEmail, link: string) {
   const inviter = inOneLine(inviterName);

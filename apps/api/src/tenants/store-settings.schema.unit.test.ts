@@ -26,6 +26,7 @@ describe('store settings input', () => {
       expect(refusals({ name: empty, slug: empty })).toEqual(['name REQUIRED', 'slug REQUIRED']);
     }
     expect(refusals({ name: '   ' })).toEqual(['name REQUIRED']);
+    expect(refusals({ name: '\u200B\u200B' })).toEqual(['name REQUIRED']);
   });
 
   it('CONF-39 refuses a name or address outside the limits', () => {

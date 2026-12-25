@@ -161,4 +161,25 @@ describe('invitation e-mail', () => {
     expect(text.split('\n')).toHaveLength(usual);
     expect(text).not.toMatch(/[\r\u0085\u2028\u2029]/);
   });
+
+  it('TEAM-20 takes out of the names what turns the direction of the text', async () => {
+    const id = await invite();
+    await api.database.query('florize_migrator', 'UPDATE tenants SET name = $1 WHERE id = $2', [
+      '\u202EAjoL\u202C \u2067Flores\u2069',
+      stores.a,
+    ]);
+    await api.database.query('florize_migrator', 'UPDATE users SET name = $1 WHERE id = $2', [
+      '\u200FMarina 👩‍👩‍👧\u061C Lopes',
+      owner.userId,
+    ]);
+    const { run, sent } = createTask();
+
+    await run(id);
+
+    const { subject, text } = sent()[0]!;
+    // The joiner of a composed emoji is not a direction control, and stays.
+    expect(subject).toBe('Marina convidou você para a AjoL Flores');
+    expect(text).toContain('Marina 👩‍👩‍👧 Lopes convidou você para a equipe da loja AjoL Flores no');
+    expect(`${subject}${text}`).not.toMatch(/\p{Bidi_Control}/u);
+  });
 });
