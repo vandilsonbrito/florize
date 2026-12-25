@@ -244,4 +244,27 @@ describe('the list of products', () => {
     expect(await seen()).toEqual(before);
     expect(await isStored(`${catalog.stores.a}/${unsaved}`)).toBe(true);
   });
+
+  it('PROD-35 counts on sale only with the switch on, a photo and not archived', async () => {
+    const products = [];
+    for (const name of ['Fica', 'Desligado', 'Sem foto', 'Arquivado']) {
+      products.push(await catalog.createProduct({ name }));
+    }
+    const [, off, bare, archived] = products;
+    const onSale = async () => {
+      const { items, summary } = await readList();
+      const shown = items.filter((item) => item.isAvailable).map((item) => item.name);
+      return [summary.onSale, ...shown.sort()];
+    };
+    expect(await onSale()).toEqual([4, 'Arquivado', 'Desligado', 'Fica', 'Sem foto']);
+
+    await catalog.setAvailability(off!.id, { isAvailable: false });
+    expect(await onSale()).toEqual([3, 'Arquivado', 'Fica', 'Sem foto']);
+
+    await catalog.update(bare!.id, { name: 'Sem foto', isAvailable: true, photoIds: [] });
+    expect(await onSale()).toEqual([2, 'Arquivado', 'Fica']);
+
+    await catalog.requestArchive(archived!.id);
+    expect(await onSale()).toEqual([1, 'Fica']);
+  });
 });
