@@ -1,0 +1,57 @@
+'use client';
+
+import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { sendToApi, type ApiFailure } from './api-client';
+import { getFailureMessage, getFieldMessage } from './error-messages';
+
+interface ApiFormOptions {
+  /** Where the values go, by `POST`. The name of each field is its name in the api. */
+  path: string;
+  /** Opens when the api accepts the values. */
+  nextPage: string;
+  /** Completes "Não foi possível … agora." */
+  action: string;
+}
+
+/** Sends a form to the api. The fields keep what the person typed, whatever the answer is. */
+export function useApiForm({ path, nextPage, action }: ApiFormOptions) {
+  const form = useRef<HTMLFormElement>(null);
+  const [isSending, setIsSending] = useState(false);
+  const [failure, setFailure] = useState<ApiFailure | null>(null);
+
+  // Safari does not focus a clicked button, so the focus cannot depend on where it was.
+  useEffect(() => {
+    if (failure) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [failure]);
+
+  function submit(event: SubmitEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    if (!isSending) void send(Object.fromEntries(new FormData(event.currentTarget)));
+  }
+
+  async function send(values: object): Promise<void> {
+    setIsSending(true);
+    setFailure(null);
+    const newFailure = await sendToApi('POST', path, values);
+    // A full load: nothing that was in memory before the session stays there.
+    if (!newFailure) return window.location.assign(nextPage);
+    setFailure(newFailure);
+    setIsSending(false);
+  }
+
+  const getFieldCode = (name: string) => failure?.fields.find(({ path }) => path === name)?.code;
+
+  return {
+    form,
+    isSending,
+    failure,
+    /** What is wrong with the form as a whole. The errors of the fields appear in each one. */
+    message: failure?.fields.length === 0 ? getFailureMessage(failure, action) : undefined,
+    submit,
+    getFieldCode,
+    getFieldError(name: string): string | undefined {
+      const code = getFieldCode(name);
+      return code && getFieldMessage(name, code);
+    },
+  };
+}

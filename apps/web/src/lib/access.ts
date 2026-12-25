@@ -20,6 +20,10 @@ export interface Access {
   store: Store | null;
 }
 
+export async function hasSessionCookie(): Promise<boolean> {
+  return (await cookies()).has(SESSION_COOKIE);
+}
+
 /**
  * Who is signed in, or `null`. Kept for the whole page, so the menu and the content share one
  * question to the api. An api that does not answer is an error, and not the end of the session.
