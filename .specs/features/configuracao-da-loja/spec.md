@@ -229,7 +229,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | CONF-35 | Edge Cases | T6 | Implementing |
 | CONF-36 | Edge Cases | T7 | Implementing |
 | CONF-37 | Edge Cases | T1, T6 | Implementing |
-| CONF-38 | Edge Cases | T16 | Pending |
+| CONF-38 | Edge Cases | T16 | Implementing |
 | CONF-39 | P1: Editar os dados da loja | T5, T6 | Implementing |
 | CONF-40 | P1: Editar os dados da loja | T1, T3, T5, T6 | Implementing |
 | CONF-41 | P1: Editar os dados da loja | T1, T5, T6 | Implementing |

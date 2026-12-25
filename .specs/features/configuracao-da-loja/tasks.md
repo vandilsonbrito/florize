@@ -367,11 +367,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] O teste não usa api falsa
-- [ ] Os valores salvos continuam depois de recarregar
-- [ ] Cada um dos 16 fusos da tela é aceito pela api
-- [ ] Um `staff` real vê o estado sem permissão e recebe 403 da api
-- [ ] A verificação `full` passa
+- [x] O teste não usa api falsa
+- [x] Os valores salvos continuam depois de recarregar
+- [x] Cada um dos 16 fusos da tela é aceito pela api
+- [x] Um `staff` real vê o estado sem permissão e recebe 403 da api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -386,10 +386,10 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Sem rolagem horizontal, com nome de 80 e endereço de 200 caracteres
-- [ ] O axe não acusa violação WCAG 2.2 AA em nenhum dos estados
-- [ ] Salvar, trocar o endereço e publicar funcionam só com o teclado, com foco visível
-- [ ] A verificação `full` passa
+- [x] Sem rolagem horizontal, com nome de 80 e endereço de 200 caracteres
+- [x] O axe não acusa violação WCAG 2.2 AA em nenhum dos estados
+- [x] Salvar, trocar o endereço e publicar funcionam só com o teclado, com foco visível
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
