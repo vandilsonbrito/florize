@@ -61,6 +61,20 @@ describe('getFieldMessage', () => {
     expect(getFieldMessage(path, code)).toBe(text);
   });
 
+  it.each([
+    [
+      'CONF-40',
+      'phone',
+      'INVALID_PHONE',
+      'Informe o DDD e o número, com 10 ou 11 dígitos. Exemplo: (41) 90000-0210.',
+    ],
+    ['CONF-05', 'pickupAddress', 'TOO_LONG', 'Use até 200 caracteres.'],
+    ['CONF-21', 'timezone', 'INVALID_TIMEZONE', 'Escolha um fuso horário da lista.'],
+    ['CONF-21', 'maxAdvanceDays', 'OUT_OF_RANGE', 'Use um número inteiro de 1 a 365.'],
+  ])('%s says how to fix %s with %s', (_, path, code, text) => {
+    expect(getFieldMessage(path, code)).toBe(text);
+  });
+
   it('has a general text for an unknown code', () => {
     expect(getFieldMessage('name', 'INVALID')).toBe('Confira este campo.');
   });
