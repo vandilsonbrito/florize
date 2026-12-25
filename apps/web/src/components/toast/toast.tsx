@@ -20,22 +20,36 @@ export interface ToastProps {
   onDismiss(): void;
 }
 
-type VisibleToastProps = { toast: ToastContentProps; onDismiss(): void };
+interface VisibleToastProps {
+  toast: ToastContentProps;
+  isHovered: boolean;
+  onDismiss(): void;
+}
 
 /**
  * Keep it in the page even without a toast: screen readers only announce what enters a region that
  * was already there.
  */
 export function Toast({ toast, onDismiss }: ToastProps) {
+  // Here, and not in the toast: another one can take its place without any move of the mouse.
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
-    <div role="status" className={styles.region}>
-      {toast && <VisibleToast key={toast.id} toast={toast} onDismiss={onDismiss} />}
+    <div
+      role="status"
+      className={styles.region}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {toast && (
+        <VisibleToast key={toast.id} toast={toast} isHovered={isHovered} onDismiss={onDismiss} />
+      )}
     </div>
   );
 }
 
-function VisibleToast({ toast: { message, action }, onDismiss }: VisibleToastProps) {
-  const [isHovered, setIsHovered] = useState(false);
+function VisibleToast({ toast, isHovered, onDismiss }: VisibleToastProps) {
+  const { message, action } = toast;
   const [isFocused, setIsFocused] = useState(false);
   useCountdown(isHovered || isFocused, onDismiss);
 
@@ -45,12 +59,7 @@ function VisibleToast({ toast: { message, action }, onDismiss }: VisibleToastPro
   };
 
   return (
-    <div
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsFocused(true)}
-      onBlur={() => setIsFocused(false)}
-    >
+    <div onFocus={() => setIsFocused(true)} onBlur={() => setIsFocused(false)}>
       <ToastContent message={message} action={action && { label: action.label, onAction: act }} />
     </div>
   );
