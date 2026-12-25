@@ -1136,6 +1136,7 @@ Phase 2, Phase 3, Phase 4 → Phase 5
 | T31: Percorrer convite e senha com tudo real | `team-journey.int.test.ts` | OK |
 | T32: Conferir larguras, teclado e axe | `team-accessibility.int.test.ts` | OK |
 | T33: Receber o e-mail no ambiente em contêineres | `environment.stack.test.ts` | OK |
+| T34: Liberar a entrada depois da senha nova | `attempt-limiter.ts` | OK |
 
 Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos de apoio citados em **What** e, quando existem, o `index.ts` e o `*.module.ts` do módulo.
 
@@ -1178,6 +1179,7 @@ Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos d
 | T31 | T12, T16, T23, T24, T25, T27, T29, T30 | T30 (fase anterior: T12, T16, T23, T24, T25, T27, T29) | OK |
 | T32 | T31 | T31 | OK |
 | T33 | T31 | T31 | OK |
+| T34 | T8, T12 | T12 | OK |
 
 ---
 

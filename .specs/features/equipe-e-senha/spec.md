@@ -40,7 +40,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Convite vencido | Sai da lista | A loja convida de novo se quiser | y - AD-024 (item 27) |
 | Convidar quem já está na equipe ou já tem convite aberto na loja | Recusado, com erro no campo | Só revela o que a loja já vê na própria lista | y - AD-024 (item 28) |
 | Limite da recuperação de senha | 5 pedidos por hora, por e-mail e IP | Evita encher a caixa de alguém | y - AD-024 (item 29) |
-| Entrar depois de criar a senha nova pelo link | Os erros de senha daquele e-mail são zerados, em qualquer IP: a entrada é liberada na hora | Só quem tem acesso ao e-mail abre o link, e a pessoa não acha que a senha nova falhou | y - AD-040 |
+| Entrar depois de criar a senha nova pelo link | Os erros de senha daquele e-mail são zerados, em qualquer IP: a entrada é liberada na hora | Só quem tem acesso ao e-mail abre o link, e a pessoa não acha que a senha nova falhou | y - AD-041 |
 | Palavras para o papel | "Dona ou dono" e "Funcionária ou funcionário" | O sistema não guarda gênero | y - AD-024 (item 1) |
 | Limites de nome, e-mail e senha | Nome até 80, e-mail até 254, senha de 10 a 128 | É a mesma conta de `cadastro-e-login` | y - AD-024 (item 31) |
 | Prazo para apagar do banco sessões, tokens, convites e mensagens concluídas | Nada é apagado por tempo nesta versão; o prazo é definido antes de qualquer uso real | A demonstração usa dados fictícios | y - AD-024 (item 32) |
