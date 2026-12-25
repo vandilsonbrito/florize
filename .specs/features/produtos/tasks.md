@@ -516,9 +516,9 @@ T23
 
 **Done when**:
 
-- [ ] Sem violações AA a 320, 640 e 960 px
-- [ ] Todo controle funciona só com o teclado, e o foco volta ao lugar certo ao fechar a janela
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 320, 640 e 960 px
+- [x] Todo controle funciona só com o teclado, e o foco volta ao lugar certo ao fechar a janela
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -814,5 +814,5 @@ Proof: run stack | ✓ PROD-14
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** fase 1 (T1 a T3) no PR #21; fases 2 a 4 (T4 a T20) no PR #22; T21 e T23 em `95621ac`; Verifier, primeira parte (api), em `95621ac`
+**Dispatched:** fase 1 (T1 a T3) no PR #21; fases 2 a 4 (T4 a T20) no PR #22; T21 a T23 na fase 5; Verifier, primeira parte (api), em `95621ac`
 **Walked:** none

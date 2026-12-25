@@ -328,7 +328,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | PROD-63 | Edge Cases | T12 | Implementing |
 | PROD-64 | Edge Cases | T8, T12 | Implementing |
 | PROD-65 | Edge Cases | T4, T11 | Implementing |
-| PROD-66 | Edge Cases | T22 | Pending |
+| PROD-66 | Edge Cases | T22 | Implementing |
 | PROD-67 | P1: Cadastrar e editar um arranjo | T6, T19 | Implementing |
 | PROD-68 | P1: Cadastrar e editar um arranjo | T5, T19 | Implementing |
 | PROD-69 | P1: Cadastrar e editar um arranjo | T5, T19 | Implementing |
