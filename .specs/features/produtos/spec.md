@@ -348,7 +348,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | PROD-83 | P1: Enviar e remover fotos | Specify | Pending |
 | PROD-84 | P1: Enviar e remover fotos | Specify | Pending |
 
-**Coverage:** 84 total, 0 mapped to tasks, 84 unmapped ⚠️ (as tarefas ainda não existem)
+**Coverage:** 84 total, 84 mapped to tasks, 0 unmapped
 
 ---
 
