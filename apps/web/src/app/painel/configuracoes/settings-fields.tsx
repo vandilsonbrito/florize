@@ -1,45 +1,59 @@
 import { Card } from '../../../components/card/card';
 import { Field } from '../../../components/field/field';
-import { formatPhone } from './format-phone';
 import styles from './settings.module.css';
-import type { StoreSettings } from './store-settings';
+import { toFieldValues, type StoreSettings } from './store-settings';
 import { TIMEZONES } from './timezones';
 
 const PUBLIC_DATA = 'Fica público na vitrine.';
 
+interface FieldsProps {
+  settings: StoreSettings;
+  getFieldError(name: string): string | undefined;
+}
+
 /** The name of each field is its name in the api. */
-export function StoreFields({ settings }: { settings: StoreSettings }) {
+export function StoreFields({ settings, getFieldError }: FieldsProps) {
+  const values = toFieldValues(settings);
   return (
     <Card title="Loja">
       <div className={styles.fields}>
-        <Field label="Nome da loja" name="name" defaultValue={settings.name} />
+        <Field
+          label="Nome da loja"
+          name="name"
+          defaultValue={values.name}
+          error={getFieldError('name')}
+        />
         <Field
           label="Endereço da loja online"
           name="slug"
           autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
-          defaultValue={settings.slug}
+          defaultValue={values.slug}
+          error={getFieldError('slug')}
         />
         <Field
           label="Telefone"
           name="phone"
           type="tel"
           help={PUBLIC_DATA}
-          defaultValue={formatPhone(settings.phone)}
+          defaultValue={values.phone}
+          error={getFieldError('phone')}
         />
         <Field
           label="Endereço para retirada"
           name="pickupAddress"
           help={PUBLIC_DATA}
-          defaultValue={settings.pickupAddress ?? ''}
+          defaultValue={values.pickupAddress}
+          error={getFieldError('pickupAddress')}
         />
       </div>
     </Card>
   );
 }
 
-export function DateFields({ settings }: { settings: StoreSettings }) {
+export function DateFields({ settings, getFieldError }: FieldsProps) {
+  const values = toFieldValues(settings);
   return (
     <Card title="Datas dos pedidos">
       <div className={styles.fields}>
@@ -48,7 +62,8 @@ export function DateFields({ settings }: { settings: StoreSettings }) {
           label="Fuso horário"
           name="timezone"
           help="Escolha a cidade com o mesmo horário da sua loja."
-          defaultValue={settings.timezone}
+          defaultValue={values.timezone}
+          error={getFieldError('timezone')}
         >
           {TIMEZONES.map(({ id, name }) => (
             <option key={id} value={id}>
@@ -62,7 +77,8 @@ export function DateFields({ settings }: { settings: StoreSettings }) {
           help="Até quantos dias à frente a loja aceita pedidos."
           inputMode="numeric"
           autoComplete="off"
-          defaultValue={settings.maxAdvanceDays}
+          defaultValue={values.maxAdvanceDays}
+          error={getFieldError('maxAdvanceDays')}
         />
       </div>
     </Card>

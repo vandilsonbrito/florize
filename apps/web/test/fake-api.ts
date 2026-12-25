@@ -170,9 +170,24 @@ export class FakeApi {
         return { status: 201, body: {} };
       case 'GET /api/v1/store/settings':
         return { status: 200, body: this.settings };
+      case 'PUT /api/v1/store/settings':
+        return { status: 200, body: this.saveSettings(body) };
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }
+  }
+
+  /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */
+  private saveSettings(body: string): typeof SETTINGS {
+    const values = JSON.parse(body) as typeof SETTINGS;
+    this.settings = {
+      ...values,
+      phone: values.phone?.replace(/[()\s-]/g, '') || null,
+      pickupAddress: values.pickupAddress?.trim() || null,
+      isPublished: this.settings.isPublished,
+    };
+    if (this.person?.store) this.person.store = { ...this.person.store, name: values.name };
+    return this.settings;
   }
 
   private createStore(body: string, ownerName: string): void {

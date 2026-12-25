@@ -2,10 +2,11 @@ import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, SIGNED_IN, STAFF } from './fake-api';
-import { readDescription } from './forms';
+import { isFocused, readDescription } from './forms';
 
 const PATH = '/painel/configuracoes';
 const GET_SETTINGS = 'GET /api/v1/store/settings';
+const PUT_SETTINGS = 'PUT /api/v1/store/settings';
 
 describe('the store settings', () => {
   const api = new FakeApi();
@@ -136,5 +137,170 @@ describe('the store settings', () => {
       'Só a dona ou o dono pode abrir as configurações',
     );
     expect(api.received(GET_SETTINGS)).toHaveLength(0);
+  });
+
+  const save = (page: Page) => page.getByRole('button', { name: 'Salvar alterações' }).click();
+  const readError = (page: Page, label: string) => readDescription(findField(page, label));
+  const readSent = () =>
+    api.received(PUT_SETTINGS).map(({ body }) => JSON.parse(body) as Record<string, unknown>);
+  const refuse = (status: number, code: string, fields: Record<string, string> = {}) =>
+    api.answer(PUT_SETTINGS, {
+      status,
+      body: { code, fields: Object.entries(fields).map(([path, code]) => ({ path, code })) },
+    });
+
+  async function fill(page: Page, values: Record<string, string>): Promise<void> {
+    for (const [label, value] of Object.entries(values)) await findField(page, label).fill(value);
+  }
+
+  it('CONF-03 saves the settings and confirms on the screen', async () => {
+    const page = await open();
+    await fill(page, {
+      'Nome da loja': 'Flores Jacinta',
+      'Endereço para retirada': '  Rua das Rosas, 10  ',
+      'Limite de dias futuros': '45',
+    });
+    await findField(page, 'Fuso horário').selectOption('America/Manaus');
+
+    await save(page);
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(readSent()).toEqual([
+      {
+        name: 'Flores Jacinta',
+        slug: 'casa-jacinta',
+        phone: '(41) 90000-0210',
+        pickupAddress: '  Rua das Rosas, 10  ',
+        timezone: 'America/Manaus',
+        maxAdvanceDays: 45,
+      },
+    ]);
+    expect(await readField(page, 'Endereço para retirada')).toBe('Rua das Rosas, 10');
+    expect(await readField(page, 'Fuso horário')).toBe('America/Manaus');
+    expect(await readField(page, 'Limite de dias futuros')).toBe('45');
+  });
+
+  it('CONF-08 shows the saved phone in the format of the design', async () => {
+    const page = await open();
+    await fill(page, { Telefone: '41 3000 0210' });
+
+    await save(page);
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(await readField(page, 'Telefone')).toBe('(41) 3000-0210');
+  });
+
+  it('CONF-04 ignores clicks while saving', async () => {
+    const page = await open();
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer(PUT_SETTINGS, { status: 200, body: api.settings, after });
+
+    await save(page);
+    const button = page.getByRole('button', { name: 'Salvando' });
+    await button.click({ force: true });
+    await findField(page, 'Nome da loja').press('Enter');
+    answer();
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(api.received(PUT_SETTINGS)).toHaveLength(1);
+  });
+
+  it('CONF-05 shows each error below its field', async () => {
+    const page = await open();
+    const typed = {
+      'Nome da loja': '',
+      Telefone: '123',
+      'Endereço para retirada': 'a'.repeat(201),
+      'Limite de dias futuros': '400',
+    };
+    await fill(page, typed);
+    refuse(422, 'VALIDATION_FAILED', {
+      name: 'REQUIRED',
+      phone: 'INVALID_PHONE',
+      pickupAddress: 'TOO_LONG',
+      maxAdvanceDays: 'OUT_OF_RANGE',
+    });
+
+    await save(page);
+
+    await page.getByText('Preencha este campo.').waitFor();
+    expect(await readError(page, 'Telefone')).toContain('Informe o DDD e o número');
+    expect(await readError(page, 'Endereço para retirada')).toContain('Use até 200 caracteres.');
+    expect(await readError(page, 'Limite de dias futuros')).toContain('de 1 a 365');
+    for (const [label, value] of Object.entries(typed)) {
+      expect(await readField(page, label)).toBe(value);
+    }
+    expect(await isFocused(findField(page, 'Nome da loja'))).toBe(true);
+    expect(await page.getByText('Alterações salvas.').count()).toBe(0);
+  });
+
+  it('CONF-21 sends a limit that is not a number as 0, and keeps what was typed', async () => {
+    const page = await open();
+    await fill(page, { 'Limite de dias futuros': 'abc' });
+    refuse(422, 'VALIDATION_FAILED', { maxAdvanceDays: 'OUT_OF_RANGE' });
+
+    await save(page);
+
+    await page.getByText('Use um número inteiro de 1 a 365.').waitFor();
+    expect(readSent()[0]?.maxAdvanceDays).toBe(0);
+    expect(await readField(page, 'Limite de dias futuros')).toBe('abc');
+  });
+
+  it('CONF-06 shows that the address is in use', async () => {
+    const page = await open();
+    await fill(page, { 'Endereço da loja online': 'flores-da-bia' });
+    refuse(409, 'SLUG_TAKEN', { slug: 'SLUG_TAKEN' });
+
+    await save(page);
+
+    await page.getByText('Este endereço já está em uso. Escolha outro.').waitFor();
+    expect(await readError(page, 'Endereço da loja online')).toBe(
+      'Este endereço já está em uso. Escolha outro.',
+    );
+    expect(await readField(page, 'Endereço da loja online')).toBe('flores-da-bia');
+  });
+
+  it('CONF-11 shows the new name in the menu', async () => {
+    const page = await open();
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+    await fill(page, { 'Nome da loja': 'Flores Jacinta' });
+
+    await save(page);
+
+    await page.getByRole('complementary').getByText('Flores Jacinta').waitFor();
+    expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
+  });
+
+  it('CONF-12 keeps what was typed when the api does not answer', async () => {
+    const page = await open();
+    await fill(page, { 'Nome da loja': 'Flores Jacinta' });
+    api.isOff = true;
+
+    await save(page);
+
+    await page.getByText('Não foi possível salvar agora. Tente de novo.').waitFor();
+    expect(await readField(page, 'Nome da loja')).toBe('Flores Jacinta');
+  });
+
+  it.each([
+    ['CONF-46', 'Telefone', 'phone', 'Informe um telefone ou despublique a loja antes.'],
+    [
+      'CONF-47',
+      'Endereço para retirada',
+      'pickupAddress',
+      'Informe um endereço, desligue a retirada ou despublique a loja antes.',
+    ],
+  ])('%s explains how to keep the store published', async (_, label, path, text) => {
+    api.settings = { ...api.settings, isPublished: true };
+    const page = await open();
+    await fill(page, { [label]: '' });
+    refuse(409, 'STORE_INCOMPLETE', { [path]: 'REQUIRED_TO_PUBLISH' });
+
+    await save(page);
+
+    await page.getByText(text).waitFor();
+    expect(await readError(page, label)).toContain(text);
+    expect(await readField(page, label)).toBe('');
   });
 });
