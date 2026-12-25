@@ -127,6 +127,7 @@ describe('the form of a product', () => {
         name: 'Girassóis',
         description: 'Cinco girassóis.',
         priceCents: 18900,
+        isAvailable: true,
         photoIds: ['photo-1'],
       },
     ]);
@@ -239,6 +240,27 @@ describe('the form of a product', () => {
     expect(ids).toHaveLength(2);
     expect(ids[1]).toBe(ids[0]);
     expect(api.products.filter(({ name }) => name === 'Girassóis')).toHaveLength(1);
+  });
+
+  it('PROD-08 PROD-67 puts on sale a new product whose first answer was lost', async () => {
+    const page = await open(NEW);
+    await fill(page, 'Girassóis', '10');
+    // The api stores the product, and the answer does not arrive.
+    await page.route('**/api/v1/products', async (route) => {
+      await route.fetch();
+      await route.abort();
+    });
+    await findSave(page).click();
+    await page.getByRole('alert').filter({ hasText: NOTHING_SAVED }).waitFor();
+    expect(api.products.find(({ name }) => name === 'Girassóis')?.isAvailable).toBe(false);
+    await page.unroute('**/api/v1/products');
+    await choose(page, 'a.jpg');
+    await expect.poll(() => findPhotos(page).count()).toBe(1);
+    expect(await findSwitch(page).innerText()).toBe('Ligado');
+
+    await save(page);
+
+    expect((await readRow(page, 'Girassóis'))[3]).toBe('Ligado');
   });
 
   it.each([

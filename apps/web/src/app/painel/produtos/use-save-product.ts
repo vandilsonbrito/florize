@@ -20,11 +20,13 @@ export function useSaveProduct(
   const form = useRef<HTMLFormElement>(null);
   // Kept for the next attempt, so that a product sent twice stays one.
   const newId = useRef<string>(undefined);
-  // Only what the person chose with the switch. Without it, what is stored stays.
+  // Only what the person chose with the switch.
   const [asked, setAsked] = useState<boolean>();
   const [isSaving, setIsSaving] = useState(false);
   const [errors, setErrors] = useState<ProductErrors>({});
   const [failure, setFailure] = useState<ApiFailure | null>(null);
+
+  const isAvailable = asked ?? product?.isAvailable ?? true;
 
   useEffect(() => {
     form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -45,7 +47,9 @@ export function useSaveProduct(
     setErrors({});
     const body = {
       ...values,
-      ...(asked !== undefined && { isAvailable: asked }),
+      // An edit keeps what is stored unless the person chose. A new product says what the screen
+      // shows: after a lost answer it may be stored already, off sale for lack of a photo.
+      ...((!product || asked !== undefined) && { isAvailable }),
       photoIds: uploads.photos.map(({ photoId }) => photoId),
     };
     let saved: Product | undefined;
@@ -88,7 +92,7 @@ export function useSaveProduct(
     isSaving,
     errors,
     failure,
-    isAvailable: asked ?? product?.isAvailable ?? true,
+    isAvailable,
     setAvailable: setAsked,
   };
 }
