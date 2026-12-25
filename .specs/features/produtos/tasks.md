@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/produtos/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-25 - user: "aprovo o plano, pode seguir e mergear os três PRs"
 **Build**: `pnpm build`; `pnpm typecheck`; `pnpm lint`
 **Run unit**: `pnpm test:unit --reporter=verbose`
 **Run integration**: `pnpm test:integration --reporter=verbose`
@@ -19,7 +20,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 ## Before Execute
 
-1. Design e tarefas aprovados pelo usuário.
+1. Design e tarefas aprovados pelo usuário em 25/12/2026.
 2. Quem constrói lê `docs/architecture/ENGINEERING_GUIDE.md` e o `design.md` antes da primeira tarefa.
 3. A fase 1 entra na `develop` antes das outras. Depois dela, a fase 2 roda ao mesmo tempo que as fases 3 e 4: a web segue o Contrato HTTP do design contra uma api falsa.
 4. São três pull requests: fase 1; fases 2 a 4; fase 5 com a verificação.

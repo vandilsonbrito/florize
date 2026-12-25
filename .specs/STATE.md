@@ -338,4 +338,12 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
+### AD-043 (active)
+- **Decision**: As fotos ficam em um armazenamento fechado, acessado com a biblioteca oficial da AWS. O envio usa um endereço assinado que vale 5 minutos e só para aquele arquivo (tipo, tamanho e SHA-256). A leitura usa um endereço assinado, válido por até 2 horas.
+- **Reason**: Uma foto conferida não pode ser trocada depois, e o mesmo código serve no ambiente local e na AWS. Resposta do usuário: "aprovo o plano, pode seguir e mergear os três PRs".
+- **Trade-off**: 19 MB a mais na api, e o navegador baixa as fotos de novo a cada hora.
+- **Scope**: produtos, vitrine-e-carrinho, publicacao-aws
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff

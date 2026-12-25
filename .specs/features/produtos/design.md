@@ -1,7 +1,8 @@
 # Produtos Design
 
 **Spec**: `.specs/features/produtos/spec.md` (aprovada em 25/12/2026)
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-25 - user: "aprovo o plano, pode seguir e mergear os três PRs"
 
 Segue `docs/architecture/ENGINEERING_GUIDE.md` (AD-032), citado aqui como "guia".
 
@@ -357,7 +358,7 @@ CREATE UNIQUE INDEX product_images_product_idx ON product_images (tenant_id, pro
 | Porcentagem do envio | `XMLHttpRequest` | O `fetch` não informa o progresso do envio |
 | Interruptor no formulário | `Switch`, como na captura | O comentário do componente pede caixa de seleção em formulários; a captura vale mais, e o comentário é corrigido |
 
-**Propostas para o `STATE.md`, se o design for aprovado**, no próximo número livre:
+**Registrado no `STATE.md`** como AD-043:
 
 - Fotos em armazenamento fechado, com a biblioteca oficial da AWS: envio por endereço assinado para um arquivo exato e leitura por endereço assinado de até 2 horas. *Alcance: produtos, vitrine-e-carrinho e publicacao-aws.*
 
