@@ -60,17 +60,16 @@ export class PasswordResetsService {
     // Spares the slow hash for a link that is already dead.
     if (!(await this.isValid(token))) throw new NotFoundError();
     const passwordHash = await hashPassword(password);
-    const changedUserId = await this.database.inTransaction(async (tx) => {
+    const email = await this.database.inTransaction(async (tx) => {
       const userId = await this.resets.consume(tx, hashLinkToken(token), new Date());
       if (!userId) throw new NotFoundError();
-      await this.accounts.changePassword(tx, userId, passwordHash);
+      const changed = await this.accounts.changePassword(tx, userId, passwordHash);
       // After the password: a session opened meanwhile is already visible here.
       await this.sessions.closeAll(tx, userId);
-      return userId;
+      return changed;
     });
-    // Only once the new password is saved: the errors were about the old one.
-    const [contact] = await this.accounts.findContacts([changedUserId]);
-    this.signIn.forgetErrors(contact!.email);
+    // Only once the new password is saved, and only in memory: nothing here can fail.
+    this.signIn.forgetErrors(email);
   }
 
   private createLink(userId: string): Promise<void> {

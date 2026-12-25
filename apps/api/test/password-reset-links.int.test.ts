@@ -54,6 +54,7 @@ describe('/password-reset-links/:token', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   afterAll(async () => {
@@ -289,5 +290,15 @@ describe('/password-reset-links/:token', () => {
     expect(await service.client.session.findMany({ select: { userId: true } })).toEqual([
       { userId: other.id },
     ]);
+  });
+
+  it('TEAM-64 does not fail once the new password is saved', async () => {
+    const token = await requestToken();
+    // What could be read after the change must have been read inside it.
+    vi.spyOn(api.app.get(AccountsService), 'findContacts').mockRejectedValue(
+      new Error('no database'),
+    );
+
+    expect((await submit(token)).status).toBe(204);
   });
 });
