@@ -292,6 +292,7 @@ describe('/invitation-links/:token', () => {
 
     it.each([
       [{ name: '' }],
+      [{ name: '\u200B\u200B' }],
       [{ name: 'a'.repeat(81) }],
       [{ password: 'curta' }],
       [{ password: 'a'.repeat(129) }],
