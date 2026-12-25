@@ -589,4 +589,37 @@ describe('the team', () => {
     answer();
     await page.getByText('3 pessoas, 2 convites abertos').waitFor();
   });
+
+  /** Leaves on the page the notice of a refused action. */
+  async function openWithNotice(): Promise<Page> {
+    api.answer(RESEND, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+    const page = await open();
+    await findResend(page).click();
+    await findNotice(page).waitFor();
+    return page;
+  }
+
+  const findNotice = (page: Page) =>
+    page.getByText('Não foi possível reenviar o convite agora. Tente de novo.');
+
+  it('TEAM-19 takes the old notice away when another person is invited', async () => {
+    const page = await openWithNotice();
+    await findButton(page, 'Convidar pessoa').click();
+    await findEmail(page).fill('bia@exemplo.com');
+
+    await findButton(page, 'Enviar convite').click();
+
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
+    expect(await findNotice(page).count()).toBe(0);
+  });
+
+  it('TEAM-48 takes the old notice away when someone is removed', async () => {
+    const page = await openWithNotice();
+    await findRemove(page).click();
+
+    await findButton(page, 'Remover acesso').click();
+
+    await page.getByText('2 pessoas, 1 convite aberto').waitFor();
+    expect(await findNotice(page).count()).toBe(0);
+  });
 });

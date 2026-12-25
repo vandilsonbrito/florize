@@ -4,12 +4,14 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition, type SubmitEvent } from 'react';
 import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage, getFieldMessage } from '../../../lib/error-messages';
+import { useNotify } from './team-notices';
 
 // The list on the screen does not have what made the api refuse.
 const OLD_LIST_CODES = ['ALREADY_IN_TEAM', 'INVITATION_OPEN'];
 
 export function useInvite(onSent: () => void) {
   const router = useRouter();
+  const notify = useNotify();
   const form = useRef<HTMLFormElement>(null);
   // The button stays busy until the page arrives with the new invitation.
   const [isRefreshing, startRefresh] = useTransition();
@@ -30,6 +32,7 @@ export function useInvite(onSent: () => void) {
   async function send(email: FormDataEntryValue | null): Promise<void> {
     setIsSending(true);
     setFailure(null);
+    notify(null);
     const newFailure = await sendToApi('POST', '/api/v1/team/invitations', { email });
     setIsSending(false);
     if (newFailure) return refuse(newFailure);

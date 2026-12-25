@@ -10,9 +10,11 @@ import { sendToApi } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import type { Member } from './team';
 import { focusTeamTitle } from './team-header';
+import { useNotify } from './team-notices';
 
 export function RemoveMember({ userId, name }: Pick<Member, 'userId' | 'name'>) {
   const router = useRouter();
+  const notify = useNotify();
   const [, startRefresh] = useTransition();
   const [isOpen, setIsOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -21,6 +23,7 @@ export function RemoveMember({ userId, name }: Pick<Member, 'userId' | 'name'>) 
   async function remove(): Promise<void> {
     setIsSending(true);
     setMessage(undefined);
+    notify(null);
     const failure = await sendToApi('DELETE', `/api/v1/team/members/${userId}`);
     setIsSending(false);
     if (failure) return setMessage(getFailureMessage(failure, 'remover a pessoa'));

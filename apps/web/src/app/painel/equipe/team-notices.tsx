@@ -11,6 +11,7 @@ export interface Notice {
 }
 
 const NotifyContext = createContext<(notice: Notice | null) => void>(() => {});
+const RefusalContext = createContext<string | undefined>(undefined);
 
 /** Says what happened to a row. It is above the rows, because the row may leave the page. */
 export function useNotify() {
@@ -25,9 +26,16 @@ export function TeamNotices({ children }: { children: ReactNode }) {
 
   return (
     <NotifyContext value={notify}>
-      {notice?.kind === 'refused' && <Alert tone="error" title={notice.message} />}
-      {children}
+      <RefusalContext value={notice?.kind === 'refused' ? notice.message : undefined}>
+        {children}
+      </RefusalContext>
       <Toast toast={notice?.kind === 'done' ? notice : null} onDismiss={() => setNotice(null)} />
     </NotifyContext>
   );
+}
+
+/** Where the page shows the refusal of the last action. */
+export function RefusalNotice() {
+  const message = useContext(RefusalContext);
+  return message ? <Alert tone="error" title={message} /> : null;
 }
