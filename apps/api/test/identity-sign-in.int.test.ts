@@ -251,6 +251,7 @@ describe('POST /session', () => {
   it.each([
     [{}, 'REQUIRED', 'REQUIRED'],
     [{ email: ' ', password: '' }, 'REQUIRED', 'REQUIRED'],
+    [{ email: 'marina\0@example.com', password: '' }, 'INVALID_TEXT', 'REQUIRED'],
     [{ email: 'a'.repeat(255), password: 'a'.repeat(129) }, 'TOO_LONG', 'TOO_LONG'],
   ])(
     'AUTH-06 answers 422 to a field outside the limits (case %#)',
