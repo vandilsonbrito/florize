@@ -1,7 +1,7 @@
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi, OWNER, SIGNED_IN, STAFF } from './fake-api';
+import { FakeApi, OWNER, SIGNED_IN, STAFF, WITHOUT_STORE } from './fake-api';
 
 const ORDERS = '/painel/pedidos';
 const SESSION_ENDED = 'Sua sessão terminou';
@@ -209,4 +209,24 @@ describe('dashboard menu', () => {
     expect(await findMenu(page).getByRole('button', { name: 'Sair' }).isEnabled()).toBe(true);
     expect(api.received('DELETE /api/v1/session')).toHaveLength(1);
   });
+
+  it.each([
+    ['AUTH-33', 'the session ended', null, '/entrar'],
+    ['AUTH-44', 'the link was revoked', WITHOUT_STORE, '/sem-loja'],
+  ])(
+    '%s does not bring the dashboard back with the back button after %s',
+    async (_, __, person, destination) => {
+      const page = await openOrders();
+      api.person = person;
+      await findMenu(page).getByRole('link', { name: 'Produtos' }).click();
+      await expect.poll(() => readPath(page)).toBe(destination);
+      await page.getByRole('heading', { level: 1 }).waitFor();
+
+      await page.goBack();
+
+      await expect.poll(() => readPath(page), { timeout: 5_000 }).toBe(destination);
+      await expect.poll(() => page.locator('aside').count()).toBe(0);
+      expect(await page.locator('body').innerText()).not.toContain('Casa Jacinta');
+    },
+  );
 });
