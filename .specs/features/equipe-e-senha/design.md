@@ -522,6 +522,7 @@ Ordem proposta: **a fase 1 dela, que tem três tarefas, entra na `develop` antes
 | Convidar e reenviar não têm limite | `spec.md`, história de convites | Uma loja pode mandar e-mails a qualquer endereço, com nome de pessoa e de loja escolhidos por ela. O serviço real pode bloquear o remetente | No ambiente local não há efeito. **Definir um limite antes de `publicacao-aws`**; é regra nova, então depende do usuário |
 | Perder ou trocar `LINK_TOKEN_SECRET` | `env.ts` | Os links abertos param de funcionar. Na v1.0, também os dos pedidos | Guardar fora da máquina; registrar em `publicacao-aws` |
 | E-mail repetido | `outbox-runner.ts` | Raro: o worker cai entre enviar e marcar | Aceito no ADR 0007; o link é o mesmo |
+| Tarefa executada na última tentativa, com o banco fora na hora de marcar | `outbox-runner.ts` | Alarme falso: aparece como perdida, mas o e-mail saiu | Aceito: exige a falha exatamente na última das 10 tentativas |
 | Uma tarefa futura que passe de 60 s | `outbox-runner.ts` | Outro worker a executaria junto | Todo limite de rede somado fica abaixo de 60 s; regra registrada na proposta de AD |
 | Sem tela para tarefas mortas | `spec.md:85` | Descobrir depende de ler o log | Aceito; o alarme é de `publicacao-aws` |
 | Qualquer pessoa pode pedir um link para o e-mail de outra | `spec.md:227` | O link anterior deixa de valer | O limite é por e-mail e IP; aceito na spec |
