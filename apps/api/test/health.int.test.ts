@@ -1,9 +1,9 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const UP = { status: 200, body: '{"status":"ok","database":"up"}' };
 const DOWN = { status: 503, body: '{"status":"unavailable","database":"down"}' };
@@ -16,7 +16,7 @@ describe('GET /api/v1/health', () => {
   beforeAll(async () => {
     database = await startPostgres();
     api = await startHttpApp(
-      AppModule.forRoot(loadEnv({ DATABASE_URL: database.url('florize_app') })),
+      AppModule.forRoot(loadTestEnv({ DATABASE_URL: database.url('florize_app') })),
     );
   });
 

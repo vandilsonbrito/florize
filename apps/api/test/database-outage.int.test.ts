@@ -2,13 +2,13 @@ import { connect, createServer, type AddressInfo, type Socket } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Controller, Get, Module } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseModule } from '../src/shared/database/database.module.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { findFreePort } from './free-port.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const LIMIT_MS = 5_000;
 const STORE = '0197a1b2-0000-7000-8000-00000000000a';
@@ -85,7 +85,7 @@ async function startProxy(databaseUrl: string) {
 
 function startApi(databaseUrl: string): Promise<TestApp> {
   @Module({
-    imports: [DatabaseModule.forRoot(loadEnv({ DATABASE_URL: databaseUrl }))],
+    imports: [DatabaseModule.forRoot(loadTestEnv({ DATABASE_URL: databaseUrl }))],
     controllers: [UsersController],
   })
   class UsersModule {}

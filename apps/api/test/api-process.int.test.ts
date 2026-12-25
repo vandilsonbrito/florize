@@ -5,6 +5,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { findFreePort } from './free-port.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
 import { killProcesses, startProcess, stopWhileLoading, type TestProcess } from './processes.js';
 
 const API = 'dist/main.js';
@@ -36,6 +37,7 @@ describe('api process', () => {
     const port = await findFreePort();
     const api = startProcess(entry, {
       DATABASE_URL: database.url('florize_app'),
+      LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
       PORT: String(port),
       ...env,
     });
@@ -49,7 +51,10 @@ describe('api process', () => {
     ['PORT', 'is invalid', 'leaked-value'],
     ['WEB_ORIGIN', 'has a path', 'http://leaked-value.test/entrar'],
   ])('FUND-131 ends with an error that names %s when it %s', async (name, _case, value) => {
-    const env: Record<string, string> = { DATABASE_URL: database.url('florize_app') };
+    const env: Record<string, string> = {
+      DATABASE_URL: database.url('florize_app'),
+      LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+    };
     delete env[name];
     if (value) env[name] = value;
 
@@ -97,6 +102,7 @@ describe('api process', () => {
   it('FUND-46 ends without the message of the error when the api cannot be created', async () => {
     const api = startProcess('test/fixtures/api-that-cannot-start.mjs', {
       DATABASE_URL: database.url('florize_app'),
+      LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
     });
 
     expect(await api.waitForExit()).toBe(1);
@@ -114,6 +120,7 @@ describe('api process', () => {
 
     const api = startProcess(API, {
       DATABASE_URL: database.url('florize_app'),
+      LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
       PORT: String(port),
     });
 
@@ -149,6 +156,7 @@ describe('api process', () => {
     it('FUND-38 ends with code 0 while it still loads its modules', async () => {
       const api = startProcess(API, {
         DATABASE_URL: database.url('florize_app'),
+        LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
         PORT: String(await findFreePort()),
         ...stopWhileLoading(signal),
       });

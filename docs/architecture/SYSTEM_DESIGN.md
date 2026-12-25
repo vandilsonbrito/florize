@@ -263,7 +263,7 @@ Os limites de alerta serão definidos com o sistema rodando.
 
 | Ponto | Quando resolver |
 |---|---|
-| Tentativas e tempos de espera da outbox | Valor inicial na etapa 2, junto com a outbox; revisão nas etapas 5 e 6, com testes |
+| Tentativas e tempos de espera da outbox | Valor inicial: 10 tentativas, com espera que dobra a partir de 30 s. Revisão nas etapas 5 e 6, com testes |
 | Limites dos alertas | Etapa 8, com o sistema rodando |
 | Se o sandbox envia `CHECKOUT_PAID` e se o aviso de estorno identifica o checkout | Etapa 6 |
 | Endereço interno da api para o servidor do Next.js e entrega das fotos | Etapa 8 |

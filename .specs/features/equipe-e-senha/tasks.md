@@ -126,11 +126,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Sem `LINK_TOKEN_SECRET`, ou com menos de 32 caracteres, api e worker não iniciam e informam só o nome da variável
-- [ ] A api inicia sem `SMTP_URL`; o worker, não
-- [ ] `pnpm dev` inicia também o worker
-- [ ] Os testes da tabela Foundation Tests That Change ligados a variáveis são ajustados, e nenhum outro
-- [ ] A verificação `stack` passa
+- [x] Sem `LINK_TOKEN_SECRET`, ou com menos de 32 caracteres, api e worker não iniciam e informam só o nome da variável
+- [x] A api inicia sem `SMTP_URL`; o worker, não
+- [x] `pnpm dev` inicia também o worker
+- [x] Os testes da tabela Foundation Tests That Change ligados a variáveis são ajustados, e nenhum outro
+- [x] A verificação `stack` passa
 
 **Tests**: integration
 **Gate**: stack
@@ -145,12 +145,12 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Cada `CHECK` aceita o valor no limite e recusa o seguinte
-- [ ] `record_id` recusa um texto que não é UUID
-- [ ] `florize_app` não apaga tarefas nem muda o e-mail de um convite ou o nome de uma conta
-- [ ] O Prisma não acusa diferença entre schema e migrations, e o `check-rls` passa
-- [ ] `migrations.int.test.ts` lista a migration nova
-- [ ] A verificação `full` passa
+- [x] Cada `CHECK` aceita o valor no limite e recusa o seguinte
+- [x] `record_id` recusa um texto que não é UUID
+- [x] `florize_app` não apaga tarefas nem muda o e-mail de um convite ou o nome de uma conta
+- [x] O Prisma não acusa diferença entre schema e migrations, e o `check-rls` passa
+- [x] `migrations.int.test.ts` lista a migration nova
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -165,10 +165,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Dentro de uma requisição, `getCorrelationId` devolve o ID do cabeçalho `X-Correlation-Id`, também depois de `await`
-- [ ] Duas requisições simultâneas não misturam os IDs
-- [ ] Os testes atuais de `request-log.int.test.ts` passam sem mudança
-- [ ] A verificação `full` passa
+- [x] Dentro de uma requisição, `getCorrelationId` devolve o ID do cabeçalho `X-Correlation-Id`, também depois de `await`
+- [x] Duas requisições simultâneas não misturam os IDs
+- [x] Os testes atuais de `request-log.int.test.ts` passam sem mudança
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -183,11 +183,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] 500 tarefas disputadas por 9 laços simultâneos são reservadas uma vez cada
-- [ ] Um milissegundo antes de `available_at` ou do fim de `locked_until`, a tarefa não é reservada; no instante exato, é
-- [ ] Quem perdeu a reserva não reagenda nem encerra a tarefa de outro
-- [ ] A tarefa guarda o ID de correlação da requisição
-- [ ] A verificação `full` passa
+- [x] 500 tarefas disputadas por 9 laços simultâneos são reservadas uma vez cada
+- [x] Um milissegundo antes de `available_at` ou do fim de `locked_until`, a tarefa não é reservada; no instante exato, é
+- [x] Quem perdeu a reserva não reagenda nem encerra a tarefa de outro
+- [x] A tarefa guarda o ID de correlação da requisição
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -202,13 +202,13 @@ T31 → T33
 
 **Done when**:
 
-- [ ] A espera dobra a cada falha, conferida com o relógio do teste
-- [ ] Com limite 3, a terceira falha preenche `dead_at` e gera um log de erro com o ID; não há quarta execução
-- [ ] Uma tarefa que sempre falha não atrasa as outras do lote
-- [ ] Um tipo desconhecido conta como falha
-- [ ] Se a gravação do resultado falhar, o erro vai para o log
-- [ ] O log de uma falha não traz a mensagem do erro
-- [ ] A verificação `full` passa
+- [x] A espera dobra a cada falha, conferida com o relógio do teste
+- [x] Com limite 3, a terceira falha preenche `dead_at` e gera um log de erro com o ID; não há quarta execução
+- [x] Uma tarefa que sempre falha não atrasa as outras do lote
+- [x] Um tipo desconhecido conta como falha
+- [x] Se a gravação do resultado falhar, o erro vai para o log
+- [x] O log de uma falha não traz a mensagem do erro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -223,11 +223,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Um worker morto com `SIGKILL` no meio de uma tarefa de teste deixa a tarefa para o próximo
-- [ ] Com `SIGTERM` no meio de uma tarefa, ela termina e o processo sai com código 0
-- [ ] Depois de o banco reiniciar, o worker volta a executar tarefas sozinho
-- [ ] O FUND-35 é ajustado como na tabela do design; os outros testes `FUND` do worker passam sem mudança
-- [ ] A verificação `full` passa
+- [x] Um worker morto com `SIGKILL` no meio de uma tarefa de teste deixa a tarefa para o próximo
+- [x] Com `SIGTERM` no meio de uma tarefa, ela termina e o processo sai com código 0
+- [x] Depois de o banco reiniciar, o worker volta a executar tarefas sozinho
+- [x] O FUND-35 é ajustado como na tabela do design; os outros testes `FUND` do worker passam sem mudança
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -242,10 +242,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O mesmo segredo, finalidade e ID dão sempre o mesmo token
-- [ ] Mudar qualquer um dos três muda o token
-- [ ] O token tem 43 caracteres que não precisam de escape no endereço
-- [ ] A verificação `quick` passa
+- [x] O mesmo segredo, finalidade e ID dão sempre o mesmo token
+- [x] Mudar qualquer um dos três muda o token
+- [x] O token tem 43 caracteres que não precisam de escape no endereço
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -260,11 +260,11 @@ T31 → T33
 
 **Done when**:
 
-- [ ] Todos os testes de entrada do login passam sem mudança
-- [ ] Se `alsoDo` falha, nenhuma sessão é criada
-- [ ] Com a senha trocada entre a conferência e a sessão, responde 401 e não cria sessão, em 20 rodadas
-- [ ] Nenhum valor devolvido contém o hash da senha
-- [ ] A verificação `full` passa
+- [x] Todos os testes de entrada do login passam sem mudança
+- [x] Se `alsoDo` falha, nenhuma sessão é criada
+- [x] Com a senha trocada entre a conferência e a sessão, responde 401 e não cria sessão, em 20 rodadas
+- [x] Nenhum valor devolvido contém o hash da senha
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -279,10 +279,10 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O e-mail é procurado em minúsculas e sem espaços nas pontas
-- [ ] 100 IDs fazem uma consulta só
-- [ ] Nenhum método devolve o hash da senha
-- [ ] A verificação `full` passa
+- [x] O e-mail é procurado em minúsculas e sem espaços nas pontas
+- [x] 100 IDs fazem uma consulta só
+- [x] Nenhum método devolve o hash da senha
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

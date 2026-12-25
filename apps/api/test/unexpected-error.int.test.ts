@@ -14,10 +14,11 @@ import {
 } from '@nestjs/common';
 import type { ServerResponse } from 'node:http';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { ENV, loadEnv } from '../src/shared/config/env.js';
+import { ENV } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const PERSONAL = {
   password: 'S3nha-secreta!',
@@ -129,7 +130,7 @@ describe('unexpected errors', () => {
       controllers: [ErrorsController],
       providers: [
         DatabaseService,
-        { provide: ENV, useValue: loadEnv({ DATABASE_URL: database.url('florize_app') }) },
+        { provide: ENV, useValue: loadTestEnv({ DATABASE_URL: database.url('florize_app') }) },
       ],
     })
     class ErrorsModule {}

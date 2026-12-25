@@ -159,9 +159,9 @@ describe('local environment', () => {
       .map(([, value]) => value)
       .concat(urls.map((url) => url.password).filter((password) => password !== ''));
 
-    expect(secrets).toHaveLength(8);
+    expect(secrets).toHaveLength(10);
     for (const secret of secrets) expect(secret).toMatch(/^local-only-/);
-    expect(urls).toHaveLength(4);
+    expect(urls).toHaveLength(5);
     for (const url of urls) expect(Object.keys(config.services)).toContain(url.hostname);
   });
 

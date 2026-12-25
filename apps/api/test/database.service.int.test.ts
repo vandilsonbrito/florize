@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const PING_LIMIT_MS = 4_000;
 
@@ -25,7 +25,7 @@ describe('DatabaseService', () => {
   });
 
   function createService(): DatabaseService {
-    const service = new DatabaseService(loadEnv({ DATABASE_URL: database.url('florize_app') }));
+    const service = new DatabaseService(loadTestEnv({ DATABASE_URL: database.url('florize_app') }));
     services.push(service);
     return service;
   }

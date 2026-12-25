@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
-import { AccountRepository, type NewAccount } from './account.repository.js';
+import { AccountRepository, type Contact, type NewAccount } from './account.repository.js';
 import { normalizeEmail } from './normalize-email.js';
 
 @Injectable()
@@ -20,6 +20,15 @@ export class AccountsService {
 
   isEmailTaken(email: string): Promise<boolean> {
     return this.accounts.existsByEmail(this.database, normalizeEmail(email));
+  }
+
+  findIdByEmail(email: string): Promise<string | null> {
+    return this.accounts.findId(this.database, normalizeEmail(email));
+  }
+
+  /** All of them in one query, for a list such as the team. */
+  findContacts(userIds: string[]): Promise<Contact[]> {
+    return this.accounts.findContacts(this.database, userIds);
   }
 
   findName(userId: string): Promise<string> {

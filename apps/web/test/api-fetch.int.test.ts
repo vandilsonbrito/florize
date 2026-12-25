@@ -54,6 +54,7 @@ describe('web process', () => {
     const port = await findFreePort();
     const api = startProcess('dist/main.js', {
       DATABASE_URL: 'postgresql://florize_app:test@localhost:1/florize',
+      LINK_TOKEN_SECRET: 'test-only-fake-link-token-secret',
       PORT: String(port),
     });
     await api.waitForLog('api ready');

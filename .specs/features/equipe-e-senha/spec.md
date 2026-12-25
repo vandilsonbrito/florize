@@ -250,7 +250,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | O que as outras specs podem contar | Regra |
 | --- | --- |
-| Gravar uma tarefa | Na mesma transação da mudança, com loja (quando houver), tipo, ID do registro e `available_at` opcional |
+| Gravar uma tarefa | Na mesma transação da mudança, com loja (quando houver), tipo, ID do registro, ID de correlação e `available_at` opcional |
 | Entrega | Ao menos uma vez e sem ordem garantida. Quem consome confere o estado atual antes de agir |
 | Falha | Nova tentativa com espera crescente; no limite, `dead_at` e log de erro |
 | E-mail | Uma porta de envio única. A mensagem leva só o ID; os dados e o link são montados no envio |
@@ -262,95 +262,95 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TEAM-01 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-02 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-03 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-04 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-05 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-06 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-07 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-08 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-09 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-10 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-11 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-12 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-13 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-14 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-15 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-16 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-17 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-18 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-19 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-20 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-21 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-22 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-23 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-24 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-25 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-26 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-27 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-28 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-29 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-30 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-31 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-32 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-33 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-34 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-35 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-36 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-37 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-38 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-39 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-40 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-41 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-42 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-43 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-44 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-45 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-46 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-47 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-48 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-49 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-50 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-51 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-52 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-53 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-54 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-55 | P2: Remover o acesso de um funcionário | - | Pending |
-| TEAM-56 | P2: Recuperar a senha | - | Pending |
-| TEAM-57 | P2: Recuperar a senha | - | Pending |
-| TEAM-58 | P2: Recuperar a senha | - | Pending |
-| TEAM-59 | P2: Recuperar a senha | - | Pending |
-| TEAM-60 | P2: Recuperar a senha | - | Pending |
-| TEAM-61 | P2: Recuperar a senha | - | Pending |
-| TEAM-62 | P2: Recuperar a senha | - | Pending |
-| TEAM-63 | P2: Recuperar a senha | - | Pending |
-| TEAM-64 | P2: Recuperar a senha | - | Pending |
-| TEAM-65 | P2: Recuperar a senha | - | Pending |
-| TEAM-66 | P2: Recuperar a senha | - | Pending |
-| TEAM-67 | P2: Recuperar a senha | - | Pending |
-| TEAM-68 | Edge Cases | - | Pending |
-| TEAM-69 | Edge Cases | - | Pending |
-| TEAM-70 | Edge Cases | - | Pending |
-| TEAM-71 | Edge Cases | - | Pending |
-| TEAM-72 | Edge Cases | - | Pending |
-| TEAM-73 | Edge Cases | - | Pending |
-| TEAM-74 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-75 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-76 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-77 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-78 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-79 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-80 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-81 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-82 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-83 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-84 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-85 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-86 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-87 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-88 | P2: Cancelar um convite aberto | - | Pending |
-| TEAM-89 | P2: Recuperar a senha | - | Pending |
+| TEAM-01 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Implementing |
+| TEAM-02 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Implementing |
+| TEAM-03 | P1: Executar tarefas sem perder nenhuma | T4 | Implementing |
+| TEAM-04 | P1: Executar tarefas sem perder nenhuma | T4 | Implementing |
+| TEAM-05 | P1: Executar tarefas sem perder nenhuma | T5, T6, T31 | Implementing |
+| TEAM-06 | P1: Executar tarefas sem perder nenhuma | T7, T14, T30, T31 | Implementing |
+| TEAM-07 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
+| TEAM-08 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
+| TEAM-09 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
+| TEAM-10 | P1: Executar tarefas sem perder nenhuma | T2, T4 | Implementing |
+| TEAM-11 | P1: Executar tarefas sem perder nenhuma | T31 | Pending |
+| TEAM-12 | P1: Executar tarefas sem perder nenhuma | T3, T5, T6 | Implementing |
+| TEAM-13 | P1: Executar tarefas sem perder nenhuma | T1, T13, T31, T33 | Implementing |
+| TEAM-14 | P1: Executar tarefas sem perder nenhuma | T13, T14, T30 | Pending |
+| TEAM-15 | P1: Executar tarefas sem perder nenhuma | T14, T30 | Pending |
+| TEAM-16 | P2: Convidar uma pessoa para a equipe | T9, T15, T22 | Implementing |
+| TEAM-17 | P2: Convidar uma pessoa para a equipe | T22 | Pending |
+| TEAM-18 | P2: Convidar uma pessoa para a equipe | T23 | Pending |
+| TEAM-19 | P2: Convidar uma pessoa para a equipe | T17, T23 | Pending |
+| TEAM-20 | P2: Convidar uma pessoa para a equipe | T30 | Pending |
+| TEAM-21 | P2: Convidar uma pessoa para a equipe | T9, T17 | Implementing |
+| TEAM-22 | P2: Convidar uma pessoa para a equipe | T17, T23 | Pending |
+| TEAM-23 | P2: Convidar uma pessoa para a equipe | T2, T7, T17 | Implementing |
+| TEAM-24 | P2: Convidar uma pessoa para a equipe | T18, T25, T30 | Pending |
+| TEAM-25 | P2: Convidar uma pessoa para a equipe | T15, T17, T22 | Pending |
+| TEAM-26 | P2: Convidar uma pessoa para a equipe | T23 | Pending |
+| TEAM-27 | P2: Convidar uma pessoa para a equipe | T15, T16, T17, T18, T22 | Pending |
+| TEAM-28 | P2: Convidar uma pessoa para a equipe | T18 | Pending |
+| TEAM-29 | P2: Aceitar o convite criando a conta | T19, T26 | Pending |
+| TEAM-30 | P2: Aceitar o convite criando a conta | T20 | Pending |
+| TEAM-31 | P2: Aceitar o convite criando a conta | T20, T26, T31 | Pending |
+| TEAM-32 | P2: Aceitar o convite criando a conta | T7, T19, T26 | Implementing |
+| TEAM-33 | P2: Aceitar o convite criando a conta | T20, T26 | Pending |
+| TEAM-34 | P2: Aceitar o convite criando a conta | T20 | Pending |
+| TEAM-35 | P2: Aceitar o convite criando a conta | T20, T26 | Pending |
+| TEAM-36 | P2: Aceitar o convite criando a conta | T20 | Pending |
+| TEAM-37 | P2: Aceitar o convite com uma conta existente | T19, T27 | Pending |
+| TEAM-38 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Implementing |
+| TEAM-39 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Implementing |
+| TEAM-40 | P2: Aceitar o convite com uma conta existente | T19, T27 | Pending |
+| TEAM-41 | P2: Aceitar o convite com uma conta existente | T21 | Pending |
+| TEAM-42 | P2: Aceitar o convite com uma conta existente | T21 | Pending |
+| TEAM-43 | P2: Aceitar o convite com uma conta existente | T21, T31 | Pending |
+| TEAM-44 | P2: Aceitar o convite com uma conta existente | T21 | Pending |
+| TEAM-45 | P2: Aceitar o convite com uma conta existente | T21 | Pending |
+| TEAM-46 | P2: Aceitar o convite com uma conta existente | T21 | Pending |
+| TEAM-47 | P2: Remover o acesso de um funcionário | T24 | Pending |
+| TEAM-48 | P2: Remover o acesso de um funcionário | T16, T24 | Pending |
+| TEAM-49 | P2: Remover o acesso de um funcionário | T24 | Pending |
+| TEAM-50 | P2: Remover o acesso de um funcionário | T16, T31 | Pending |
+| TEAM-51 | P2: Remover o acesso de um funcionário | T16 | Pending |
+| TEAM-52 | P2: Remover o acesso de um funcionário | T16 | Pending |
+| TEAM-53 | P2: Remover o acesso de um funcionário | T16 | Pending |
+| TEAM-54 | P2: Remover o acesso de um funcionário | T16 | Pending |
+| TEAM-55 | P2: Remover o acesso de um funcionário | T15, T22 | Pending |
+| TEAM-56 | P2: Recuperar a senha | T28 | Pending |
+| TEAM-57 | P2: Recuperar a senha | T11, T28 | Pending |
+| TEAM-58 | P2: Recuperar a senha | T11, T12, T14 | Pending |
+| TEAM-59 | P2: Recuperar a senha | T11 | Pending |
+| TEAM-60 | P2: Recuperar a senha | T11 | Pending |
+| TEAM-61 | P2: Recuperar a senha | T7, T12, T29 | Implementing |
+| TEAM-62 | P2: Recuperar a senha | T12, T29 | Pending |
+| TEAM-63 | P2: Recuperar a senha | T11, T28 | Pending |
+| TEAM-64 | P2: Recuperar a senha | T8, T12, T29, T31 | Implementing |
+| TEAM-65 | P2: Recuperar a senha | T12 | Pending |
+| TEAM-66 | P2: Recuperar a senha | T11, T28 | Pending |
+| TEAM-67 | P2: Recuperar a senha | T28 | Pending |
+| TEAM-68 | Edge Cases | T12, T19 | Pending |
+| TEAM-69 | Edge Cases | T22, T32 | Pending |
+| TEAM-70 | Edge Cases | T11, T12, T13, T19, T31 | Pending |
+| TEAM-71 | Edge Cases | T22 | Pending |
+| TEAM-72 | Edge Cases | T22 | Pending |
+| TEAM-73 | Edge Cases | T32 | Pending |
+| TEAM-74 | P2: Convidar uma pessoa para a equipe | T18, T30 | Pending |
+| TEAM-75 | P2: Convidar uma pessoa para a equipe | T18 | Pending |
+| TEAM-76 | P2: Convidar uma pessoa para a equipe | T17 | Pending |
+| TEAM-77 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Pending |
+| TEAM-78 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Pending |
+| TEAM-79 | P2: Convidar uma pessoa para a equipe | T2, T17 | Implementing |
+| TEAM-80 | P2: Convidar uma pessoa para a equipe | T10, T18, T25 | Pending |
+| TEAM-81 | P2: Convidar uma pessoa para a equipe | T22 | Pending |
+| TEAM-82 | P2: Cancelar um convite aberto | T25 | Pending |
+| TEAM-83 | P2: Cancelar um convite aberto | T18, T25 | Pending |
+| TEAM-84 | P2: Cancelar um convite aberto | T20 | Pending |
+| TEAM-85 | P2: Cancelar um convite aberto | T18 | Pending |
+| TEAM-86 | P2: Cancelar um convite aberto | T25 | Pending |
+| TEAM-87 | P2: Cancelar um convite aberto | T17 | Pending |
+| TEAM-88 | P2: Cancelar um convite aberto | T18 | Pending |
+| TEAM-89 | P2: Recuperar a senha | T11 | Pending |
 
 **Coverage:** 89 total, 0 mapped to tasks, 89 unmapped (as tarefas ainda não existem)
 

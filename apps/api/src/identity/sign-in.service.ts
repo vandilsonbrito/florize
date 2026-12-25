@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { DatabaseService } from '../shared/database/database.service.js';
+import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
 import { TooManyAttemptsError, UnauthenticatedError } from '../shared/errors/app-errors.js';
 import { AttemptLimiter } from '../shared/rate-limit/attempt-limiter.js';
 import { AccountRepository, type Credentials } from './account.repository.js';
@@ -15,6 +15,9 @@ export interface SignInAttempt {
   ip: string;
 }
 
+/** What else must be saved together with the session, or not at all. */
+export type SignInChange = (tx: Transaction, userId: string) => Promise<void>;
+
 /** No answer and no record in the log tells whether the e-mail has an account. */
 @Injectable()
 export class SignInService {
@@ -27,11 +30,15 @@ export class SignInService {
     private readonly sessions: SessionsService,
   ) {}
 
-  async signIn({ email, password, ip }: SignInAttempt): Promise<{ token: string }> {
+  /** `alsoDo` runs in the transaction that opens the session, only for the right password. */
+  async signIn(
+    { email, password, ip }: SignInAttempt,
+    alsoDo?: SignInChange,
+  ): Promise<{ token: string }> {
     const address = normalizeEmail(email);
     try {
       return await this.limiter.run(`${ip} ${address}`, async (countAttempt) => {
-        const session = await this.openSession(address, password);
+        const session = await this.openSession(address, password, alsoDo);
         if (session) return session;
         countAttempt();
         throw new UnauthenticatedError('INVALID_CREDENTIALS');
@@ -42,17 +49,25 @@ export class SignInService {
     }
   }
 
-  private async openSession(email: string, password: string): Promise<{ token: string } | null> {
+  private async openSession(
+    email: string,
+    password: string,
+    alsoDo?: SignInChange,
+  ): Promise<{ token: string } | null> {
     const account = await this.accounts.findCredentials(this.database, email);
     const isRight = await verifyPassword(password, account?.passwordHash ?? NO_ACCOUNT_HASH);
-    return account && isRight ? this.openIfUnchanged(account) : null;
+    return account && isRight ? this.openIfUnchanged(account, alsoDo) : null;
   }
 
   /** Without this second check, a password changed since the first one would still open a session. */
-  private openIfUnchanged(account: Credentials): Promise<{ token: string } | null> {
+  private openIfUnchanged(
+    account: Credentials,
+    alsoDo?: SignInChange,
+  ): Promise<{ token: string } | null> {
     return this.database.inTransaction(async (tx) => {
-      const isUnchanged = await this.accounts.lockPassword(tx, account);
-      return isUnchanged ? this.sessions.open(tx, account.id) : null;
+      if (!(await this.accounts.lockPassword(tx, account))) return null;
+      await alsoDo?.(tx, account.id);
+      return this.sessions.open(tx, account.id);
     });
   }
 

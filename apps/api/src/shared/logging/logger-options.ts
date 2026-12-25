@@ -55,10 +55,11 @@ function pickAllowedFields(fields: Record<string, unknown>): Record<string, unkn
 }
 
 /** Any other text in these fields could be an e-mail or a name. */
-function pickIds({ tenantId, userId }: Record<string, unknown>): Record<string, unknown> {
+function pickIds({ tenantId, userId, taskId }: Record<string, unknown>): Record<string, unknown> {
   return {
     ...(isUuid(tenantId) && { tenantId }),
     ...(isUuid(userId) && { userId }),
+    ...(isUuid(taskId) && { taskId }),
   };
 }
 
