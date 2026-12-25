@@ -103,12 +103,12 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cada `CHECK` aceita o valor no limite e recusa o seguinte
-- [ ] O banco recusa publicar sem telefone, e com a retirada ligada sem endereço; aceita com a retirada desligada e sem endereço
-- [ ] `florize_app` altera as sete colunas da lista e não altera `id`
-- [ ] O Prisma não acusa diferença entre schema e migrations
-- [ ] `migrations.int.test.ts` lista a migration nova
-- [ ] A verificação `full` passa
+- [x] Cada `CHECK` aceita o valor no limite e recusa o seguinte
+- [x] O banco recusa publicar sem telefone, e com a retirada ligada sem endereço; aceita com a retirada desligada e sem endereço
+- [x] `florize_app` altera as sete colunas da lista e não altera `id`
+- [x] O Prisma não acusa diferença entre schema e migrations
+- [x] `migrations.int.test.ts` lista a migration nova
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -123,11 +123,11 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Uma loja nova devolve `America/Sao_Paulo`, 30 dias, telefone e endereço nulos e não publicada
-- [ ] `staff` recebe 403, e quem não tem sessão, 401
-- [ ] Endereços com o ID ou o nome online de outra loja respondem o 404 padrão
-- [ ] O ID de outra loja na query é ignorado
-- [ ] A verificação `full` passa
+- [x] Uma loja nova devolve `America/Sao_Paulo`, 30 dias, telefone e endereço nulos e não publicada
+- [x] `staff` recebe 403, e quem não tem sessão, 401
+- [x] Endereços com o ID ou o nome online de outra loja respondem o 404 padrão
+- [x] O ID de outra loja na query é ignorado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -142,9 +142,9 @@ T15 → T16
 
 **Done when**:
 
-- [ ] Cada código novo tem um texto que diz como corrigir
-- [ ] Os textos do login continuam iguais
-- [ ] A verificação `quick` passa
+- [x] Cada código novo tem um texto que diz como corrigir
+- [x] Os textos do login continuam iguais
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

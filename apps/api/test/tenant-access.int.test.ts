@@ -66,7 +66,8 @@ describe('access to another store', () => {
     beforeEach(() =>
       api.database.query(
         'florize_migrator',
-        `UPDATE tenants SET is_published = true WHERE slug = 'loja-a'`,
+        `UPDATE tenants SET is_published = true, phone = '41900000210', pickup_address = 'Rua A, 1'
+         WHERE slug = 'loja-a'`,
       ),
     );
 

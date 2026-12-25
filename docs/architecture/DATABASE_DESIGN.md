@@ -41,6 +41,7 @@ erDiagram
         text timezone
         text phone
         boolean is_pickup_enabled
+        text pickup_address
         int min_lead_hours
         int max_advance_days
         boolean is_published
@@ -247,11 +248,14 @@ O banco é a segunda barreira. A aplicação valida antes, para dar uma mensagem
 | RN-04, RN-05, RN-06 | Condições do `UPDATE` de reserva (seção 5) |
 | RN-09 | `UNIQUE (tenant_id, window_id, slot_date)` |
 | RN-22 | Índice único parcial em `memberships (user_id)`, só para vínculos ativos |
+| RN-23 | `CHECK` em `tenants`: loja publicada tem telefone e, com a retirada ligada, endereço de retirada. As áreas de entrega, em outra tabela, ficam com a aplicação |
 | RN-24, RN-25 | `EXCLUDE` impede horários cruzados em `schedule_windows` (ativos) e em `capacity_slots` |
 | RN-12 | `EXCLUDE` impede áreas ativas sobrepostas, então um CEP tem no máximo uma taxa |
 | RN-13 | Um pagamento só fica `paid` se o valor recebido for igual ao cobrado. Evento repetido e segundo pagamento do pedido são recusados |
 | RN-15 | `UNIQUE (tenant_id, idempotency_key)` em `orders` |
 | RN-17, RN-19 | `status` limitado a valores conhecidos e coerente com `holds_capacity` |
+
+Em `tenants`, o banco também limita o telefone a 10 ou 11 números, o endereço de retirada (`pickup_address`) a 200 caracteres e os dias futuros a um valor de 1 a 365. A aplicação só pode alterar as colunas editadas em Configurações e a publicação; `min_lead_hours` e `is_pickup_enabled` esperam a tela que os edita.
 
 O banco **não** garante sozinho que `units` seja a soma dos itens nem que a passagem entre dois status seja permitida. Isso fica no domínio, com testes.
 

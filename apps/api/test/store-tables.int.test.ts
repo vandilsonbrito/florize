@@ -162,7 +162,8 @@ describe('tables of stores and accounts', () => {
 
   it.each([
     'DELETE FROM tenants',
-    `UPDATE tenants SET name = 'x'`,
+    'UPDATE tenants SET id = uuidv7()',
+    'UPDATE tenants SET min_lead_hours = 0',
     'DELETE FROM users',
     `UPDATE users SET name = 'x'`,
     `UPDATE users SET email = 'x'`,
