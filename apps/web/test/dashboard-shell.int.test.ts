@@ -139,4 +139,36 @@ describe('dashboard menu', () => {
       expect(await page.locator('body').innerText()).not.toContain('Casa Jacinta');
     },
   );
+
+  it.each([
+    [
+      'the session ended',
+      () => (api.person = null),
+      (page: Page) => page.getByRole('status').filter({ hasText: SESSION_ENDED }),
+    ],
+    [
+      'the role is now staff',
+      () => (api.person = STAFF),
+      (page: Page) => page.getByText('Tiago Reis, funcionária ou funcionário'),
+    ],
+  ])('AUTH-33 AUTH-48 checks again on back and forward when %s', async (_, change, findResult) => {
+    for (const move of ['goBack', 'goForward'] as const) {
+      api.reset();
+      const page = await browser.openPage({ ...SIGNED_IN, path: '/painel/configuracoes' });
+      await waitForMenu(page);
+      await findMenu(page).getByRole('link', { name: 'Agenda' }).click();
+      await page.waitForURL('**/painel/agenda');
+      if (move === 'goForward') {
+        await page.goBack();
+        await page.waitForURL('**/painel/configuracoes');
+        await page.waitForLoadState('networkidle');
+      }
+      change();
+
+      await page[move]();
+
+      await findResult(page).waitFor({ timeout: 5_000 });
+      await page.context().close();
+    }
+  });
 });
