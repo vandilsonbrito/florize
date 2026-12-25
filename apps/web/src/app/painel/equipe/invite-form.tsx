@@ -61,7 +61,7 @@ function InviteForm({ onSent, onClose }: { onSent(): void; onClose(): void }) {
           <Button type="submit" variant="secondary" saving={isSending} savingText="Enviando">
             Enviar convite
           </Button>
-          <Button variant="quiet" onClick={onClose}>
+          <Button variant="quiet" unavailable={isSending} onClick={onClose}>
             Fechar
           </Button>
         </div>

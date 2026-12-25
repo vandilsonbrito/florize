@@ -253,4 +253,17 @@ describe('the invitation link', () => {
 
     await findField(page, 'Sua senha').waitFor();
   });
+
+  it('TEAM-91 opens the password recovery from the invitation', async () => {
+    const link = (page: Page) => page.getByRole('link', { name: 'Esqueci a senha' });
+    expect(await link(await open()).count()).toBe(0);
+    setStatus('existing_account');
+    const page = await open();
+
+    await link(page).click();
+
+    await page.getByRole('heading', { name: 'Recuperar a senha' }).waitFor();
+    const { pathname, search } = new URL(page.url());
+    expect([pathname, search]).toEqual(['/recuperar-senha', '']);
+  });
 });

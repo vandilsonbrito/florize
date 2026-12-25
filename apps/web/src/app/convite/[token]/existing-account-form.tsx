@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect } from 'react';
 import { Alert } from '../../../components/alert/alert';
 import { Button } from '../../../components/button/button';
@@ -41,6 +42,10 @@ export function ExistingAccountForm({ token, email }: { token: string; email: st
       <Button type="submit" size="large" fullWidth disabled={!isReady} saving={isSending}>
         Aceitar convite
       </Button>
+      {/* The server builds the page on each visit, so there is nothing to fetch before a click. */}
+      <Link href="/recuperar-senha" prefetch={false} className={styles.link}>
+        Esqueci a senha
+      </Link>
     </form>
   );
 }

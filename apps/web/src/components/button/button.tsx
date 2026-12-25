@@ -24,6 +24,8 @@ type ActionProps = {
   saving?: boolean;
   /** What appears while `saving`. */
   savingText?: string;
+  /** Does nothing for now, as while another button saves. */
+  unavailable?: boolean;
 } & Pick<ComponentProps<'button'>, 'type' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'>;
 
 export type ButtonProps = ButtonBaseProps & (LinkProps | ActionProps);
@@ -52,7 +54,14 @@ export function Button({
     );
   }
 
-  const { saving, savingText = 'Salvando', onClick, type = 'button', ...buttonProps } = props;
+  const {
+    saving,
+    savingText = 'Salvando',
+    unavailable,
+    onClick,
+    type = 'button',
+    ...buttonProps
+  } = props;
   return (
     <button
       {...buttonProps}
@@ -60,8 +69,8 @@ export function Button({
       className={className}
       // Not `disabled`, which would take the focus away from the person.
       aria-busy={saving || undefined}
-      aria-disabled={saving || undefined}
-      onClick={saving ? ignoreClick : onClick}
+      aria-disabled={saving || unavailable || undefined}
+      onClick={saving || unavailable ? ignoreClick : onClick}
     >
       {saving === undefined ? (
         content
