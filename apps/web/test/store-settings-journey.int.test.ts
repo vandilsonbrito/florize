@@ -223,6 +223,18 @@ describe('the store settings, with the real api and database', () => {
     expect((await readStorefront(owner.slug)).status).toBe(404);
   });
 
+  it('CONF-24 shows the store as published after going back to the page', async () => {
+    const { page } = await newPublishedStore();
+
+    await page.getByRole('link', { name: 'Pedidos' }).click();
+    await page.waitForURL('**/painel/pedidos');
+    await page.goBack();
+    await waitForForm(page);
+    await page.waitForLoadState('networkidle');
+
+    await findCard(page).getByText('Loja publicada', { exact: true }).waitFor({ timeout: 5_000 });
+  });
+
   it('CONF-11 shows the new name in the menu', async () => {
     const { page } = await newStore();
 

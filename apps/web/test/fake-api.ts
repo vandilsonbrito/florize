@@ -132,6 +132,11 @@ export class FakeApi {
     this.answers.set(route, answer);
   }
 
+  /** Takes back the answer of a route, which follows the contract again. */
+  followContractOn(route: string): void {
+    this.answers.delete(route);
+  }
+
   received(route: string): ReceivedRequest[] {
     return this.requests.filter((request) => request.route === route);
   }

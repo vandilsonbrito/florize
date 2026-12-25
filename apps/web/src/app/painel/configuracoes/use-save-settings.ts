@@ -17,6 +17,11 @@ export function useSaveSettings(slug: string) {
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   const [toast, setToast] = useState<{ id: string; message: string } | null>(null);
 
+  // Another tab can change the address, and the page learns it when it is drawn again.
+  useEffect(() => {
+    savedSlug.current = slug;
+  }, [slug]);
+
   // Safari does not focus a clicked button, so the focus cannot depend on where it was.
   useEffect(() => {
     // The first field with an error or, when no field has one, the way to the delivery areas.
@@ -53,11 +58,17 @@ export function useSaveSettings(slug: string) {
       },
     );
     setIsSaving(false);
-    if (newFailure) return setFailure(newFailure);
+    if (newFailure) return refuse(newFailure);
 
     setToast({ id: crypto.randomUUID(), message: 'Alterações salvas.' });
     // Draws the menu again, with the new name, and keeps what is on the screen.
     router.refresh();
+  }
+
+  function refuse(newFailure: ApiFailure): void {
+    setFailure(newFailure);
+    // Only a published store is refused this way, so the status on the screen may be old.
+    if (newFailure.fields.some(({ code }) => code === 'REQUIRED_TO_PUBLISH')) router.refresh();
   }
 
   return {

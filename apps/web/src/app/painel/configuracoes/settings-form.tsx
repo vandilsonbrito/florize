@@ -48,7 +48,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
         </div>
         <div className={styles.side}>
           <PublicationCard
-            isPublished={publication.isPublished}
+            isPublished={settings.isPublished}
             isReady={isReady}
             isSending={publication.isSending}
             onToggle={togglePublication}

@@ -112,7 +112,7 @@ describe('the store settings, from 320 to 960 px', () => {
     await page.getByRole('link', { name: 'Ir para Áreas de entrega' }).waitFor();
     await expectUsable(page, 'what is missing in the card');
 
-    api.answer('PUT /api/v1/store/publication', { status: 204 });
+    api.followContractOn('PUT /api/v1/store/publication');
     await findButton(page, 'Publicar loja').click();
     await findButton(page, 'Despublicar loja').waitFor();
     await expectUsable(page, 'published');
@@ -196,7 +196,7 @@ describe('the store settings, from 320 to 960 px', () => {
     await expectFocusOn(page, findButton(page, 'Publicar loja'));
     await tabTo(page, alert.getByRole('link', { name: 'Ir para Áreas de entrega' }));
 
-    api.answer('PUT /api/v1/store/publication', { status: 204 });
+    api.followContractOn('PUT /api/v1/store/publication');
     await press(page, findButton(page, 'Publicar loja'));
 
     await findButton(page, 'Despublicar loja').waitFor();

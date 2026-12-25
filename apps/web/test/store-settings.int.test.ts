@@ -492,4 +492,100 @@ describe('the store settings', () => {
       .getByText('Não foi possível publicar a loja agora. Tente de novo.')
       .waitFor();
   });
+
+  const findStatus = (page: Page) => findCard(page).getByRole('status').locator('strong');
+  const waitForStatus = (page: Page, title: string) =>
+    findCard(page).getByText(title, { exact: true }).waitFor({ timeout: 5_000 });
+
+  async function goToOrdersAndBack(page: Page): Promise<void> {
+    await page.getByRole('link', { name: 'Pedidos' }).click();
+    await page.waitForURL('**/painel/pedidos');
+    await page.goBack();
+    await findField(page, 'Nome da loja').waitFor();
+    await page.waitForLoadState('networkidle');
+  }
+
+  it.each([
+    [false, 'Publicar loja', 'Loja publicada'],
+    [true, 'Despublicar loja', 'Loja não publicada'],
+  ])(
+    'CONF-24 shows the current status after going back, having published before: %s',
+    async (isPublished, button, title) => {
+      api.settings = { ...api.settings, isPublished };
+      const page = await open();
+      await page.getByRole('button', { name: button }).click();
+      await waitForStatus(page, title);
+
+      await goToOrdersAndBack(page);
+
+      expect(await findStatus(page).innerText()).toBe(title);
+    },
+  );
+
+  it('CONF-24 keeps publishing until the current status arrives', async () => {
+    const page = await open();
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer(GET_SETTINGS, {
+      status: 200,
+      body: { ...api.settings, isPublished: true },
+      after,
+    });
+
+    await publish(page);
+    await expect.poll(() => api.received(GET_SETTINGS).length).toBe(2);
+
+    expect(await page.getByRole('button', { name: 'Publicando' }).count()).toBe(1);
+    expect(await findStatus(page).innerText()).toBe('Loja não publicada');
+    answer();
+    await waitForStatus(page, 'Loja publicada');
+  });
+
+  /** Two tabs opened with the store unpublished, and then published in the first one. */
+  async function publishInAnotherTab(): Promise<Page> {
+    const first = await open();
+    const second = await open();
+    await publish(first);
+    await waitForStatus(first, 'Loja publicada');
+    return second;
+  }
+
+  it('CONF-24 shows the status of another tab after a refusal, keeping what was typed', async () => {
+    const page = await publishInAnotherTab();
+    await fill(page, { Telefone: '', 'Nome da loja': 'Flores Jacinta' });
+    refuse(409, 'STORE_INCOMPLETE', { phone: 'REQUIRED_TO_PUBLISH' });
+
+    await save(page);
+
+    await waitForStatus(page, 'Loja publicada');
+    expect(await readError(page, 'Telefone')).toContain('despublique a loja antes');
+    expect(await readField(page, 'Telefone')).toBe('');
+    expect(await readField(page, 'Nome da loja')).toBe('Flores Jacinta');
+  });
+
+  it('CONF-24 shows the status of another tab after saving', async () => {
+    const page = await publishInAnotherTab();
+
+    await save(page);
+
+    await waitForStatus(page, 'Loja publicada');
+  });
+
+  it('CONF-42 does not warn about an address that another tab changed', async () => {
+    const page = await open();
+    // The other tab changes the address, and this one learns it from a refusal.
+    api.settings = { ...api.settings, slug: NEW_ADDRESS, isPublished: true };
+    await fill(page, { Telefone: '' });
+    refuse(409, 'STORE_INCOMPLETE', { phone: 'REQUIRED_TO_PUBLISH' });
+    await save(page);
+    await waitForStatus(page, 'Loja publicada');
+    expect(await readField(page, 'Endereço da loja online')).toBe(NEW_ADDRESS);
+    api.followContractOn(PUT_SETTINGS);
+    await fill(page, { Telefone: '41900000210' });
+
+    await save(page);
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
+  });
 });

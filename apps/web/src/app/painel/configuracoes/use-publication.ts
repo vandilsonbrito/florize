@@ -1,13 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useState, useTransition } from 'react';
 import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import { getRefusedFieldMessage, listCardItems, needsGeneralMessage } from './publication-messages';
 
-/** Publishes and unpublishes the store. The status only changes when the api accepts. */
-export function usePublication(initiallyPublished: boolean) {
-  const [isPublished, setIsPublished] = useState(initiallyPublished);
+/**
+ * Publishes and unpublishes the store. The status is always the one of the server, which changes
+ * with another tab and with the back button, so no copy of it is kept here.
+ */
+export function usePublication(isPublished: boolean) {
+  const router = useRouter();
+  // The button stays busy until the page arrives with the new status.
+  const [isRefreshing, startRefresh] = useTransition();
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   const action = isPublished ? 'despublicar a loja' : 'publicar a loja';
@@ -20,12 +26,11 @@ export function usePublication(initiallyPublished: boolean) {
     });
     setIsSending(false);
     if (newFailure) return setFailure(newFailure);
-    setIsPublished(!isPublished);
+    startRefresh(() => router.refresh());
   }
 
   return {
-    isPublished,
-    isSending,
+    isSending: isSending || isRefreshing,
     toggle,
     clear: () => setFailure(null),
     message:
