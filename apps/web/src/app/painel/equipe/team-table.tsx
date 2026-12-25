@@ -1,5 +1,6 @@
 import { KeyRound, User } from 'lucide-react';
 import { Table } from '../../../components/table/table';
+import { RemoveMember } from './remove-member';
 import type { Invitation, Member } from './team';
 import styles from './team.module.css';
 
@@ -40,13 +41,22 @@ export function TeamTable({
         {
           id: 'action',
           header: '',
-          align: 'end',
-          render: (row) =>
-            !row.isInvitation && row.isCurrentUser && <span className={styles.you}>Você</span>,
+          // Aligned by the box and not by the cell, or the dialogs inside would inherit it.
+          render: (row) => (
+            <div className={styles.rowActions}>
+              <RowActions row={row} />
+            </div>
+          ),
         },
       ]}
     />
   );
+}
+
+function RowActions({ row }: { row: TeamRow }) {
+  if (row.isInvitation) return null;
+  if (row.isCurrentUser) return <span className={styles.you}>Você</span>;
+  return <RemoveMember userId={row.userId} name={row.name} />;
 }
 
 function Role({ role }: { role: Member['role'] }) {

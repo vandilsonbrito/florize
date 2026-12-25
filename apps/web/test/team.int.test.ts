@@ -7,6 +7,7 @@ import { isFocused, readDescription } from './forms';
 const PATH = '/painel/equipe';
 const GET_MEMBERS = 'GET /api/v1/team/members?page=1&pageSize=100';
 const POST_INVITATION = 'POST /api/v1/team/invitations';
+const DELETE_JULIO = 'DELETE /api/v1/team/members/julio';
 
 const people = (count: number) => [
   MARINA,
@@ -91,14 +92,13 @@ describe('the team', () => {
     ]);
   });
 
-  it('TEAM-55 says which row is the person who is looking', async () => {
+  it('TEAM-55 says which row is the person who is looking, without a way to remove', async () => {
     const page = await open();
 
-    expect((await readRows(page)).map(([, , , action]) => action === 'Você')).toEqual([
-      true,
-      false,
-      false,
-      false,
+    expect((await readRows(page)).slice(0, 3).map(([, , , action]) => action)).toEqual([
+      'Você',
+      'Remover',
+      'Remover',
     ]);
   });
 
@@ -288,5 +288,78 @@ describe('the team', () => {
 
     expect(await findEmail(page).count()).toBe(0);
     expect(await isFocused(findButton(page, 'Convidar pessoa'))).toBe(true);
+  });
+
+  const findRow = (page: Page, text: string) => findRows(page).filter({ hasText: text });
+  const findRemove = (page: Page) =>
+    findRow(page, 'julio@exemplo.com').getByRole('button', { name: 'Remover', exact: true });
+  const findDialog = (page: Page) => page.getByRole('alertdialog');
+
+  async function askToRemove(): Promise<Page> {
+    const page = await open();
+    await findRemove(page).click();
+    await findDialog(page).waitFor();
+    return page;
+  }
+
+  it('TEAM-47 asks with the name and says that the access ends at once', async () => {
+    const page = await askToRemove();
+
+    expect(await findDialog(page).getByRole('heading').innerText()).toBe('Remover Júlio Peres?');
+    expect(await findDialog(page).innerText()).toContain(
+      'Essa pessoa perde o acesso à loja na hora.',
+    );
+    expect(api.received(DELETE_JULIO)).toEqual([]);
+  });
+
+  it.each([
+    ['the Esc key', (page: Page) => page.keyboard.press('Escape')],
+    ['"Não remover agora"', (page: Page) => findButton(page, 'Não remover agora').click()],
+  ])('TEAM-49 keeps the person and returns the focus with %s', async (_, giveUp) => {
+    const page = await askToRemove();
+
+    await giveUp(page);
+
+    await findDialog(page).waitFor({ state: 'hidden' });
+    expect(await isFocused(findRemove(page))).toBe(true);
+    expect(api.received(DELETE_JULIO)).toEqual([]);
+    expect(await findRows(page).count()).toBe(4);
+  });
+
+  it('TEAM-48 removes the person, counts again and takes the focus to the title', async () => {
+    const page = await askToRemove();
+
+    await findButton(page, 'Remover acesso').click();
+
+    await page.getByText('2 pessoas, 1 convite aberto').waitFor();
+    expect(await findRow(page, 'julio@exemplo.com').count()).toBe(0);
+    expect(await findDialog(page).count()).toBe(0);
+    expect(await isFocused(page.getByRole('heading', { name: 'Equipe' }))).toBe(true);
+    expect(api.received(DELETE_JULIO)).toHaveLength(1);
+  });
+
+  it('TEAM-48 keeps the person out after going to another page and back', async () => {
+    const page = await askToRemove();
+    await findButton(page, 'Remover acesso').click();
+    await page.getByText('2 pessoas, 1 convite aberto').waitFor();
+
+    await page.getByRole('link', { name: 'Pedidos' }).click();
+    await page.getByRole('heading', { name: 'Pedidos' }).waitFor();
+    await page.goBack();
+
+    await findRows(page).first().waitFor();
+    expect(await findRows(page).count()).toBe(3);
+  });
+
+  it('TEAM-48 keeps the person and says why when the api refuses', async () => {
+    api.answer(DELETE_JULIO, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+    const page = await askToRemove();
+
+    await findButton(page, 'Remover acesso').click();
+
+    await findDialog(page)
+      .getByText('Não foi possível remover a pessoa agora. Tente de novo.')
+      .waitFor();
+    expect(await findRows(page).count()).toBe(4);
   });
 });

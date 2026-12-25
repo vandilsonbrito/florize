@@ -231,6 +231,8 @@ export class FakeApi {
 
   private followTeamContract(route: string, body: string): Answer {
     if (route === 'POST /api/v1/team/invitations') return this.invite(body);
+    const member = /^DELETE \/api\/v1\/team\/members\/(.+)$/.exec(route);
+    if (member) return this.removeMember(member[1]!);
 
     const url = new URL(route.replace('GET ', ''), 'http://localhost');
     switch (url.pathname) {
@@ -241,6 +243,14 @@ export class FakeApi {
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }
+  }
+
+  private removeMember(userId: string): Answer {
+    const member = this.members.find((item) => item.userId === userId);
+    if (!member) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (member.role === 'owner') return { status: 409, body: { code: 'CANNOT_REMOVE_OWNER' } };
+    this.members = this.members.filter((item) => item !== member);
+    return { status: 204 };
   }
 
   private invite(body: string): Answer {

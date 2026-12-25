@@ -53,3 +53,9 @@
   flex-wrap: wrap;
   gap: var(--espaco-12);
 }
+
+.rowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espaco-8);
+}
