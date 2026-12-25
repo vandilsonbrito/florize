@@ -10,16 +10,25 @@ import { StoreSettingsService } from './store-settings.service.js';
 import { StoreRepository } from './store.repository.js';
 import { StoresController } from './stores.controller.js';
 import { StoresService } from './stores.service.js';
+import { TeamController } from './team.controller.js';
+import { TeamService } from './team.service.js';
 
 /** The stores and who takes part in each one. */
 @Module({
   imports: [IdentityModule],
-  controllers: [MeController, SignupController, StoresController, StoreSettingsController],
+  controllers: [
+    MeController,
+    SignupController,
+    StoresController,
+    StoreSettingsController,
+    TeamController,
+  ],
   providers: [
     StoresService,
     StoreSettingsService,
     MembershipsService,
     SignupService,
+    TeamService,
     StoreRepository,
     MembershipRepository,
   ],

@@ -33,6 +33,25 @@ export class MembershipRepository {
     return membership && { tenantId: membership.tenantId, role: membership.role as Role };
   }
 
+  async listActive(
+    { client }: Transaction,
+    tenantId: string,
+    page: { skip: number; take: number },
+  ): Promise<{ userId: string; role: Role }[]> {
+    const members = await client.membership.findMany({
+      where: { tenantId, revokedAt: null },
+      select: { userId: true, role: true },
+      // Who created the store joined first.
+      orderBy: [{ createdAt: 'asc' }, { userId: 'asc' }],
+      ...page,
+    });
+    return members as { userId: string; role: Role }[];
+  }
+
+  countActive({ client }: Transaction, tenantId: string): Promise<number> {
+    return client.membership.count({ where: { tenantId, revokedAt: null } });
+  }
+
   async findStore({ client }: Transaction, tenantId: string): Promise<StoreWithOwner> {
     const { userId, tenant } = await client.membership.findFirstOrThrow({
       where: { tenantId, role: 'owner', revokedAt: null },
