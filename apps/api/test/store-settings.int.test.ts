@@ -445,7 +445,7 @@ describe('store settings', () => {
     it.each([
       ['store published', true],
       ['store unpublished', false],
-    ])('CONF-36 logs who did it: %s', async (msg, state) => {
+    ])('CONF-36 logs who published or unpublished the store: %s', async (msg, state) => {
       await publish();
       await api.service.client.tenant.update({
         where: { id: stores.a },
