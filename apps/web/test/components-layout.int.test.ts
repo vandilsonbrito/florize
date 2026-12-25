@@ -66,6 +66,15 @@ describe('layout of the components page', () => {
     expect(await pressArrow()).toEqual({ name: '', ...VISIBLE_FOCUS });
   });
 
+  // The engine of Safari does not treat the arrows as a keyboard focus in a group of options.
+  it('DSYS-127 shows the focus of the option of a group that was chosen with the mouse', async () => {
+    const page = await browser.openPage();
+
+    await findExample(page, 'checkbox').getByRole('radio', { name: 'Eu mesmo' }).click();
+
+    expect(await page.evaluate(readFocus)).toEqual({ name: '', ...VISIBLE_FOCUS });
+  });
+
   it.each([NARROWEST, 1280])(
     'DSYS-128 has touch areas of at least 44 by 44 px in a window of %i px',
     async (width) => {
