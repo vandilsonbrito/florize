@@ -4,10 +4,10 @@ import { Client } from 'pg';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SessionRepository } from '../src/identity/session.repository.js';
 import { SessionsService } from '../src/identity/sessions.service.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const SECOND = 1_000;
 const HOUR = 60 * 60 * SECOND;
@@ -33,7 +33,7 @@ describe('sessions', () => {
        CREATE TRIGGER record_update AFTER UPDATE ON sessions
          FOR EACH ROW EXECUTE FUNCTION record_update()`,
     );
-    service = new DatabaseService(loadEnv({ DATABASE_URL: database.url('florize_app') }));
+    service = new DatabaseService(loadTestEnv({ DATABASE_URL: database.url('florize_app') }));
     sessions = new SessionsService(service, new SessionRepository());
   });
 

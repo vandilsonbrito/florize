@@ -1,6 +1,6 @@
 import type { INestApplicationContext } from '@nestjs/common';
 import type { PinoLogger } from 'nestjs-pino';
-import { InvalidEnvError, loadEnv, type Env } from '../config/env.js';
+import { InvalidEnvError, type Env } from '../config/env.js';
 import type { ProcessName } from '../logging/logger-options.js';
 import { createLogger } from '../logging/logger.js';
 import { keepRunningOnStopSignals, STOP_SIGNALS } from './stop-signals.js';
@@ -8,18 +8,19 @@ import { keepRunningOnStopSignals, STOP_SIGNALS } from './stop-signals.js';
 // The process has 10 seconds to end. What is left covers the end itself.
 const SHUTDOWN_DEADLINE_MS = 9_700;
 
-interface ProcessSteps<App> {
-  create(env: Env, logger: PinoLogger): Promise<App>;
-  start(app: App, env: Env, logger: PinoLogger): Promise<unknown>;
+interface ProcessSteps<Variables, App> {
+  load(source: NodeJS.ProcessEnv): Variables;
+  create(env: Variables, logger: PinoLogger): Promise<App>;
+  start(app: App, env: Variables, logger: PinoLogger): Promise<unknown>;
 }
 
 /**
  * Runs the api or the worker: validates the environment, ends with code 0 when asked to stop and
  * records every failure without its message, which Node.js would print.
  */
-export async function runProcess<App extends INestApplicationContext>(
+export async function runProcess<Variables extends Env, App extends INestApplicationContext>(
   name: ProcessName,
-  { create, start }: ProcessSteps<App>,
+  { load, create, start }: ProcessSteps<Variables, App>,
 ): Promise<void> {
   const logger = createLogger(name);
   let app: App | undefined;
@@ -40,7 +41,7 @@ export async function runProcess<App extends INestApplicationContext>(
   keepRunningOnStopSignals();
 
   try {
-    const env = loadEnv(process.env);
+    const env = load(process.env);
     app = await create(env, logger);
     // By default NestJS ends with code 143, as if the process had been killed.
     app.enableShutdownHooks([], { useProcessExit: true });

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { NestFactory } from '@nestjs/core';
 import { Logger } from 'nestjs-pino';
+import { loadWorkerEnv } from './shared/config/env.js';
 import { DatabaseModule } from './shared/database/database.module.js';
 import { DatabaseService } from './shared/database/database.service.js';
 import { runProcess } from './shared/process/run-process.js';
@@ -15,6 +16,7 @@ const MAX_TIMER_MS = 2 ** 31 - 1;
 
 export async function runWorker(): Promise<void> {
   await runProcess('worker', {
+    load: loadWorkerEnv,
     // Without an HTTP server: nothing outside can send requests to the worker.
     create: (env, logger) =>
       NestFactory.createApplicationContext(DatabaseModule.forRoot(env), {

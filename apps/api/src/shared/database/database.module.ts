@@ -9,7 +9,7 @@ export class DatabaseModule {
       module: DatabaseModule,
       global: true,
       providers: [{ provide: ENV, useValue: env }, DatabaseService],
-      exports: [DatabaseService],
+      exports: [ENV, DatabaseService],
     };
   }
 }

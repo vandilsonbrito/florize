@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { IdentityModule, SessionsService } from '../src/identity/index.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const USER = { id: '0197a1b2-0000-7000-8000-000000000001', name: 'Marina Lopes' };
 const REMOVED_COOKIE = '__Host-florize_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0';
@@ -24,7 +24,7 @@ describe('DELETE /session', () => {
       `INSERT INTO users (id, name, email, password_hash)
        VALUES ('${USER.id}', '${USER.name}', 'marina@example.com', 'unused')`,
     );
-    const env = loadEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
 
     @Module({ imports: [AppModule.forRoot(env), IdentityModule] })
     class TestModule {}

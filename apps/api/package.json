@@ -6,6 +6,7 @@
     "dev": "pnpm build && pnpm run \"/^dev:/\"",
     "dev:compile": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
     "dev:start": "node --watch --env-file=../../infra/local.env dist/main.js",
+    "dev:worker": "node --watch --env-file=../../infra/local.env dist/worker.js",
     "generate": "prisma generate",
     "build": "pnpm generate && tsc -p tsconfig.build.json",
     "typecheck": "pnpm generate && tsc --noEmit",

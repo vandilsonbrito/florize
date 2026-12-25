@@ -7,11 +7,11 @@ import { AppModule } from '../src/app.module.js';
 import { AccountsService, hashPassword, IdentityModule } from '../src/identity/index.js';
 import type * as PasswordHash from '../src/identity/password-hash.js';
 import { NO_ACCOUNT_HASH, verifyPassword } from '../src/identity/password-hash.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 // The real functions, only watched.
 vi.mock('../src/identity/password-hash.js', async (importOriginal) => {
@@ -47,7 +47,7 @@ describe('POST /session', () => {
   beforeAll(async () => {
     database = await startPostgres();
     await migrate(database.url('florize_migrator'));
-    const env = loadEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
 
     @Module({ imports: [AppModule.forRoot(env), IdentityModule] })
     class TestModule {}

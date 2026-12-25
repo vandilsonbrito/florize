@@ -5,12 +5,18 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
 import { killProcesses, startProcess, stopWhileLoading } from './processes.js';
 
 const WORKER = 'dist/worker.js';
 const LIMIT_MS = 10_000;
 const READY = 'worker ready';
 const RETRY = 'database unavailable, trying again in 2 seconds';
+const VARIABLES = {
+  LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+  SMTP_URL: 'smtp://localhost:1',
+  EMAIL_FROM: 'nao-responda@florize.local',
+};
 
 describe('worker process', () => {
   let database: TestDatabase;
@@ -37,7 +43,12 @@ describe('worker process', () => {
   });
 
   const startWorker = (env: Record<string, string> = {}) =>
-    startProcess(WORKER, { DATABASE_URL: database.url('florize_app'), TMPDIR: directory, ...env });
+    startProcess(WORKER, {
+      ...VARIABLES,
+      DATABASE_URL: database.url('florize_app'),
+      TMPDIR: directory,
+      ...env,
+    });
 
   /** Runs the action without a database and always brings it back. */
   async function withoutDatabase<T>(action: () => Promise<T>): Promise<T> {
@@ -54,6 +65,7 @@ describe('worker process', () => {
     ['is invalid', 'mysql://florize:leaked-value@localhost/florize'],
   ])('FUND-131 ends with an error that names DATABASE_URL when it %s', async (_case, value) => {
     const worker = startProcess(WORKER, {
+      ...VARIABLES,
       TMPDIR: directory,
       ...(value && { DATABASE_URL: value }),
     });

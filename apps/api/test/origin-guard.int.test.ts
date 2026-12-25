@@ -9,7 +9,6 @@ import {
 import { APP_GUARD } from '@nestjs/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import {
   Access,
   Current,
@@ -17,6 +16,7 @@ import {
   type CurrentAccess,
 } from '../src/shared/http/access.js';
 import { startHttpApp, type TestApp } from './http-app.js';
+import { loadTestEnv } from './test-env.js';
 
 const WEB = 'https://florize.example';
 const OTHER_WEB = 'http://localhost:4000';
@@ -38,7 +38,7 @@ describe('origin of the requests', () => {
   let api: TestApp;
 
   beforeAll(async () => {
-    const env = loadEnv({
+    const env = loadTestEnv({
       // No route of this test uses the database.
       DATABASE_URL: 'postgresql://florize_app:unused@127.0.0.1:1/florize',
       WEB_ORIGIN: `${WEB},${OTHER_WEB}`,

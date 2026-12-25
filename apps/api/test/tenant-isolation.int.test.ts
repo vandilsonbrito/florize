@@ -1,6 +1,5 @@
 import { NestFactory } from '@nestjs/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { loadEnv } from '../src/shared/config/env.js';
 import { getViolatedConstraint } from '../src/shared/database/database-errors.js';
 import { DatabaseModule } from '../src/shared/database/database.module.js';
 import {
@@ -16,6 +15,7 @@ import {
   expectIsolated,
   type TwoStores,
 } from './tenant-tables.js';
+import { loadTestEnv } from './test-env.js';
 
 const REFUSED_BY_THE_POLICY = 'row-level security policy for table "test_items"';
 
@@ -31,7 +31,8 @@ describe('isolation between stores', () => {
   let itemOfA: string;
   let itemOfB: string;
 
-  const connect = () => new DatabaseService(loadEnv({ DATABASE_URL: database.url('florize_app') }));
+  const connect = () =>
+    new DatabaseService(loadTestEnv({ DATABASE_URL: database.url('florize_app') }));
 
   beforeAll(async () => {
     database = await startPostgres();
@@ -183,7 +184,7 @@ describe('isolation between stores', () => {
       `CREATE TABLE test_tasks (tenant_id uuid NOT NULL);
        GRANT SELECT, INSERT ON test_tasks TO florize_app`,
     );
-    const env = loadEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
     // What run-worker.ts starts.
     const worker = await NestFactory.createApplicationContext(DatabaseModule.forRoot(env), {
       logger: false,

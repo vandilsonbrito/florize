@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { InvalidEnvError, loadEnv } from './env.js';
 
 const DATABASE_URL = 'postgresql://florize_app:s3cret@localhost:5440/florize';
+const LINK_TOKEN_SECRET = 'test-only-fake-link-token-secret';
+// What every environment needs, besides what each test looks at.
+const load = (source: NodeJS.ProcessEnv) => loadEnv({ LINK_TOKEN_SECRET, ...source });
 
 function catchInvalidEnv(source: NodeJS.ProcessEnv): InvalidEnvError {
   try {
-    loadEnv(source);
+    load(source);
   } catch (error) {
     if (error instanceof InvalidEnvError) return error;
     throw error;
@@ -16,8 +19,9 @@ function catchInvalidEnv(source: NodeJS.ProcessEnv): InvalidEnvError {
 
 describe('loadEnv', () => {
   it('FUND-131 returns only the typed variables when they are valid', () => {
-    expect(loadEnv({ DATABASE_URL, PORT: '4000', UNRELATED: 'x' })).toEqual({
+    expect(load({ DATABASE_URL, PORT: '4000', UNRELATED: 'x' })).toEqual({
       DATABASE_URL,
+      LINK_TOKEN_SECRET,
       PORT: 4000,
       LISTEN_ADDRESS: '127.0.0.1',
       WEB_ORIGIN: ['http://localhost:3000', 'http://127.0.0.1:3000'],
@@ -27,7 +31,7 @@ describe('loadEnv', () => {
   it('AUTH-32 reads every address of the web, in the order given', () => {
     const WEB_ORIGIN = 'https://florize.example,http://localhost:4000';
 
-    expect(loadEnv({ DATABASE_URL, WEB_ORIGIN }).WEB_ORIGIN).toEqual([
+    expect(load({ DATABASE_URL, WEB_ORIGIN }).WEB_ORIGIN).toEqual([
       'https://florize.example',
       'http://localhost:4000',
     ]);
@@ -36,11 +40,11 @@ describe('loadEnv', () => {
   it('FUND-131 accepts other settings in the address of the database', () => {
     const url = `${DATABASE_URL}?sslmode=require&application_name=florize`;
 
-    expect(loadEnv({ DATABASE_URL: url }).DATABASE_URL).toBe(url);
+    expect(load({ DATABASE_URL: url }).DATABASE_URL).toBe(url);
   });
 
   it('FUND-131 uses port 3001 when PORT is not set', () => {
-    expect(loadEnv({ DATABASE_URL }).PORT).toBe(3001);
+    expect(load({ DATABASE_URL }).PORT).toBe(3001);
   });
 
   it.each([

@@ -1,12 +1,12 @@
 import { Module, type Type } from '@nestjs/common';
 import { AppModule } from '../src/app.module.js';
 import { SessionsService } from '../src/identity/index.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import type { Role } from '../src/shared/http/access.js';
 import { startHttpApp, type TestApp } from './http-app.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 interface RequestOptions {
   cookie?: string;
@@ -40,7 +40,7 @@ export class StoreApi {
   static async start(controllers: Type[] = []): Promise<StoreApi> {
     const database = await startPostgres();
     await migrate(database.url('florize_migrator'));
-    const env = loadEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
 
     @Module({ imports: [AppModule.forRoot(env)], controllers })
     class TestModule {}

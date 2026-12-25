@@ -1,13 +1,13 @@
 import { Module, type INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { loadEnv } from '../src/shared/config/env.js';
 import { getViolatedConstraint } from '../src/shared/database/database-errors.js';
 import { DatabaseModule } from '../src/shared/database/database.module.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { MembershipsService, StoresService, TenantsModule } from '../src/tenants/index.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 describe('memberships', () => {
   let database: TestDatabase;
@@ -21,7 +21,7 @@ describe('memberships', () => {
     database = await startPostgres();
     await migrate(database.url('florize_migrator'));
 
-    const env = loadEnv({ DATABASE_URL: database.url('florize_app') });
+    const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
     @Module({ imports: [DatabaseModule.forRoot(env), TenantsModule] })
     class TestModule {}
 

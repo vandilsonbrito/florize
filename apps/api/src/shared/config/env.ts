@@ -5,6 +5,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
   // Closed to the network by default. The image of the api opens it inside the containers.
   LISTEN_ADDRESS: z.ipv4().default('127.0.0.1'),
+  // Signs the links sent by e-mail, the same in the api and in the worker. No default on purpose.
+  LINK_TOKEN_SECRET: z.string().min(32),
   // The first one is the official address of the web.
   WEB_ORIGIN: z
     .string()
@@ -13,7 +15,16 @@ const envSchema = z.object({
     .pipe(z.array(z.string().refine(isWebOrigin))),
 });
 
+// Only the worker sends e-mails, so the api never gets the password of the service.
+const workerEnvSchema = envSchema.extend({
+  SMTP_URL: z.url({ protocol: /^smtps?$/ }),
+  EMAIL_FROM: z.email(),
+  OUTBOX_MAX_ATTEMPTS: z.coerce.number().int().min(1).default(10),
+  OUTBOX_RETRY_BASE_SECONDS: z.coerce.number().positive().default(30),
+});
+
 export type Env = z.infer<typeof envSchema>;
+export type WorkerEnv = z.infer<typeof workerEnvSchema>;
 
 /** Injection token for the validated environment. */
 export const ENV = Symbol('ENV');
@@ -43,7 +54,15 @@ function isWebOrigin(value: string): boolean {
 }
 
 export function loadEnv(source: NodeJS.ProcessEnv): Env {
-  const result = envSchema.safeParse(source);
+  return load(envSchema, source);
+}
+
+export function loadWorkerEnv(source: NodeJS.ProcessEnv): WorkerEnv {
+  return load(workerEnvSchema, source);
+}
+
+function load<T>(schema: z.ZodType<T>, source: NodeJS.ProcessEnv): T {
+  const result = schema.safeParse(source);
   if (result.success) return result.data;
 
   throw new InvalidEnvError([

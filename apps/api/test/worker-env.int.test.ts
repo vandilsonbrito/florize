@@ -1,0 +1,50 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { findFreePort } from './free-port.js';
+import { killProcesses, startProcess } from './processes.js';
+import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
+
+// Nothing listens there: these processes stop, or wait for the database, before using it.
+const DATABASE_URL = 'postgresql://florize_app:test@localhost:1/florize';
+
+describe('environment of the processes', () => {
+  afterEach(() => killProcesses());
+
+  const namesOnly = async (entry: string, env: Record<string, string>, variables: string) => {
+    const child = startProcess(entry, { DATABASE_URL, ...env });
+
+    expect(await child.waitForExit()).toBe(1);
+    expect(child.logs().map(({ msg }) => msg)).toEqual([
+      `Invalid environment variables: ${variables}`,
+    ]);
+    expect(child.output()).not.toContain('leaked-value');
+  };
+
+  it.each(['dist/main.js', 'dist/worker.js'])(
+    'TEAM-13 does not start %s without a secret of 32 characters',
+    async (entry) => {
+      const email = { SMTP_URL: 'smtp://localhost:1', EMAIL_FROM: 'nao-responda@florize.local' };
+
+      await namesOnly(entry, email, 'LINK_TOKEN_SECRET');
+      await namesOnly(entry, { ...email, LINK_TOKEN_SECRET: 'leaked-value' }, 'LINK_TOKEN_SECRET');
+    },
+  );
+
+  it('TEAM-13 does not start the worker without the address of the e-mail service', async () => {
+    await namesOnly(
+      'dist/worker.js',
+      { LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET },
+      'SMTP_URL, EMAIL_FROM',
+    );
+  });
+
+  it('TEAM-13 starts the api without the address of the e-mail service', async () => {
+    const api = startProcess('dist/main.js', {
+      DATABASE_URL,
+      LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      // Any free one.
+      PORT: String(await findFreePort()),
+    });
+
+    await api.waitForLog('api ready');
+  });
+});

@@ -2,10 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { AccountRepository } from '../src/identity/account.repository.js';
 import { AccountsService } from '../src/identity/accounts.service.js';
 import { hashPassword, verifyPassword } from '../src/identity/password-hash.js';
-import { loadEnv } from '../src/shared/config/env.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const PASSWORD = 'girassol amarelo';
@@ -19,7 +19,7 @@ describe('accounts', () => {
   beforeAll(async () => {
     database = await startPostgres();
     await migrate(database.url('florize_migrator'));
-    service = new DatabaseService(loadEnv({ DATABASE_URL: database.url('florize_app') }));
+    service = new DatabaseService(loadTestEnv({ DATABASE_URL: database.url('florize_app') }));
     accounts = new AccountsService(service, new AccountRepository());
     passwordHash = await hashPassword(PASSWORD);
   });

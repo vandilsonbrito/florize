@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { loadEnv } from '../src/shared/config/env.js';
 import { getViolatedConstraint } from '../src/shared/database/database-errors.js';
 import { DatabaseService, type Transaction } from '../src/shared/database/database.service.js';
 import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
+import { loadTestEnv } from './test-env.js';
 
 const STORE_A = '0197a1b2-0000-7000-8000-00000000000a';
 const STORE_B = '0197a1b2-0000-7000-8000-00000000000b';
@@ -24,7 +24,7 @@ describe('transactions', () => {
        );
        GRANT INSERT ON test_ranges TO florize_app`,
     );
-    service = new DatabaseService(loadEnv({ DATABASE_URL: database.url('florize_app') }));
+    service = new DatabaseService(loadTestEnv({ DATABASE_URL: database.url('florize_app') }));
   });
 
   afterAll(async () => {
