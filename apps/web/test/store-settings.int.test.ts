@@ -59,6 +59,8 @@ describe('the store settings', () => {
   });
 
   it('CONF-02 fills the form with the saved values', async () => {
+    api.settings = { ...api.settings, timezone: 'America/Manaus', maxAdvanceDays: 45 };
+
     const page = await open();
 
     expect(await readStoreFields(page)).toEqual([
@@ -67,6 +69,8 @@ describe('the store settings', () => {
       '(41) 90000-0210',
       'Rua das Camélias, 210',
     ]);
+    expect(await readField(page, 'Fuso horário')).toBe('America/Manaus');
+    expect(await readField(page, 'Limite de dias futuros')).toBe('45');
   });
 
   it('CONF-02 leaves empty the phone and the address that the store did not give', async () => {
@@ -110,6 +114,14 @@ describe('the store settings', () => {
     await page.getByRole('status').getByText('Carregando as configurações').waitFor();
     expect(await page.getByRole('heading', { level: 1 }).innerText()).toBe('Configurações');
     expect(await page.getByRole('textbox').count()).toBe(0);
+    // The blocks in the shape of the three cards: empty, and tall as them.
+    const blocks = await page
+      .getByRole('main')
+      .locator('div:empty')
+      .evaluateAll(
+        (all) => all.filter((block) => block.getBoundingClientRect().height > 100).length,
+      );
+    expect(blocks).toBe(3);
     answer();
     await findField(page, 'Nome da loja').waitFor();
     expect(await page.getByText('Carregando as configurações').count()).toBe(0);
