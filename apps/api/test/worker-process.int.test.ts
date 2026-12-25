@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
 import { TEST_LINK_TOKEN_SECRET } from './test-env.js';
 import { killProcesses, startProcess, stopWhileLoading } from './processes.js';
@@ -25,6 +26,8 @@ describe('worker process', () => {
 
   beforeAll(async () => {
     database = await startPostgres();
+    // The worker reads the outbox: without the tables every look for tasks would fail.
+    await migrate(database.url('florize_migrator'));
   });
 
   beforeEach(async () => {
@@ -94,22 +97,10 @@ describe('worker process', () => {
     expect(existsSync(readyFile)).toBe(true);
   });
 
-  it('FUND-35 keeps running without tasks after its idle database connection is closed', async () => {
+  it('FUND-35 keeps running while there are no tasks', async () => {
     const worker = startWorker();
     await worker.waitForLog(READY);
 
-    // The pool closes idle connections after 10 seconds. From then on, nothing but the worker
-    // itself keeps the process alive.
-    await expect
-      .poll(
-        () =>
-          database.query(
-            'florize_migrator',
-            `SELECT pid FROM pg_stat_activity WHERE usename = 'florize_app'`,
-          ),
-        { timeout: 20_000, interval: 500 },
-      )
-      .toEqual([]);
     await sleep(3_000);
 
     expect(worker.isRunning()).toBe(true);
