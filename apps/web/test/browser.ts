@@ -13,6 +13,8 @@ export interface PageOptions extends Omit<BrowserContextOptions, 'viewport'> {
   width?: number;
   /** Files that fail to load, as in `**\/*.woff2`. */
   block?: string;
+  /** Keeps the JavaScript from arriving until then. The page opens without waiting for it. */
+  scriptsAfter?: Promise<void>;
   /**
    * Stops the clock of the page at this moment, as in `2027-05-07T13:00:00Z`. From then on, time
    * only passes with `page.clock.runFor(milliseconds)`.
@@ -28,10 +30,12 @@ export interface TestBrowser {
   stop(): Promise<void>;
 }
 
-/** Starts the server of the image and one browser. Call it once per test file, in `beforeAll`. */
-export async function startBrowser(): Promise<TestBrowser> {
-  // Nothing listens on port 1: the components never need the api.
-  const url = await startWeb({ API_URL: 'http://localhost:1', COMPONENTS_PAGE: 'on' });
+/**
+ * Starts the server of the image and one browser. Call it once per test file, in `beforeAll`.
+ * Nothing listens on port 1: the components never need the api.
+ */
+export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestBrowser> {
+  const url = await startWeb({ API_URL: apiUrl, COMPONENTS_PAGE: 'on' });
   const browser = await chromium.launch();
 
   return {
@@ -40,6 +44,7 @@ export async function startBrowser(): Promise<TestBrowser> {
       path = COMPONENTS_PAGE,
       width = 1280,
       block,
+      scriptsAfter,
       clockStoppedAt,
       ...options
     } = {}) {
@@ -51,7 +56,15 @@ export async function startBrowser(): Promise<TestBrowser> {
         await page.clock.install({ time: Date.parse(clockStoppedAt) - 60_000 });
         await page.clock.pauseAt(clockStoppedAt);
       }
-      await page.goto(`${url}${path}`);
+      if (scriptsAfter !== undefined) {
+        await page.route('**/*.js', async (route) => {
+          await scriptsAfter;
+          await route.continue();
+        });
+      }
+      await page.goto(`${url}${path}`, {
+        waitUntil: scriptsAfter === undefined ? 'load' : 'domcontentloaded',
+      });
       if (path === COMPONENTS_PAGE) {
         await page.locator('[data-hydrated]').waitFor({ state: 'attached' });
       }

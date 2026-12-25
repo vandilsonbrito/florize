@@ -22,6 +22,8 @@ type ActionProps = {
   href?: undefined;
   /** Give it in a button that saves, `false` included: the width then never changes. */
   saving?: boolean;
+  /** What appears while `saving`. */
+  savingText?: string;
 } & Pick<ComponentProps<'button'>, 'type' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'>;
 
 export type ButtonProps = ButtonBaseProps & (LinkProps | ActionProps);
@@ -50,7 +52,7 @@ export function Button({
     );
   }
 
-  const { saving, onClick, type = 'button', ...buttonProps } = props;
+  const { saving, savingText = 'Salvando', onClick, type = 'button', ...buttonProps } = props;
   return (
     <button
       {...buttonProps}
@@ -61,7 +63,13 @@ export function Button({
       aria-disabled={saving || undefined}
       onClick={saving ? ignoreClick : onClick}
     >
-      {saving === undefined ? content : <SavingContent saving={saving}>{content}</SavingContent>}
+      {saving === undefined ? (
+        content
+      ) : (
+        <SavingContent saving={saving} text={savingText}>
+          {content}
+        </SavingContent>
+      )}
     </button>
   );
 }
@@ -76,12 +84,20 @@ function Content({ icon, children }: { icon?: ReactNode; children: ReactNode }) 
 }
 
 /** Keeps both texts in the same place, one of them hidden, so the button has the width of the longest. */
-function SavingContent({ saving, children }: { saving: boolean; children: ReactNode }) {
+function SavingContent({
+  saving,
+  text,
+  children,
+}: {
+  saving: boolean;
+  text: string;
+  children: ReactNode;
+}) {
   return (
     <span className={styles.layers}>
       <span className={joinClasses(styles.layer, saving && styles.hidden)}>{children}</span>
       <span className={joinClasses(styles.layer, !saving && styles.hidden)}>
-        <Content icon={<LoaderCircle className="spin" />}>Salvando</Content>
+        <Content icon={<LoaderCircle className="spin" />}>{text}</Content>
       </span>
     </span>
   );

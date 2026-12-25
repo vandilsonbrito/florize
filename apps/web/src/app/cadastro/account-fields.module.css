@@ -1,0 +1,5 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-20);
+}

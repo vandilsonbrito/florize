@@ -82,7 +82,7 @@ interface ButtonBaseProps {
 }
 type ButtonProps = ButtonBaseProps & (
   | { href: string }
-  | ({ href?: undefined; saving?: boolean } & Pick<
+  | ({ href?: undefined; saving?: boolean; savingText?: string } & Pick<
       ComponentProps<'button'>,
       'type' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'
     >)
@@ -415,6 +415,7 @@ interface DashboardMenuProps {
   roleLabel?: string; // "dona ou dono": AUTH-51
   items: { href: string; label: string; icon: ReactNode; isCurrent: boolean }[];
   onSignOut(): void;
+  isSigningOut?: boolean; // "Saindo", sem aceitar outro clique
 }
 ```
 

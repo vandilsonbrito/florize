@@ -1,0 +1,6 @@
+.page {
+  display: grid;
+  align-content: center;
+  min-height: 100dvh;
+  padding: var(--espaco-24) var(--espaco-20);
+}

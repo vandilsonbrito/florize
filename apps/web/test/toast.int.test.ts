@@ -29,6 +29,22 @@ describe('Toast', () => {
     return { page, example, region, readToast };
   }
 
+  /**
+   * React handles a move of the mouse in later tasks of the page. Without this wait, the clock could
+   * move before the count stops or goes on. Each message goes to the end of the queue of tasks.
+   */
+  async function waitForReact(page: Page) {
+    await page.evaluate(async () => {
+      for (let turn = 0; turn < 5; turn += 1) {
+        await new Promise((resolve) => {
+          const { port1, port2 } = new MessageChannel();
+          port1.onmessage = resolve;
+          port2.postMessage(null);
+        });
+      }
+    });
+  }
+
   /** The toast stays until the last millisecond of this time, and then goes away. */
   async function expectToLast(page: Page, readToast: () => Promise<string>, milliseconds: number) {
     await page.clock.runFor(milliseconds - 1);
@@ -58,9 +74,11 @@ describe('Toast', () => {
     await page.clock.runFor(5_000);
 
     await region.hover();
+    await waitForReact(page);
     await page.clock.runFor(60_000);
     expect(await readToast()).not.toBe('');
     await page.mouse.move(0, 0);
+    await waitForReact(page);
 
     await expectToLast(page, readToast, 3_000);
   });
@@ -81,7 +99,9 @@ describe('Toast', () => {
     const { page, region, readToast } = await openToast(WITH_ACTION);
     await region.getByRole('button', { name: 'Desfazer' }).focus();
     await region.hover();
+    await waitForReact(page);
     await page.mouse.move(0, 0);
+    await waitForReact(page);
 
     await page.clock.runFor(60_000);
 
@@ -91,12 +111,14 @@ describe('Toast', () => {
   it('DSYS-76 stays stopped when another toast takes its place under the mouse', async () => {
     const { page, example, region, readToast } = await openToast(WITHOUT_ACTION);
     await region.hover();
+    await waitForReact(page);
 
     await example.getByRole('button', { name: WITH_ACTION }).press('Enter');
     await expect.poll(readToast).toContain('Cravos rosa');
     await page.clock.runFor(60_000);
     expect(await readToast()).not.toBe('');
     await page.mouse.move(0, 0);
+    await waitForReact(page);
 
     await expectToLast(page, readToast, 8_000);
   });
@@ -109,6 +131,7 @@ describe('Toast', () => {
     await act(region.getByRole('button', { name: 'Desfazer' }));
     await expect.poll(readToast).toBe('');
     await page.mouse.move(0, 0);
+    await waitForReact(page);
 
     await example.getByRole('button', { name: WITHOUT_ACTION }).press('Enter');
     await expect.poll(readToast).not.toBe('');

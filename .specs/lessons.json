@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 24,
+  "next_id": 27,
   "lessons": [
     {
       "id": "L-001",
@@ -418,6 +418,60 @@
       ],
       "created": "2026-12-25T01:57:08Z",
       "last_seen": "2026-12-25T01:57:08Z"
+    },
+    {
+      "id": "L-024",
+      "key": "ac_gap::teste o botao voltar tambem depois que a pessoa e levada para fora da area protegida",
+      "text": "Teste o botão voltar também depois que a pessoa é levada para fora da área protegida.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "cadastro-e-login"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F1, C43, check-again-on-history.tsx (web)"
+      ],
+      "created": "2026-12-25T11:46:29Z",
+      "last_seen": "2026-12-25T11:46:29Z"
+    },
+    {
+      "id": "L-025",
+      "key": "gate_fail::com o relogio parado espere a pagina tratar o mouse antes de avancar o tempo",
+      "text": "Com o relógio parado, espere a página tratar o mouse antes de avançar o tempo.",
+      "signal": "gate_fail",
+      "scope": "testes",
+      "status": "candidate",
+      "features": [
+        "cadastro-e-login"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DSYS-76, apps/web/test/toast.int.test.ts (testes)"
+      ],
+      "created": "2026-12-25T11:46:29Z",
+      "last_seen": "2026-12-25T11:46:29Z"
+    },
+    {
+      "id": "L-026",
+      "key": "gate_fail::confira se o nome do teste citado na prova existe antes de rodar todas as provas",
+      "text": "Confira se o nome do teste citado na prova existe, antes de rodar todas as provas.",
+      "signal": "gate_fail",
+      "scope": "provas",
+      "status": "candidate",
+      "features": [
+        "cadastro-e-login"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C73, C75, tasks.md (provas)"
+      ],
+      "created": "2026-12-25T11:46:29Z",
+      "last_seen": "2026-12-25T11:46:29Z"
     }
   ]
 }

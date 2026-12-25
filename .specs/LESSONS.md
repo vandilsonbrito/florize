@@ -152,6 +152,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C49, apps/web/test/browser.ts:50 (testes)
 - last seen: 2026-12-25T01:57:08Z
 
+### L-024 - Teste o botão voltar também depois que a pessoa é levada para fora da área protegida.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `web` · harmful: 0
+- features: cadastro-e-login
+- evidence: F1, C43, check-again-on-history.tsx (web)
+- last seen: 2026-12-25T11:46:29Z
+
+### L-025 - Com o relógio parado, espere a página tratar o mouse antes de avançar o tempo.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `testes` · harmful: 0
+- features: cadastro-e-login
+- evidence: DSYS-76, apps/web/test/toast.int.test.ts (testes)
+- last seen: 2026-12-25T11:46:29Z
+
+### L-026 - Confira se o nome do teste citado na prova existe, antes de rodar todas as provas.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `provas` · harmful: 0
+- features: cadastro-e-login
+- evidence: C73, C75, tasks.md (provas)
+- last seen: 2026-12-25T11:46:29Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

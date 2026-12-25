@@ -227,77 +227,77 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AUTH-01 | P1: Cadastrar minha loja | T23 | Pending |
-| AUTH-02 | P1: Cadastrar minha loja | T23 | Pending |
-| AUTH-03 | P1: Cadastrar minha loja | T16, T29, T32 | Pending |
-| AUTH-04 | P1: Cadastrar minha loja | T2, T16, T29 | Implementing |
-| AUTH-05 | P1: Cadastrar minha loja | T23, T29, T32 | Pending |
-| AUTH-06 | P1: Cadastrar minha loja | T4, T23, T29 | Pending |
-| AUTH-07 | P1: Cadastrar minha loja | T23, T29 | Pending |
-| AUTH-08 | P1: Cadastrar minha loja | T11, T29 | Implementing |
-| AUTH-09 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-10 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-11 | P1: Cadastrar minha loja | T23 | Pending |
-| AUTH-12 | P1: Cadastrar minha loja | T9, T11, T29 | Implementing |
-| AUTH-13 | P1: Cadastrar minha loja | T23 | Pending |
-| AUTH-14 | P1: Entrar no painel | T21 | Pending |
-| AUTH-15 | P1: Entrar no painel | T13, T21, T32 | Pending |
-| AUTH-16 | P1: Entrar no painel | T13, T21 | Pending |
-| AUTH-17 | P1: Entrar no painel | T10, T13 | Implementing |
-| AUTH-18 | P1: Entrar no painel | T10, T13 | Implementing |
-| AUTH-19 | P1: Entrar no painel | T10, T13, T19, T21 | Pending |
-| AUTH-20 | P1: Entrar no painel | T13 | Implementing |
-| AUTH-21 | P1: Entrar no painel | T21 | Pending |
-| AUTH-22 | P1: Entrar no painel | T19, T21 | Pending |
-| AUTH-23 | P1: Entrar no painel | T21 | Pending |
-| AUTH-24 | P1: Manter a sessão e sair | T2, T12, T18, T34 | Implementing |
-| AUTH-25 | P1: Manter a sessão e sair | T12 | Implementing |
-| AUTH-26 | P1: Manter a sessão e sair | T12 | Implementing |
-| AUTH-27 | P1: Manter a sessão e sair | T12 | Implementing |
-| AUTH-28 | P1: Manter a sessão e sair | T14, T24, T32 | Pending |
-| AUTH-29 | P1: Manter a sessão e sair | T12, T14 | Implementing |
-| AUTH-30 | P1: Manter a sessão e sair | T12, T14 | Implementing |
-| AUTH-31 | P1: Manter a sessão e sair | T20 | Pending |
-| AUTH-32 | P1: Manter a sessão e sair | T1, T6, T18, T34 | Implementing |
-| AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Pending |
-| AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
-| AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Implementing |
-| AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Implementing |
-| AUTH-37 | P1: Separar os dados de cada loja | T28 | Implementing |
-| AUTH-38 | P1: Separar os dados de cada loja | T5, T15 | Implementing |
-| AUTH-39 | P1: Separar os dados de cada loja | T15 | Implementing |
-| AUTH-40 | P1: Separar os dados de cada loja | T15 | Implementing |
-| AUTH-41 | P1: Separar os dados de cada loja | T15 | Implementing |
-| AUTH-42 | P1: Separar os dados de cada loja | T3, T16, T28 | Implementing |
-| AUTH-43 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
-| AUTH-44 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
-| AUTH-45 | P1: Separar os dados de cada loja | T15 | Implementing |
-| AUTH-46 | P1: Ver o painel conforme o papel | T24 | Pending |
-| AUTH-47 | P1: Ver o painel conforme o papel | T24 | Pending |
-| AUTH-48 | P1: Ver o painel conforme o papel | T25, T31 | Pending |
-| AUTH-49 | P1: Ver o painel conforme o papel | T27 | Implementing |
-| AUTH-50 | P1: Ver o painel conforme o papel | T25 | Pending |
-| AUTH-51 | P1: Ver o painel conforme o papel | T24, T25, T31 | Pending |
-| AUTH-52 | P1: Ver o painel conforme o papel | T33 | Pending |
-| AUTH-53 | Edge Cases | T9, T29 | Implementing |
-| AUTH-54 | Edge Cases | T9, T13, T29 | Implementing |
-| AUTH-55 | Edge Cases | T12 | Implementing |
-| AUTH-56 | Edge Cases | T5, T13, T19, T29 | Pending |
-| AUTH-57 | Edge Cases | T7, T13 | Implementing |
-| AUTH-58 | Edge Cases | T7, T13, T29 | Implementing |
-| AUTH-59 | P1: Cadastrar minha loja | T23, T29 | Pending |
-| AUTH-60 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-61 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-62 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Pending |
-| AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Pending |
-| AUTH-65 | P1: Entrar no painel | T30 | Implementing |
-| AUTH-66 | P1: Entrar no painel | T22 | Pending |
-| AUTH-67 | P1: Entrar no painel | T20, T21 | Pending |
-| AUTH-68 | P1: Ver o painel conforme o papel | T24 | Pending |
-| AUTH-69 | P1: Ver o painel conforme o papel | T20, T26 | Pending |
-| AUTH-70 | P1: Entrar no painel | T10, T13 | Implementing |
-| AUTH-71 | Edge Cases | T2, T17, T30 | Implementing |
+| AUTH-01 | P1: Cadastrar minha loja | T23 | Verified |
+| AUTH-02 | P1: Cadastrar minha loja | T23 | Verified |
+| AUTH-03 | P1: Cadastrar minha loja | T16, T29, T32 | Verified |
+| AUTH-04 | P1: Cadastrar minha loja | T2, T16, T29 | Verified |
+| AUTH-05 | P1: Cadastrar minha loja | T23, T29, T32 | Verified |
+| AUTH-06 | P1: Cadastrar minha loja | T4, T23, T29 | Verified |
+| AUTH-07 | P1: Cadastrar minha loja | T23, T29 | Verified |
+| AUTH-08 | P1: Cadastrar minha loja | T11, T29 | Verified |
+| AUTH-09 | P1: Cadastrar minha loja | T29 | Verified |
+| AUTH-10 | P1: Cadastrar minha loja | T29 | Verified |
+| AUTH-11 | P1: Cadastrar minha loja | T23 | Verified |
+| AUTH-12 | P1: Cadastrar minha loja | T9, T11, T29 | Verified |
+| AUTH-13 | P1: Cadastrar minha loja | T23 | Verified |
+| AUTH-14 | P1: Entrar no painel | T21 | Verified |
+| AUTH-15 | P1: Entrar no painel | T13, T21, T32 | Verified |
+| AUTH-16 | P1: Entrar no painel | T13, T21 | Verified |
+| AUTH-17 | P1: Entrar no painel | T10, T13 | Verified |
+| AUTH-18 | P1: Entrar no painel | T10, T13 | Verified |
+| AUTH-19 | P1: Entrar no painel | T10, T13, T19, T21 | Verified |
+| AUTH-20 | P1: Entrar no painel | T13 | Verified |
+| AUTH-21 | P1: Entrar no painel | T21 | Verified |
+| AUTH-22 | P1: Entrar no painel | T19, T21 | Verified |
+| AUTH-23 | P1: Entrar no painel | T21 | Verified |
+| AUTH-24 | P1: Manter a sessão e sair | T2, T12, T18, T34 | Verified |
+| AUTH-25 | P1: Manter a sessão e sair | T12 | Verified |
+| AUTH-26 | P1: Manter a sessão e sair | T12 | Verified |
+| AUTH-27 | P1: Manter a sessão e sair | T12 | Verified |
+| AUTH-28 | P1: Manter a sessão e sair | T14, T24, T32 | Verified |
+| AUTH-29 | P1: Manter a sessão e sair | T12, T14 | Verified |
+| AUTH-30 | P1: Manter a sessão e sair | T12, T14 | Verified |
+| AUTH-31 | P1: Manter a sessão e sair | T20 | Verified |
+| AUTH-32 | P1: Manter a sessão e sair | T1, T6, T18, T34 | Verified |
+| AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Verified |
+| AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Verified |
+| AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Verified |
+| AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Verified |
+| AUTH-37 | P1: Separar os dados de cada loja | T28 | Verified |
+| AUTH-38 | P1: Separar os dados de cada loja | T5, T15 | Verified |
+| AUTH-39 | P1: Separar os dados de cada loja | T15 | Verified |
+| AUTH-40 | P1: Separar os dados de cada loja | T15 | Verified |
+| AUTH-41 | P1: Separar os dados de cada loja | T15 | Verified |
+| AUTH-42 | P1: Separar os dados de cada loja | T3, T16, T28 | Verified |
+| AUTH-43 | P1: Separar os dados de cada loja | T17, T27 | Verified |
+| AUTH-44 | P1: Separar os dados de cada loja | T17, T27 | Verified |
+| AUTH-45 | P1: Separar os dados de cada loja | T15 | Verified |
+| AUTH-46 | P1: Ver o painel conforme o papel | T24 | Verified |
+| AUTH-47 | P1: Ver o painel conforme o papel | T24 | Verified |
+| AUTH-48 | P1: Ver o painel conforme o papel | T25, T31 | Verified |
+| AUTH-49 | P1: Ver o painel conforme o papel | T27 | Verified |
+| AUTH-50 | P1: Ver o painel conforme o papel | T25 | Verified |
+| AUTH-51 | P1: Ver o painel conforme o papel | T24, T25, T31 | Verified |
+| AUTH-52 | P1: Ver o painel conforme o papel | T33 | Verified |
+| AUTH-53 | Edge Cases | T9, T29 | Verified |
+| AUTH-54 | Edge Cases | T9, T13, T29 | Verified |
+| AUTH-55 | Edge Cases | T12 | Verified |
+| AUTH-56 | Edge Cases | T5, T13, T19, T29 | Verified |
+| AUTH-57 | Edge Cases | T7, T13 | Verified |
+| AUTH-58 | Edge Cases | T7, T13, T29 | Verified |
+| AUTH-59 | P1: Cadastrar minha loja | T23, T29 | Verified |
+| AUTH-60 | P1: Cadastrar minha loja | T29 | Verified |
+| AUTH-61 | P1: Cadastrar minha loja | T29 | Verified |
+| AUTH-62 | P1: Cadastrar minha loja | T29 | Verified |
+| AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Verified |
+| AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Verified |
+| AUTH-65 | P1: Entrar no painel | T30 | Verified |
+| AUTH-66 | P1: Entrar no painel | T22 | Verified |
+| AUTH-67 | P1: Entrar no painel | T20, T21 | Verified |
+| AUTH-68 | P1: Ver o painel conforme o papel | T24 | Verified |
+| AUTH-69 | P1: Ver o painel conforme o papel | T20, T26 | Verified |
+| AUTH-70 | P1: Entrar no painel | T10, T13 | Verified |
+| AUTH-71 | Edge Cases | T2, T17, T30 | Verified |
 
 **Coverage:** 71 total, 71 mapped to tasks, 0 unmapped
 

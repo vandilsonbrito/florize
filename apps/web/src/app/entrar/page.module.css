@@ -1,0 +1,58 @@
+/* Two halves, one above the other when they do not fit side by side. */
+.page {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100dvh;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.side {
+  display: flex;
+  flex: 1 1 420px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.access {
+  flex-direction: column;
+  gap: var(--espaco-20);
+  padding: var(--espaco-48) clamp(var(--espaco-20), 6vw, var(--espaco-96));
+}
+
+.logo {
+  margin-bottom: var(--espaco-24);
+}
+
+.logo img {
+  display: block;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espaco-8) var(--espaco-20);
+}
+
+.photo {
+  align-items: center;
+  min-height: 320px;
+  padding: var(--espaco-48) var(--espaco-24);
+  background: var(--rosa-nevoa);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}

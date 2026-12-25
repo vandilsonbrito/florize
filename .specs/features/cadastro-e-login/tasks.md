@@ -453,10 +453,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Corpo, `Origin`, cookie e ID de correlação chegam à api de teste sem mudança, e o `Set-Cookie` volta ao navegador
-- [ ] O endereço vem de `API_URL` ao rodar, sem novo build
-- [ ] O script `dev` da web fixa `127.0.0.1`
-- [ ] A verificação `full` passa
+- [x] Corpo, `Origin`, cookie e ID de correlação chegam à api de teste sem mudança, e o `Set-Cookie` volta ao navegador
+- [x] O endereço vem de `API_URL` ao rodar, sem novo build
+- [x] O script `dev` da web fixa `127.0.0.1`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -471,10 +471,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Resposta em texto puro, 503 e falha de rede viram o mesmo erro "tente de novo"
-- [ ] `Retry-After` de 61 segundos vira "2 minutos", e de 60, "1 minuto"
-- [ ] Todo código do contrato tem texto; código desconhecido usa o texto geral
-- [ ] A verificação `quick` passa
+- [x] Resposta em texto puro, 503 e falha de rede viram o mesmo erro "tente de novo"
+- [x] `Retry-After` de 61 segundos vira "2 minutos", e de 60, "1 minuto"
+- [x] Todo código do contrato tem texto; código desconhecido usa o texto geral
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -489,10 +489,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] A página faz uma consulta só a `/me`, mesmo com o menu e o conteúdo pedindo o acesso
-- [ ] Só o cookie da sessão é repassado à api
-- [ ] Com a api fora do ar, o painel mostra um erro com "Tentar de novo", sem voltar a `/entrar`
-- [ ] A verificação `full` passa
+- [x] A página faz uma consulta só a `/me`, mesmo com o menu e o conteúdo pedindo o acesso
+- [x] Só o cookie da sessão é repassado à api
+- [x] Com a api fora do ar, o painel mostra um erro com "Tentar de novo", sem voltar a `/entrar`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -507,11 +507,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] A tela corresponde a `.specs/features/cadastro-e-login/captures/painel-01a-login.png`
-- [ ] O e-mail continua no campo depois de qualquer erro
-- [ ] Um segundo clique durante o envio não faz outra requisição
-- [ ] A senha nunca aparece no endereço da página
-- [ ] A verificação `full` passa
+- [x] A tela corresponde a `.specs/features/cadastro-e-login/captures/painel-01a-login.png`
+- [x] O e-mail continua no campo depois de qualquer erro
+- [x] Um segundo clique durante o envio não faz outra requisição
+- [x] A senha nunca aparece no endereço da página
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -526,10 +526,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] `/` responde com redirecionamento para `/entrar`
-- [ ] `api-fetch.int.test.ts`, `pages.int.test.ts` e `environment.stack.test.ts:67` ajustados como na tabela do design; `page.unit.test.tsx` removido
-- [ ] A verificação `stack` passa
-- [ ] A verificação `full` passa
+- [x] `/` responde com redirecionamento para `/entrar`
+- [x] `api-fetch.int.test.ts`, `pages.int.test.ts` e `environment.stack.test.ts:67` ajustados como na tabela do design; `page.unit.test.tsx` removido
+- [x] A verificação `stack` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: stack
@@ -544,11 +544,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] A tela corresponde a `.specs/features/cadastro-e-login/captures/painel-01b-cadastro.png`
-- [ ] Erros de endereço e de e-mail aparecem juntos quando os dois estão em uso
-- [ ] Abaixo do erro de e-mail há os links para entrar e para recuperar a senha
-- [ ] Com sessão sem loja, só nome e endereço da loja aparecem
-- [ ] A verificação `full` passa
+- [x] A tela corresponde a `.specs/features/cadastro-e-login/captures/painel-01b-cadastro.png`
+- [x] Erros de endereço e de e-mail aparecem juntos quando os dois estão em uso
+- [x] Abaixo do erro de e-mail há os links para entrar e para recuperar a senha
+- [x] Com sessão sem loja, só nome e endereço da loja aparecem
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -563,10 +563,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Um teste de unidade confere os itens e a ordem de cada papel
-- [ ] O papel e o nome da loja alterados na resposta de `/me` aparecem ao navegar, sem recarregar
-- [ ] "Sair" leva a `/entrar`, e o botão voltar do navegador não mostra o painel
-- [ ] A verificação `full` passa
+- [x] Um teste de unidade confere os itens e a ordem de cada papel
+- [x] O papel e o nome da loja alterados na resposta de `/me` aparecem ao navegar, sem recarregar
+- [x] "Sair" leva a `/entrar`, e o botão voltar do navegador não mostra o painel
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -581,10 +581,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O estado corresponde a `.specs/features/cadastro-e-login/captures/estado-painel-sem-permissao.png`
-- [ ] Cada área tem o título com o artigo certo, como "a equipe" e "as configurações"
-- [ ] O componente do estado aceita "o cadastro de produto", para a spec `produtos`
-- [ ] A verificação `full` passa
+- [x] O estado corresponde a `.specs/features/cadastro-e-login/captures/estado-painel-sem-permissao.png`
+- [x] Cada área tem o título com o artigo certo, como "a equipe" e "as configurações"
+- [x] O componente do estado aceita "o cadastro de produto", para a spec `produtos`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -599,9 +599,9 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Todo endereço de `/painel` leva a ela quando não há vínculo ativo
-- [ ] "Cadastrar minha loja" abre a versão curta do cadastro
-- [ ] A verificação `full` passa
+- [x] Todo endereço de `/painel` leva a ela quando não há vínculo ativo
+- [x] "Cadastrar minha loja" abre a versão curta do cadastro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -712,10 +712,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O teste não usa api falsa
-- [ ] Sair em um navegador mantém o outro conectado
-- [ ] Um vínculo revogado com a página aberta leva a `/sem-loja` na ação seguinte
-- [ ] A verificação `full` passa
+- [x] O teste não usa api falsa
+- [x] Sair em um navegador mantém o outro conectado
+- [x] Um vínculo revogado com a página aberta leva a `/sem-loja` na ação seguinte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -730,10 +730,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Em 320, 640 e 960 px não há rolagem horizontal, com nomes de 80 caracteres
-- [ ] O axe não acusa violação WCAG 2.2 AA, também com erros visíveis
-- [ ] Cadastrar e entrar funcionam só com o teclado, com foco visível
-- [ ] A verificação `full` passa
+- [x] Em 320, 640 e 960 px não há rolagem horizontal, com nomes de 80 caracteres
+- [x] O axe não acusa violação WCAG 2.2 AA, também com erros visíveis
+- [x] Cadastrar e entrar funcionam só com o teclado, com foco visível
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -748,10 +748,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O cadastro feito pelo endereço da web grava no banco do ambiente
-- [ ] A mesma escrita com outro `Origin` responde 403
-- [ ] Os dados continuam depois de reiniciar o ambiente
-- [ ] A verificação `stack` passa
+- [x] O cadastro feito pelo endereço da web grava no banco do ambiente
+- [x] A mesma escrita com outro `Origin` responde 403
+- [x] Os dados continuam depois de reiniciar o ambiente
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
@@ -980,13 +980,14 @@ Proof: run integration | ✓ AUTH-71
 Proof: run integration | ✓ AUTH-48
 
 **C73** - A api SHALL aceitar conexões só em `127.0.0.1` quando `LISTEN_ADDRESS` não é informada. (risco da `fundacao`)
-Proof: run integration | ✓ listens only on the loopback address by default
+Proof: run integration | ✓ answers only on this machine when no address is set
 
 **C74** - O script `dev` da web SHALL fixar o endereço `127.0.0.1`. (risco da `fundacao`)
 Proof: run unit | ✓ starts the development server only on the loopback address
 
 **C75** - O lint SHALL recusar import entre módulos fora da tabela do guia e consulta fora de um repositório. (guia, seções 2 e 10)
-Proof: run unit | ✓ refuses an import outside the module table
+Proof: run unit | ✓ refuses a module outside the table
+Proof: run unit | ✓ refuses a query in
 
 **C76** - Todo 404 SHALL ter o mesmo corpo, sem ID de correlação. (AUTH-36 e AUTH-42; guia, seção 6)
 Proof: run integration | ✓ answers every 404 with the same body
@@ -1002,7 +1003,7 @@ Proof: run integration | ✓ AUTH-16 refuses a password changed during the sign 
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** fase 1 (T1 a T8) em `a8bfe5c`
+**Dispatched:** fase 1 (T1 a T8) em `a8bfe5c`; fases 2 a 6 (T9 a T34); Verifier e telas em `13f1862`
 **Walked:** none
 
 ---

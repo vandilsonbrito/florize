@@ -4,6 +4,7 @@ import { connect } from 'node:net';
 import { createInterface } from 'node:readline';
 import { join, relative } from 'node:path';
 import { promisify } from 'node:util';
+import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createStack, listVersionedFiles, ROOT, SERVICES, type Stack } from './stack.ts';
 
@@ -64,7 +65,9 @@ describe('local environment', () => {
 
     const { WEB_PORT, API_PORT, MAILPIT_UI_PORT, S3_PORT } = stack.ports;
     const page = await fetch(`http://127.0.0.1:${WEB_PORT}`);
-    expect(await page.text()).toContain('Situação da api: funcionando');
+    expect(await page.text()).toContain('Entrar no painel</h1>');
+    const healthFromWeb = await fetch(`http://127.0.0.1:${WEB_PORT}/api/v1/health`);
+    expect(await healthFromWeb.json()).toEqual({ status: 'ok', database: 'up' });
     const health = await fetch(`http://127.0.0.1:${API_PORT}/api/v1/health`);
     expect(await health.json()).toEqual({ status: 'ok', database: 'up' });
     expect((await fetch(`http://127.0.0.1:${MAILPIT_UI_PORT}`)).status).toBe(200);
@@ -311,6 +314,101 @@ describe('local environment', () => {
       expect(output.match(/^O serviço .+$/gm)).toEqual([
         'O serviço api não está saudável. Para ver o motivo: docker compose logs api',
       ]);
+    });
+  });
+
+  describe('the way into the dashboard', () => {
+    const person = {
+      storeName: 'Casa Jacinta',
+      slug: 'casa-jacinta',
+      name: 'Marina Lopes',
+      email: 'marina@exemplo.com',
+      password: 'uma senha de teste',
+    };
+    let browser: Browser;
+
+    beforeAll(async () => {
+      // The tests before this one leave some services stopped.
+      await stack.start();
+      browser = await chromium.launch();
+    });
+
+    afterAll(async () => {
+      await browser?.close();
+    });
+
+    const web = () => `http://localhost:${stack.ports.WEB_PORT}`;
+    const countStores = () => stack.sql('SELECT count(*) FROM tenants');
+    const countSessions = () => stack.sql('SELECT count(*) FROM sessions');
+
+    async function open(path: string): Promise<Page> {
+      const page = await (await browser.newContext()).newPage();
+      await page.goto(`${web()}${path}`);
+      return page;
+    }
+
+    async function signIn(): Promise<Page> {
+      const page = await open('/entrar');
+      await page.getByLabel('E-mail').fill(person.email);
+      await page.getByLabel('Senha', { exact: true }).fill(person.password);
+      await page.getByRole('button', { name: 'Entrar' }).click();
+      await page.waitForURL('**/painel/pedidos');
+      expect(await page.getByRole('complementary').innerText()).toContain(person.storeName);
+      return page;
+    }
+
+    async function signOut(page: Page): Promise<void> {
+      await page.getByRole('button', { name: 'Sair' }).click();
+      await page.waitForURL('**/entrar');
+    }
+
+    it('AUTH-03 signs up through the containers, and writes in the database', async () => {
+      const page = await open('/cadastro');
+      await page.getByLabel('Nome da loja').fill(person.storeName);
+      await page.getByLabel('Endereço da loja online').fill(person.slug);
+      await page.getByLabel('Seu nome').fill(person.name);
+      await page.getByLabel('E-mail').fill(person.email);
+      await page.getByLabel('Senha', { exact: true }).fill(person.password);
+      await page.getByRole('button', { name: 'Criar loja' }).click();
+
+      await page.waitForURL('**/painel/agenda');
+      expect(await stack.sql('SELECT slug FROM tenants')).toBe(person.slug);
+      expect(await stack.sql('SELECT role FROM memberships WHERE revoked_at IS NULL')).toBe(
+        'owner',
+      );
+      await signOut(page);
+    });
+
+    it('AUTH-15 signs in through the containers', async () => {
+      const page = await signIn();
+      expect(await countSessions()).toBe('1');
+
+      await signOut(page);
+
+      expect(await countSessions()).toBe('0');
+      expect(await page.context().cookies()).toEqual([]);
+    });
+
+    it('AUTH-32 refuses the same sign up from another origin', async () => {
+      const send = (origin: string) =>
+        fetch(`${web()}/api/v1/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Origin: origin },
+          body: JSON.stringify({ ...person, slug: 'other-store', email: 'other@exemplo.com' }),
+        });
+
+      expect((await send('http://other.example')).status).toBe(403);
+      expect(await countStores()).toBe('1');
+      // Shows that only the origin was wrong.
+      expect((await send(web())).status).toBe(201);
+      expect(await countStores()).toBe('2');
+    });
+
+    it('AUTH-15 still signs in after the environment restarts', async () => {
+      await stack.compose('down');
+      await stack.start();
+
+      await signOut(await signIn());
     });
   });
 

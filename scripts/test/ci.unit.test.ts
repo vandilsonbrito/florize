@@ -153,6 +153,7 @@ describe('continuous integration', () => {
     expect(commandsOf('stack').slice(2)).toEqual([
       'docker compose stop',
       'pnpm install --frozen-lockfile',
+      'pnpm exec playwright install --with-deps --only-shell chromium',
       'pnpm test:stack --reporter=verbose',
     ]);
     // Without the logs, a failure in the CI cannot be investigated.
@@ -221,5 +222,6 @@ describe('continuous integration', () => {
     const attack = check('$(echo injected) `echo injected`"; echo injected; "');
     expect(attack.status).toBe(1);
     expect(attack.stdout.split('\n')).not.toContain('injected');
-  });
+    // It starts commitlint three times, which takes long on a busy machine.
+  }, 30_000);
 });

@@ -20,3 +20,9 @@ it.each(['DMSans-Variable.woff2', 'OFL-DM-Sans.txt'])(
     expect(copy.equals(await readDesign(`design-system/fonts/${file}`))).toBe(true);
   },
 );
+
+it('has the same photo as the design in the sign in page', async () => {
+  const copy = await readWeb('app/entrar/buque-astromelias.webp');
+
+  expect(copy.equals(await readDesign('fotos/buque-astromelias.webp'))).toBe(true);
+});

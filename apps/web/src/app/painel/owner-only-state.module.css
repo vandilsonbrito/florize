@@ -1,0 +1,5 @@
+.state {
+  display: grid;
+  align-content: center;
+  min-height: 372px;
+}

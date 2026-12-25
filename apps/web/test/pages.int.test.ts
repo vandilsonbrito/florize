@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { COMPONENTS_PAGE, startBrowser, type TestBrowser } from './browser';
 
 // The last one is the answer to an address that does not exist.
-const PAGES = ['/', COMPONENTS_PAGE, '/nao-existe'];
+const PAGES = ['/entrar', COMPONENTS_PAGE, '/nao-existe'];
 
 describe('every page', () => {
   let browser: TestBrowser;
@@ -54,7 +54,7 @@ describe('every page', () => {
   });
 
   it('DSYS-54 shows the text with the next font of font-sans when DM Sans does not load', async () => {
-    const page = await browser.openPage({ path: '/', block: '**/*.woff2' });
+    const page = await browser.openPage({ path: '/entrar', block: '**/*.woff2' });
     await page.evaluate(() => {
       const sample = document.createElement('p');
       sample.id = 'fallback';
@@ -70,7 +70,7 @@ describe('every page', () => {
     expect(used).toHaveLength(1);
     expect(used[0]?.isCustomFont).toBe(false);
     expect(used).toEqual(await readUsedFonts(page, '#fallback'));
-    expect(await page.getByRole('heading', { name: 'Florize' }).isVisible()).toBe(true);
+    expect(await page.getByRole('heading', { name: 'Entrar no painel' }).isVisible()).toBe(true);
   });
 
   it.each(PAGES)('DSYS-56 shows florize-icone in the browser tab: %s', async (path) => {
