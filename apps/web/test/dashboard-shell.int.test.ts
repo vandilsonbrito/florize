@@ -171,4 +171,20 @@ describe('dashboard menu', () => {
       await page.context().close();
     }
   });
+
+  it.each(['/painel/nao-existe', '/painel/equipe/1'])(
+    'AUTH-68 keeps the menu in an unknown address of the dashboard: %s',
+    async (path) => {
+      const page = await browser.openPage({ ...SIGNED_IN, path });
+      await waitForMenu(page);
+
+      expect(await page.getByRole('heading', { level: 1 }).innerText()).toBe(
+        'Página não encontrada',
+      );
+      expect(await page.getByRole('main').count()).toBe(1);
+      expect(await findMenu(page).getByRole('link').count()).toBe(6);
+      await signOut(page);
+      await page.waitForURL('**/entrar');
+    },
+  );
 });
