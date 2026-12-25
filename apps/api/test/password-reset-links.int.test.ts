@@ -5,6 +5,7 @@ import {
   AccountsService,
   hashPassword,
   PasswordResetsService,
+  SessionsService,
   SignInService,
 } from '../src/identity/index.js';
 import { verifyPassword } from '../src/identity/password-hash.js';
@@ -272,5 +273,21 @@ describe('/password-reset-links/:token', () => {
     await submit(await requestToken());
 
     for (const email of others) expect(await logIn(ip, OLD_PASSWORD, email)).toBe(429);
+  });
+
+  it('TEAM-64 keeps the sessions of other accounts', async () => {
+    const other = await service.client.user.upsert({
+      where: { email: 'bruna@example.com' },
+      create: { name: 'Bruna Alves', email: 'bruna@example.com', passwordHash: oldHash },
+      update: {},
+      select: { id: true },
+    });
+    await service.inTransaction((tx) => api.app.get(SessionsService).open(tx, other.id));
+
+    expect((await submit(await requestToken())).status).toBe(204);
+
+    expect(await service.client.session.findMany({ select: { userId: true } })).toEqual([
+      { userId: other.id },
+    ]);
   });
 });

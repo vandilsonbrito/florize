@@ -210,4 +210,18 @@ describe('the team of a store', () => {
       1,
     );
   });
+
+  it('TEAM-52 TEAM-53 keeps the membership in another store when the removal is repeated', async () => {
+    await remove(staff.userId);
+    await api.service.client.membership.create({
+      data: { tenantId: stores.b, userId: staff.userId, role: 'staff' },
+    });
+
+    expect((await remove(staff.userId)).status).toBe(204);
+
+    const inB = await api.service.client.membership.findFirstOrThrow({
+      where: { tenantId: stores.b, userId: staff.userId },
+    });
+    expect(inB.revokedAt).toBeNull();
+  });
 });

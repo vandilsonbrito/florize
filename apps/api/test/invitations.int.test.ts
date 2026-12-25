@@ -400,4 +400,17 @@ describe('invitations of a store', () => {
     expect((await cancel(id, staff)).status).toBe(403);
     expect((await readList()).totalItems).toBe(1);
   });
+
+  it('TEAM-87 leaves alone the expired invitation of the same e-mail in another store', async () => {
+    const ofB = await inviteId(EMAIL, ownerOfB);
+    await api.database.query(
+      'florize_migrator',
+      `UPDATE invitations SET created_at = now() - interval '8 days',
+         expires_at = now() - interval '1 day'`,
+    );
+
+    expect((await invite()).status).toBe(201);
+
+    expect((await readRow(ofB)).replacedAt).toBeNull();
+  });
 });
