@@ -26,12 +26,14 @@ export class AccountRepository {
     return tx.client.user.create({ data: account, select: { id: true } });
   }
 
-  async updatePassword(tx: Transaction, userId: string, passwordHash: string): Promise<void> {
-    await tx.client.user.update({
+  /** Gives the e-mail of the account, read in the same statement. */
+  async updatePassword(tx: Transaction, userId: string, passwordHash: string): Promise<string> {
+    const { email } = await tx.client.user.update({
       where: { id: userId },
       data: { passwordHash },
-      select: { id: true },
+      select: { email: true },
     });
+    return email;
   }
 
   async existsByEmail(tx: Transaction, email: string): Promise<boolean> {

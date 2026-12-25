@@ -6,5 +6,6 @@ export { normalizeEmail } from './normalize-email.js';
 export { hashPassword } from './password-hash.js';
 export { PasswordResetsService } from './password-resets.service.js';
 export { clearSessionCookie, readSessionCookie, writeSessionCookie } from './session-cookie.js';
+export { signInSchema } from './session.schemas.js';
 export { SessionsService } from './sessions.service.js';
 export { SignInService, type SignInChange } from './sign-in.service.js';

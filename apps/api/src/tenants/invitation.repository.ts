@@ -17,6 +17,13 @@ export interface InvitationSummary {
   email: string;
 }
 
+export interface ValidInvitation {
+  id: string;
+  tenantId: string;
+  email: string;
+  invitedBy: string;
+}
+
 /** Neither accepted, cancelled nor replaced by a resend. */
 const OPEN = { acceptedAt: null, cancelledAt: null, replacedAt: null };
 
@@ -44,10 +51,11 @@ export class InvitationRepository {
   async end(
     { client }: Transaction,
     { tenantId, id }: { tenantId: string; id: string },
-    ending: { cancelledAt: Date } | { replacedAt: Date },
+    ending: { acceptedAt: Date } | { cancelledAt: Date } | { replacedAt: Date },
   ): Promise<boolean> {
-    // Only one that has not expired can be replaced, and any open one can be cancelled.
-    const expiresAt = 'replacedAt' in ending ? { gt: ending.replacedAt } : undefined;
+    // Any open one can be cancelled. To be accepted or replaced, it must not have expired.
+    const [end] = Object.values<Date>(ending);
+    const expiresAt = 'cancelledAt' in ending ? undefined : { gt: end };
     const { count } = await client.invitation.updateMany({
       where: { id, tenantId, ...OPEN, expiresAt },
       data: ending,
@@ -84,6 +92,18 @@ export class InvitationRepository {
 
   countValid({ client }: Transaction, tenantId: string, now: Date): Promise<number> {
     return client.invitation.count({ where: { tenantId, ...OPEN, expiresAt: { gt: now } } });
+  }
+
+  /** The only query without a store: the link is how the store is known. */
+  findByTokenHash(
+    { client }: Transaction,
+    tokenHash: Uint8Array<ArrayBuffer>,
+    now: Date,
+  ): Promise<ValidInvitation | null> {
+    return client.invitation.findUnique({
+      where: { tokenHash, ...OPEN, expiresAt: { gt: now } },
+      select: { id: true, tenantId: true, email: true, invitedBy: true },
+    });
   }
 
   findValid(
