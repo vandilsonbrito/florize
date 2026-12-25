@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { CatalogApi, DATA, type Product } from './catalog-api.js';
+import { CatalogApi, DATA, JPG, type Product } from './catalog-api.js';
 
 const NOT_FOUND = { code: 'NOT_FOUND', message: 'Not found' };
 
@@ -216,6 +216,25 @@ describe('reading and editing a product', () => {
     const answer = await catalog.update(product.id, { ...DATA, name: '' });
 
     expect(answer.status).toBe(422);
+    expect(await catalog.snapshot()).toEqual(before);
+  });
+
+  it.each([
+    ['a text sent as a photo', () => catalog.uploadPhoto(Buffer.from('not an image at all'))],
+    ['a photo that was not sent', async () => randomUUID()],
+    ['a photo of another store', () => catalog.uploadPhoto(JPG, catalog.ownerOfB)],
+  ])('PROD-22 refuses %s on a saved product, changing nothing', async (_case, upload) => {
+    const product = await catalog.createProduct();
+    const added = await upload();
+    const before = await catalog.snapshot();
+
+    const answer = await catalog.update(product.id, {
+      name: 'Zínias',
+      photoIds: [...photoIds(product), added],
+    });
+
+    expect(answer.status).toBe(422);
+    expect(answer.body).toMatchObject({ fields: [{ path: 'photoIds', code: 'INVALID_PHOTO' }] });
     expect(await catalog.snapshot()).toEqual(before);
   });
 });
