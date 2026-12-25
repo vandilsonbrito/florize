@@ -597,7 +597,7 @@ Proof: run integration | ✓ a new store gets published using only the dashboard
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** fase 1 (T1 a T3) no PR #15; fases 2 a 4 (T4 a T16); Verifier e telas em `65290a9`
 **Walked:** none
 
 ---

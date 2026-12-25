@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 27,
+  "next_id": 32,
   "lessons": [
     {
       "id": "L-001",
@@ -472,6 +472,96 @@
       ],
       "created": "2026-12-25T11:46:29Z",
       "last_seen": "2026-12-25T11:46:29Z"
+    },
+    {
+      "id": "L-027",
+      "key": "ac_gap::a tela nao guarda copia do que e do servidor depois de mudar peca a pagina de novo e teste voltar e duas abas",
+      "text": "A tela não guarda cópia do que é do servidor: depois de mudar, peça a página de novo e teste Voltar e duas abas.",
+      "signal": "ac_gap",
+      "scope": "apps/web, estado do servidor",
+      "status": "candidate",
+      "features": [
+        "configuracao-da-loja"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CONF-24 (apps/web, estado do servidor)"
+      ],
+      "created": "2026-12-25T14:38:44Z",
+      "last_seen": "2026-12-25T14:38:44Z"
+    },
+    {
+      "id": "L-028",
+      "key": "ac_gap::quando a resposta de salvar chega so troque o campo que ainda esta como foi enviado",
+      "text": "Quando a resposta de salvar chega, só troque o campo que ainda está como foi enviado.",
+      "signal": "ac_gap",
+      "scope": "apps/web, formulários",
+      "status": "candidate",
+      "features": [
+        "configuracao-da-loja"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CONF-03 (apps/web, formulários)"
+      ],
+      "created": "2026-12-25T14:38:45Z",
+      "last_seen": "2026-12-25T14:38:45Z"
+    },
+    {
+      "id": "L-029",
+      "key": "weak_test::teste de valores salvos usa valores diferentes dos iniciais ou um valor fixo na tela passa",
+      "text": "Teste de valores salvos usa valores diferentes dos iniciais, ou um valor fixo na tela passa.",
+      "signal": "weak_test",
+      "scope": "apps/web, testes de formulário",
+      "status": "candidate",
+      "features": [
+        "configuracao-da-loja"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CONF-02 (apps/web, testes de formulário)"
+      ],
+      "created": "2026-12-25T14:38:45Z",
+      "last_seen": "2026-12-25T14:38:45Z"
+    },
+    {
+      "id": "L-030",
+      "key": "weak_test::o teste de dado pessoal em log passa por toda rota que muda o dado aceita e recusada e nao por atalho no banco",
+      "text": "O teste de dado pessoal em log passa por toda rota que muda o dado, aceita e recusada, e não por atalho no banco.",
+      "signal": "weak_test",
+      "scope": "apps/api, testes de log",
+      "status": "candidate",
+      "features": [
+        "configuracao-da-loja"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CONF-37 (apps/api, testes de log)"
+      ],
+      "created": "2026-12-25T14:38:45Z",
+      "last_seen": "2026-12-25T14:38:45Z"
+    },
+    {
+      "id": "L-031",
+      "key": "gate_fail::o next js manda o titulo separado da pagina espere o titulo e tire document title do axe quando a pagina e pedida de novo",
+      "text": "O Next.js manda o título separado da página: espere o título e tire document-title do axe quando a página é pedida de novo.",
+      "signal": "gate_fail",
+      "scope": "apps/web, testes com axe",
+      "status": "candidate",
+      "features": [
+        "configuracao-da-loja"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CONF-38 (apps/web, testes com axe)"
+      ],
+      "created": "2026-12-25T14:38:45Z",
+      "last_seen": "2026-12-25T14:38:45Z"
     }
   ]
 }
