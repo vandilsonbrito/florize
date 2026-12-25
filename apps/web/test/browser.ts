@@ -47,7 +47,8 @@ export async function startBrowser(): Promise<TestBrowser> {
       const page = await context.newPage();
       if (block !== undefined) await page.route(block, (route) => route.abort());
       if (clockStoppedAt !== undefined) {
-        await page.clock.install({ time: clockStoppedAt });
+        // The clock runs until it is stopped, and it cannot stop at a moment that already passed.
+        await page.clock.install({ time: Date.parse(clockStoppedAt) - 60_000 });
         await page.clock.pauseAt(clockStoppedAt);
       }
       await page.goto(`${url}${path}`);
