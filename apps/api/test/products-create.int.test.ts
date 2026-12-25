@@ -186,6 +186,24 @@ describe('creation of a product', () => {
     expect(await catalog.snapshot()).toEqual(before);
   });
 
+  it('PROD-22 gives a new photo to one product only, when two ask for it at once', async () => {
+    for (let round = 1; round <= 20; round += 1) {
+      const photoId = await catalog.uploadPhoto();
+
+      const answers = await Promise.all([
+        catalog.create({ photoIds: [photoId] }),
+        catalog.create({ photoIds: [photoId] }),
+      ]);
+
+      const [created, refused] = answers.sort((a, b) => a.status - b.status);
+      expect([created!.status, refused!.status], `round ${round}`).toEqual([201, 422]);
+      expect(refused!.body).toEqual(INVALID_PHOTO);
+      const saved = await rows();
+      expect(saved).toHaveLength(round);
+      expect(saved.filter(({ photos }) => (photos as string[]).includes(photoId))).toHaveLength(1);
+    }
+  });
+
   it('PROD-25 answers 503 and saves nothing while the storage does not answer', async () => {
     const photoIds = [await catalog.uploadPhoto()];
     const before = await catalog.snapshot();
