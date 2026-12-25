@@ -123,6 +123,10 @@ export class ProductRepository {
     return product ?? null;
   }
 
+  countPhotos({ client, tenantId }: TenantTransaction, productId: string): Promise<number> {
+    return client.productImage.count({ where: { tenantId, productId } });
+  }
+
   async update(
     { client, tenantId }: TenantTransaction,
     id: string,

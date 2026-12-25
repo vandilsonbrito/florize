@@ -1,11 +1,23 @@
-import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+  Put,
+  Query,
+} from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
 import { idPipe } from '../shared/http/id-param.js';
 import type { Actor } from './actor.js';
 import {
+  availabilitySchema,
   createProductSchema,
   productListSchema,
   updateProductSchema,
+  type AvailabilityInput,
   type NewProductInput,
   type ProductInput,
   type ProductListQuery,
@@ -52,5 +64,15 @@ export class ProductsController {
     @Body({ schema: updateProductSchema }) input: ProductInput,
   ): Promise<Product> {
     return this.products.update(toActor(access), id, input);
+  }
+
+  @Put(':id/availability')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  setAvailability(
+    @Current() access: CurrentAccess,
+    @Param('id', idPipe) id: string,
+    @Body({ schema: availabilitySchema }) { isAvailable }: AvailabilityInput,
+  ): Promise<void> {
+    return this.products.setAvailability(toActor(access), id, isAvailable);
   }
 }

@@ -120,6 +120,11 @@ export class CatalogApi {
     return this.api.send('GET', `/products/${id}`, { cookie: person?.cookie });
   }
 
+  setAvailability(id: string, body: unknown, person: Person | null = this.owner) {
+    const path = `/products/${id}/availability`;
+    return this.api.send('PUT', path, { cookie: person?.cookie, body });
+  }
+
   archive(id: string) {
     return this.asSuperuser((client) =>
       client.query('UPDATE products SET archived_at = now(), is_available = false WHERE id = $1', [

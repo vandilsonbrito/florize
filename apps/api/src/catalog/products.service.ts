@@ -79,6 +79,21 @@ export class ProductsService {
     return { items, ...page, totalItems, summary };
   }
 
+  async setAvailability(actor: Actor, id: string, isAvailable: boolean): Promise<void> {
+    const { tenantId, userId } = actor;
+    await this.database.withTenant(tenantId, async (tx) => {
+      // Locked before counting: a save that removes the photos waits, or is waited for.
+      const current = await this.products.lock(tx, id);
+      if (!current) throw new NotFoundError();
+      if (current.isArchived) throw new ConflictError('PRODUCT_ARCHIVED');
+      if (isAvailable && (await this.products.countPhotos(tx, id)) === 0) {
+        throw new ConflictError('PRODUCT_WITHOUT_PHOTO');
+      }
+      await this.products.update(tx, id, { isAvailable });
+    });
+    this.log.log({ tenantId, userId, productId: id }, 'product availability changed');
+  }
+
   async get(tenantId: string, id: string): Promise<Product> {
     const product = await this.findStored(tenantId, id);
     if (!product || product.archivedAt) throw new NotFoundError();

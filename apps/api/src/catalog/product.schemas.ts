@@ -33,6 +33,10 @@ export const updateProductSchema = z.object({
 /** A new product has its id chosen by the screen, so that sending it twice creates one. */
 export const createProductSchema = updateProductSchema.extend({ id: id('INVALID') });
 
+export const availabilitySchema = z.object({ isAvailable: z.boolean({ error: 'REQUIRED' }) });
+
+export type AvailabilityInput = z.infer<typeof availabilitySchema>;
+
 export const productListSchema = pageSchema.extend({
   search: z.string().default('').transform(toSearchName),
 });
