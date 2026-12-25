@@ -236,6 +236,42 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: FUND-39 (testes com limite de tempo)
 - last seen: 2026-12-25T17:54:03Z
 
+### L-038 - Regra que vale ao criar e ao editar precisa de um teste em cada caminho: tirar a regra de um deles não faz falhar o teste do outro.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/api, criar e editar` · harmful: 0
+- features: produtos
+- evidence: PROD-22 (apps/api, criar e editar)
+- last seen: 2026-12-25T22:58:15Z
+
+### L-039 - Para provar que uma situação é conferida depois da trava, segure a linha em outra transação, mude a linha, solte e veja a resposta.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/api, concorrência` · harmful: 0
+- features: produtos
+- evidence: PROD-51 (apps/api, concorrência)
+- last seen: 2026-12-25T22:58:15Z
+
+### L-040 - Teste de limpar ou mudar a busca começa na segunda página: na primeira, manter a página não faz nada falhar.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/web, listas com páginas` · harmful: 0
+- features: produtos
+- evidence: PROD-54 (apps/web, listas com páginas)
+- last seen: 2026-12-25T22:58:15Z
+
+### L-041 - Depois de uma resposta perdida, a nova tentativa manda tudo o que a tela mostra: o servidor pode ter gravado outra coisa.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, formulários com nova tentativa` · harmful: 0
+- features: produtos
+- evidence: PROD-67 (apps/web, formulários com nova tentativa)
+- last seen: 2026-12-25T22:58:15Z
+
+### L-042 - Todo envio tem um limite de tempo sem avanço, além do limite total: um serviço travado não fecha a conexão.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, envio de arquivos` · harmful: 0
+- features: produtos
+- evidence: PROD-25 (apps/web, envio de arquivos)
+- last seen: 2026-12-25T22:58:15Z
+
+### L-043 - O ID do critério fica no título do teste: em um comentário, a prova não aparece na saída.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `títulos dos testes` · harmful: 0
+- features: produtos
+- evidence: PROD-13 (títulos dos testes)
+- last seen: 2026-12-25T22:58:15Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

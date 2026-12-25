@@ -814,5 +814,5 @@ Proof: run stack | ✓ PROD-14
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** fase 1 (T1 a T3) no PR #21; fases 2 a 4 (T4 a T20) no PR #22; T21 a T23 na fase 5; Verifier, primeira parte (api), em `95621ac`
+**Dispatched:** fase 1 (T1 a T3) no PR #21; fases 2 a 4 (T4 a T20) no PR #22; fase 5 (T21 a T23); Verifier em `95621ac` (api), em `fc8961b` (telas) e em `112343d` (achados fechados)
 **Walked:** none
