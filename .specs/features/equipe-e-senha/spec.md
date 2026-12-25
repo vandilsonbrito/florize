@@ -266,97 +266,97 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TEAM-01 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Implementing |
-| TEAM-02 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Implementing |
-| TEAM-03 | P1: Executar tarefas sem perder nenhuma | T4 | Implementing |
-| TEAM-04 | P1: Executar tarefas sem perder nenhuma | T4 | Implementing |
-| TEAM-05 | P1: Executar tarefas sem perder nenhuma | T5, T6, T31 | Implementing |
-| TEAM-06 | P1: Executar tarefas sem perder nenhuma | T7, T14, T30, T31 | Implementing |
-| TEAM-07 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
-| TEAM-08 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
-| TEAM-09 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
-| TEAM-10 | P1: Executar tarefas sem perder nenhuma | T2, T4 | Implementing |
-| TEAM-11 | P1: Executar tarefas sem perder nenhuma | T31 | Pending |
-| TEAM-12 | P1: Executar tarefas sem perder nenhuma | T3, T5, T6 | Implementing |
-| TEAM-13 | P1: Executar tarefas sem perder nenhuma | T1, T13, T31, T33 | Implementing |
-| TEAM-14 | P1: Executar tarefas sem perder nenhuma | T13, T14, T30 | Implementing |
-| TEAM-15 | P1: Executar tarefas sem perder nenhuma | T14, T30 | Implementing |
-| TEAM-16 | P2: Convidar uma pessoa para a equipe | T9, T15, T22 | Implementing |
-| TEAM-17 | P2: Convidar uma pessoa para a equipe | T22 | Implementing |
-| TEAM-18 | P2: Convidar uma pessoa para a equipe | T23 | Implementing |
-| TEAM-19 | P2: Convidar uma pessoa para a equipe | T17, T23 | Implementing |
-| TEAM-20 | P2: Convidar uma pessoa para a equipe | T30 | Implementing |
-| TEAM-21 | P2: Convidar uma pessoa para a equipe | T9, T17 | Implementing |
-| TEAM-22 | P2: Convidar uma pessoa para a equipe | T17, T23 | Implementing |
-| TEAM-23 | P2: Convidar uma pessoa para a equipe | T2, T7, T17 | Implementing |
-| TEAM-24 | P2: Convidar uma pessoa para a equipe | T18, T25, T30 | Implementing |
-| TEAM-25 | P2: Convidar uma pessoa para a equipe | T15, T17, T22 | Implementing |
-| TEAM-26 | P2: Convidar uma pessoa para a equipe | T23 | Implementing |
-| TEAM-27 | P2: Convidar uma pessoa para a equipe | T15, T16, T17, T18, T22 | Implementing |
-| TEAM-28 | P2: Convidar uma pessoa para a equipe | T18 | Implementing |
-| TEAM-29 | P2: Aceitar o convite criando a conta | T19, T26 | Implementing |
-| TEAM-30 | P2: Aceitar o convite criando a conta | T20 | Implementing |
-| TEAM-31 | P2: Aceitar o convite criando a conta | T20, T26, T31 | Implementing |
-| TEAM-32 | P2: Aceitar o convite criando a conta | T7, T19, T26 | Implementing |
-| TEAM-33 | P2: Aceitar o convite criando a conta | T20, T26 | Implementing |
-| TEAM-34 | P2: Aceitar o convite criando a conta | T20 | Implementing |
-| TEAM-35 | P2: Aceitar o convite criando a conta | T20, T26 | Implementing |
-| TEAM-36 | P2: Aceitar o convite criando a conta | T20 | Implementing |
-| TEAM-37 | P2: Aceitar o convite com uma conta existente | T19, T27 | Implementing |
-| TEAM-38 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Implementing |
-| TEAM-39 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Implementing |
-| TEAM-40 | P2: Aceitar o convite com uma conta existente | T19, T27 | Implementing |
-| TEAM-41 | P2: Aceitar o convite com uma conta existente | T21 | Implementing |
-| TEAM-42 | P2: Aceitar o convite com uma conta existente | T21 | Implementing |
-| TEAM-43 | P2: Aceitar o convite com uma conta existente | T21, T31 | Implementing |
-| TEAM-44 | P2: Aceitar o convite com uma conta existente | T21 | Implementing |
-| TEAM-45 | P2: Aceitar o convite com uma conta existente | T21 | Implementing |
-| TEAM-46 | P2: Aceitar o convite com uma conta existente | T21 | Implementing |
-| TEAM-47 | P2: Remover o acesso de um funcionário | T24 | Implementing |
-| TEAM-48 | P2: Remover o acesso de um funcionário | T16, T24 | Implementing |
-| TEAM-49 | P2: Remover o acesso de um funcionário | T24 | Implementing |
-| TEAM-50 | P2: Remover o acesso de um funcionário | T16, T31 | Implementing |
-| TEAM-51 | P2: Remover o acesso de um funcionário | T16 | Implementing |
-| TEAM-52 | P2: Remover o acesso de um funcionário | T16 | Implementing |
-| TEAM-53 | P2: Remover o acesso de um funcionário | T16 | Implementing |
-| TEAM-54 | P2: Remover o acesso de um funcionário | T16 | Implementing |
-| TEAM-55 | P2: Remover o acesso de um funcionário | T15, T22 | Implementing |
-| TEAM-56 | P2: Recuperar a senha | T28 | Implementing |
-| TEAM-57 | P2: Recuperar a senha | T11, T28 | Implementing |
-| TEAM-58 | P2: Recuperar a senha | T11, T12, T14 | Implementing |
-| TEAM-59 | P2: Recuperar a senha | T11 | Implementing |
-| TEAM-60 | P2: Recuperar a senha | T11 | Implementing |
-| TEAM-61 | P2: Recuperar a senha | T7, T12, T29 | Implementing |
-| TEAM-62 | P2: Recuperar a senha | T12, T29 | Implementing |
-| TEAM-63 | P2: Recuperar a senha | T11, T28 | Implementing |
-| TEAM-64 | P2: Recuperar a senha | T8, T12, T29, T31 | Implementing |
-| TEAM-65 | P2: Recuperar a senha | T12 | Implementing |
-| TEAM-66 | P2: Recuperar a senha | T11, T28 | Implementing |
-| TEAM-67 | P2: Recuperar a senha | T28 | Implementing |
-| TEAM-68 | Edge Cases | T12, T19 | Implementing |
-| TEAM-69 | Edge Cases | T22, T32 | Implementing |
-| TEAM-70 | Edge Cases | T11, T12, T13, T19, T31 | Implementing |
-| TEAM-71 | Edge Cases | T22 | Implementing |
-| TEAM-72 | Edge Cases | T22 | Implementing |
-| TEAM-73 | Edge Cases | T32 | Implementing |
-| TEAM-74 | P2: Convidar uma pessoa para a equipe | T18, T30 | Implementing |
-| TEAM-75 | P2: Convidar uma pessoa para a equipe | T18 | Implementing |
-| TEAM-76 | P2: Convidar uma pessoa para a equipe | T17 | Implementing |
-| TEAM-77 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Implementing |
-| TEAM-78 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Implementing |
-| TEAM-79 | P2: Convidar uma pessoa para a equipe | T2, T17 | Implementing |
-| TEAM-80 | P2: Convidar uma pessoa para a equipe | T10, T18, T25 | Implementing |
-| TEAM-81 | P2: Convidar uma pessoa para a equipe | T22 | Implementing |
-| TEAM-82 | P2: Cancelar um convite aberto | T25 | Implementing |
-| TEAM-83 | P2: Cancelar um convite aberto | T18, T25 | Implementing |
-| TEAM-84 | P2: Cancelar um convite aberto | T20 | Implementing |
-| TEAM-85 | P2: Cancelar um convite aberto | T18 | Implementing |
-| TEAM-86 | P2: Cancelar um convite aberto | T25 | Implementing |
-| TEAM-87 | P2: Cancelar um convite aberto | T17 | Implementing |
-| TEAM-88 | P2: Cancelar um convite aberto | T18 | Implementing |
-| TEAM-89 | P2: Recuperar a senha | T11 | Implementing |
-| TEAM-90 | P2: Recuperar a senha | T34 | Implementing |
-| TEAM-91 | P2: Aceitar o convite com uma conta existente | T35 | Implementing |
+| TEAM-01 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Verified |
+| TEAM-02 | P1: Executar tarefas sem perder nenhuma | T4, T11, T17 | Verified |
+| TEAM-03 | P1: Executar tarefas sem perder nenhuma | T4 | Verified |
+| TEAM-04 | P1: Executar tarefas sem perder nenhuma | T4 | Verified |
+| TEAM-05 | P1: Executar tarefas sem perder nenhuma | T5, T6, T31 | Verified |
+| TEAM-06 | P1: Executar tarefas sem perder nenhuma | T7, T14, T30, T31 | Verified |
+| TEAM-07 | P1: Executar tarefas sem perder nenhuma | T5 | Verified |
+| TEAM-08 | P1: Executar tarefas sem perder nenhuma | T5 | Verified |
+| TEAM-09 | P1: Executar tarefas sem perder nenhuma | T5 | Verified |
+| TEAM-10 | P1: Executar tarefas sem perder nenhuma | T2, T4 | Verified |
+| TEAM-11 | P1: Executar tarefas sem perder nenhuma | T31 | Verified |
+| TEAM-12 | P1: Executar tarefas sem perder nenhuma | T3, T5, T6 | Verified |
+| TEAM-13 | P1: Executar tarefas sem perder nenhuma | T1, T13, T31, T33 | Verified |
+| TEAM-14 | P1: Executar tarefas sem perder nenhuma | T13, T14, T30 | Verified |
+| TEAM-15 | P1: Executar tarefas sem perder nenhuma | T14, T30 | Verified |
+| TEAM-16 | P2: Convidar uma pessoa para a equipe | T9, T15, T22 | Verified |
+| TEAM-17 | P2: Convidar uma pessoa para a equipe | T22 | Verified |
+| TEAM-18 | P2: Convidar uma pessoa para a equipe | T23 | Verified |
+| TEAM-19 | P2: Convidar uma pessoa para a equipe | T17, T23 | Verified |
+| TEAM-20 | P2: Convidar uma pessoa para a equipe | T30 | Verified |
+| TEAM-21 | P2: Convidar uma pessoa para a equipe | T9, T17 | Verified |
+| TEAM-22 | P2: Convidar uma pessoa para a equipe | T17, T23 | Verified |
+| TEAM-23 | P2: Convidar uma pessoa para a equipe | T2, T7, T17 | Verified |
+| TEAM-24 | P2: Convidar uma pessoa para a equipe | T18, T25, T30 | Verified |
+| TEAM-25 | P2: Convidar uma pessoa para a equipe | T15, T17, T22 | Verified |
+| TEAM-26 | P2: Convidar uma pessoa para a equipe | T23 | Verified |
+| TEAM-27 | P2: Convidar uma pessoa para a equipe | T15, T16, T17, T18, T22 | Verified |
+| TEAM-28 | P2: Convidar uma pessoa para a equipe | T18 | Verified |
+| TEAM-29 | P2: Aceitar o convite criando a conta | T19, T26 | Verified |
+| TEAM-30 | P2: Aceitar o convite criando a conta | T20 | Verified |
+| TEAM-31 | P2: Aceitar o convite criando a conta | T20, T26, T31 | Verified |
+| TEAM-32 | P2: Aceitar o convite criando a conta | T7, T19, T26 | Verified |
+| TEAM-33 | P2: Aceitar o convite criando a conta | T20, T26 | Verified |
+| TEAM-34 | P2: Aceitar o convite criando a conta | T20 | Verified |
+| TEAM-35 | P2: Aceitar o convite criando a conta | T20, T26 | Verified |
+| TEAM-36 | P2: Aceitar o convite criando a conta | T20 | Verified |
+| TEAM-37 | P2: Aceitar o convite com uma conta existente | T19, T27 | Verified |
+| TEAM-38 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Verified |
+| TEAM-39 | P2: Aceitar o convite com uma conta existente | T8, T21, T27 | Verified |
+| TEAM-40 | P2: Aceitar o convite com uma conta existente | T19, T27 | Verified |
+| TEAM-41 | P2: Aceitar o convite com uma conta existente | T21 | Verified |
+| TEAM-42 | P2: Aceitar o convite com uma conta existente | T21 | Verified |
+| TEAM-43 | P2: Aceitar o convite com uma conta existente | T21, T31 | Verified |
+| TEAM-44 | P2: Aceitar o convite com uma conta existente | T21 | Verified |
+| TEAM-45 | P2: Aceitar o convite com uma conta existente | T21 | Verified |
+| TEAM-46 | P2: Aceitar o convite com uma conta existente | T21 | Verified |
+| TEAM-47 | P2: Remover o acesso de um funcionário | T24 | Verified |
+| TEAM-48 | P2: Remover o acesso de um funcionário | T16, T24 | Verified |
+| TEAM-49 | P2: Remover o acesso de um funcionário | T24 | Verified |
+| TEAM-50 | P2: Remover o acesso de um funcionário | T16, T31 | Verified |
+| TEAM-51 | P2: Remover o acesso de um funcionário | T16 | Verified |
+| TEAM-52 | P2: Remover o acesso de um funcionário | T16 | Verified |
+| TEAM-53 | P2: Remover o acesso de um funcionário | T16 | Verified |
+| TEAM-54 | P2: Remover o acesso de um funcionário | T16 | Verified |
+| TEAM-55 | P2: Remover o acesso de um funcionário | T15, T22 | Verified |
+| TEAM-56 | P2: Recuperar a senha | T28 | Verified |
+| TEAM-57 | P2: Recuperar a senha | T11, T28 | Verified |
+| TEAM-58 | P2: Recuperar a senha | T11, T12, T14 | Verified |
+| TEAM-59 | P2: Recuperar a senha | T11 | Verified |
+| TEAM-60 | P2: Recuperar a senha | T11 | Verified |
+| TEAM-61 | P2: Recuperar a senha | T7, T12, T29 | Verified |
+| TEAM-62 | P2: Recuperar a senha | T12, T29 | Verified |
+| TEAM-63 | P2: Recuperar a senha | T11, T28 | Verified |
+| TEAM-64 | P2: Recuperar a senha | T8, T12, T29, T31 | Verified |
+| TEAM-65 | P2: Recuperar a senha | T12 | Verified |
+| TEAM-66 | P2: Recuperar a senha | T11, T28 | Verified |
+| TEAM-67 | P2: Recuperar a senha | T28 | Verified |
+| TEAM-68 | Edge Cases | T12, T19 | Verified |
+| TEAM-69 | Edge Cases | T22, T32 | Verified |
+| TEAM-70 | Edge Cases | T11, T12, T13, T19, T31 | Verified |
+| TEAM-71 | Edge Cases | T22 | Verified |
+| TEAM-72 | Edge Cases | T22 | Verified |
+| TEAM-73 | Edge Cases | T32 | Verified |
+| TEAM-74 | P2: Convidar uma pessoa para a equipe | T18, T30 | Verified |
+| TEAM-75 | P2: Convidar uma pessoa para a equipe | T18 | Verified |
+| TEAM-76 | P2: Convidar uma pessoa para a equipe | T17 | Verified |
+| TEAM-77 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Verified |
+| TEAM-78 | P2: Convidar uma pessoa para a equipe | T10, T17, T23 | Verified |
+| TEAM-79 | P2: Convidar uma pessoa para a equipe | T2, T17 | Verified |
+| TEAM-80 | P2: Convidar uma pessoa para a equipe | T10, T18, T25 | Verified |
+| TEAM-81 | P2: Convidar uma pessoa para a equipe | T22 | Verified |
+| TEAM-82 | P2: Cancelar um convite aberto | T25 | Verified |
+| TEAM-83 | P2: Cancelar um convite aberto | T18, T25 | Verified |
+| TEAM-84 | P2: Cancelar um convite aberto | T20 | Verified |
+| TEAM-85 | P2: Cancelar um convite aberto | T18 | Verified |
+| TEAM-86 | P2: Cancelar um convite aberto | T25 | Verified |
+| TEAM-87 | P2: Cancelar um convite aberto | T17 | Verified |
+| TEAM-88 | P2: Cancelar um convite aberto | T18 | Verified |
+| TEAM-89 | P2: Recuperar a senha | T11 | Verified |
+| TEAM-90 | P2: Recuperar a senha | T34 | Verified |
+| TEAM-91 | P2: Aceitar o convite com uma conta existente | T35 | Verified |
 
 **Coverage:** 91 total, 91 mapped to tasks, 0 unmapped
 

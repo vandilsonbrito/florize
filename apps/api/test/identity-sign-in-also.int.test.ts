@@ -115,7 +115,7 @@ describe('sign in together with another change', () => {
     expect(alsoDo).not.toHaveBeenCalled();
   });
 
-  it('TEAM-64 refuses a password changed between the check and the session, 20 times', async () => {
+  it('TEAM-64 leaves no session opened with the old password, asked while it changes, 20 times', async () => {
     const newHash = await hashPassword('outra senha nova');
     const alsoDo = vi.fn();
     const other = new Client({ connectionString: database.url('florize_app') });
@@ -142,6 +142,7 @@ describe('sign in together with another change', () => {
         );
         await other.query('COMMIT');
         await refused;
+        expect(await countSessions(), `round ${round}`).toBe(0);
         await other.query('UPDATE users SET password_hash = $1', [passwordHash]);
       }
     } finally {

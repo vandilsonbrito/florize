@@ -11,7 +11,7 @@ describe('link token', () => {
     expect(createLinkToken(SECRET, 'invitation', ID)).toBe(token);
   });
 
-  it('TEAM-32 gives another token when the secret, the purpose or the id changes', () => {
+  it('TEAM-32 derives a different token for each secret, purpose and id', () => {
     const others = [
       createLinkToken(`${SECRET}!`, 'invitation', ID),
       createLinkToken(SECRET, 'password_reset', ID),

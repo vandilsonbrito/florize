@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 32,
+  "next_id": 38,
   "lessons": [
     {
       "id": "L-001",
@@ -562,6 +562,114 @@
       ],
       "created": "2026-12-25T14:38:45Z",
       "last_seen": "2026-12-25T14:38:45Z"
+    },
+    {
+      "id": "L-032",
+      "key": "weak_test::para provar que uma espera dobra meca pelo menos tres nas duas primeiras dobrar e somar dao o mesmo valor",
+      "text": "Para provar que uma espera dobra, meça pelo menos três: nas duas primeiras, dobrar e somar dão o mesmo valor.",
+      "signal": "weak_test",
+      "scope": "testes de espera e repetição",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "TEAM-07 (testes de espera e repetição)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-033",
+      "key": "weak_test::prove que duas gravacoes sao uma so fazendo falhar a ultima e nao so a primeira",
+      "text": "Prove que duas gravações são uma só fazendo falhar a última, e não só a primeira.",
+      "signal": "weak_test",
+      "scope": "apps/api, transações",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "TEAM-38 (apps/api, transações)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-034",
+      "key": "weak_test::teste de isolamento precisa de um registro parecido em outra loja ou conta com um so tirar o filtro nao faz nenhum teste falhar",
+      "text": "Teste de isolamento precisa de um registro parecido em outra loja ou conta: com um só, tirar o filtro não faz nenhum teste falhar.",
+      "signal": "weak_test",
+      "scope": "apps/api, isolamento",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "TEAM-52 (apps/api, isolamento)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-035",
+      "key": "ac_gap::enquanto o pedido e enviado a janela de confirmacao nao fecha desistir depois de enviar engana a pessoa e esconde a falha",
+      "text": "Enquanto o pedido é enviado, a janela de confirmação não fecha: desistir depois de enviar engana a pessoa e esconde a falha.",
+      "signal": "ac_gap",
+      "scope": "apps/web, janelas de confirmação",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "TEAM-49 (apps/web, janelas de confirmação)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-036",
+      "key": "ac_gap::pagina com segredo no endereco manda referrer policy por cabecalho http a marca meta chega depois dos primeiros arquivos",
+      "text": "Página com segredo no endereço manda Referrer-Policy por cabeçalho HTTP: a marca meta chega depois dos primeiros arquivos.",
+      "signal": "ac_gap",
+      "scope": "apps/web, links com segredo",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "TEAM-70 (apps/web, links com segredo)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-037",
+      "key": "gate_fail::antes de cronometrar um processo recem iniciado faca uma requisicao de aquecimento a primeira e muito mais lenta",
+      "text": "Antes de cronometrar um processo recém-iniciado, faça uma requisição de aquecimento: a primeira é muito mais lenta.",
+      "signal": "gate_fail",
+      "scope": "testes com limite de tempo",
+      "status": "candidate",
+      "features": [
+        "equipe-e-senha"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "FUND-39 (testes com limite de tempo)"
+      ],
+      "created": "2026-12-25T17:54:03Z",
+      "last_seen": "2026-12-25T17:54:03Z"
     }
   ]
 }
