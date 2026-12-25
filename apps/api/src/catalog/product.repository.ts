@@ -29,6 +29,34 @@ export interface LockedProduct {
   isArchived: boolean;
 }
 
+export interface ListedProduct {
+  id: string;
+  name: string;
+  priceCents: number;
+  isAvailable: boolean;
+  photoCount: number;
+  firstPhotoKey: string | null;
+}
+
+const LISTED = {
+  id: true,
+  name: true,
+  priceCents: true,
+  isAvailable: true,
+  images: { select: { s3Key: true }, orderBy: { position: 'asc' }, take: 1 },
+  _count: { select: { images: true } },
+} as const;
+
+// The database reads them as "any text" and as the escape of the other two.
+const PATTERN_CHARACTERS = /[\\%_]/g;
+
+/** The products of the store that were not archived and whose name has the text. */
+const kept = (tenantId: string, search: string) => ({
+  tenantId,
+  archivedAt: null,
+  searchName: { contains: search.replace(PATTERN_CHARACTERS, '\\$&') },
+});
+
 const PRODUCT = {
   id: true,
   name: true,
@@ -41,6 +69,34 @@ const PRODUCT = {
 
 @Injectable()
 export class ProductRepository {
+  /** From the newest to the oldest. */
+  async list(
+    { client, tenantId }: TenantTransaction,
+    search: string,
+    page: { skip: number; take: number },
+  ): Promise<ListedProduct[]> {
+    const rows = await client.product.findMany({
+      where: kept(tenantId, search),
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      select: LISTED,
+      ...page,
+    });
+    return rows.map(({ images, _count, ...product }) => ({
+      ...product,
+      photoCount: _count.images,
+      firstPhotoKey: images[0]?.s3Key ?? null,
+    }));
+  }
+
+  count({ client, tenantId }: TenantTransaction, search: string): Promise<number> {
+    return client.product.count({ where: kept(tenantId, search) });
+  }
+
+  countOnSale({ client, tenantId }: TenantTransaction): Promise<number> {
+    const where = { ...kept(tenantId, ''), isAvailable: true };
+    return client.product.count({ where });
+  }
+
   find({ client, tenantId }: TenantTransaction, id: string): Promise<StoredProduct | null> {
     return client.product.findUnique({
       where: { tenantId_id: { tenantId, id } },

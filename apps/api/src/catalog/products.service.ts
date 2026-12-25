@@ -2,11 +2,12 @@ import { Injectable, Logger } from '@nestjs/common';
 import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService, type TenantTransaction } from '../shared/database/database.service.js';
 import { ConflictError, NotFoundError } from '../shared/errors/app-errors.js';
+import { toSkipTake, type Page } from '../shared/http/pagination.js';
 import type { Actor } from './actor.js';
 import { photoKey, PhotosService } from './photos.service.js';
 import { resolveAvailability } from './product-availability.js';
 import { ProductRepository, type StoredProduct } from './product.repository.js';
-import type { NewProductInput, ProductInput } from './product.schemas.js';
+import type { NewProductInput, ProductInput, ProductListQuery } from './product.schemas.js';
 import { toSearchName } from './search-name.js';
 
 export interface Product {
@@ -16,6 +17,20 @@ export interface Product {
   priceCents: number;
   isAvailable: boolean;
   photos: { id: string; url: string }[];
+}
+
+export interface ProductSummary {
+  id: string;
+  name: string;
+  priceCents: number;
+  isAvailable: boolean;
+  photoCount: number;
+  photoUrl: string | null;
+}
+
+/** `summary` counts the whole store, and `totalItems` what the search found. */
+export interface ProductPage extends Page<ProductSummary> {
+  summary: { total: number; onSale: number };
 }
 
 interface Save {
@@ -43,6 +58,25 @@ export class ProductsService {
 
   update(actor: Actor, id: string, input: ProductInput): Promise<Product> {
     return this.save({ actor, id, input, canCreate: false });
+  }
+
+  async list(tenantId: string, { search, ...page }: ProductListQuery): Promise<ProductPage> {
+    const found = await this.database.withTenant(tenantId, async (tx) => ({
+      rows: await this.products.list(tx, search, toSkipTake(page)),
+      totalItems: await this.products.count(tx, search),
+      summary: {
+        total: await this.products.count(tx, ''),
+        onSale: await this.products.countOnSale(tx),
+      },
+    }));
+    const items = await Promise.all(
+      found.rows.map(async ({ firstPhotoKey, ...product }) => ({
+        ...product,
+        photoUrl: firstPhotoKey && (await this.photos.getUrl(firstPhotoKey)),
+      })),
+    );
+    const { totalItems, summary } = found;
+    return { items, ...page, totalItems, summary };
   }
 
   async get(tenantId: string, id: string): Promise<Product> {

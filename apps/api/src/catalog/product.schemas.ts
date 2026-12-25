@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { pageSchema } from '../shared/http/pagination.js';
 import { optionalText, requiredText } from '../shared/http/required-text.js';
+import { toSearchName } from './search-name.js';
 
 const MAX_PRICE_CENTS = 1_000_000;
 const MAX_PHOTOS = 6;
@@ -31,5 +33,10 @@ export const updateProductSchema = z.object({
 /** A new product has its id chosen by the screen, so that sending it twice creates one. */
 export const createProductSchema = updateProductSchema.extend({ id: id('INVALID') });
 
+export const productListSchema = pageSchema.extend({
+  search: z.string().default('').transform(toSearchName),
+});
+
+export type ProductListQuery = z.infer<typeof productListSchema>;
 export type ProductInput = z.infer<typeof updateProductSchema>;
 export type NewProductInput = z.infer<typeof createProductSchema>;

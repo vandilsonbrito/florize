@@ -1,14 +1,16 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
 import { idPipe } from '../shared/http/id-param.js';
 import type { Actor } from './actor.js';
 import {
   createProductSchema,
+  productListSchema,
   updateProductSchema,
   type NewProductInput,
   type ProductInput,
+  type ProductListQuery,
 } from './product.schemas.js';
-import { ProductsService, type Product } from './products.service.js';
+import { ProductsService, type Product, type ProductPage } from './products.service.js';
 
 const toActor = ({ user, store }: CurrentAccess): Actor => ({
   tenantId: store!.tenantId,
@@ -18,6 +20,14 @@ const toActor = ({ user, store }: CurrentAccess): Actor => ({
 @Controller('products')
 export class ProductsController {
   constructor(private readonly products: ProductsService) {}
+
+  @Get()
+  list(
+    @Current() { store }: CurrentAccess,
+    @Query({ schema: productListSchema }) query: ProductListQuery,
+  ): Promise<ProductPage> {
+    return this.products.list(store!.tenantId, query);
+  }
 
   @Post()
   @Access('owner')
