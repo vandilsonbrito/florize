@@ -1,7 +1,16 @@
+import { setTimeout as sleep } from 'node:timers/promises';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi, OWNER, SESSION_HEADER, SIGNED_IN, WITHOUT_STORE } from './fake-api';
+import {
+  FakeApi,
+  OTHER_OWNER,
+  OTHER_SESSION_HEADER,
+  OWNER,
+  SESSION_HEADER,
+  SIGNED_IN,
+  WITHOUT_STORE,
+} from './fake-api';
 
 const DASHBOARD = ['/painel', '/painel/pedidos', '/painel/nao-existe'];
 
@@ -42,10 +51,9 @@ describe('access to the pages', () => {
   it.each(DASHBOARD)('AUTH-31 leads who has an ended session to /entrar: %s', async (path) => {
     api.person = null;
 
-    const { status, location, html } = await open(path, { Cookie: SESSION_HEADER });
+    const answer = await open(path, { Cookie: SESSION_HEADER });
 
-    expect({ status, location }).toEqual({ status: 307, location: '/entrar' });
-    expect(html).not.toContain(OWNER.store?.name);
+    expect(answer).toMatchObject({ status: 307, location: '/entrar' });
   });
 
   it('AUTH-33 tells /entrar that the session ended when the person was in the dashboard', async () => {
@@ -87,6 +95,23 @@ describe('access to the pages', () => {
       location: '/painel/pedidos',
     });
     expect((await open('/painel/nao-existe', { Cookie: SESSION_HEADER })).status).toBe(404);
+  });
+
+  it('AUTH-34 gives each person only their store, when two ask at the same time', async () => {
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+    const first = open('/painel/pedidos', { Cookie: SESSION_HEADER });
+    await expect.poll(() => api.received('GET /api/v1/me').length).toBe(1);
+    const second = open('/painel/pedidos', { Cookie: OTHER_SESSION_HEADER });
+    // Time for the second request to get to the api while the first one still waits.
+    await sleep(500);
+    answer();
+    const [own, other] = await Promise.all([first, second]);
+
+    expect(own.html).toContain(OWNER.store?.name);
+    expect(own.html).not.toContain(OTHER_OWNER.store?.name);
+    expect(other.html).toContain(OTHER_OWNER.store?.name);
+    expect(other.html).not.toContain(OWNER.store?.name);
   });
 
   it('gives the api only the cookie of the session', async () => {

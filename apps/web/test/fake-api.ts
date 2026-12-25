@@ -4,6 +4,7 @@ import { text } from 'node:stream/consumers';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
+const OTHER_TOKEN = 'token-of-the-other-session';
 const COOKIE_RULES = 'Path=/; HttpOnly; Secure; SameSite=Lax';
 
 /** What `GET /me` answers. */
@@ -18,10 +19,17 @@ export const OWNER: Person = {
   store: { ...STORE, role: 'owner' },
 };
 export const STAFF: Person = { user: { name: 'Tiago Reis' }, store: { ...STORE, role: 'staff' } };
+export const OTHER_OWNER: Person = {
+  user: { name: 'Bia Souza' },
+  store: { name: 'Flores da Bia', slug: 'flores-da-bia', role: 'owner', ownerName: 'Bia Souza' },
+};
 export const WITHOUT_STORE: Person = { user: { name: 'Tiago Reis' }, store: null };
 
 /** The header that a browser with a session sends. */
 export const SESSION_HEADER = `${SESSION_COOKIE}=${TOKEN}`;
+
+/** The header of a second browser, where `OTHER_OWNER` is signed in. */
+export const OTHER_SESSION_HEADER = `${SESSION_COOKIE}=${OTHER_TOKEN}`;
 
 /** Options of `openPage` for a browser that already has a session. */
 export const SIGNED_IN = {
@@ -67,11 +75,14 @@ export class FakeApi {
   /** Drops every connection without an answer. */
   isOff = false;
 
+  /** Every answer waits for this, and still follows the contract. */
+  hold?: Promise<void>;
+
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
     void this.receive(request).then(async (answer) => {
       if (!answer) return request.socket.destroy();
-      await answer.after;
+      await (answer.after ?? this.hold);
       const { status, headers, body = '' } = answer;
       const isText = typeof body === 'string';
       response.writeHead(status, {
@@ -97,6 +108,7 @@ export class FakeApi {
     this.requests = [];
     this.person = OWNER;
     this.isOff = false;
+    this.hold = undefined;
     this.answers.clear();
   }
 
@@ -122,6 +134,9 @@ export class FakeApi {
     const newSession = { 'Set-Cookie': `${SESSION_HEADER}; Max-Age=2592000; ${COOKIE_RULES}` };
     switch (route) {
       case 'GET /api/v1/me':
+        if (headers.cookie?.includes(OTHER_SESSION_HEADER)) {
+          return { status: 200, body: OTHER_OWNER };
+        }
         return isSignedIn
           ? { status: 200, body: this.person }
           : { status: 401, body: { code: 'UNAUTHENTICATED', message: 'No session' } };

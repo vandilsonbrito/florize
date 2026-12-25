@@ -49,6 +49,14 @@ describe('/entrar', () => {
     expect(await findPassword(page).inputValue()).toBe('');
     expect(await findEmail(page).getAttribute('autocomplete')).toBe('username');
     expect(await findPassword(page).getAttribute('autocomplete')).toBe('current-password');
+    expect(await findPassword(page).getAttribute('type')).toBe('password');
+    expect(await page.getByRole('img', { name: 'Florize' }).isVisible()).toBe(true);
+    // The photo says nothing, so it has no name to find it by.
+    const photo = page.locator('main img[alt=""]');
+    expect(await photo.isVisible()).toBe(true);
+    expect(await photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
     expect(await page.getByText(SESSION_ENDED).count()).toBe(0);
   });
 

@@ -65,6 +65,7 @@ describe('/cadastro', () => {
     expect(await readValues(page)).toEqual(['', '', '', '', '']);
     expect(await readDescription(find(page, 'Senha'))).toBe('Pelo menos 10 caracteres.');
     expect(await find(page, 'Senha').getAttribute('autocomplete')).toBe('new-password');
+    expect(await find(page, 'Senha').getAttribute('type')).toBe('password');
   });
 
   it('AUTH-02 shows the end of the link of the store while the person types', async () => {

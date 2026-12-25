@@ -101,6 +101,9 @@ describe('dashboard menu', () => {
     await page.waitForURL('**/painel/agenda');
     await page.goto(`${browser.url}${ORDERS}`);
     await waitForMenu(page);
+    // And one click after that load, so the memory of this page also has the dashboard.
+    await findMenu(page).getByRole('link', { name: 'Agenda' }).click();
+    await page.waitForURL('**/painel/agenda');
     await signOut(page);
     await page.waitForURL('**/entrar');
 
