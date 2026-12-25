@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { Locator, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, MARINA, SIGNED_IN, STAFF, staffMember, type Invitation } from './fake-api';
@@ -519,5 +519,74 @@ describe('the team', () => {
       .getByText('Não foi possível cancelar o convite agora. Tente de novo.')
       .waitFor();
     expect(await findRows(page).count()).toBe(4);
+  });
+
+  /** Every answer of the api waits until the returned function is called. */
+  function holdAnswers(): () => void {
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+    return answer;
+  }
+
+  const DIALOGS = [
+    ['removal', findRemove, 'Remover acesso', 'Não remover agora', DELETE_JULIO],
+    ['cancellation', findCancel, 'Cancelar o convite', 'Manter convite', CANCEL],
+  ] as const;
+
+  async function confirmHeld(opener: (page: Page) => Locator, confirm: string) {
+    const page = await open();
+    await opener(page).click();
+    const answer = holdAnswers();
+    await findButton(page, confirm).click();
+    return { page, answer };
+  }
+
+  it.each(DIALOGS)(
+    'TEAM-49 keeps the %s open while it is being sent',
+    async (_, opener, confirm, keep) => {
+      const { page, answer } = await confirmHeld(opener, confirm);
+
+      // Twice: the browser closes a dialog on a second Esc that the page did not stop.
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Escape');
+      await findButton(page, keep).click({ force: true });
+
+      expect(await findDialog(page).isVisible()).toBe(true);
+      expect(await findButton(page, keep).getAttribute('aria-disabled')).toBe('true');
+      expect(
+        await findDialog(page).evaluate((dialog) => dialog.contains(document.activeElement)),
+      ).toBe(true);
+      answer();
+      await findDialog(page).waitFor({ state: 'hidden' });
+    },
+  );
+
+  it.each(DIALOGS)(
+    'TEAM-53 sends one %s for a double click',
+    async (_, opener, confirm, __, route) => {
+      const page = await open();
+      await opener(page).click();
+      const answer = holdAnswers();
+
+      await findButton(page, confirm).dblclick();
+      answer();
+
+      await findDialog(page).waitFor({ state: 'hidden' });
+      expect(api.received(route)).toHaveLength(1);
+    },
+  );
+
+  it('TEAM-26 keeps the invitation form open while it is being sent', async () => {
+    const page = await openInvite();
+    await findEmail(page).fill('bia@exemplo.com');
+    const answer = holdAnswers();
+    await findButton(page, 'Enviar convite').click();
+
+    await findButton(page, 'Fechar').click({ force: true });
+
+    expect(await findEmail(page).inputValue()).toBe('bia@exemplo.com');
+    expect(await findButton(page, 'Fechar').getAttribute('aria-disabled')).toBe('true');
+    answer();
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
   });
 });

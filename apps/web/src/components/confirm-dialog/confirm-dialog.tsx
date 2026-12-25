@@ -48,10 +48,20 @@ export function ConfirmDialog({ open, onCancel, ...content }: ConfirmDialogProps
     };
   }, [open]);
 
+  // The browser closes a dialog on a second Esc even when `cancel` was stopped, so the key is.
+  useEffect(() => {
+    if (!open || !content.saving) return;
+    const holdEsc = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') event.preventDefault();
+    };
+    document.addEventListener('keydown', holdEsc);
+    return () => document.removeEventListener('keydown', holdEsc);
+  }, [open, content.saving]);
+
   /** The Esc key. The page closes the dialog, with `open`, as it does with the button. */
   const handleCancel = (event: SyntheticEvent) => {
     event.preventDefault();
-    onCancel();
+    if (!content.saving) onCancel();
   };
 
   return (
@@ -99,7 +109,7 @@ export function ConfirmDialogContent({
         <Button variant={confirmVariant} saving={saving} onClick={onConfirm}>
           {confirmLabel}
         </Button>
-        <Button ref={cancelRef} variant="secondary" onClick={onCancel}>
+        <Button ref={cancelRef} variant="secondary" unavailable={saving} onClick={onCancel}>
           {cancelLabel}
         </Button>
       </div>
