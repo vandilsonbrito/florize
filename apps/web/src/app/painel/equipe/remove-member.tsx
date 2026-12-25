@@ -9,7 +9,7 @@ import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog
 import { sendToApi } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import type { Member } from './team';
-import { TEAM_TITLE_ID } from './team-header';
+import { focusTeamTitle } from './team-header';
 
 export function RemoveMember({ userId, name }: Pick<Member, 'userId' | 'name'>) {
   const router = useRouter();
@@ -27,7 +27,7 @@ export function RemoveMember({ userId, name }: Pick<Member, 'userId' | 'name'>) 
     // Closed first: while open, nothing outside the dialog can take the focus.
     flushSync(() => setIsOpen(false));
     // The button that had it leaves the page with the row.
-    document.getElementById(TEAM_TITLE_ID)?.focus();
+    focusTeamTitle();
     startRefresh(() => router.refresh());
   }
 

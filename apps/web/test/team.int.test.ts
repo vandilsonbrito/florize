@@ -8,6 +8,9 @@ const PATH = '/painel/equipe';
 const GET_MEMBERS = 'GET /api/v1/team/members?page=1&pageSize=100';
 const POST_INVITATION = 'POST /api/v1/team/invitations';
 const DELETE_JULIO = 'DELETE /api/v1/team/members/julio';
+const RESEND = 'POST /api/v1/team/invitations/convite-andre/resend';
+const CANCEL = 'DELETE /api/v1/team/invitations/convite-andre';
+const CHANGED = 'Este convite mudou. A lista foi atualizada.';
 
 const people = (count: number) => [
   MARINA,
@@ -159,6 +162,29 @@ describe('the team', () => {
     await findRows(page).first().waitFor();
     expect(await findRows(page).count()).toBe(4);
   });
+
+  it.each([320, 960, 1280])(
+    'TEAM-69 keeps each button inside its cell, also while it sends, at %i px',
+    async (width) => {
+      const page = await open(width);
+      const readOutside = () =>
+        page.locator('tbody button:visible').evaluateAll((buttons) =>
+          buttons
+            .filter((button) => {
+              const cell = button.closest('td')!.getBoundingClientRect();
+              const box = button.getBoundingClientRect();
+              return box.left < cell.left || box.right > cell.right;
+            })
+            .map((button) => button.textContent),
+        );
+      expect(await readOutside()).toEqual([]);
+
+      api.hold = new Promise<void>(() => {});
+      await page.getByRole('button', { name: 'Reenviar convite' }).click();
+      await page.locator('tbody [aria-busy="true"]').waitFor();
+      expect(await readOutside()).toEqual([]);
+    },
+  );
 
   it('TEAM-69 scrolls the table inside its space, without pushing the page', async () => {
     const page = await open(320);
@@ -359,6 +385,131 @@ describe('the team', () => {
 
     await findDialog(page)
       .getByText('Não foi possível remover a pessoa agora. Tente de novo.')
+      .waitFor();
+    expect(await findRows(page).count()).toBe(4);
+  });
+
+  const findResend = (page: Page) => findButton(page, 'Reenviar convite');
+  const findCancel = (page: Page) => findButton(page, 'Cancelar convite');
+  const findTitle = (page: Page) => page.getByRole('heading', { name: 'Equipe' });
+
+  async function askToCancel(): Promise<Page> {
+    const page = await open();
+    await findCancel(page).click();
+    await findDialog(page).waitFor();
+    return page;
+  }
+
+  /** As if the person had accepted while the page was open. */
+  function acceptInvitation(): void {
+    api.invitations = [];
+    api.members = [...api.members, staffMember('andre', 'André Luz')];
+  }
+
+  it('TEAM-24 sends the invitation again, says so and keeps the row', async () => {
+    const page = await open();
+
+    await findResend(page).press('Enter');
+
+    await page.getByText('Convite reenviado.').waitFor();
+    await page.waitForLoadState('networkidle');
+    expect(await findRows(page).count()).toBe(4);
+    expect(await readSubtitle(page)).toBe('3 pessoas, 1 convite aberto');
+    expect(await isFocused(findResend(page))).toBe(true);
+    expect(api.received(RESEND)).toHaveLength(1);
+
+    await findResend(page).click();
+    await expect
+      .poll(() => api.received(`${RESEND.replace('/resend', '-novo/resend')}`).length)
+      .toBe(1);
+  });
+
+  it('TEAM-24 sends one e-mail for a double click', async () => {
+    const page = await open();
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+    await findResend(page).dblclick();
+    answer();
+
+    await page.getByText('Convite reenviado.').waitFor();
+    expect(api.requests.filter(({ route }) => route.endsWith('/resend'))).toHaveLength(1);
+  });
+
+  it('TEAM-24 says when the invitation cannot be sent again', async () => {
+    api.answer(RESEND, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+    const page = await open();
+
+    await findResend(page).click();
+
+    await page.getByText('Não foi possível reenviar o convite agora. Tente de novo.').waitFor();
+  });
+
+  it.each([
+    ['sending again', async (page: Page) => findResend(page).click()],
+    [
+      'cancelling',
+      async (page: Page) => {
+        await findCancel(page).click();
+        await findButton(page, 'Cancelar o convite').click();
+      },
+    ],
+  ])('TEAM-80 warns and reads the list again when %s is refused', async (_, act) => {
+    const page = await open();
+    acceptInvitation();
+
+    await act(page);
+
+    await page.getByText('4 pessoas', { exact: true }).waitFor();
+    expect(await page.getByRole('alert').filter({ hasText: CHANGED }).isVisible()).toBe(true);
+    expect(await findDialog(page).count()).toBe(0);
+    expect(await findRow(page, 'andre@exemplo.com').innerText()).toContain('André Luz');
+    expect(await isFocused(findTitle(page))).toBe(true);
+  });
+
+  it('TEAM-82 asks with the e-mail and says that the link stops working', async () => {
+    const page = await askToCancel();
+
+    expect(await findDialog(page).getByRole('heading').innerText()).toBe(
+      'Cancelar o convite de andre@exemplo.com?',
+    );
+    expect(await findDialog(page).innerText()).toContain('O link enviado para de funcionar.');
+    expect(api.received(CANCEL)).toEqual([]);
+  });
+
+  it.each([
+    ['the Esc key', (page: Page) => page.keyboard.press('Escape')],
+    ['"Manter convite"', (page: Page) => findButton(page, 'Manter convite').click()],
+  ])('TEAM-86 keeps the invitation and returns the focus with %s', async (_, giveUp) => {
+    const page = await askToCancel();
+
+    await giveUp(page);
+
+    await findDialog(page).waitFor({ state: 'hidden' });
+    expect(await isFocused(findCancel(page))).toBe(true);
+    expect(api.received(CANCEL)).toEqual([]);
+    expect(await findRows(page).count()).toBe(4);
+  });
+
+  it('TEAM-83 cancels, counts again and takes the focus to the title', async () => {
+    const page = await askToCancel();
+
+    await findButton(page, 'Cancelar o convite').click();
+
+    await page.getByText('3 pessoas', { exact: true }).waitFor();
+    expect(await findRow(page, 'andre@exemplo.com').count()).toBe(0);
+    expect(await isFocused(findTitle(page))).toBe(true);
+    expect(api.received(CANCEL)).toHaveLength(1);
+  });
+
+  it('TEAM-83 keeps the invitation and says why when the api refuses', async () => {
+    api.answer(CANCEL, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+    const page = await askToCancel();
+
+    await findButton(page, 'Cancelar o convite').click();
+
+    await findDialog(page)
+      .getByText('Não foi possível cancelar o convite agora. Tente de novo.')
       .waitFor();
     expect(await findRows(page).count()).toBe(4);
   });

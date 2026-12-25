@@ -1,5 +1,6 @@
 import { KeyRound, User } from 'lucide-react';
 import { Table } from '../../../components/table/table';
+import { InvitationActions } from './invitation-actions';
 import { RemoveMember } from './remove-member';
 import type { Invitation, Member } from './team';
 import styles from './team.module.css';
@@ -54,7 +55,7 @@ export function TeamTable({
 }
 
 function RowActions({ row }: { row: TeamRow }) {
-  if (row.isInvitation) return null;
+  if (row.isInvitation) return <InvitationActions id={row.id} email={row.email} />;
   if (row.isCurrentUser) return <span className={styles.you}>Você</span>;
   return <RemoveMember userId={row.userId} name={row.name} />;
 }

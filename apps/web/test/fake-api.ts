@@ -233,6 +233,10 @@ export class FakeApi {
     if (route === 'POST /api/v1/team/invitations') return this.invite(body);
     const member = /^DELETE \/api\/v1\/team\/members\/(.+)$/.exec(route);
     if (member) return this.removeMember(member[1]!);
+    const invitation = /^(POST|DELETE) \/api\/v1\/team\/invitations\/([^/]+)(\/resend)?$/.exec(
+      route,
+    );
+    if (invitation) return this.changeInvitation(invitation[2]!, invitation[1] === 'POST');
 
     const url = new URL(route.replace('GET ', ''), 'http://localhost');
     switch (url.pathname) {
@@ -251,6 +255,20 @@ export class FakeApi {
     if (member.role === 'owner') return { status: 409, body: { code: 'CANNOT_REMOVE_OWNER' } };
     this.members = this.members.filter((item) => item !== member);
     return { status: 204 };
+  }
+
+  /** Sending again gives the invitation another id. What is not open any more is refused. */
+  private changeInvitation(id: string, isResend: boolean): Answer {
+    const invitation = this.invitations.find((item) => item.id === id);
+    if (!invitation) return { status: 409, body: { code: 'INVITATION_CHANGED' } };
+    const others = this.invitations.filter((item) => item !== invitation);
+    if (!isResend) {
+      this.invitations = others;
+      return { status: 204 };
+    }
+    const next = { ...invitation, id: `${id}-novo` };
+    this.invitations = [...others, next];
+    return { status: 201, body: next };
   }
 
   private invite(body: string): Answer {

@@ -56,6 +56,8 @@
 
 .rowActions {
   display: flex;
-  justify-content: flex-end;
   gap: var(--espaco-8);
+  /* The column does not see the width of a button, which is at most the one of its box. */
+  width: max-content;
+  margin-left: auto;
 }

@@ -7,6 +7,7 @@ import { InviteSection } from './invite-form';
 import { readWholeList } from './read-whole-list';
 import { RoleCards } from './role-cards';
 import type { Invitation, Member } from './team';
+import { TeamNotices } from './team-notices';
 import { TeamSkeleton } from './team-skeleton';
 import { TeamTable } from './team-table';
 import styles from './team.module.css';
@@ -38,7 +39,9 @@ async function Team() {
   return (
     <div className={styles.page}>
       <InviteSection subtitle={describeTeam(members.totalItems, invitations.totalItems)} />
-      <TeamTable members={members.items} invitations={invitations.items} />
+      <TeamNotices>
+        <TeamTable members={members.items} invitations={invitations.items} />
+      </TeamNotices>
       <RoleCards />
     </div>
   );
