@@ -530,6 +530,7 @@ Ordem proposta: **a fase 1 dela, que tem três tarefas, entra na `develop` antes
 | SMTP sem criptografia | `SMTP_URL` | Em produção, o link passaria aberto na rede | `publicacao-aws` usa `smtps://` ou STARTTLS obrigatório |
 | Convite criado no mesmo instante em que a pessoa entra na loja | `invitations.service.ts` | Um convite aberto para quem já é da equipe; ao abrir, a frase fala em "outra loja" | Raro e sem acesso indevido; a loja pode cancelá-lo |
 | Autoria das mudanças ainda não existe | `spec.md:206` | TEAM-54 só é provada na conta, no vínculo e nos convites | `pedidos-do-dia` repete a prova com o histórico do pedido |
+| Um pedido de mais de 10 MB com o token no endereço | `proxy.ts` | O Next.js grava o endereço no log | Só quem já tem o link consegue; `publicacao-aws` limita o tamanho dos pedidos no proxy reverso |
 | `nodemailer` 11.1.0 é muito recente | `apps/api/package.json` | Falha ainda não conhecida | Versão fixa; a 10.6.11 é a alternativa |
 
 ---
