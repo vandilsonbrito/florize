@@ -1,3 +1,5 @@
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { proxy } from '../src/proxy';
@@ -19,6 +21,48 @@ const post = () =>
 describe('the calls with a token in the address', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  /** A real server, because only the real `fetch` refuses some requests. */
+  async function startApi(): Promise<Server> {
+    const server = createServer((_, response) => response.end());
+    await new Promise<void>((resolve) => server.listen(0, resolve));
+    vi.stubEnv('API_URL', `http://localhost:${(server.address() as AddressInfo).port}`);
+    return server;
+  }
+
+  it.each([
+    ['a HEAD', 'HEAD', {}],
+    ['an Expect header', 'POST', { Expect: '100-continue' }],
+    ['an Upgrade header', 'GET', { Upgrade: 'websocket' }],
+  ])('TEAM-70 forwards %s, as a rewrite does', async (_, method, headers) => {
+    const server = await startApi();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const response = await proxy(
+      new NextRequest(`http://web.test${PATH}`, { method, headers: new Headers(headers) }),
+    );
+    server.close();
+
+    expect(response.status).toBe(200);
+  });
+
+  it('TEAM-70 gives up on an api that takes more than 10 seconds', async () => {
+    const server = await startApi();
+    // The time is over at once, so the test does not wait for it.
+    const limit = vi
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(AbortSignal.abort(new DOMException('', 'TimeoutError')));
+    const written = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const response = await proxy(post());
+    server.close();
+
+    expect(limit).toHaveBeenCalledWith(10_000);
+    expect(response.status).toBe(503);
+    expect(written.mock.calls).toEqual([['proxy: the api did not answer (TimeoutError)']]);
   });
 
   it('TEAM-70 sends them to the api with the body and who sent them', async () => {
