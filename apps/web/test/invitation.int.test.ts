@@ -266,6 +266,8 @@ describe('the invitation link', () => {
     await page.getByRole('heading', { name: 'Recuperar a senha' }).waitFor();
     const { pathname, search } = new URL(page.url());
     expect([pathname, search]).toEqual(['/recuperar-senha', '']);
+    // The invitation stays as it was.
+    expect(api.requests.filter(({ route }) => !route.startsWith('GET'))).toEqual([]);
   });
 
   it.each([

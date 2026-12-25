@@ -427,6 +427,7 @@ describe('/invitation-links/:token', () => {
       const person = await createAccount(stores.b);
       const { id, token } = await inviteToken();
       const list = await readOwnerList();
+      const tasks = await api.service.client.outboxMessage.findMany();
 
       const statuses = [];
       for (let index = 0; index < 6; index += 1) {
@@ -436,8 +437,22 @@ describe('/invitation-links/:token', () => {
       expect(statuses).toEqual([409, 409, 409, 409, 409, 409]);
       expect((await join(token)).body).toMatchObject({ code: 'ALREADY_HAS_STORE' });
       expect(await readOwnerList()).toEqual(list);
+      // Nor an e-mail about the refusal.
+      expect(await api.service.client.outboxMessage.findMany()).toEqual(tasks);
       expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
       expect(await readMemberships(person.userId)).toMatchObject([{ tenantId: stores.b }]);
+    });
+
+    it('TEAM-43 accepts the refused invitation once the other store lets the person go', async () => {
+      const person = await createAccount(stores.b);
+      const { token } = await inviteToken();
+      expect((await join(token)).status).toBe(409);
+
+      await api.changeMembership(person, 'revoked_at = now()');
+
+      expect((await join(token)).status).toBe(204);
+      const active = (await readMemberships(person.userId)).filter(({ revokedAt }) => !revokedAt);
+      expect(active).toMatchObject([{ tenantId: stores.a, role: 'staff' }]);
     });
 
     it('TEAM-44 leaves one membership when two stores are accepted at once, 20 times', async () => {
