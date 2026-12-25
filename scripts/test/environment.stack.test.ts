@@ -5,7 +5,7 @@ import { createInterface } from 'node:readline';
 import { join, relative } from 'node:path';
 import { promisify } from 'node:util';
 import { chromium, type Browser, type Page } from 'playwright';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createStack, listVersionedFiles, ROOT, SERVICES, type Stack } from './stack.ts';
 
 const run = promisify(execFile);
@@ -409,6 +409,49 @@ describe('local environment', () => {
       await stack.start();
 
       await signOut(await signIn());
+    });
+
+    it('TEAM-13 receives the e-mail through the containers', async () => {
+      // Already there after AUTH-03: this only makes the test work by itself too.
+      const signUp = await fetch(`${web()}/api/v1/signup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: web() },
+        body: JSON.stringify(person),
+      });
+      expect([201, 409]).toContain(signUp.status);
+
+      const page = await open('/recuperar-senha');
+      await page.getByLabel('E-mail').fill(person.email);
+      await page.getByRole('button', { name: 'Enviar link' }).click();
+
+      // The worker sends it after the answer.
+      const id = await vi.waitFor(
+        async () => {
+          const sent = (await readMail()).find(({ To }) => To[0]?.Address === person.email);
+          expect(sent).toBeDefined();
+          return sent!.ID;
+        },
+        { timeout: 30_000, interval: 250 },
+      );
+      const mailpit = `http://127.0.0.1:${stack.ports.MAILPIT_UI_PORT}/api/v1`;
+      try {
+        const { Text } = (await (await fetch(`${mailpit}/message/${id}`)).json()) as {
+          Text: string;
+        };
+        const [link = ''] = /http:\S+/.exec(Text) ?? [];
+        expect(link.startsWith(`${web()}/recuperar-senha/`), link).toBe(true);
+
+        const response = await page.goto(link);
+
+        expect(response?.status()).toBe(200);
+        await page.getByLabel('Senha nova').waitFor();
+      } finally {
+        // The other tests of this file count every message of the mailbox.
+        await fetch(`${mailpit}/messages`, {
+          method: 'DELETE',
+          body: JSON.stringify({ IDs: [id] }),
+        });
+      }
     });
   });
 
