@@ -7,6 +7,7 @@ import { isFocused, readDescription } from './forms';
 const PATH = '/painel/configuracoes';
 const GET_SETTINGS = 'GET /api/v1/store/settings';
 const PUT_SETTINGS = 'PUT /api/v1/store/settings';
+const PUT_PUBLICATION = 'PUT /api/v1/store/publication';
 
 describe('the store settings', () => {
   const api = new FakeApi();
@@ -52,6 +53,7 @@ describe('the store settings', () => {
     expect(await main.getByRole('heading', { level: 2 }).allInnerTexts()).toEqual([
       'Loja',
       'Datas dos pedidos',
+      'Publicação',
     ]);
     expect(await main.getByRole('button', { name: 'Salvar alterações' }).isVisible()).toBe(true);
   });
@@ -359,5 +361,135 @@ describe('the store settings', () => {
     await dialog.waitFor({ state: 'hidden' });
     expect(api.received(PUT_SETTINGS)).toHaveLength(0);
     expect(await readField(page, 'Endereço da loja online')).toBe(NEW_ADDRESS);
+  });
+
+  const publish = (page: Page) => page.getByRole('button', { name: 'Publicar loja' }).click();
+  const findCard = (page: Page) =>
+    page.locator('section').filter({ has: page.getByRole('heading', { name: 'Publicação' }) });
+  const refusePublication = (...paths: string[]) =>
+    api.answer(PUT_PUBLICATION, {
+      status: 409,
+      body: {
+        code: 'STORE_INCOMPLETE',
+        fields: paths.map((path) => ({ path, code: 'REQUIRED_TO_PUBLISH' })),
+      },
+    });
+
+  it.each([
+    [false, 'Loja não publicada', 'Publicar loja'],
+    [true, 'Loja publicada', 'Despublicar loja'],
+  ])('CONF-24 shows whether the store is published: %s', async (isPublished, title, button) => {
+    api.settings = { ...api.settings, isPublished };
+
+    const page = await open();
+
+    const status = findCard(page).getByRole('status');
+    expect(await status.locator('strong').innerText()).toBe(title);
+    expect(await status.locator('svg').first().isVisible()).toBe(true);
+    expect(await status.getByRole('button').innerText()).toBe(button);
+  });
+
+  it('CONF-25 publishes and unpublishes the store from the screen', async () => {
+    const page = await open();
+
+    await publish(page);
+    await findCard(page).getByText('Loja publicada', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Despublicar loja' }).click();
+    await findCard(page).getByText('Loja não publicada').waitFor();
+
+    expect(api.received(PUT_PUBLICATION).map(({ body }) => JSON.parse(body) as unknown)).toEqual([
+      { isPublished: true },
+      { isPublished: false },
+    ]);
+    expect(await page.getByRole('alertdialog').count()).toBe(0);
+  });
+
+  it('CONF-27 CONF-29 CONF-52 shows what is missing in the fields and in the card', async () => {
+    api.settings = { ...api.settings, phone: null, pickupAddress: null };
+    const page = await open();
+    await fill(page, { Telefone: '41 90000-0210' });
+    refusePublication('phone', 'pickupAddress');
+
+    await publish(page);
+
+    const phone = 'Informe e salve um telefone para publicar.';
+    const address = 'Informe e salve um endereço para retirada antes de publicar.';
+    const alert = findCard(page).getByRole('alert');
+    await alert.waitFor();
+    expect(await alert.getByRole('listitem').allInnerTexts()).toEqual([phone, address]);
+    expect(await readError(page, 'Telefone')).toContain(phone);
+    expect(await readError(page, 'Endereço para retirada')).toContain(address);
+    expect(await readField(page, 'Telefone')).toBe('41 90000-0210');
+    expect(await findCard(page).getByText('Loja não publicada').isVisible()).toBe(true);
+
+    // Saving answers the refusal, so it leaves the screen.
+    await save(page);
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(await page.getByText(phone).count()).toBe(0);
+  });
+
+  it('CONF-28 points to the delivery areas', async () => {
+    const page = await open();
+    refusePublication('deliveryMethod');
+
+    await publish(page);
+
+    const alert = findCard(page).getByRole('alert');
+    await alert.getByText('Cadastre uma área de entrega ativa para publicar.').waitFor();
+    await alert.getByRole('link', { name: 'Ir para Áreas de entrega' }).click();
+    await page.waitForURL('**/painel/areas');
+  });
+
+  it.each([
+    [false, 'Publicar loja', 'publicar', 'Loja não publicada'],
+    [true, 'Despublicar loja', 'despublicar', 'Loja publicada'],
+  ])(
+    'CONF-24 keeps the status when the api does not answer: %s',
+    async (isPublished, button, action, title) => {
+      api.settings = { ...api.settings, isPublished };
+      const page = await open();
+      api.isOff = true;
+
+      await page.getByRole('button', { name: button }).click();
+
+      await page.getByText(`Não foi possível ${action} a loja agora. Tente de novo.`).waitFor();
+      expect(await findCard(page).getByRole('status').locator('strong').innerText()).toBe(title);
+    },
+  );
+
+  it('CONF-28 shows the missing delivery area when saving a published store', async () => {
+    api.settings = { ...api.settings, isPublished: true };
+    const page = await open();
+    refuse(409, 'STORE_INCOMPLETE', { deliveryMethod: 'REQUIRED_TO_PUBLISH' });
+
+    await save(page);
+
+    const alert = findCard(page).getByRole('alert');
+    await alert
+      .getByText('Cadastre uma área de entrega ativa ou despublique a loja antes.')
+      .waitFor();
+    const link = alert.getByRole('link', { name: 'Ir para Áreas de entrega' });
+    expect(await link.getAttribute('href')).toBe('/painel/areas');
+    expect(await isFocused(link)).toBe(true);
+  });
+
+  it('CONF-12 does not stay silent when saving is refused for a field that is not on screen', async () => {
+    const page = await open();
+    refuse(409, 'STORE_INCOMPLETE', { somethingNew: 'REQUIRED_TO_PUBLISH' });
+
+    await save(page);
+
+    await page.getByText('Não foi possível salvar agora. Tente de novo.').waitFor();
+  });
+
+  it('CONF-27 does not stay silent when publishing is refused for an unknown reason', async () => {
+    const page = await open();
+    refusePublication('somethingNew');
+
+    await publish(page);
+
+    await findCard(page)
+      .getByText('Não foi possível publicar a loja agora. Tente de novo.')
+      .waitFor();
   });
 });

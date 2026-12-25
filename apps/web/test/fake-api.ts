@@ -172,6 +172,9 @@ export class FakeApi {
         return { status: 200, body: this.settings };
       case 'PUT /api/v1/store/settings':
         return { status: 200, body: this.saveSettings(body) };
+      case 'PUT /api/v1/store/publication':
+        this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
+        return { status: 204 };
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }

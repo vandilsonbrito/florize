@@ -13,7 +13,9 @@ export function SettingsSkeleton() {
             <Skeleton height="191px" />
           </Loading>
         </div>
-        <div className={styles.side} />
+        <div className={styles.side}>
+          <Skeleton height="202px" />
+        </div>
       </div>
     </div>
   );
