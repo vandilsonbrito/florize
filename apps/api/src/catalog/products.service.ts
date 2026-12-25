@@ -41,6 +41,10 @@ export class ProductsService {
     return this.save({ actor, id, input, canCreate: true });
   }
 
+  update(actor: Actor, id: string, input: ProductInput): Promise<Product> {
+    return this.save({ actor, id, input, canCreate: false });
+  }
+
   async get(tenantId: string, id: string): Promise<Product> {
     const product = await this.findStored(tenantId, id);
     if (!product || product.archivedAt) throw new NotFoundError();

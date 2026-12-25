@@ -116,6 +116,10 @@ export class CatalogApi {
     }
   }
 
+  read(id: string, person: Person | null = this.owner) {
+    return this.api.send('GET', `/products/${id}`, { cookie: person?.cookie });
+  }
+
   archive(id: string) {
     return this.asSuperuser((client) =>
       client.query('UPDATE products SET archived_at = now(), is_available = false WHERE id = $1', [
