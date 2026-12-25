@@ -63,8 +63,8 @@ describe('password hash', () => {
   it.each([
     ['nothing', ''],
     ['the password itself', PASSWORD],
-    ['another variant', STORED.replace('argon2id', 'argon2i')],
-    ['other parameters', STORED.replace('m=19456', 'm=8')],
+    ['another variant', STORED.replace('argon2id', 'argon2_d')],
+    ['other parameters', STORED.replace('m=19456', 'm=19457')],
     ['a short salt', STORED.replace('Zmxvcml6', '')],
     ['a short hash', STORED.slice(0, -1)],
     ['no hash', STORED.slice(0, STORED.lastIndexOf('$') + 1)],
