@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import type { Locator, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi, OWNER, SETTINGS, SIGNED_IN } from './fake-api';
+import { FakeApi, OWNER, SETTINGS, SIGNED_IN, STAFF } from './fake-api';
 import { isFocused, waitForForm } from './forms';
 
 const TITLE = 'CONF-38 works from 320 to 960 px, with the keyboard and without axe violations';
@@ -201,5 +201,78 @@ describe('the store settings, from 320 to 960 px', () => {
 
     await findButton(page, 'Despublicar loja').waitFor();
     await expectFocusOn(page, findButton(page, 'Despublicar loja'));
+  });
+
+  /** Opens a path with the long texts, without waiting for the form, which may not be there. */
+  async function openAt(width: number, path: string): Promise<Page> {
+    const { name, address } = TEXTS['one word'];
+    api.settings = { ...SETTINGS, name, slug: SLUG, pickupAddress: address };
+    const store = { ...OWNER.store!, name, slug: SLUG };
+    api.person = { ...api.person!, store: { ...store, role: api.person!.store!.role } };
+    const page = await browser.openPage({ ...SIGNED_IN, path, width });
+    pages.push(page);
+    await page.waitForLoadState('networkidle');
+    return page;
+  }
+
+  it.each(WIDTHS)(`${TITLE}: saving, saved and a general error at %i px`, async (width) => {
+    const page = await open(width);
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer('PUT /api/v1/store/settings', { status: 200, body: api.settings, after });
+
+    await findButton(page, 'Salvar alterações').click();
+    await findButton(page, 'Salvando').waitFor();
+    await expectUsable(page, 'saving');
+    answer();
+    await page.getByText('Alterações salvas.').waitFor();
+    await expectUsable(page, 'saved');
+
+    api.answer('PUT /api/v1/store/settings', { status: 500, body: { code: 'INTERNAL_ERROR' } });
+    await findButton(page, 'Salvar alterações').click();
+    await page.getByText('Não foi possível salvar agora. Tente de novo.').waitFor();
+    await expectUsable(page, 'general error');
+  });
+
+  it.each(WIDTHS)(`${TITLE}: loading at %i px`, async (width) => {
+    const page = await openAt(width, '/painel/pedidos');
+    let answer = () => {};
+    const after = new Promise<void>((resolve) => (answer = resolve));
+    api.answer('GET /api/v1/store/settings', { status: 200, body: api.settings, after });
+
+    await page.getByRole('link', { name: 'Configurações' }).click();
+    await page.getByText('Carregando as configurações').waitFor();
+    await expectUsable(page, 'loading');
+    answer();
+  });
+
+  it.each(WIDTHS)(`${TITLE}: failed to load at %i px`, async (width) => {
+    api.answer('GET /api/v1/store/settings', { status: 500, body: { code: 'INTERNAL_ERROR' } });
+
+    const page = await openAt(width, '/painel/configuracoes');
+
+    await findButton(page, 'Tentar de novo').waitFor();
+    await expectUsable(page, 'failed to load');
+  });
+
+  it.each(WIDTHS)(`${TITLE}: staff at %i px`, async (width) => {
+    api.person = STAFF;
+
+    const page = await openAt(width, '/painel/configuracoes');
+
+    await page.getByRole('heading', { name: /Só a dona ou o dono/ }).waitFor();
+    await expectUsable(page, 'staff');
+  });
+
+  it.each(WIDTHS)(`${TITLE}: unpublishing with the keyboard at %i px`, async (width) => {
+    const page = await open(width);
+    await press(page, findButton(page, 'Publicar loja'));
+    await findButton(page, 'Despublicar loja').waitFor();
+
+    // The focus is still on the button, so there is nothing to walk to.
+    await page.keyboard.press('Enter');
+
+    await findButton(page, 'Publicar loja').waitFor();
+    await expectFocusOn(page, findButton(page, 'Publicar loja'));
   });
 });
