@@ -219,7 +219,7 @@ describe('/invitation-links/:token', () => {
   }
 
   describe('accepting with a new account', () => {
-    it('TEAM-30 TEAM-31 creates the account and the staff membership, and signs in', async () => {
+    it('TEAM-30 TEAM-31 TEAM-36 joins as staff with a new account of the invited e-mail, whatever was sent', async () => {
       const { id, token } = await inviteToken();
 
       const answer = await accept(token, { email: 'intrusa@example.com' });
@@ -228,7 +228,7 @@ describe('/invitation-links/:token', () => {
       const cookie = answer.setCookie!.split(';')[0]!;
       const me = await api.send('GET', '/me', { cookie });
       expect(me.body).toMatchObject({ store: { name: 'Loja A', role: 'staff' } });
-      // TEAM-36: the e-mail of the invitation, not the one sent.
+      // The e-mail of the invitation, and not the one sent.
       const account = await api.service.client.user.findUniqueOrThrow({ where: { email: EMAIL } });
       expect(account.name).toBe('André Lima');
       expect(await api.service.client.user.count()).toBe(3);
