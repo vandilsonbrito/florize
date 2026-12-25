@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { ValidationError, type FieldError } from '../shared/errors/app-errors.js';
+import { UnavailableError, ValidationError, type FieldError } from '../shared/errors/app-errors.js';
 import type { Actor } from './actor.js';
+import { hasPhotoSignature, SIGNATURE_BYTES } from './photo-content.js';
 import { PHOTO_STORAGE, type PhotoStorage } from './photo-storage.js';
 import type { PhotoUploadInput } from './photo.schemas.js';
 
@@ -31,6 +32,35 @@ export class PhotosService {
     const url = await this.storage.authorizeUpload(photoKey(actor.tenantId, id), file);
     const headers = { 'Content-Type': file.contentType, 'x-amz-checksum-sha256': file.sha256 };
     return { id, url, headers };
+  }
+
+  /** Each file must have arrived and begin as a photo. Never inside a transaction. */
+  async assertUploaded(actor: Actor, photoIds: string[]): Promise<void> {
+    await Promise.all(photoIds.map((photoId) => this.assertPhoto(actor, photoId)));
+  }
+
+  getUrl(key: string): Promise<string> {
+    return this.storage.getUrl(key);
+  }
+
+  /** Records the refusal of a photo of a product, and returns the error to throw. */
+  refuse({ tenantId, userId }: Actor, photoId?: string): ValidationError {
+    this.log.warn({ tenantId, userId, ...(photoId && { photoId }) }, 'photo refused');
+    return new ValidationError([{ path: 'photoIds', code: 'INVALID_PHOTO' }]);
+  }
+
+  private async assertPhoto(actor: Actor, photoId: string): Promise<void> {
+    const start = await this.readStart(photoKey(actor.tenantId, photoId));
+    if (!start || !hasPhotoSignature(start)) throw this.refuse(actor, photoId);
+  }
+
+  private async readStart(key: string): Promise<Uint8Array | null> {
+    try {
+      return await this.storage.readStart(key, SIGNATURE_BYTES);
+    } catch (error) {
+      this.log.error({ err: error }, 'photo storage unavailable');
+      throw new UnavailableError('PHOTO_STORAGE_UNAVAILABLE');
+    }
   }
 
   private assertAccepted(actor: Actor, { contentType, size }: PhotoUploadInput): void {

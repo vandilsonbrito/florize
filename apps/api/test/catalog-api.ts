@@ -1,4 +1,5 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { Client } from 'pg';
 import { expect, vi } from 'vitest';
 import { startSeaweedfs, STORAGE_CREDENTIALS, type TestStorage } from './seaweedfs.js';
 import { StoreApi, type Person } from './store-api.js';
@@ -9,6 +10,23 @@ export const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 5, 6]);
 export const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2]);
 
 export const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('base64');
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+  photos: { id: string; url: string }[];
+}
+
+/** Valid data of a product, without photos. */
+export const DATA = {
+  name: 'Buquê de astromélias',
+  description: 'Astromélias em rosa.',
+  priceCents: 18900,
+  photoIds: [] as string[],
+};
 
 export interface Authorization {
   id: string;
@@ -49,6 +67,61 @@ export class CatalogApi {
     this.staff = await this.api.signUp('Tiago Reis', { tenantId: a, role: 'staff' });
     this.ownerOfB = await this.api.signUp('Bruna Alves', { tenantId: b, role: 'owner' });
     this.api.app.clearLogs();
+  }
+
+  /** Sends a new product, with an id of its own unless the test gives one. */
+  create(changes: object = {}, person: Person | null = this.owner) {
+    const body = { id: randomUUID(), ...DATA, ...changes };
+    return this.api.send('POST', '/products', { cookie: person?.cookie, body });
+  }
+
+  update(id: string, changes: object = {}, person: Person | null = this.owner) {
+    const body = { ...DATA, ...changes };
+    return this.api.send('PUT', `/products/${id}`, { cookie: person?.cookie, body });
+  }
+
+  /** A product already saved, with the number of photos asked. */
+  async createProduct(changes: object = {}, photos = 1, person = this.owner): Promise<Product> {
+    const photoIds = [];
+    for (let i = 0; i < photos; i += 1) photoIds.push(await this.uploadPhoto(JPG, person));
+    const answer = await this.create({ photoIds, ...changes }, person);
+    expect(answer.status, answer.text).toBe(201);
+    return answer.body as Product;
+  }
+
+  /** Every row of every table, read by the superuser, whom no policy hides anything from. */
+  async snapshot(): Promise<Record<string, string[]>> {
+    return this.asSuperuser(async (client) => {
+      const { rows: tables } = await client.query<{ tablename: string }>(
+        `SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename`,
+      );
+      const snapshot: Record<string, string[]> = {};
+      for (const { tablename } of tables) {
+        const { rows } = await client.query<{ row: string }>(
+          `SELECT to_jsonb(t)::text AS row FROM "${tablename}" t ORDER BY 1`,
+        );
+        snapshot[tablename] = rows.map(({ row }) => row);
+      }
+      return snapshot;
+    });
+  }
+
+  async asSuperuser<T>(work: (client: Client) => Promise<T>): Promise<T> {
+    const client = new Client({ connectionString: this.api.database.container.getConnectionUri() });
+    await client.connect();
+    try {
+      return await work(client);
+    } finally {
+      await client.end();
+    }
+  }
+
+  archive(id: string) {
+    return this.asSuperuser((client) =>
+      client.query('UPDATE products SET archived_at = now(), is_available = false WHERE id = $1', [
+        id,
+      ]),
+    );
   }
 
   authorizePhoto(body: unknown, person: Person | null = this.owner) {

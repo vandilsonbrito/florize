@@ -1,0 +1,113 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { getViolatedConstraint } from '../shared/database/database-errors.js';
+import { DatabaseService, type TenantTransaction } from '../shared/database/database.service.js';
+import { ConflictError, NotFoundError } from '../shared/errors/app-errors.js';
+import type { Actor } from './actor.js';
+import { photoKey, PhotosService } from './photos.service.js';
+import { resolveAvailability } from './product-availability.js';
+import { ProductRepository, type StoredProduct } from './product.repository.js';
+import type { NewProductInput, ProductInput } from './product.schemas.js';
+import { toSearchName } from './search-name.js';
+
+export interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+  photos: { id: string; url: string }[];
+}
+
+interface Save {
+  actor: Actor;
+  id: string;
+  input: ProductInput;
+  /** Whether a missing product is created, or answered as not found. */
+  canCreate: boolean;
+}
+
+@Injectable()
+export class ProductsService {
+  private readonly log = new Logger(ProductsService.name);
+
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly photos: PhotosService,
+    private readonly products: ProductRepository,
+  ) {}
+
+  /** The same id sent again changes the product that the first one created. */
+  create(actor: Actor, { id, ...input }: NewProductInput): Promise<Product> {
+    return this.save({ actor, id, input, canCreate: true });
+  }
+
+  async get(tenantId: string, id: string): Promise<Product> {
+    const product = await this.findStored(tenantId, id);
+    if (!product || product.archivedAt) throw new NotFoundError();
+    return this.toProduct(product);
+  }
+
+  /**
+   * In three steps, so that the storage is never called inside a transaction: reads the product,
+   * checks the new photos, and writes with the product locked and checked again.
+   */
+  private async save(save: Save): Promise<Product> {
+    const { actor, id, input } = save;
+    const known = await this.findStored(actor.tenantId, id);
+    if (!known && !save.canCreate) throw new NotFoundError();
+    if (known?.archivedAt) throw new ConflictError('PRODUCT_ARCHIVED');
+
+    const saved = new Set(known?.images.map((photo) => photo.id));
+    const added = input.photoIds.filter((photoId) => !saved.has(photoId));
+    await this.photos.assertUploaded(actor, added);
+
+    const isCreated = await this.write(save);
+    const { tenantId, userId } = actor;
+    const message = isCreated ? 'product created' : 'product updated';
+    this.log.log({ tenantId, userId, productId: id }, message);
+    return this.get(tenantId, id);
+  }
+
+  private async write(save: Save): Promise<boolean> {
+    try {
+      return await this.database.withTenant(save.actor.tenantId, (tx) => this.writeIn(tx, save));
+    } catch (error) {
+      // A photo belongs to one product: the database refuses the one of another.
+      if (getViolatedConstraint(error) !== 'product_images_pkey') throw error;
+      throw this.photos.refuse(save.actor);
+    }
+  }
+
+  private async writeIn(tx: TenantTransaction, save: Save): Promise<boolean> {
+    const { id, input, canCreate } = save;
+    const { photoIds, isAvailable, ...fields } = input;
+    const row = { ...fields, searchName: toSearchName(fields.name) };
+    // A new product starts available, and loses it below when it has no photos.
+    const isCreated =
+      canCreate && (await this.products.insertIfMissing(tx, id, { ...row, isAvailable: true }));
+
+    const current = await this.products.lock(tx, id);
+    if (!current) throw new NotFoundError();
+    if (current.isArchived) throw new ConflictError('PRODUCT_ARCHIVED');
+
+    const available = resolveAvailability(photoIds.length, isAvailable, current.isAvailable);
+    await this.products.update(tx, id, { ...row, isAvailable: available });
+    const photos = photoIds.map((photoId) => ({
+      id: photoId,
+      s3Key: photoKey(tx.tenantId, photoId),
+    }));
+    await this.products.replacePhotos(tx, id, photos);
+    return isCreated;
+  }
+
+  private findStored(tenantId: string, id: string): Promise<StoredProduct | null> {
+    return this.database.withTenant(tenantId, (tx) => this.products.find(tx, id));
+  }
+
+  private async toProduct({ images, archivedAt: _, ...product }: StoredProduct): Promise<Product> {
+    const photos = await Promise.all(
+      images.map(async ({ id, s3Key }) => ({ id, url: await this.photos.getUrl(s3Key) })),
+    );
+    return { ...product, photos };
+  }
+}

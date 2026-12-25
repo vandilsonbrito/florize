@@ -61,6 +61,21 @@ describe('createLoggerOptions', () => {
     expect(records()[0]).toMatchObject({ context: 'RoutesResolver', msg: 'mapped' });
   });
 
+  it('PROD-65 keeps the ids of a product and of a photo, and no other text in their place', () => {
+    const ids = {
+      productId: '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2d',
+      photoId: '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2e',
+    };
+    const { logger, records } = capture('api');
+
+    logger.info(ids, 'product created');
+    logger.info({ productId: 'Buquê da Maria', photoId: 'https://storage.test/x' }, 'x');
+
+    expect(records()[0]).toMatchObject(ids);
+    expect(records()[1]).not.toHaveProperty('productId');
+    expect(records()[1]).not.toHaveProperty('photoId');
+  });
+
   it('AUTH-57 keeps the ids of the store and of the person', () => {
     const ids = {
       tenantId: '0197a1b2-c3d4-7e5f-8a6b-7c8d9e0f1a2b',
