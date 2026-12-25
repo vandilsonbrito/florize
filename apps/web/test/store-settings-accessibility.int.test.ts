@@ -7,6 +7,9 @@ import { isFocused, waitForForm } from './forms';
 
 const TITLE = 'CONF-38 works from 320 to 960 px, with the keyboard and without axe violations';
 const WIDTHS = [320, 640, 960];
+// Next.js sends the title apart from the page, so for an instant a new page may have none. It is
+// waited for, instead of being looked for by axe at any moment.
+const WAITED_FOR = 'document-title';
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // The longest that the api accepts.
 const SLUG = 'a'.repeat(50);
@@ -57,12 +60,16 @@ describe('the store settings, from 320 to 960 px', () => {
 
   /** Neither the page nor an open dialog scrolls to the side, and axe finds nothing. */
   async function expectUsable(page: Page, state: string): Promise<void> {
+    await page.waitForFunction(() => document.title !== '');
     const wider = await page.evaluate(() =>
       [document.documentElement, ...document.querySelectorAll('dialog[open]')]
         .filter((element) => element.scrollWidth > element.clientWidth)
         .map((element) => element.tagName),
     );
-    const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(WCAG)
+      .disableRules(WAITED_FOR)
+      .analyze();
     const found = violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]);
     expect({ state, wider, found }).toEqual({ state, wider: [], found: [] });
   }
