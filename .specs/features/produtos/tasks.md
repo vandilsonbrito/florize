@@ -174,10 +174,10 @@ T23
 
 **Done when**:
 
-- [ ] Só `owner` recebe a autorização, e o arquivo vai para o caminho da loja da sessão
-- [ ] 10.485.760 bytes são aceitos, e 10.485.761, recusados com `PHOTO_TOO_LARGE`; tipo diferente, com `INVALID_PHOTO_TYPE`
-- [ ] A recusa entra no log com o ID de correlação, sem endereço assinado nem SHA-256
-- [ ] A verificação `full` passa
+- [x] Só `owner` recebe a autorização, e o arquivo vai para o caminho da loja da sessão
+- [x] 10.485.760 bytes são aceitos, e 10.485.761, recusados com `PHOTO_TOO_LARGE`; tipo diferente, com `INVALID_PHOTO_TYPE`
+- [x] A recusa entra no log com o ID de correlação, sem endereço assinado nem SHA-256
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -192,11 +192,11 @@ T23
 
 **Done when**:
 
-- [ ] Os limites exatos de nome, descrição e preço são aceitos, e o valor seguinte, recusado com o código do design
-- [ ] Todos os campos inválidos aparecem de uma vez
-- [ ] Descrição vazia ou só com espaços vira nula
-- [ ] Mais de 6 fotos ou foto repetida são recusadas
-- [ ] A verificação `quick` passa
+- [x] Os limites exatos de nome, descrição e preço são aceitos, e o valor seguinte, recusado com o código do design
+- [x] Todos os campos inválidos aparecem de uma vez
+- [x] Descrição vazia ou só com espaços vira nula
+- [x] Mais de 6 fotos ou foto repetida são recusadas
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -211,12 +211,12 @@ T23
 
 **Done when**:
 
-- [ ] O mesmo ID enviado duas vezes, em sequência ou ao mesmo tempo, deixa um produto só, com os últimos dados
-- [ ] Texto com extensão `.jpg`, foto não enviada e foto de outra loja são recusados com `INVALID_PHOTO`, sem gravar nada
-- [ ] Sem foto, o produto é salvo e fica indisponível
-- [ ] Uma loja no corpo é ignorada
-- [ ] Com o armazenamento parado, responde 503 e não grava nada
-- [ ] A verificação `full` passa
+- [x] O mesmo ID enviado duas vezes, em sequência ou ao mesmo tempo, deixa um produto só, com os últimos dados
+- [x] Texto com extensão `.jpg`, foto não enviada e foto de outra loja são recusados com `INVALID_PHOTO`, sem gravar nada
+- [x] Sem foto, o produto é salvo e fica indisponível
+- [x] Uma loja no corpo é ignorada
+- [x] Com o armazenamento parado, responde 503 e não grava nada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -231,12 +231,12 @@ T23
 
 **Done when**:
 
-- [ ] Dois salvamentos ao mesmo tempo terminam com os dados e as fotos de um deles, sem mistura
-- [ ] Sem `isAvailable`, vale a disponibilidade que está no banco
-- [ ] Tirar a última foto deixa o produto indisponível; pôr uma foto não o liga sozinho
-- [ ] A foto removida sai da resposta, e o arquivo continua no armazenamento
-- [ ] Editar só o preço funciona com o armazenamento parado
-- [ ] A verificação `full` passa
+- [x] Dois salvamentos ao mesmo tempo terminam com os dados e as fotos de um deles, sem mistura
+- [x] Sem `isAvailable`, vale a disponibilidade que está no banco
+- [x] Tirar a última foto deixa o produto indisponível; pôr uma foto não o liga sozinho
+- [x] A foto removida sai da resposta, e o arquivo continua no armazenamento
+- [x] Editar só o preço funciona com o armazenamento parado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -251,12 +251,12 @@ T23
 
 **Done when**:
 
-- [ ] "zinia" encontra "Zínias do campo", e "%" e "_" só encontram nomes com esses caracteres
-- [ ] A ordem é do mais novo ao mais antigo, sem repetir nem perder item entre páginas com a mesma data
-- [ ] `summary` não muda com a busca nem com a página
-- [ ] Um pedido de 500 por página devolve 100
-- [ ] A lista usa um número fixo de consultas, com 1 ou com 100 produtos
-- [ ] A verificação `full` passa
+- [x] "zinia" encontra "Zínias do campo", e "%" e "_" só encontram nomes com esses caracteres
+- [x] A ordem é do mais novo ao mais antigo, sem repetir nem perder item entre páginas com a mesma data
+- [x] `summary` não muda com a busca nem com a página
+- [x] Um pedido de 500 por página devolve 100
+- [x] A lista usa um número fixo de consultas, com 1 ou com 100 produtos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -271,10 +271,10 @@ T23
 
 **Done when**:
 
-- [ ] `owner` e `staff` ligam e desligam; repetir responde sucesso
-- [ ] Sem foto, responde 409 `PRODUCT_WITHOUT_PHOTO`
-- [ ] Ligar ao mesmo tempo em que outra pessoa salva sem fotos termina indisponível, em 20 rodadas
-- [ ] A verificação `full` passa
+- [x] `owner` e `staff` ligam e desligam; repetir responde sucesso
+- [x] Sem foto, responde 409 `PRODUCT_WITHOUT_PHOTO`
+- [x] Ligar ao mesmo tempo em que outra pessoa salva sem fotos termina indisponível, em 20 rodadas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -289,11 +289,11 @@ T23
 
 **Done when**:
 
-- [ ] O produto sai da lista, da busca e das contagens
-- [ ] Repetir responde sucesso e mantém a data
-- [ ] Editar e ligar um arquivado respondem 409 `PRODUCT_ARCHIVED`
-- [ ] Nome, preço e fotos continuam no banco
-- [ ] A verificação `full` passa
+- [x] O produto sai da lista, da busca e das contagens
+- [x] Repetir responde sucesso e mantém a data
+- [x] Editar e ligar um arquivado respondem 409 `PRODUCT_ARCHIVED`
+- [x] Nome, preço e fotos continuam no banco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -308,10 +308,10 @@ T23
 
 **Done when**:
 
-- [ ] Para cada rota: 401 sem sessão, 403 com vínculo revogado e, nas de `owner`, 403 para `staff` antes de procurar o produto
-- [ ] Com o produto da loja B, a loja A recebe o mesmo corpo de um produto inexistente, e nada muda
-- [ ] Cada mudança gera um registro com o ID de correlação, sem nome, endereço assinado nem SHA-256
-- [ ] A verificação `full` passa
+- [x] Para cada rota: 401 sem sessão, 403 com vínculo revogado e, nas de `owner`, 403 para `staff` antes de procurar o produto
+- [x] Com o produto da loja B, a loja A recebe o mesmo corpo de um produto inexistente, e nada muda
+- [x] Cada mudança gera um registro com o ID de correlação, sem nome, endereço assinado nem SHA-256
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -328,11 +328,11 @@ T23
 
 **Done when**:
 
-- [ ] A tela confere com `.specs/features/produtos/captures/painel-04a-produtos.png`, com as diferenças aprovadas
-- [ ] `staff` não vê "Novo produto" nem "Editar"
-- [ ] Sem foto, há um espaço neutro e 0 em "Fotos"
-- [ ] A 320 px, só a tabela rola para o lado
-- [ ] A verificação `full` passa
+- [x] A tela confere com `.specs/features/produtos/captures/painel-04a-produtos.png`, com as diferenças aprovadas
+- [x] `staff` não vê "Novo produto" nem "Editar"
+- [x] Sem foto, há um espaço neutro e 0 em "Fotos"
+- [x] A 320 px, só a tabela rola para o lado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -347,12 +347,12 @@ T23
 
 **Done when**:
 
-- [ ] Digitar busca uma vez depois da pausa e volta à primeira página
-- [ ] Limpar mostra a lista completa
-- [ ] Sem resultado, a tela cita o texto digitado e oferece limpar
-- [ ] Voltar no navegador recupera a busca anterior
-- [ ] Uma página que não existe mais abre a última
-- [ ] A verificação `full` passa
+- [x] Digitar busca uma vez depois da pausa e volta à primeira página
+- [x] Limpar mostra a lista completa
+- [x] Sem resultado, a tela cita o texto digitado e oferece limpar
+- [x] Voltar no navegador recupera a busca anterior
+- [x] Uma página que não existe mais abre a última
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -367,10 +367,10 @@ T23
 
 **Done when**:
 
-- [ ] A mudança aparece antes da resposta, e as contagens do topo acompanham
-- [ ] Em falha, volta à posição anterior e diz que nada foi salvo
-- [ ] Sem foto, fica "Desligado" e diz o motivo
-- [ ] A verificação `full` passa
+- [x] A mudança aparece antes da resposta, e as contagens do topo acompanham
+- [x] Em falha, volta à posição anterior e diz que nada foi salvo
+- [x] Sem foto, fica "Desligado" e diz o motivo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -387,9 +387,9 @@ T23
 
 **Done when**:
 
-- [ ] Aceita "189", "189,5", "189,00" e "1.890,00"
-- [ ] Recusa vazio, texto, "0", "10.000,01", "1,999" e "189.00", com o texto de como corrigir
-- [ ] A verificação `quick` passa
+- [x] Aceita "189", "189,5", "189,00" e "1.890,00"
+- [x] Recusa vazio, texto, "0", "10.000,01", "1,999" e "189.00", com o texto de como corrigir
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -404,10 +404,10 @@ T23
 
 **Done when**:
 
-- [ ] Uma foto de 4.000×3.000 marcada como deitada sai em pé, com 1.200×1.600 e o mesmo formato
-- [ ] 1.600 px seguem byte a byte iguais; 1.601 px são reduzidos
-- [ ] Texto, GIF e JPG cortado com extensão `.jpg` são recusados com o nome
-- [ ] A verificação `full` passa
+- [x] Uma foto de 4.000×3.000 marcada como deitada sai em pé, com 1.200×1.600 e o mesmo formato
+- [x] 1.600 px seguem byte a byte iguais; 1.601 px são reduzidos
+- [x] Texto, GIF e JPG cortado com extensão `.jpg` são recusados com o nome
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -422,10 +422,10 @@ T23
 
 **Done when**:
 
-- [ ] Cada falha tem nome, motivo e "Tentar de novo" com o nome do arquivo para leitor de tela
-- [ ] A página de componentes mostra o estado novo
-- [ ] Os testes atuais do componente continuam passando
-- [ ] A verificação `full` passa
+- [x] Cada falha tem nome, motivo e "Tentar de novo" com o nome do arquivo para leitor de tela
+- [x] A página de componentes mostra o estado novo
+- [x] Os testes atuais do componente continuam passando
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -440,11 +440,11 @@ T23
 
 **Done when**:
 
-- [ ] Vários arquivos vão juntos, e as fotos entram na ordem em que foram escolhidas
-- [ ] Um arquivo recusado não interrompe os outros
-- [ ] Com 5 fotos e 3 arquivos, entra 1, e a tela cita os 2 que ficaram de fora
-- [ ] "Tentar de novo" pede uma autorização nova
-- [ ] A verificação `full` passa
+- [x] Vários arquivos vão juntos, e as fotos entram na ordem em que foram escolhidas
+- [x] Um arquivo recusado não interrompe os outros
+- [x] Com 5 fotos e 3 arquivos, entra 1, e a tela cita os 2 que ficaram de fora
+- [x] "Tentar de novo" pede uma autorização nova
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -459,12 +459,12 @@ T23
 
 **Done when**:
 
-- [ ] A tela confere com `.specs/features/produtos/captures/painel-04b-produto-formulario.png`, com as diferenças aprovadas
-- [ ] Uma nova tentativa depois de queda de conexão usa o mesmo ID
-- [ ] `isAvailable` só vai no envio se a pessoa mexeu no interruptor
-- [ ] `staff` vê o acesso negado, e a api não é consultada
-- [ ] Depois de salvar sem foto, a lista diz que o produto precisa de uma
-- [ ] A verificação `full` passa
+- [x] A tela confere com `.specs/features/produtos/captures/painel-04b-produto-formulario.png`, com as diferenças aprovadas
+- [x] Uma nova tentativa depois de queda de conexão usa o mesmo ID
+- [x] `isAvailable` só vai no envio se a pessoa mexeu no interruptor
+- [x] `staff` vê o acesso negado, e a api não é consultada
+- [x] Depois de salvar sem foto, a lista diz que o produto precisa de uma
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -479,10 +479,10 @@ T23
 
 **Done when**:
 
-- [ ] A janela cita o nome do produto e os três efeitos
-- [ ] Esc e o botão de desistir não arquivam; durante o envio, a janela não fecha
-- [ ] Um produto já arquivado mostra o aviso e a volta à lista
-- [ ] A verificação `full` passa
+- [x] A janela cita o nome do produto e os três efeitos
+- [x] Esc e o botão de desistir não arquivam; durante o envio, a janela não fecha
+- [x] Um produto já arquivado mostra o aviso e a volta à lista
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

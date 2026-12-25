@@ -23,7 +23,7 @@
 
 .photo {
   position: relative;
-  width: 120px;
+  width: var(--photo-width, 120px);
   aspect-ratio: 4 / 5;
   border-radius: var(--raio-controle);
   background: var(--cinza-claro);
@@ -95,10 +95,24 @@
 }
 
 .rejected,
+.failures,
 .progress {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* Empty, it takes no space between the others. */
+.failures:empty {
+  position: absolute;
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-8);
 }
 
 .error {

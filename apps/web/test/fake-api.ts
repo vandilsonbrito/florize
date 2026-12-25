@@ -1,6 +1,8 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { text } from 'node:stream/consumers';
+import { buffer } from 'node:stream/consumers';
+import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
+import { catalog, followProduct, listProducts, type Product } from './fake-products';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
@@ -116,15 +118,19 @@ interface ReceivedRequest {
   route: string;
   headers: IncomingHttpHeaders;
   body: string;
+  /** The body as it arrived, as of a file. */
+  bytes: Buffer;
 }
 
-interface Answer {
+export interface Answer {
   status: number;
   headers?: Record<string, string>;
   /** Sent as JSON, unless it is already a text. */
   body?: unknown;
   /** The answer waits for this. */
   after?: Promise<void>;
+  /** The connection drops instead. */
+  drop?: boolean;
 }
 
 /** Follows the contracts of the `design.md` of the specs, without a database. */
@@ -145,21 +151,29 @@ export class FakeApi {
   members: Member[] = [];
   invitations: Invitation[] = [];
 
+  /** The products that are not archived, from the newest to the oldest. */
+  products: Product[] = [];
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
   /** The password links that still work. */
   resetTokens = new Set<string>();
 
+  /** How many uploads were authorized, which gives each photo its id. */
+  private photoCount = 0;
+
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
     void this.receive(request).then(async (answer) => {
-      if (!answer) return request.socket.destroy();
-      await (answer.after ?? this.hold);
+      await (answer?.after ?? this.hold);
+      if (!answer || answer.drop) return request.socket.destroy();
       const { status, headers, body = '' } = answer;
       const isText = typeof body === 'string';
       response.writeHead(status, {
         'Content-Type': isText ? 'text/plain' : 'application/json',
+        // The storage is at another address than the page.
+        ...(request.url?.startsWith(STORAGE_PATH) && STORAGE_CORS),
         ...headers,
       });
       response.end(isText ? body : JSON.stringify(body));
@@ -184,6 +198,8 @@ export class FakeApi {
     this.hold = undefined;
     this.settings = { ...SETTINGS };
     this.resetTeam();
+    this.products = catalog();
+    this.photoCount = 0;
     this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
     this.answers.clear();
@@ -215,9 +231,13 @@ export class FakeApi {
 
   private async receive(request: IncomingMessage): Promise<Answer | null> {
     const route = `${request.method} ${request.url}`;
-    const body = await text(request);
-    this.requests.push({ route, headers: request.headers, body });
+    const bytes = await buffer(request);
+    const body = bytes.toString();
+    this.requests.push({ route, headers: request.headers, body, bytes });
     if (this.isOff) return null;
+    if (request.url?.startsWith(STORAGE_PATH)) {
+      return this.answers.get(route) ?? answerStorage(request.method!, request.headers, bytes);
+    }
     return this.answers.get(route) ?? this.followContract(route, request.headers, body);
   }
 
@@ -257,8 +277,21 @@ export class FakeApi {
       default:
         if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
+        if (route === 'POST /api/v1/product-photos') {
+          return authorizePhoto(body, `${this.url}${STORAGE_PATH}photo-${++this.photoCount}`);
+        }
+        if (route.includes('/products')) return this.followProductContract(route, body);
         return this.followTeamContract(route, body);
     }
+  }
+
+  private followProductContract(route: string, body: string): Answer {
+    const url = new URL(route.replace('GET ', ''), 'http://localhost');
+    if (route.startsWith('GET ') && url.pathname === '/api/v1/products') {
+      return listProducts(this.products, url.searchParams);
+    }
+    const changed = followProduct(this.products, route, body);
+    return changed ?? { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
   }
 
   /** The same answer with and without an account. */

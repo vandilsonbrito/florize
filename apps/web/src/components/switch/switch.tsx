@@ -10,7 +10,7 @@ export interface SwitchProps {
   disabled?: boolean;
 }
 
-/** Turns on or off something that is valid at once. In a form with "Salvar", use a Checkbox. */
+/** Turns on or off. In a form with "Salvar", the change is valid only after saving. */
 export function Switch({ label, checked, onChange, disabled = false }: SwitchProps) {
   return (
     <button

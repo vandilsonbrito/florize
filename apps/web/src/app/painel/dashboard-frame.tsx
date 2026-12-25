@@ -28,7 +28,8 @@ export function DashboardFrame({ storeName, personName, role, children }: Dashbo
     href,
     label,
     icon: <Icon />,
-    isCurrent: href === currentPath,
+    // A page inside an area, as the form of a product, is still in it.
+    isCurrent: currentPath === href || currentPath.startsWith(`${href}/`),
   }));
 
   return (

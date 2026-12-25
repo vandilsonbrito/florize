@@ -263,90 +263,90 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| PROD-01 | P1: Cadastrar e editar um arranjo | T19 | Pending |
-| PROD-02 | P1: Cadastrar e editar um arranjo | T19 | Pending |
-| PROD-03 | P1: Cadastrar e editar um arranjo | T6, T19, T21 | Pending |
-| PROD-04 | P1: Cadastrar e editar um arranjo | T7, T19, T21 | Pending |
-| PROD-05 | P1: Cadastrar e editar um arranjo | T19, T21 | Pending |
-| PROD-06 | P1: Cadastrar e editar um arranjo | T19 | Pending |
-| PROD-07 | P1: Cadastrar e editar um arranjo | T19 | Pending |
-| PROD-08 | P1: Cadastrar e editar um arranjo | T6, T19 | Pending |
-| PROD-09 | P1: Cadastrar e editar um arranjo | T5, T19 | Pending |
-| PROD-10 | P1: Cadastrar e editar um arranjo | T5, T15, T19 | Pending |
-| PROD-11 | P1: Cadastrar e editar um arranjo | T5, T6, T15 | Pending |
-| PROD-12 | P1: Cadastrar e editar um arranjo | T19 | Pending |
-| PROD-13 | P1: Cadastrar e editar um arranjo | T7 | Pending |
-| PROD-14 | P1: Enviar e remover fotos | T18, T21, T23 | Pending |
-| PROD-15 | P1: Enviar e remover fotos | T18, T21 | Pending |
-| PROD-16 | P1: Enviar e remover fotos | T18 | Pending |
-| PROD-17 | P1: Enviar e remover fotos | T18 | Pending |
-| PROD-18 | P1: Enviar e remover fotos | T18 | Pending |
+| PROD-01 | P1: Cadastrar e editar um arranjo | T19 | Implementing |
+| PROD-02 | P1: Cadastrar e editar um arranjo | T19 | Implementing |
+| PROD-03 | P1: Cadastrar e editar um arranjo | T6, T19, T21 | Implementing |
+| PROD-04 | P1: Cadastrar e editar um arranjo | T7, T19, T21 | Implementing |
+| PROD-05 | P1: Cadastrar e editar um arranjo | T19, T21 | Implementing |
+| PROD-06 | P1: Cadastrar e editar um arranjo | T19 | Implementing |
+| PROD-07 | P1: Cadastrar e editar um arranjo | T19 | Implementing |
+| PROD-08 | P1: Cadastrar e editar um arranjo | T6, T19 | Implementing |
+| PROD-09 | P1: Cadastrar e editar um arranjo | T5, T19 | Implementing |
+| PROD-10 | P1: Cadastrar e editar um arranjo | T5, T15, T19 | Implementing |
+| PROD-11 | P1: Cadastrar e editar um arranjo | T5, T6, T15 | Implementing |
+| PROD-12 | P1: Cadastrar e editar um arranjo | T19 | Implementing |
+| PROD-13 | P1: Cadastrar e editar um arranjo | T7 | Implementing |
+| PROD-14 | P1: Enviar e remover fotos | T18, T21, T23 | Implementing |
+| PROD-15 | P1: Enviar e remover fotos | T18, T21 | Implementing |
+| PROD-16 | P1: Enviar e remover fotos | T18 | Implementing |
+| PROD-17 | P1: Enviar e remover fotos | T18 | Implementing |
+| PROD-18 | P1: Enviar e remover fotos | T18 | Implementing |
 | PROD-19 | P1: Enviar e remover fotos | T3, T4, T18 | Implementing |
-| PROD-20 | P1: Enviar e remover fotos | T4, T18 | Pending |
-| PROD-21 | P1: Enviar e remover fotos | T4, T16 | Pending |
-| PROD-22 | P1: Enviar e remover fotos | T6, T16 | Pending |
-| PROD-23 | P1: Enviar e remover fotos | T5, T17, T18 | Pending |
-| PROD-24 | P1: Enviar e remover fotos | T18 | Pending |
+| PROD-20 | P1: Enviar e remover fotos | T4, T18 | Implementing |
+| PROD-21 | P1: Enviar e remover fotos | T4, T16 | Implementing |
+| PROD-22 | P1: Enviar e remover fotos | T6, T16 | Implementing |
+| PROD-23 | P1: Enviar e remover fotos | T5, T17, T18 | Implementing |
+| PROD-24 | P1: Enviar e remover fotos | T18 | Implementing |
 | PROD-25 | P1: Enviar e remover fotos | T3, T17, T18 | Implementing |
-| PROD-26 | P1: Enviar e remover fotos | T18, T19 | Pending |
+| PROD-26 | P1: Enviar e remover fotos | T18, T19 | Implementing |
 | PROD-27 | P1: Enviar e remover fotos | T2, T4 | Implementing |
 | PROD-28 | P1: Enviar e remover fotos | T3, T4 | Implementing |
-| PROD-29 | P1: Enviar e remover fotos | T6 | Pending |
-| PROD-30 | P1: Ver a lista e tirar um arranjo de venda | T12 | Pending |
-| PROD-31 | P1: Ver a lista e tirar um arranjo de venda | T8, T12 | Pending |
-| PROD-32 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Pending |
-| PROD-33 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Pending |
-| PROD-34 | P1: Ver a lista e tirar um arranjo de venda | T9, T14, T21 | Pending |
+| PROD-29 | P1: Enviar e remover fotos | T6 | Implementing |
+| PROD-30 | P1: Ver a lista e tirar um arranjo de venda | T12 | Implementing |
+| PROD-31 | P1: Ver a lista e tirar um arranjo de venda | T8, T12 | Implementing |
+| PROD-32 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Implementing |
+| PROD-33 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Implementing |
+| PROD-34 | P1: Ver a lista e tirar um arranjo de venda | T9, T14, T21 | Implementing |
 | PROD-35 | P1: Ver a lista e tirar um arranjo de venda | T1, T6 | Implementing |
-| PROD-36 | P1: Ver a lista e tirar um arranjo de venda | T9 | Pending |
-| PROD-37 | P1: Ver a lista e tirar um arranjo de venda | T14 | Pending |
-| PROD-38 | P1: Ver a lista e tirar um arranjo de venda | T9 | Pending |
-| PROD-39 | P1: Ver a lista e tirar um arranjo de venda | T7, T19 | Pending |
-| PROD-40 | P1: Limitar o que cada papel e cada loja acessa | T12 | Pending |
-| PROD-41 | P1: Limitar o que cada papel e cada loja acessa | T19 | Pending |
-| PROD-42 | P1: Limitar o que cada papel e cada loja acessa | T11 | Pending |
-| PROD-43 | P1: Limitar o que cada papel e cada loja acessa | T11 | Pending |
+| PROD-36 | P1: Ver a lista e tirar um arranjo de venda | T9 | Implementing |
+| PROD-37 | P1: Ver a lista e tirar um arranjo de venda | T14 | Implementing |
+| PROD-38 | P1: Ver a lista e tirar um arranjo de venda | T9 | Implementing |
+| PROD-39 | P1: Ver a lista e tirar um arranjo de venda | T7, T19 | Implementing |
+| PROD-40 | P1: Limitar o que cada papel e cada loja acessa | T12 | Implementing |
+| PROD-41 | P1: Limitar o que cada papel e cada loja acessa | T19 | Implementing |
+| PROD-42 | P1: Limitar o que cada papel e cada loja acessa | T11 | Implementing |
+| PROD-43 | P1: Limitar o que cada papel e cada loja acessa | T11 | Implementing |
 | PROD-44 | P1: Limitar o que cada papel e cada loja acessa | T1, T11 | Implementing |
-| PROD-45 | P1: Limitar o que cada papel e cada loja acessa | T6, T11 | Pending |
-| PROD-46 | P2: Arquivar um arranjo | T20 | Pending |
-| PROD-47 | P2: Arquivar um arranjo | T10, T20, T21 | Pending |
-| PROD-48 | P2: Arquivar um arranjo | T20 | Pending |
-| PROD-49 | P2: Arquivar um arranjo | T8, T10 | Pending |
+| PROD-45 | P1: Limitar o que cada papel e cada loja acessa | T6, T11 | Implementing |
+| PROD-46 | P2: Arquivar um arranjo | T20 | Implementing |
+| PROD-47 | P2: Arquivar um arranjo | T10, T20, T21 | Implementing |
+| PROD-48 | P2: Arquivar um arranjo | T20 | Implementing |
+| PROD-49 | P2: Arquivar um arranjo | T8, T10 | Implementing |
 | PROD-50 | P2: Arquivar um arranjo | T1, T10 | Implementing |
-| PROD-51 | P2: Arquivar um arranjo | T7, T9, T10, T19, T20 | Pending |
-| PROD-52 | P2: Arquivar um arranjo | T10 | Pending |
-| PROD-53 | P2: Buscar e percorrer a lista | T8, T13 | Pending |
-| PROD-54 | P2: Buscar e percorrer a lista | T13 | Pending |
-| PROD-55 | P2: Buscar e percorrer a lista | T13 | Pending |
-| PROD-56 | P2: Buscar e percorrer a lista | T8, T13 | Pending |
-| PROD-57 | P2: Buscar e percorrer a lista | T12, T13 | Pending |
-| PROD-58 | P2: Buscar e percorrer a lista | T8 | Pending |
-| PROD-59 | Edge Cases | T12 | Pending |
-| PROD-60 | Edge Cases | T12 | Pending |
-| PROD-61 | Edge Cases | T12 | Pending |
-| PROD-62 | Edge Cases | T12 | Pending |
-| PROD-63 | Edge Cases | T12 | Pending |
-| PROD-64 | Edge Cases | T8, T12 | Pending |
-| PROD-65 | Edge Cases | T4, T11 | Pending |
+| PROD-51 | P2: Arquivar um arranjo | T7, T9, T10, T19, T20 | Implementing |
+| PROD-52 | P2: Arquivar um arranjo | T10 | Implementing |
+| PROD-53 | P2: Buscar e percorrer a lista | T8, T13 | Implementing |
+| PROD-54 | P2: Buscar e percorrer a lista | T13 | Implementing |
+| PROD-55 | P2: Buscar e percorrer a lista | T13 | Implementing |
+| PROD-56 | P2: Buscar e percorrer a lista | T8, T13 | Implementing |
+| PROD-57 | P2: Buscar e percorrer a lista | T12, T13 | Implementing |
+| PROD-58 | P2: Buscar e percorrer a lista | T8 | Implementing |
+| PROD-59 | Edge Cases | T12 | Implementing |
+| PROD-60 | Edge Cases | T12 | Implementing |
+| PROD-61 | Edge Cases | T12 | Implementing |
+| PROD-62 | Edge Cases | T12 | Implementing |
+| PROD-63 | Edge Cases | T12 | Implementing |
+| PROD-64 | Edge Cases | T8, T12 | Implementing |
+| PROD-65 | Edge Cases | T4, T11 | Implementing |
 | PROD-66 | Edge Cases | T22 | Pending |
-| PROD-67 | P1: Cadastrar e editar um arranjo | T6, T19 | Pending |
-| PROD-68 | P1: Cadastrar e editar um arranjo | T5, T19 | Pending |
-| PROD-69 | P1: Cadastrar e editar um arranjo | T5, T19 | Pending |
+| PROD-67 | P1: Cadastrar e editar um arranjo | T6, T19 | Implementing |
+| PROD-68 | P1: Cadastrar e editar um arranjo | T5, T19 | Implementing |
+| PROD-69 | P1: Cadastrar e editar um arranjo | T5, T19 | Implementing |
 | PROD-70 | P1: Cadastrar e editar um arranjo | T1, T5 | Implementing |
-| PROD-71 | P1: Cadastrar e editar um arranjo | T6 | Pending |
-| PROD-72 | P1: Cadastrar e editar um arranjo | T7, T19 | Pending |
-| PROD-73 | P1: Enviar e remover fotos | T6, T19 | Pending |
-| PROD-74 | P1: Enviar e remover fotos | T7, T19 | Pending |
-| PROD-75 | P1: Enviar e remover fotos | T7 | Pending |
+| PROD-71 | P1: Cadastrar e editar um arranjo | T6 | Implementing |
+| PROD-72 | P1: Cadastrar e editar um arranjo | T7, T19 | Implementing |
+| PROD-73 | P1: Enviar e remover fotos | T6, T19 | Implementing |
+| PROD-74 | P1: Enviar e remover fotos | T7, T19 | Implementing |
+| PROD-75 | P1: Enviar e remover fotos | T7 | Implementing |
 | PROD-76 | P1: Enviar e remover fotos | T1, T6, T19 | Implementing |
-| PROD-77 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Pending |
-| PROD-78 | P1: Ver a lista e tirar um arranjo de venda | T9 | Pending |
-| PROD-79 | P1: Ver a lista e tirar um arranjo de venda | T8 | Pending |
-| PROD-80 | P1: Limitar o que cada papel e cada loja acessa | T11 | Pending |
-| PROD-81 | P1: Cadastrar e editar um arranjo | T5 | Pending |
-| PROD-82 | P1: Enviar e remover fotos | T16 | Pending |
-| PROD-83 | P1: Enviar e remover fotos | T16 | Pending |
-| PROD-84 | P1: Enviar e remover fotos | T7, T21 | Pending |
+| PROD-77 | P1: Ver a lista e tirar um arranjo de venda | T9, T14 | Implementing |
+| PROD-78 | P1: Ver a lista e tirar um arranjo de venda | T9 | Implementing |
+| PROD-79 | P1: Ver a lista e tirar um arranjo de venda | T8 | Implementing |
+| PROD-80 | P1: Limitar o que cada papel e cada loja acessa | T11 | Implementing |
+| PROD-81 | P1: Cadastrar e editar um arranjo | T5 | Implementing |
+| PROD-82 | P1: Enviar e remover fotos | T16 | Implementing |
+| PROD-83 | P1: Enviar e remover fotos | T16 | Implementing |
+| PROD-84 | P1: Enviar e remover fotos | T7, T21 | Implementing |
 
 **Coverage:** 84 total, 84 mapped to tasks, 0 unmapped
 

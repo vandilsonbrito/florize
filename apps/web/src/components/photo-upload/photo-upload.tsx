@@ -1,8 +1,9 @@
 'use client';
 
 import { CircleAlert, ImagePlus, Trash2 } from 'lucide-react';
-import { useRef, useState, type ChangeEvent, type DragEvent } from 'react';
+import { useRef, useState, type ChangeEvent, type DragEvent, type Ref } from 'react';
 import { joinClasses } from '../../lib/join-classes';
+import { Button } from '../button/button';
 import { IconButton } from '../icon-button/icon-button';
 import styles from './photo-upload.module.css';
 import { PHOTO_TYPES, validatePhotos, type RejectedPhoto } from './validate-photos';
@@ -20,23 +21,60 @@ interface Upload {
   percent: number;
 }
 
+/** A file that did not arrive, and can be sent again. */
+interface Failure {
+  id: string;
+  fileName: string;
+  /** A sentence, as in "A conexão caiu.". */
+  reason: string;
+}
+
 export interface PhotoUploadProps {
   photos: Photo[];
   /** The files being sent now. */
   uploads: Upload[];
-  /** Gets only JPG and PNG files of up to 10 MB. The component shows why it refused the others. */
+  failures?: Failure[];
+  onRetry?(failureId: string): void;
+  /** Names of the files that did not fit in the photos of a product. */
+  leftOut?: string[];
+  /** What the screen refused, as in "x.jpg não é JPG nem PNG". */
+  refusals?: string[];
+  /**
+   * Gets only JPG and PNG files of up to 10 MB, after every choice, even with none of them. The
+   * component shows why it refused the others.
+   */
   onFilesAccepted(files: File[]): void;
   onRemove(photoId: string): void;
 }
 
-export function PhotoUpload({ photos, uploads, onFilesAccepted, onRemove }: PhotoUploadProps) {
+export function PhotoUpload({
+  photos,
+  uploads,
+  failures = [],
+  onRetry,
+  leftOut = [],
+  refusals = [],
+  onFilesAccepted,
+  onRemove,
+}: PhotoUploadProps) {
   const [rejected, setRejected] = useState<RejectedPhoto[]>([]);
   const [isDragging, setIsDragging] = useState(false);
+  const picker = useRef<HTMLButtonElement>(null);
+  const messages = [...rejected.map(({ message }) => message), ...refusals];
+  if (leftOut.length > 0) {
+    messages.push(`Cada produto tem até 6 fotos. Ficaram de fora: ${leftOut.join(', ')}.`);
+  }
+
+  function retry(failureId: string) {
+    // Before the button leaves the page with the focus.
+    picker.current?.focus();
+    onRetry?.(failureId);
+  }
 
   function receiveFiles(files: File[]) {
     const result = validatePhotos(files);
     setRejected(result.rejected);
-    if (result.accepted.length > 0) onFilesAccepted(result.accepted);
+    onFilesAccepted(result.accepted);
   }
 
   function handleDragOver(event: DragEvent) {
@@ -66,9 +104,10 @@ export function PhotoUpload({ photos, uploads, onFilesAccepted, onRemove }: Phot
     >
       <div className={styles.row}>
         {photos.length > 0 && <PhotoList photos={photos} onRemove={onRemove} />}
-        <FilePicker isDragging={isDragging} onFiles={receiveFiles} />
+        <FilePicker ref={picker} isDragging={isDragging} onFiles={receiveFiles} />
       </div>
-      {rejected.length > 0 && <RejectedFiles files={rejected} />}
+      {messages.length > 0 && <RejectedFiles messages={messages} />}
+      <FailedUploads failures={failures} onRetry={retry} />
       {uploads.map((upload) => (
         <UploadProgress key={upload.id} {...upload} />
       ))}
@@ -99,11 +138,12 @@ function PhotoList({ photos, onRemove }: Pick<PhotoUploadProps, 'photos' | 'onRe
 }
 
 interface FilePickerProps {
+  ref: Ref<HTMLButtonElement>;
   isDragging: boolean;
   onFiles(files: File[]): void;
 }
 
-function FilePicker({ isDragging, onFiles }: FilePickerProps) {
+function FilePicker({ ref, isDragging, onFiles }: FilePickerProps) {
   const input = useRef<HTMLInputElement>(null);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -116,6 +156,7 @@ function FilePicker({ isDragging, onFiles }: FilePickerProps) {
   return (
     <>
       <button
+        ref={ref}
         type="button"
         className={joinClasses(styles.picker, isDragging && styles.dragging)}
         onClick={() => input.current?.click()}
@@ -136,17 +177,39 @@ function FilePicker({ isDragging, onFiles }: FilePickerProps) {
   );
 }
 
-function RejectedFiles({ files }: { files: RejectedPhoto[] }) {
+function RejectedFiles({ messages }: { messages: string[] }) {
   return (
     <div role="alert" className={styles.rejected}>
-      {files.map(({ message }, index) => (
+      {messages.map((message, index) => (
         // Two files from different folders can have the same name.
-        <p key={index} className={styles.error}>
-          <CircleAlert className={styles.errorIcon} />
-          <span>{message}</span>
-        </p>
+        <ErrorLine key={index} message={message} />
       ))}
     </div>
+  );
+}
+
+/** Always in the page, so that screen readers announce the failure that enters it. */
+function FailedUploads({ failures, onRetry }: { failures: Failure[]; onRetry(id: string): void }) {
+  return (
+    <div aria-live="assertive" className={styles.failures}>
+      {failures.map(({ id, fileName, reason }) => (
+        <div key={id} className={styles.failure}>
+          <ErrorLine message={`${fileName} não foi enviada. ${reason}`} />
+          <Button variant="outline" onClick={() => onRetry(id)}>
+            Tentar de novo<span className="visually-hidden"> {fileName}</span>
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ErrorLine({ message }: { message: string }) {
+  return (
+    <p className={styles.error}>
+      <CircleAlert className={styles.errorIcon} />
+      <span>{message}</span>
+    </p>
   );
 }
 

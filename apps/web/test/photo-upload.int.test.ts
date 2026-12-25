@@ -1,6 +1,7 @@
 import type { Locator } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findExample, startBrowser, type TestBrowser } from './browser';
+import { isFocused } from './forms';
 
 interface TestFile {
   name: string;
@@ -195,6 +196,36 @@ describe('PhotoUpload', () => {
     await example.getByRole('button', { name: 'Remover foto 1', exact: true }).click();
 
     await expect.poll(() => readMain().getAttribute('alt')).toBe('Cravos rosa');
+  });
+
+  it('PROD-25 says which file failed and why, and offers to try it again', async () => {
+    const { example, picker } = await openUpload();
+    const failure = example.getByText('cravos.jpg não foi enviada. A conexão caiu.', {
+      exact: true,
+    });
+    expect(await failure.isVisible()).toBe(true);
+
+    await example.getByRole('button', { name: 'Tentar de novo cravos.jpg', exact: true }).click();
+
+    await example.getByRole('progressbar', { name: 'Enviando cravos.jpg' }).waitFor();
+    expect(await failure.count()).toBe(0);
+    // The button left the page, and the focus stays in the component.
+    expect(await isFocused(picker)).toBe(true);
+  });
+
+  it('PROD-23 names the files that are left out of the 6 photos', async () => {
+    const { choose, readRejected } = await openUpload();
+
+    // There are 2 photos, so 4 of the 6 files fit.
+    await choose(
+      ...['a', 'b', 'c', 'd', 'lirios', 'rosas'].map((name) =>
+        createFile(`${name}.jpg`, 'image/jpeg'),
+      ),
+    );
+
+    await expect
+      .poll(readRejected)
+      .toEqual(['Cada produto tem até 6 fotos. Ficaram de fora: lirios.jpg, rosas.jpg.']);
   });
 
   it('breaks the line of a long text instead of leaving a narrow window', async () => {
