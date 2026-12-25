@@ -28,6 +28,14 @@ export class PasswordResetRepository {
     return (await tx.client.passwordResetToken.count({ where })) > 0;
   }
 
+  async findUserId(tx: Transaction, id: string, now: Date): Promise<string | null> {
+    const reset = await tx.client.passwordResetToken.findUnique({
+      where: { id, expiresAt: { gt: now } },
+      select: { userId: true },
+    });
+    return reset?.userId ?? null;
+  }
+
   /**
    * Deletes the link and tells whose it was, in one statement: of two requests with the same
    * link, only one gets the account.

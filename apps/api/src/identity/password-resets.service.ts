@@ -45,6 +45,14 @@ export class PasswordResetsService {
     return this.resets.isValid(this.database, hashLinkToken(token), new Date());
   }
 
+  /** Who receives the e-mail of a link, or `null` if the link no longer works. */
+  async findEmail(id: string): Promise<{ name: string; email: string } | null> {
+    const userId = await this.resets.findUserId(this.database, id, new Date());
+    if (!userId) return null;
+    const [contact] = await this.accounts.findContacts([userId]);
+    return contact ? { name: contact.name, email: contact.email } : null;
+  }
+
   /** Changes the password, uses the link and ends every session of the account. */
   async changePassword(token: string, password: string): Promise<void> {
     // Spares the slow hash for a link that is already dead.
