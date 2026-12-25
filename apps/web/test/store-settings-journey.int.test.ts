@@ -33,6 +33,7 @@ describe('the store settings, with the real api and database', () => {
     browser = await startBrowser(`http://127.0.0.1:${port}`);
     const api = startProcess('dist/main.js', {
       DATABASE_URL: database.url('florize_app'),
+      LINK_TOKEN_SECRET: 'test-only-fake-link-token-secret',
       WEB_ORIGIN: browser.url,
       PORT: String(port),
     });
