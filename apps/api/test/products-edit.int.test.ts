@@ -43,7 +43,7 @@ describe('reading and editing a product', () => {
     }
   });
 
-  it('PROD-04 saves the new data, and changes no other row', async () => {
+  it('PROD-04 PROD-13 saves the new data, and changes no other row', async () => {
     const other = await catalog.createProduct({ name: 'Girassóis' });
     const product = await catalog.createProduct();
     const before = await catalog.snapshot();
@@ -65,7 +65,7 @@ describe('reading and editing a product', () => {
     const after = await catalog.snapshot();
     const { products: rowsBefore, ...restBefore } = before;
     const { products: rowsAfter, ...restAfter } = after;
-    // PROD-13: nothing else in the database moves, so no order could.
+    // Nothing else in the database moves, so no order could.
     expect(restAfter).toEqual(restBefore);
     const changed = rowsAfter!.filter((row) => !rowsBefore!.includes(row));
     expect(changed).toHaveLength(1);
