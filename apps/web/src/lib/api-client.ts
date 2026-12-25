@@ -18,20 +18,29 @@ const PAGE_AFTER_LOST_ACCESS = new Map([
   ['NO_ACTIVE_STORE', '/sem-loja'],
 ]);
 
-/** Calls the api from the browser. Returns what went wrong, or `null` when it worked. */
+/**
+ * Calls the api from the browser. Returns what went wrong, or `null` when it worked. Who needs the
+ * body of the answer gets it in `onBody`.
+ */
 export async function sendToApi(
   method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   path: string,
   values?: object,
+  onBody?: (body: unknown) => void,
 ): Promise<ApiFailure | null> {
-  const failure = await send(method, path, values).catch(() => NO_ANSWER);
+  const failure = await send(method, path, values, onBody).catch(() => NO_ANSWER);
 
   const nextPage = failure && PAGE_AFTER_LOST_ACCESS.get(failure.code);
   if (nextPage) window.location.assign(nextPage);
   return failure;
 }
 
-async function send(method: string, path: string, values?: object): Promise<ApiFailure | null> {
+async function send(
+  method: string,
+  path: string,
+  values?: object,
+  onBody?: (body: unknown) => void,
+): Promise<ApiFailure | null> {
   const response = await fetch(path, {
     method,
     ...(values && {
@@ -40,7 +49,9 @@ async function send(method: string, path: string, values?: object): Promise<ApiF
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  return response.ok ? null : readFailure(response);
+  if (!response.ok) return readFailure(response);
+  if (onBody) onBody(await response.json());
+  return null;
 }
 
 /** Without the api, what answers in its place is not in its format. */
