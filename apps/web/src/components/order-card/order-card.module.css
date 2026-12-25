@@ -1,0 +1,36 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-16);
+  padding: var(--espaco-16);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.quantity {
+  min-width: 30px;
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.info {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: 17px;
+}
+
+.details {
+  margin-bottom: 10px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}

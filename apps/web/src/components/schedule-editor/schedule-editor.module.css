@@ -1,0 +1,67 @@
+.schedule {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+}
+
+.schedule th,
+.schedule td {
+  padding: var(--espaco-8);
+  border-bottom: 1px solid var(--linha);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule thead th {
+  border-bottom-color: var(--borda-controle);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.schedule th:first-child {
+  padding-inline: var(--espaco-12);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.field {
+  width: 60px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--raio-controle);
+  background: var(--branco);
+  color: var(--tinta);
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.field[aria-invalid='true'] {
+  border: 2px solid var(--perigo);
+  background: var(--cancelado-fundo);
+}
+
+.capacity {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.reserved {
+  display: block;
+  margin-top: 3px;
+  color: var(--texto-suave);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.field[aria-invalid='true'] + .reserved {
+  color: var(--perigo-texto);
+}
+
+.closed {
+  color: var(--texto-suave);
+  font-size: 14px;
+}

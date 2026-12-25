@@ -1,0 +1,83 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+
+.step:not(:last-child) {
+  min-height: 54px;
+}
+
+/* The line to the next step, below the mark. */
+.step:not(:last-child)::before {
+  position: absolute;
+  top: 36px;
+  bottom: 0;
+  left: 17px;
+  width: 2px;
+  background: var(--trilha);
+  content: '';
+}
+
+.done:not(:last-child)::before {
+  background: var(--confirmado-borda);
+}
+
+.mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.done .mark {
+  background: var(--confirmado-fundo);
+  color: var(--confirmado-texto);
+}
+
+.current .mark {
+  background: var(--preparo-texto);
+  color: var(--branco);
+}
+
+.upcoming .mark {
+  border: 2px dashed var(--trilha-futura);
+  background: var(--branco);
+  color: var(--texto-suave);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 5px 0 18px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.current .label {
+  font-weight: 700;
+}
+
+.detail,
+.upcoming .label {
+  color: var(--texto-suave);
+}

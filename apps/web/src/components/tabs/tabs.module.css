@@ -1,0 +1,26 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-24);
+  border-bottom: 1px solid var(--linha);
+}
+
+.tab {
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--tinta);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--rosa-antigo);
+  color: var(--rosa-antigo);
+}

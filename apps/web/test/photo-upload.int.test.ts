@@ -1,0 +1,186 @@
+import type { Locator } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { findExample, startBrowser, type TestBrowser } from './browser';
+
+interface TestFile {
+  name: string;
+  mimeType: string;
+  buffer: Buffer;
+}
+
+const createFile = (name: string, mimeType: string, size = 1): TestFile => ({
+  name,
+  mimeType,
+  buffer: Buffer.alloc(size),
+});
+
+const TULIPS = createFile('tulipas.jpg', 'image/jpeg');
+const ZINNIAS = createFile('zinias.png', 'image/png');
+const HEIC = createFile('tulipas.heic', '');
+
+describe('PhotoUpload', () => {
+  let browser: TestBrowser;
+
+  beforeAll(async () => {
+    browser = await startBrowser();
+  });
+
+  afterAll(() => browser?.stop());
+
+  async function openUpload() {
+    const page = await browser.openPage();
+    const example = findExample(page, 'photo-upload');
+    const picker = example.getByRole('button', { name: 'Enviar fotos' });
+    return {
+      picker,
+      example,
+      readReceived: () => example.getByRole('status').innerText(),
+      readRejected: async () => (await example.getByRole('alert').innerText()).split(/\n+/),
+      async choose(...files: TestFile[]) {
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), picker.click()]);
+        await chooser.setFiles(files);
+      },
+    };
+  }
+
+  /** What the browser does when someone drags files from their computer. */
+  async function drag(target: Locator, event: 'dragover' | 'drop', files: TestFile[]) {
+    const contents = files.map(({ name, mimeType, buffer }) => ({
+      name,
+      mimeType,
+      size: buffer.length,
+    }));
+    return target.evaluate(
+      (element, { type, items }) => {
+        const dataTransfer = new DataTransfer();
+        for (const { name, mimeType, size } of items) {
+          dataTransfer.items.add(new File([new Uint8Array(size)], name, { type: mimeType }));
+        }
+        const init = { dataTransfer, bubbles: true, cancelable: true };
+        // `false` when the page took the event, instead of letting the browser open the file.
+        return element.dispatchEvent(new DragEvent(type, init));
+      },
+      { type: event, items: contents },
+    );
+  }
+
+  it('DSYS-107 gives the screen the files chosen with the button', async () => {
+    const { choose, readReceived, example } = await openUpload();
+
+    await choose(TULIPS, ZINNIAS);
+
+    await expect.poll(readReceived).toBe('Arquivos recebidos: tulipas.jpg, zinias.png');
+    expect(await example.getByRole('alert').count()).toBe(0);
+  });
+
+  it('DSYS-107 gives the screen the files that someone drags', async () => {
+    const { picker, readReceived } = await openUpload();
+    const readBorder = () => picker.evaluate((element) => getComputedStyle(element).borderTopColor);
+    const border = await readBorder();
+
+    expect(await drag(picker, 'dragover', [TULIPS])).toBe(false);
+    await expect.poll(readBorder).not.toBe(border);
+    expect(await drag(picker, 'drop', [TULIPS, ZINNIAS])).toBe(false);
+
+    await expect.poll(readReceived).toBe('Arquivos recebidos: tulipas.jpg, zinias.png');
+    expect(await readBorder()).toBe(border);
+  });
+
+  it('DSYS-108 refuses what is not JPG or PNG, with the name and the reason', async () => {
+    const { choose, readReceived, readRejected } = await openUpload();
+
+    await choose(HEIC, TULIPS);
+
+    await expect.poll(readReceived).toBe('Arquivos recebidos: tulipas.jpg');
+    expect(await readRejected()).toEqual(['tulipas.heic não é JPG nem PNG']);
+  });
+
+  it('DSYS-108 also refuses a dragged file, which the file picker cannot filter', async () => {
+    const { picker, readReceived, readRejected } = await openUpload();
+
+    await drag(picker, 'drop', [HEIC]);
+
+    await expect.poll(readRejected).toEqual(['tulipas.heic não é JPG nem PNG']);
+    expect(await readReceived()).toBe('Arquivos recebidos: nenhum');
+  });
+
+  it('DSYS-109 refuses a file of more than 10 MB, with the name and the limit', async () => {
+    const { choose, readReceived, readRejected } = await openUpload();
+
+    await choose(createFile('cravos.jpg', 'image/jpeg', 10 * 1024 * 1024 + 1));
+
+    await expect.poll(readRejected).toEqual(['cravos.jpg passa de 10 MB']);
+    expect(await readReceived()).toBe('Arquivos recebidos: nenhum');
+  });
+
+  it('removes the refusals after a good choice, and takes the same file twice', async () => {
+    const { choose, example, readRejected } = await openUpload();
+    await choose(HEIC);
+    await expect.poll(readRejected).toHaveLength(1);
+
+    await choose(TULIPS);
+    await expect.poll(() => example.getByRole('alert').count()).toBe(0);
+    await choose(HEIC);
+    await expect.poll(readRejected).toHaveLength(1);
+    await choose(HEIC, HEIC);
+
+    await expect.poll(readRejected).toHaveLength(2);
+  });
+
+  it('DSYS-110 shows the name and the percentage of a file being sent', async () => {
+    const page = await browser.openPage();
+    const sheet = findExample(page, 'photo-upload', 'sheet');
+    const bar = sheet.getByRole('progressbar', { name: 'Enviando tulipas.jpg', exact: true });
+
+    expect(await sheet.getByText('Enviando tulipas.jpg, 60%', { exact: true }).isVisible()).toBe(
+      true,
+    );
+    expect(await bar.getAttribute('aria-valuenow')).toBe('60');
+    const filled = await bar.evaluate(
+      (track) => (track.firstElementChild?.clientWidth ?? 0) / track.clientWidth,
+    );
+    expect(filled).toBeCloseTo(0.6);
+  });
+
+  it('DSYS-111 tells the screen which photo to remove', async () => {
+    const { example } = await openUpload();
+    const readPhotos = () =>
+      example
+        .getByRole('img')
+        .evaluateAll((photos) => photos.map((photo) => photo.getAttribute('alt')));
+    expect(await readPhotos()).toEqual(['Astromélias coral', 'Cravos rosa']);
+
+    await example.getByRole('button', { name: 'Remover foto 2', exact: true }).click();
+
+    await expect.poll(readPhotos).toEqual(['Astromélias coral']);
+  });
+
+  it('marks the photo that the screen says is the main one', async () => {
+    const { example } = await openUpload();
+    const readMain = () =>
+      example.getByRole('listitem').filter({ hasText: 'Principal' }).getByRole('img');
+    expect(await readMain().getAttribute('alt')).toBe('Astromélias coral');
+
+    await example.getByRole('button', { name: 'Remover foto 1', exact: true }).click();
+
+    await expect.poll(() => readMain().getAttribute('alt')).toBe('Cravos rosa');
+  });
+
+  it('breaks the line of a long text instead of leaving a narrow window', async () => {
+    const page = await browser.openPage({ width: 320 });
+    const example = findExample(page, 'photo-upload');
+    await example
+      .locator('input[type=file]')
+      .setInputFiles(createFile(`${'a'.repeat(100)}.heic`, ''));
+    const alert = example.getByRole('alert');
+    await alert.waitFor();
+
+    const { right, isCut } = await alert.evaluate((element) => ({
+      right: element.getBoundingClientRect().right,
+      isCut: element.scrollWidth > element.clientWidth,
+    }));
+
+    expect(right).toBeLessThanOrEqual(320);
+    expect(isCut).toBe(false);
+  });
+});

@@ -216,81 +216,81 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-59 | P1: Usar os componentes base | T33 | Pending |
 | DSYS-60 | P1: Usar os componentes base | T6 | Implementing |
 | DSYS-61 | P1: Usar os componentes base | T6 | Implementing |
-| DSYS-62 | P1: Usar os componentes base | T9 | Pending |
-| DSYS-63 | P1: Usar os componentes base | T9 | Pending |
-| DSYS-64 | P1: Usar os componentes base | T9 | Pending |
-| DSYS-65 | P1: Usar os componentes base | T11 | Pending |
-| DSYS-66 | P1: Usar os componentes base | T12 | Pending |
+| DSYS-62 | P1: Usar os componentes base | T9 | Implementing |
+| DSYS-63 | P1: Usar os componentes base | T9 | Implementing |
+| DSYS-64 | P1: Usar os componentes base | T9 | Implementing |
+| DSYS-65 | P1: Usar os componentes base | T11 | Implementing |
+| DSYS-66 | P1: Usar os componentes base | T12 | Implementing |
 | DSYS-67 | P1: Usar os componentes base | T8 | Implementing |
-| DSYS-68 | P1: Usar os componentes base | T13 | Pending |
-| DSYS-69 | P1: Usar os componentes base | T13 | Pending |
-| DSYS-70 | P1: Usar os componentes base | T14 | Pending |
-| DSYS-71 | P1: Usar os componentes base | T14 | Pending |
-| DSYS-72 | P1: Usar os componentes base | T14 | Pending |
-| DSYS-73 | P1: Usar os componentes base | T18 | Pending |
-| DSYS-74 | P1: Usar os componentes base | T18 | Pending |
-| DSYS-75 | P1: Usar os componentes base | T19 | Pending |
-| DSYS-76 | P1: Usar os componentes base | T19 | Pending |
-| DSYS-77 | P1: Usar os componentes base | T19 | Pending |
-| DSYS-78 | P1: Usar os componentes base | T20 | Pending |
-| DSYS-79 | P1: Usar os componentes base | T20 | Pending |
-| DSYS-80 | P1: Usar os componentes base | T20 | Pending |
-| DSYS-81 | P1: Usar os componentes base | T16 | Pending |
-| DSYS-82 | P1: Usar os componentes base | T21 | Pending |
+| DSYS-68 | P1: Usar os componentes base | T13 | Implementing |
+| DSYS-69 | P1: Usar os componentes base | T13 | Implementing |
+| DSYS-70 | P1: Usar os componentes base | T14 | Implementing |
+| DSYS-71 | P1: Usar os componentes base | T14 | Implementing |
+| DSYS-72 | P1: Usar os componentes base | T14 | Implementing |
+| DSYS-73 | P1: Usar os componentes base | T18 | Implementing |
+| DSYS-74 | P1: Usar os componentes base | T18 | Implementing |
+| DSYS-75 | P1: Usar os componentes base | T19 | Implementing |
+| DSYS-76 | P1: Usar os componentes base | T19 | Implementing |
+| DSYS-77 | P1: Usar os componentes base | T19 | Implementing |
+| DSYS-78 | P1: Usar os componentes base | T20 | Implementing |
+| DSYS-79 | P1: Usar os componentes base | T20 | Implementing |
+| DSYS-80 | P1: Usar os componentes base | T20 | Implementing |
+| DSYS-81 | P1: Usar os componentes base | T16 | Implementing |
+| DSYS-82 | P1: Usar os componentes base | T21 | Implementing |
 | DSYS-83 | P1: Usar os componentes próprios do Florize | T34 | Pending |
-| DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-87 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-88 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-89 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-90 | P1: Usar os componentes próprios do Florize | T24 | Pending |
-| DSYS-91 | P1: Usar os componentes próprios do Florize | T24 | Pending |
-| DSYS-92 | P1: Usar os componentes próprios do Florize | T24 | Pending |
-| DSYS-93 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-94 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-95 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-96 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-97 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-98 | P1: Usar os componentes próprios do Florize | T25 | Pending |
-| DSYS-99 | P1: Usar os componentes próprios do Florize | T10 | Pending |
-| DSYS-100 | P1: Usar os componentes próprios do Florize | T10 | Pending |
-| DSYS-101 | P1: Usar os componentes próprios do Florize | T10 | Pending |
-| DSYS-102 | P1: Usar os componentes próprios do Florize | T28 | Pending |
-| DSYS-103 | P1: Usar os componentes próprios do Florize | T28 | Pending |
-| DSYS-104 | P1: Usar os componentes próprios do Florize | T28 | Pending |
-| DSYS-105 | P1: Usar os componentes próprios do Florize | T28 | Pending |
-| DSYS-106 | P1: Usar os componentes próprios do Florize | T28 | Pending |
-| DSYS-107 | P1: Usar os componentes próprios do Florize | T31 | Pending |
-| DSYS-108 | P1: Usar os componentes próprios do Florize | T31 | Pending |
-| DSYS-109 | P1: Usar os componentes próprios do Florize | T31 | Pending |
-| DSYS-110 | P1: Usar os componentes próprios do Florize | T31 | Pending |
-| DSYS-111 | P1: Usar os componentes próprios do Florize | T31 | Pending |
-| DSYS-112 | P1: Usar os componentes próprios do Florize | T29 | Pending |
-| DSYS-113 | P1: Usar os componentes próprios do Florize | T29 | Pending |
-| DSYS-114 | P1: Usar os componentes próprios do Florize | T27 | Pending |
+| DSYS-84 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-85 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-86 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-87 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-88 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-89 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-90 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
+| DSYS-91 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
+| DSYS-92 | P1: Usar os componentes próprios do Florize | T24 | Implementing |
+| DSYS-93 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-94 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-95 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-96 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-97 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-98 | P1: Usar os componentes próprios do Florize | T25 | Implementing |
+| DSYS-99 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
+| DSYS-100 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
+| DSYS-101 | P1: Usar os componentes próprios do Florize | T10 | Implementing |
+| DSYS-102 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
+| DSYS-103 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
+| DSYS-104 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
+| DSYS-105 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
+| DSYS-106 | P1: Usar os componentes próprios do Florize | T28 | Implementing |
+| DSYS-107 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
+| DSYS-108 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
+| DSYS-109 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
+| DSYS-110 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
+| DSYS-111 | P1: Usar os componentes próprios do Florize | T31 | Implementing |
+| DSYS-112 | P1: Usar os componentes próprios do Florize | T29 | Implementing |
+| DSYS-113 | P1: Usar os componentes próprios do Florize | T29 | Implementing |
+| DSYS-114 | P1: Usar os componentes próprios do Florize | T27 | Implementing |
 | DSYS-115 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
 | DSYS-116 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
 | DSYS-117 | P1: Consultar o catálogo completo em uma página | T35 | Pending |
 | DSYS-118 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
 | DSYS-119 | P1: Consultar o catálogo completo em uma página | T7 | Implementing |
-| DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
-| DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
-| DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
-| DSYS-123 | P1: Consultar o catálogo completo em uma página | T17 | Pending |
-| DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Pending |
-| DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Pending |
-| DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
+| DSYS-120 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
+| DSYS-121 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
+| DSYS-122 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
+| DSYS-123 | P1: Consultar o catálogo completo em uma página | T17 | Implementing |
+| DSYS-124 | P1: Consultar o catálogo completo em uma página | T26 | Implementing |
+| DSYS-125 | P1: Consultar o catálogo completo em uma página | T15 | Implementing |
+| DSYS-126 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
 | DSYS-127 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
 | DSYS-128 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
 | DSYS-129 | P1: Consultar o catálogo completo em uma página | T36 | Pending |
 | DSYS-133 | Edge Cases | T36 | Pending |
-| DSYS-134 | Edge Cases | T23 | Pending |
-| DSYS-136 | P1: Usar os componentes base | T19 | Pending |
-| DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-138 | P1: Usar os componentes próprios do Florize | T23 | Pending |
-| DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
-| DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Pending |
+| DSYS-134 | Edge Cases | T23 | Implementing |
+| DSYS-136 | P1: Usar os componentes base | T19 | Implementing |
+| DSYS-137 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-138 | P1: Usar os componentes próprios do Florize | T23 | Implementing |
+| DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
+| DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
 | DSYS-141 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
 | DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Pending |
 
