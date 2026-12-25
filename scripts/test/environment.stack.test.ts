@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { connect } from 'node:net';
 import { createInterface } from 'node:readline';
@@ -478,6 +479,60 @@ describe('local environment', () => {
           body: JSON.stringify({ IDs: [id] }),
         });
       }
+    });
+
+    it('PROD-14 uploads a photo through the containers, and opens it from the list', async () => {
+      const send = (method: string, path: string, body?: object, cookie = '') =>
+        fetch(`${web()}/api/v1${path}`, {
+          method,
+          headers: { 'Content-Type': 'application/json', Origin: web(), Cookie: cookie },
+          body: body && JSON.stringify(body),
+        });
+      // Already there after AUTH-03: this only makes the test work by itself too.
+      expect([201, 409]).toContain((await send('POST', '/signup', person)).status);
+      const signedIn = await send('POST', '/session', person);
+      const [cookie = ''] = (signedIn.headers.get('set-cookie') ?? '').split(';');
+
+      // The beginning of a JPG, followed by made-up bytes.
+      const photo = [0xff, 0xd8, 0xff, 0xe0, ...Buffer.from('flores de teste')];
+      const sha256 = createHash('sha256').update(new Uint8Array(photo)).digest('base64');
+      const file = { contentType: 'image/jpeg', size: photo.length, sha256 };
+      const authorization = await send('POST', '/product-photos', file, cookie);
+      expect(authorization.status).toBe(201);
+      const { id, url, headers } = (await authorization.json()) as {
+        id: string;
+        url: string;
+        headers: Record<string, string>;
+      };
+      expect(url.startsWith(`http://127.0.0.1:${stack.ports.S3_PORT}/`), url).toBe(true);
+
+      // Sent by the browser, from the page of the web to the other address, as the screen does.
+      const page = await open('/entrar');
+      const sent = await page.evaluate(
+        async ({ url, headers, photo }) => {
+          const body = new Uint8Array(photo);
+          return (await fetch(url, { method: 'PUT', headers, body })).status;
+        },
+        { url, headers, photo },
+      );
+      expect(sent).toBe(200);
+
+      const product = {
+        id: randomUUID(),
+        name: 'Buquê de teste',
+        description: '',
+        priceCents: 18900,
+        photoIds: [id],
+      };
+      expect((await send('POST', '/products', product, cookie)).status).toBe(201);
+      const list = await send('GET', '/products', undefined, cookie);
+      const { items } = (await list.json()) as { items: { id: string; photoUrl: string }[] };
+      const { photoUrl } = items.find((item) => item.id === product.id)!;
+
+      const opened = await fetch(photoUrl);
+      expect(opened.status).toBe(200);
+      expect([...new Uint8Array(await opened.arrayBuffer())]).toEqual(photo);
+      expect((await fetch(photoUrl.slice(0, photoUrl.indexOf('?')))).status).toBe(403);
     });
   });
 
