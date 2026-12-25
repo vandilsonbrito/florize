@@ -17,6 +17,13 @@ export interface InvitationSummary {
   email: string;
 }
 
+export interface ValidInvitation {
+  id: string;
+  tenantId: string;
+  email: string;
+  invitedBy: string;
+}
+
 /** Neither accepted, cancelled nor replaced by a resend. */
 const OPEN = { acceptedAt: null, cancelledAt: null, replacedAt: null };
 
@@ -84,6 +91,18 @@ export class InvitationRepository {
 
   countValid({ client }: Transaction, tenantId: string, now: Date): Promise<number> {
     return client.invitation.count({ where: { tenantId, ...OPEN, expiresAt: { gt: now } } });
+  }
+
+  /** The only query without a store: the link is how the store is known. */
+  findByTokenHash(
+    { client }: Transaction,
+    tokenHash: Uint8Array<ArrayBuffer>,
+    now: Date,
+  ): Promise<ValidInvitation | null> {
+    return client.invitation.findUnique({
+      where: { tokenHash, ...OPEN, expiresAt: { gt: now } },
+      select: { id: true, tenantId: true, email: true, invitedBy: true },
+    });
   }
 
   findValid(

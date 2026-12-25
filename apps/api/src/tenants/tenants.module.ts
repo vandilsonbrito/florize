@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { IdentityModule } from '../identity/index.js';
 import { OutboxModule } from '../shared/outbox/outbox.module.js';
+import { InvitationAcceptanceService } from './invitation-acceptance.service.js';
+import { InvitationLinksController } from './invitation-links.controller.js';
 import { InvitationRepository } from './invitation.repository.js';
 import { InvitationsController } from './invitations.controller.js';
 import { InvitationsService } from './invitations.service.js';
@@ -27,6 +29,7 @@ import { TeamService } from './team.service.js';
     StoreSettingsController,
     TeamController,
     InvitationsController,
+    InvitationLinksController,
   ],
   providers: [
     StoresService,
@@ -35,6 +38,7 @@ import { TeamService } from './team.service.js';
     SignupService,
     TeamService,
     InvitationsService,
+    InvitationAcceptanceService,
     InvitationRepository,
     StoreRepository,
     MembershipRepository,
