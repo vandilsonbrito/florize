@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '../../../components/button/button';
+import { ListTitle } from './list-title';
 import styles from './products.module.css';
 
 export function ProductsHeader({
@@ -13,7 +14,7 @@ export function ProductsHeader({
   return (
     <header className={styles.header}>
       <div>
-        <h1>Produtos</h1>
+        <ListTitle />
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       </div>
       {canCreate && (

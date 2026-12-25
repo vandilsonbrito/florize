@@ -437,6 +437,8 @@ describe('the products', () => {
     expect(await findMain(page).getByRole('alert').innerText()).toContain(
       'Este produto foi arquivado.',
     );
+    // The switch that had the focus left the page with the row.
+    expect(await isFocused(findMain(page).getByRole('heading', { level: 1 }))).toBe(true);
   });
 
   it.each([

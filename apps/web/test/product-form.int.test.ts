@@ -431,4 +431,19 @@ describe('the form of a product', () => {
 
     expect(isWider).toBe(false);
   });
+
+  it.each(['Salvar produto', 'Cancelar'])(
+    'PROD-66 gives the focus to the title of the list after "%s"',
+    async (name) => {
+      const page = await open();
+
+      await page.getByRole('button', { name }).click();
+      await waitForList(page);
+      await page.getByRole('table').waitFor();
+
+      await expect
+        .poll(() => isFocused(page.getByRole('heading', { level: 1, name: 'Produtos' })))
+        .toBe(true);
+    },
+  );
 });

@@ -6,7 +6,7 @@ import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFieldMessage } from '../../../lib/error-messages';
 import type { Product } from './products';
 import { readProductForm, type ProductErrors, type ProductValues } from './read-product-form';
-import { keepNotice } from './saved-notice';
+import { askForTitleFocus, keepNotice } from './saved-notice';
 import type { usePhotoUploads } from './use-photo-uploads';
 
 // The name of each field of the form in the api.
@@ -61,6 +61,7 @@ export function useSaveProduct(
     if (newFailure) return refuse(newFailure);
 
     if (saved!.photos.length === 0) keepNotice(describeMissingPhoto());
+    askForTitleFocus();
     // In the place of the form: going back would open it again, as it was before saving.
     router.replace('/painel/produtos');
   }
