@@ -2,9 +2,11 @@ import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, MARINA, SIGNED_IN, STAFF, staffMember, type Invitation } from './fake-api';
+import { isFocused, readDescription } from './forms';
 
 const PATH = '/painel/equipe';
 const GET_MEMBERS = 'GET /api/v1/team/members?page=1&pageSize=100';
+const POST_INVITATION = 'POST /api/v1/team/invitations';
 
 const people = (count: number) => [
   MARINA,
@@ -50,6 +52,8 @@ describe('the team', () => {
         (await row.locator('th, td').allInnerTexts()).map((text) => text.trim()),
       ),
     );
+  const findButton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+  const findEmail = (page: Page) => page.getByLabel('E-mail', { exact: true });
   const readSubtitle = (page: Page) => page.getByRole('main').locator('header p').innerText();
 
   it('TEAM-16 shows the people and the open invitations of the store', async () => {
@@ -129,6 +133,7 @@ describe('the team', () => {
     const page = await open();
 
     expect(await findRows(page).count()).toBe(1);
+    expect(await findButton(page, 'Convidar pessoa').isVisible()).toBe(true);
   });
 
   it('TEAM-27 does not ask for the team of who works in the store', async () => {
@@ -168,5 +173,120 @@ describe('the team', () => {
     });
     expect(widths.region[0]).toBeGreaterThan(widths.region[1]!);
     expect(widths.page[0]).toBe(widths.page[1]);
+  });
+
+  async function openInvite(): Promise<Page> {
+    const page = await open();
+    await findButton(page, 'Convidar pessoa').click();
+    return page;
+  }
+
+  async function invite(email: string): Promise<Page> {
+    const page = await openInvite();
+    await findEmail(page).fill(email);
+    await findButton(page, 'Enviar convite').click();
+    return page;
+  }
+
+  it('TEAM-18 asks only for the e-mail and says that the person joins as staff', async () => {
+    const page = await openInvite();
+
+    expect(await page.getByRole('main').locator('input').count()).toBe(1);
+    expect(await isFocused(findEmail(page))).toBe(true);
+    expect(await page.getByRole('main').innerText()).toContain(
+      'A pessoa entra como funcionária ou funcionário.',
+    );
+  });
+
+  it('TEAM-19 shows the new invitation and the new count without loading the page again', async () => {
+    const page = await openInvite();
+    await page.evaluate(() => Object.assign(window, { isTheSamePage: true }));
+
+    await findEmail(page).fill('bia@exemplo.com');
+    await findEmail(page).press('Enter');
+
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
+    expect((await readRows(page)).at(-1)!.slice(0, 2)).toEqual([
+      'Convite enviado',
+      'bia@exemplo.com',
+    ]);
+    expect(await page.evaluate(() => 'isTheSamePage' in window)).toBe(true);
+    expect(await findEmail(page).count()).toBe(0);
+    expect(await isFocused(findButton(page, 'Convidar pessoa'))).toBe(true);
+    expect(api.received(POST_INVITATION).map(({ body }) => JSON.parse(body))).toEqual([
+      { email: 'bia@exemplo.com' },
+    ]);
+  });
+
+  it('TEAM-19 keeps the new invitation after going to another page and back', async () => {
+    const page = await invite('bia@exemplo.com');
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
+
+    await page.getByRole('link', { name: 'Pedidos' }).click();
+    await page.getByRole('heading', { name: 'Pedidos' }).waitFor();
+    await page.goBack();
+
+    await page.getByRole('heading', { name: 'Equipe' }).waitFor();
+    await findRows(page).first().waitFor();
+    expect(await findRows(page).count()).toBe(5);
+  });
+
+  it('TEAM-26 sends one invitation for a double click', async () => {
+    const page = await openInvite();
+    await findEmail(page).fill('bia@exemplo.com');
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+    await findButton(page, 'Enviar convite').dblclick();
+    await findEmail(page).press('Enter');
+    answer();
+
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
+    expect(api.received(POST_INVITATION)).toHaveLength(1);
+  });
+
+  it.each([
+    ['TEAM-22', '', 'Preencha este campo.'],
+    ['TEAM-22', 'bia', 'Confira o e-mail. Exemplo: nome@exemplo.com.'],
+    ['TEAM-77', 'julio@exemplo.com', 'Esta pessoa já está na equipe.'],
+    ['TEAM-78', 'andre@exemplo.com', 'Já existe um convite aberto para este e-mail.'],
+  ])('%s keeps "%s" in the field and says why', async (_, email, message) => {
+    const page = await invite(email);
+
+    await page.getByText(message).waitFor();
+    expect(await findEmail(page).inputValue()).toBe(email);
+    expect(await readDescription(findEmail(page))).toContain(message);
+    expect(await isFocused(findEmail(page))).toBe(true);
+    expect(await findRows(page).count()).toBe(4);
+  });
+
+  it('TEAM-78 shows the invitation that another tab has sent', async () => {
+    const page = await openInvite();
+    api.invitations = [...api.invitations, { id: 'convite-bia', email: 'bia@exemplo.com' }];
+
+    await findEmail(page).fill('bia@exemplo.com');
+    await findButton(page, 'Enviar convite').click();
+
+    await page.getByText('3 pessoas, 2 convites abertos').waitFor();
+    expect(await findRows(page).count()).toBe(5);
+    expect(await findEmail(page).inputValue()).toBe('bia@exemplo.com');
+  });
+
+  it('TEAM-19 keeps what was typed when the invitation cannot be sent', async () => {
+    api.answer(POST_INVITATION, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+
+    const page = await invite('bia@exemplo.com');
+
+    await page.getByText('Não foi possível enviar o convite agora. Tente de novo.').waitFor();
+    expect(await findEmail(page).inputValue()).toBe('bia@exemplo.com');
+  });
+
+  it('TEAM-18 closes the form and gives the focus back to the button', async () => {
+    const page = await openInvite();
+
+    await findButton(page, 'Fechar').click();
+
+    expect(await findEmail(page).count()).toBe(0);
+    expect(await isFocused(findButton(page, 'Convidar pessoa'))).toBe(true);
   });
 });

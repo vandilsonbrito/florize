@@ -3,10 +3,10 @@ import { Suspense } from 'react';
 import { requireStore } from '../../../lib/access';
 import { AreaPage } from '../area-page';
 import { DashboardShell } from '../dashboard-shell';
+import { InviteSection } from './invite-form';
 import { readWholeList } from './read-whole-list';
 import { RoleCards } from './role-cards';
 import type { Invitation, Member } from './team';
-import { TeamHeader } from './team-header';
 import { TeamSkeleton } from './team-skeleton';
 import { TeamTable } from './team-table';
 import styles from './team.module.css';
@@ -37,7 +37,7 @@ async function Team() {
 
   return (
     <div className={styles.page}>
-      <TeamHeader subtitle={describeTeam(members.totalItems, invitations.totalItems)} />
+      <InviteSection subtitle={describeTeam(members.totalItems, invitations.totalItems)} />
       <TeamTable members={members.items} invitations={invitations.items} />
       <RoleCards />
     </div>

@@ -225,11 +225,13 @@ export class FakeApi {
         this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
         return { status: 204 };
       default:
-        return this.followTeamContract(route);
+        return this.followTeamContract(route, body);
     }
   }
 
-  private followTeamContract(route: string): Answer {
+  private followTeamContract(route: string, body: string): Answer {
+    if (route === 'POST /api/v1/team/invitations') return this.invite(body);
+
     const url = new URL(route.replace('GET ', ''), 'http://localhost');
     switch (url.pathname) {
       case '/api/v1/team/members':
@@ -239,6 +241,27 @@ export class FakeApi {
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }
+  }
+
+  private invite(body: string): Answer {
+    const email = (JSON.parse(body) as { email: string }).email.trim().toLowerCase();
+    const refuse = (status: number, code: string, field: string) => ({
+      status,
+      body: { code, fields: [{ path: 'email', code: field }] },
+    });
+    if (!email) return refuse(422, 'VALIDATION_FAILED', 'REQUIRED');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      return refuse(422, 'VALIDATION_FAILED', 'INVALID_EMAIL');
+    }
+    if (this.members.some((member) => member.email === email)) {
+      return refuse(409, 'ALREADY_IN_TEAM', 'ALREADY_IN_TEAM');
+    }
+    if (this.invitations.some((invitation) => invitation.email === email)) {
+      return refuse(409, 'INVITATION_OPEN', 'INVITATION_OPEN');
+    }
+    const invitation = { id: `convite-${email}`, email };
+    this.invitations = [...this.invitations, invitation];
+    return { status: 201, body: invitation };
   }
 
   /** A page of a list, never with more than 100 items. */
