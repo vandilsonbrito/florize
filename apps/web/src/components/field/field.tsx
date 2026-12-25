@@ -5,6 +5,7 @@ import {
   useId,
   useState,
   type ComponentPropsWithoutRef,
+  type FormEvent,
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
@@ -45,7 +46,9 @@ export function Field({
   const [errorWhenEditingStarted, setErrorWhenEditingStarted] = useState<string>();
   const visibleError = getVisibleError({ isEditing, errorWhenEditingStarted, error });
 
-  function startEditing() {
+  function startEditing(event: FormEvent) {
+    // The browser can fill a field without going into it, and then nobody leaves it either.
+    if (event.target !== document.activeElement) return;
     setIsEditing(true);
     setErrorWhenEditingStarted(visibleError);
   }

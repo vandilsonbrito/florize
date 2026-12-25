@@ -51,6 +51,20 @@ describe('Field', () => {
     expect(await email.getAttribute('aria-invalid')).toBe('true');
   });
 
+  it('DSYS-62 shows the error of a value that arrives without the focus in the field', async () => {
+    const { email, message } = await openEmail();
+
+    // What the browser does when it fills a whole form with the saved data of the person.
+    await email.evaluate((input: HTMLInputElement) => {
+      const { set } = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value') ?? {};
+      set?.call(input, 'rafael@exemplo');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    await message.waitFor();
+    expect(await email.getAttribute('aria-invalid')).toBe('true');
+  });
+
   it('DSYS-63 does not show a new error while the person types', async () => {
     const { email, message } = await openEmail();
 
