@@ -1,16 +1,12 @@
-import { AxeBuilder } from '@axe-core/playwright';
-import type { Locator, Page } from 'playwright';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { Page } from 'playwright';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, it } from 'vitest';
+import { expectFocusOn, expectUsable, press, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, OWNER, SETTINGS, SIGNED_IN, STAFF } from './fake-api';
-import { isFocused, waitForForm } from './forms';
+import { waitForForm } from './forms';
 
 const TITLE = 'CONF-38 works from 320 to 960 px, with the keyboard and without axe violations';
 const WIDTHS = [320, 640, 960];
-// Next.js sends the title apart from the page, so for an instant a new page may have none. It is
-// waited for, instead of being looked for by axe at any moment.
-const WAITED_FOR = 'document-title';
-const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // The longest that the api accepts.
 const SLUG = 'a'.repeat(50);
 const TEXTS = {
@@ -56,22 +52,6 @@ describe('the store settings, from 320 to 960 px', () => {
     await waitForForm(page);
     await page.waitForLoadState('networkidle');
     return page;
-  }
-
-  /** Neither the page nor an open dialog scrolls to the side, and axe finds nothing. */
-  async function expectUsable(page: Page, state: string): Promise<void> {
-    await page.waitForFunction(() => document.title !== '');
-    const wider = await page.evaluate(() =>
-      [document.documentElement, ...document.querySelectorAll('dialog[open]')]
-        .filter((element) => element.scrollWidth > element.clientWidth)
-        .map((element) => element.tagName),
-    );
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(WCAG)
-      .disableRules(WAITED_FOR)
-      .analyze();
-    const found = violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]);
-    expect({ state, wider, found }).toEqual({ state, wider: [], found: [] });
   }
 
   const findField = (page: Page, label: string) => page.getByLabel(label, { exact: true });
@@ -124,34 +104,6 @@ describe('the store settings, from 320 to 960 px', () => {
     await findButton(page, 'Despublicar loja').waitFor();
     await expectUsable(page, 'published');
   });
-
-  const hasVisibleFocus = (page: Page) =>
-    page.evaluate(() => {
-      const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
-      return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
-    });
-
-  /** Goes forward with Tab until the control. Every stop on the way shows where the focus is. */
-  async function tabTo(page: Page, control: Locator): Promise<void> {
-    for (let stops = 0; stops < 30; stops += 1) {
-      await page.keyboard.press('Tab');
-      // Past the last control, the focus leaves the page for one stop.
-      if (await page.evaluate(() => document.activeElement === document.body)) continue;
-      expect(await hasVisibleFocus(page)).toBe(true);
-      if (await isFocused(control)) return;
-    }
-    throw new Error(`Tab never got to ${control.toString()}`);
-  }
-
-  async function press(page: Page, control: Locator): Promise<void> {
-    await tabTo(page, control);
-    await page.keyboard.press('Enter');
-  }
-
-  async function expectFocusOn(page: Page, control: Locator): Promise<void> {
-    expect(await isFocused(control)).toBe(true);
-    expect(await hasVisibleFocus(page)).toBe(true);
-  }
 
   async function retype(page: Page, label: string, value: string): Promise<void> {
     await tabTo(page, findField(page, label));

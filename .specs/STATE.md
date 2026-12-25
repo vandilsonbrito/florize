@@ -314,4 +314,20 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-041 (active)
+- **Decision**: Criar a senha nova pelo link do e-mail zera os erros de senha daquele e-mail, em qualquer IP, e libera a entrada na hora.
+- **Reason**: Só quem tem acesso ao e-mail abre o link. Sem isso, a pessoa esperaria até 15 minutos e acharia que a senha nova falhou. Resposta do usuário: "pode liberar na hora sim".
+- **Trade-off**: Quem tentava adivinhar a senha ganha mais cinco tentativas, contra uma senha que acabou de mudar.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-25
+- **Status**: active
+
+### AD-042 (active)
+- **Decision**: O botão principal das páginas de entrada tem 54 px de altura, o tamanho grande do design system, e não os 50 px das capturas.
+- **Reason**: O mesmo botão fica igual em todo o sistema e é mais fácil de tocar no celular. Resposta do usuário: "pode manter 54".
+- **Trade-off**: As telas ficam alguns pixels mais altas que as capturas.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff

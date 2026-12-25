@@ -24,6 +24,16 @@ export class MembershipRepository {
     await client.membership.create({ data, select: { tenantId: true } });
   }
 
+  /** Takes part as staff. Who was removed from this store before comes back. */
+  async join({ client }: Transaction, tenantId: string, userId: string): Promise<void> {
+    await client.membership.upsert({
+      where: { tenantId_userId: { tenantId, userId } },
+      create: { tenantId, userId, role: 'staff' },
+      update: { revokedAt: null },
+      select: { tenantId: true },
+    });
+  }
+
   async findActive({ client }: Transaction, userId: string): Promise<ActiveMembership | null> {
     const membership = await client.membership.findFirst({
       where: { userId, revokedAt: null },
@@ -31,6 +41,42 @@ export class MembershipRepository {
     });
     // `memberships_role_ck` accepts only the values of Role.
     return membership && { tenantId: membership.tenantId, role: membership.role as Role };
+  }
+
+  async listActive(
+    { client }: Transaction,
+    tenantId: string,
+    page: { skip: number; take: number },
+  ): Promise<{ userId: string; role: Role }[]> {
+    const members = await client.membership.findMany({
+      where: { tenantId, revokedAt: null },
+      select: { userId: true, role: true },
+      // Who created the store joined first.
+      orderBy: [{ createdAt: 'asc' }, { userId: 'asc' }],
+      ...page,
+    });
+    return members as { userId: string; role: Role }[];
+  }
+
+  countActive({ client }: Transaction, tenantId: string): Promise<number> {
+    return client.membership.count({ where: { tenantId, revokedAt: null } });
+  }
+
+  /** The membership of the person in this store, active or not. */
+  async findRole({ client }: Transaction, tenantId: string, userId: string): Promise<Role | null> {
+    const membership = await client.membership.findUnique({
+      where: { tenantId_userId: { tenantId, userId } },
+      select: { role: true },
+    });
+    return membership && (membership.role as Role);
+  }
+
+  /** The condition keeps the date of the first removal. */
+  async revoke({ client }: Transaction, tenantId: string, userId: string): Promise<void> {
+    await client.membership.updateMany({
+      where: { tenantId, userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
   }
 
   async findStore({ client }: Transaction, tenantId: string): Promise<StoreWithOwner> {

@@ -18,6 +18,11 @@ export class AccountsService {
     return this.accounts.create(tx, { name, email: normalizeEmail(email), passwordHash });
   }
 
+  /** Takes the result of `hashPassword`, as `create` does. Gives the e-mail of the account. */
+  changePassword(tx: Transaction, userId: string, passwordHash: string): Promise<string> {
+    return this.accounts.updatePassword(tx, userId, passwordHash);
+  }
+
   isEmailTaken(email: string): Promise<boolean> {
     return this.accounts.existsByEmail(this.database, normalizeEmail(email));
   }

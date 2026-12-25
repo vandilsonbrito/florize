@@ -61,6 +61,56 @@ export const SETTINGS = {
   isPublished: false,
 };
 
+/** The items of the team lists, as in `equipe-e-senha/design.md`. */
+export interface Member {
+  userId: string;
+  name: string;
+  email: string;
+  role: 'owner' | 'staff';
+  isCurrentUser: boolean;
+}
+
+export interface Invitation {
+  id: string;
+  email: string;
+}
+
+export const MARINA: Member = {
+  userId: 'marina',
+  name: 'Marina Lopes',
+  email: 'marina@exemplo.com',
+  role: 'owner',
+  isCurrentUser: true,
+};
+
+export const staffMember = (userId: string, name: string): Member => ({
+  userId,
+  name,
+  email: `${userId}@exemplo.com`,
+  role: 'staff',
+  isCurrentUser: false,
+});
+
+/** What `GET /invitation-links/{token}` answers. */
+export interface InvitationLink {
+  status: 'new_account' | 'existing_account' | 'other_store';
+  inviterName: string;
+  storeName: string;
+  email: string;
+}
+
+export const INVITATION_TOKEN = 'token-of-the-invitation_43';
+export const ANDRE_LINK: InvitationLink = {
+  status: 'new_account',
+  inviterName: 'Marina',
+  storeName: 'Casa Jacinta',
+  email: 'andre@exemplo.com',
+};
+export const RESET_TOKEN = 'token-of-the-password_43';
+
+/** The password of who already has an account. */
+export const PASSWORD = 'senha-que-ja-usa';
+
 interface ReceivedRequest {
   /** As in `POST /api/v1/session`. */
   route: string;
@@ -91,6 +141,15 @@ export class FakeApi {
 
   /** The settings of the store of the signed in person. */
   settings = { ...SETTINGS };
+
+  members: Member[] = [];
+  invitations: Invitation[] = [];
+
+  /** The invitation links that still work. */
+  invitationLinks = new Map<string, InvitationLink>();
+
+  /** The password links that still work. */
+  resetTokens = new Set<string>();
 
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
@@ -124,7 +183,20 @@ export class FakeApi {
     this.isOff = false;
     this.hold = undefined;
     this.settings = { ...SETTINGS };
+    this.resetTeam();
+    this.resetTokens = new Set([RESET_TOKEN]);
+    this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
     this.answers.clear();
+  }
+
+  /** The team of the design. */
+  private resetTeam(): void {
+    this.members = [
+      MARINA,
+      staffMember('julio', 'Júlio Peres'),
+      staffMember('taina', 'Tainá Rocha'),
+    ];
+    this.invitations = [{ id: 'convite-andre', email: 'andre@exemplo.com' }];
   }
 
   /** Changes the answer of one route, as in `POST /api/v1/session`. */
@@ -180,9 +252,149 @@ export class FakeApi {
       case 'PUT /api/v1/store/publication':
         this.settings = { ...this.settings, ...(JSON.parse(body) as { isPublished: boolean }) };
         return { status: 204 };
+      case 'POST /api/v1/password-resets':
+        return this.askForLink(body);
+      default:
+        if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
+        if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
+        return this.followTeamContract(route, body);
+    }
+  }
+
+  /** The same answer with and without an account. */
+  private askForLink(body: string): Answer {
+    const email = (JSON.parse(body) as { email: string }).email.trim();
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { status: 204 };
+    const fields = [{ path: 'email', code: email ? 'INVALID_EMAIL' : 'REQUIRED' }];
+    return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+  }
+
+  private followResetContract(route: string, body: string): Answer {
+    const [method, path = ''] = route.split(' ');
+    const token = path.split('/').at(-1)!;
+    if (!this.resetTokens.has(token)) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (method === 'GET') return { status: 204 };
+    const { password } = JSON.parse(body) as { password: string };
+    if (password.length < 10) {
+      const fields = [{ path: 'password', code: 'TOO_SHORT' }];
+      return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+    }
+    // The link is used, and every session of the account ends.
+    this.resetTokens.delete(token);
+    this.person = null;
+    return {
+      status: 204,
+      headers: { 'Set-Cookie': `${SESSION_COOKIE}=; Max-Age=0; ${COOKIE_RULES}` },
+    };
+  }
+
+  private followLinkContract(route: string, body: string): Answer {
+    const [, method, token, action] =
+      /^(\w+) \/api\/v1\/invitation-links\/([^/]+)(?:\/(\w+))?$/.exec(route) ?? [];
+    const link = this.invitationLinks.get(token ?? '');
+    if (!link) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (method === 'GET') return { status: 200, body: link };
+    return action === 'account'
+      ? this.acceptWithNewAccount(token!, link, body)
+      : this.acceptWithAccount(token!, link, body);
+  }
+
+  private acceptWithNewAccount(token: string, link: InvitationLink, body: string): Answer {
+    const { name, password } = JSON.parse(body) as { name: string; password: string };
+    const fields = [
+      ...(name.trim() ? [] : [{ path: 'name', code: 'REQUIRED' }]),
+      ...(password.length >= 10 ? [] : [{ path: 'password', code: 'TOO_SHORT' }]),
+    ];
+    if (fields.length) return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+    return this.join(token, link, name);
+  }
+
+  private acceptWithAccount(token: string, link: InvitationLink, body: string): Answer {
+    if (link.status === 'other_store') return { status: 409, body: { code: 'ALREADY_HAS_STORE' } };
+    const { password } = JSON.parse(body) as { password: string };
+    if (password !== PASSWORD) return { status: 401, body: { code: 'INVALID_CREDENTIALS' } };
+    return this.join(token, link, 'André Luz');
+  }
+
+  /** The invitation is used, and its person is signed in at the store. */
+  private join(token: string, link: InvitationLink, name: string): Answer {
+    this.invitationLinks.delete(token);
+    this.person = { user: { name }, store: { ...STAFF.store!, name: link.storeName } };
+    return {
+      status: 204,
+      headers: { 'Set-Cookie': `${SESSION_HEADER}; Max-Age=2592000; ${COOKIE_RULES}` },
+    };
+  }
+
+  private followTeamContract(route: string, body: string): Answer {
+    if (route === 'POST /api/v1/team/invitations') return this.invite(body);
+    const member = /^DELETE \/api\/v1\/team\/members\/(.+)$/.exec(route);
+    if (member) return this.removeMember(member[1]!);
+    const invitation = /^(POST|DELETE) \/api\/v1\/team\/invitations\/([^/]+)(\/resend)?$/.exec(
+      route,
+    );
+    if (invitation) return this.changeInvitation(invitation[2]!, invitation[1] === 'POST');
+
+    const url = new URL(route.replace('GET ', ''), 'http://localhost');
+    switch (url.pathname) {
+      case '/api/v1/team/members':
+        return this.pageOf(this.members, url.searchParams);
+      case '/api/v1/team/invitations':
+        return this.pageOf(this.invitations, url.searchParams);
       default:
         return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
     }
+  }
+
+  private removeMember(userId: string): Answer {
+    const member = this.members.find((item) => item.userId === userId);
+    if (!member) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (member.role === 'owner') return { status: 409, body: { code: 'CANNOT_REMOVE_OWNER' } };
+    this.members = this.members.filter((item) => item !== member);
+    return { status: 204 };
+  }
+
+  /** Sending again gives the invitation another id. What is not open any more is refused. */
+  private changeInvitation(id: string, isResend: boolean): Answer {
+    const invitation = this.invitations.find((item) => item.id === id);
+    if (!invitation) return { status: 409, body: { code: 'INVITATION_CHANGED' } };
+    const others = this.invitations.filter((item) => item !== invitation);
+    if (!isResend) {
+      this.invitations = others;
+      return { status: 204 };
+    }
+    const next = { ...invitation, id: `${id}-novo` };
+    this.invitations = [...others, next];
+    return { status: 201, body: next };
+  }
+
+  private invite(body: string): Answer {
+    const email = (JSON.parse(body) as { email: string }).email.trim().toLowerCase();
+    const refuse = (status: number, code: string, field: string) => ({
+      status,
+      body: { code, fields: [{ path: 'email', code: field }] },
+    });
+    if (!email) return refuse(422, 'VALIDATION_FAILED', 'REQUIRED');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      return refuse(422, 'VALIDATION_FAILED', 'INVALID_EMAIL');
+    }
+    if (this.members.some((member) => member.email === email)) {
+      return refuse(409, 'ALREADY_IN_TEAM', 'ALREADY_IN_TEAM');
+    }
+    if (this.invitations.some((invitation) => invitation.email === email)) {
+      return refuse(409, 'INVITATION_OPEN', 'INVITATION_OPEN');
+    }
+    const invitation = { id: `convite-${email}`, email };
+    this.invitations = [...this.invitations, invitation];
+    return { status: 201, body: invitation };
+  }
+
+  /** A page of a list, never with more than 100 items. */
+  private pageOf(items: unknown[], query: URLSearchParams): Answer {
+    const page = Number(query.get('page') ?? 1);
+    const pageSize = Math.min(Number(query.get('pageSize') ?? 20), 100);
+    const slice = items.slice((page - 1) * pageSize, page * pageSize);
+    return { status: 200, body: { items: slice, page, pageSize, totalItems: items.length } };
   }
 
   /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */

@@ -47,6 +47,10 @@ export class SessionRepository {
     });
   }
 
+  async deleteByUser(tx: Transaction, userId: string): Promise<void> {
+    await tx.client.session.deleteMany({ where: { userId } });
+  }
+
   async delete(tx: Transaction, tokenHash: TokenHash): Promise<void> {
     await tx.client.session.deleteMany({ where: { tokenHash } });
   }

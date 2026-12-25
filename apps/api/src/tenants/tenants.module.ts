@@ -1,5 +1,11 @@
 import { Module } from '@nestjs/common';
 import { IdentityModule } from '../identity/index.js';
+import { OutboxModule } from '../shared/outbox/outbox.module.js';
+import { InvitationAcceptanceService } from './invitation-acceptance.service.js';
+import { InvitationLinksController } from './invitation-links.controller.js';
+import { InvitationRepository } from './invitation.repository.js';
+import { InvitationsController } from './invitations.controller.js';
+import { InvitationsService } from './invitations.service.js';
 import { MeController } from './me.controller.js';
 import { MembershipRepository } from './membership.repository.js';
 import { MembershipsService } from './memberships.service.js';
@@ -10,19 +16,33 @@ import { StoreSettingsService } from './store-settings.service.js';
 import { StoreRepository } from './store.repository.js';
 import { StoresController } from './stores.controller.js';
 import { StoresService } from './stores.service.js';
+import { TeamController } from './team.controller.js';
+import { TeamService } from './team.service.js';
 
 /** The stores and who takes part in each one. */
 @Module({
-  imports: [IdentityModule],
-  controllers: [MeController, SignupController, StoresController, StoreSettingsController],
+  imports: [IdentityModule, OutboxModule],
+  controllers: [
+    MeController,
+    SignupController,
+    StoresController,
+    StoreSettingsController,
+    TeamController,
+    InvitationsController,
+    InvitationLinksController,
+  ],
   providers: [
     StoresService,
     StoreSettingsService,
     MembershipsService,
     SignupService,
+    TeamService,
+    InvitationsService,
+    InvitationAcceptanceService,
+    InvitationRepository,
     StoreRepository,
     MembershipRepository,
   ],
-  exports: [StoresService, MembershipsService],
+  exports: [InvitationsService, StoresService, MembershipsService],
 })
 export class TenantsModule {}

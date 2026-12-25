@@ -206,6 +206,8 @@ describe('api process', () => {
 
   it('FUND-39 answers a request that ends 9.3 seconds after the signal', async () => {
     const { api, url } = await startApi(API_WITH_TEST_ROUTES);
+    // The first request of a process is slow, and this one ends 0.4 seconds before the deadline.
+    await fetch(`${url}/test/slow/0`);
     const inProgress = fetch(`${url}/test/slow/9800`);
     await sleep(500);
 

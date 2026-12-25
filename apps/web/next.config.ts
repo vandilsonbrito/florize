@@ -8,6 +8,24 @@ const nextConfig: NextConfig = {
   // Leaves in .next/standalone a server with only the files it needs, for the container image.
   output: 'standalone',
   outputFileTracingRoot: fileURLToPath(new URL('../..', import.meta.url)),
+  // The address of these pages has a token, which no request of them may send as `Referer`. A header,
+  // because the files of the page are asked for before a `meta` tag is read.
+  headers: () =>
+    Promise.resolve([
+      {
+        source: '/:page(convite|recuperar-senha)/:token',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+      },
+    ]),
+  // The token in these addresses is a secret, which `next dev` must not write.
+  logging: {
+    incomingRequests: {
+      ignore: [
+        /^\/(convite|recuperar-senha)\/./,
+        /^\/api\/v1\/(invitation|password-reset)-links\//,
+      ],
+    },
+  },
 };
 
 export default nextConfig;
