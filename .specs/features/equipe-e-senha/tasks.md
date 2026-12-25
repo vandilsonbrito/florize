@@ -80,6 +80,7 @@ T10
 T11 → T12
 T11 → T14
 T13 → T14
+T12 → T34
 ```
 
 ### Phase 3: Equipe e convites (api)
@@ -385,6 +386,25 @@ T31 → T33
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(api): e-mail the password reset link`
+
+#### T34: Liberar a entrada depois da senha nova
+
+**What**: Trocar a senha pelo link zera os erros de senha daquele e-mail, em qualquer IP
+**Where**: `apps/api/src/shared/rate-limit/attempt-limiter.ts`
+**Depends on**: T8, T12
+**Requirement**: TEAM-90
+
+**Done when**:
+
+- [ ] Depois de cinco erros, criar a senha pelo link deixa entrar na hora com a senha nova, também de outro IP
+- [ ] Um link que não vale ou uma senha recusada não zera nada
+- [ ] Os erros de outros e-mails continuam contados
+- [ ] Um erro que estava sendo conferido durante a troca não traz de volta os erros antigos
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(api): let the person in after a new password`
 
 ### Phase 3 tasks: Equipe e convites (api)
 
@@ -1049,6 +1069,9 @@ Proof: run integration | ✓ finishes the running task on SIGTERM
 **C96** - O e-mail SHALL sair das imagens Docker para o Mailpit do ambiente. (TEAM-13)
 Proof: run stack | ✓ TEAM-13 receives the e-mail through the containers
 
+**C97** - WHEN a pessoa salva a senha nova por um link válido THEN o sistema SHALL zerar os erros de senha contados para o e-mail da conta, em qualquer IP, e aceitar a senha nova na hora. (TEAM-90, AC 14)
+Proof: run integration | ✓ TEAM-90 lets the person in at once after a new password
+
 ---
 
 ## Handoff
@@ -1195,3 +1218,4 @@ Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos d
 | T31 | Páginas da web | integration | integration | OK |
 | T32 | Páginas da web | integration | integration | OK |
 | T33 | Ambiente em contêineres | e2e | e2e | OK |
+| T34 | Services, repositórios, tarefas e rotas | integration | integration | OK |

@@ -40,6 +40,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Convite vencido | Sai da lista | A loja convida de novo se quiser | y - AD-024 (item 27) |
 | Convidar quem já está na equipe ou já tem convite aberto na loja | Recusado, com erro no campo | Só revela o que a loja já vê na própria lista | y - AD-024 (item 28) |
 | Limite da recuperação de senha | 5 pedidos por hora, por e-mail e IP | Evita encher a caixa de alguém | y - AD-024 (item 29) |
+| Entrar depois de criar a senha nova pelo link | Os erros de senha daquele e-mail são zerados, em qualquer IP: a entrada é liberada na hora | Só quem tem acesso ao e-mail abre o link, e a pessoa não acha que a senha nova falhou | y - AD-040 |
 | Palavras para o papel | "Dona ou dono" e "Funcionária ou funcionário" | O sistema não guarda gênero | y - AD-024 (item 1) |
 | Limites de nome, e-mail e senha | Nome até 80, e-mail até 254, senha de 10 a 128 | É a mesma conta de `cadastro-e-login` | y - AD-024 (item 31) |
 | Prazo para apagar do banco sessões, tokens, convites e mensagens concluídas | Nada é apagado por tempo nesta versão; o prazo é definido antes de qualquer uso real | A demonstração usa dados fictícios | y - AD-024 (item 32) |
@@ -57,7 +58,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Input validation & bounds | TEAM-22, TEAM-33, TEAM-62, TEAM-66 |
 | Failure / partial-failure states | TEAM-02, TEAM-07, TEAM-08, TEAM-11 |
 | Idempotency / retry / duplicate handling | TEAM-05, TEAM-06, TEAM-26, TEAM-53, TEAM-78, TEAM-85 |
-| Auth boundaries & rate limits | TEAM-27, TEAM-28, TEAM-39, TEAM-51, TEAM-52, TEAM-63, TEAM-89 |
+| Auth boundaries & rate limits | TEAM-27, TEAM-28, TEAM-39, TEAM-51, TEAM-52, TEAM-63, TEAM-89, TEAM-90 |
 | Concurrency / ordering | TEAM-04, TEAM-34, TEAM-44, TEAM-65, TEAM-79, TEAM-84 |
 | Data lifecycle / expiry | TEAM-32, TEAM-58, TEAM-61, TEAM-74 a TEAM-76; apagar do banco fica para antes de uso real (AD-024) |
 | Observability | TEAM-08, TEAM-12, TEAM-70 |
@@ -230,6 +231,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 11. IF o e-mail está vazio ou malformado THEN o sistema SHALL mostrar o erro no campo e não registrar pedido (TEAM-66)
 12. WHEN a pessoa usa "Voltar para o login" THEN o sistema SHALL abrir `/entrar` (TEAM-67)
 13. WHILE uma combinação de e-mail e IP está no limite de pedidos o sistema SHALL continuar aceitando pedidos de outras combinações (TEAM-89)
+14. WHEN a pessoa salva a senha nova por um link válido THEN o sistema SHALL zerar os erros de senha contados para o e-mail da conta, em qualquer IP, e aceitar a senha nova na hora (TEAM-90)
 
 **Independent Test**: Conectado em dois navegadores, trocar a senha pelo link do Mailpit e ver as duas sessões encerradas, a senha antiga recusada e a nova aceita.
 
@@ -351,8 +353,9 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-87 | P2: Cancelar um convite aberto | T17 | Pending |
 | TEAM-88 | P2: Cancelar um convite aberto | T18 | Pending |
 | TEAM-89 | P2: Recuperar a senha | T11 | Pending |
+| TEAM-90 | P2: Recuperar a senha | T34 | Pending |
 
-**Coverage:** 89 total, 0 mapped to tasks, 89 unmapped (as tarefas ainda não existem)
+**Coverage:** 90 total, 90 mapped to tasks, 0 unmapped
 
 ---
 

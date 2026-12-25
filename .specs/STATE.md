@@ -314,4 +314,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-040 (active)
+- **Decision**: Criar a senha nova pelo link do e-mail zera os erros de senha daquele e-mail, em qualquer IP, e libera a entrada na hora.
+- **Reason**: Só quem tem acesso ao e-mail abre o link. Sem isso, a pessoa esperaria até 15 minutos e acharia que a senha nova falhou. Resposta do usuário: "pode liberar na hora sim".
+- **Trade-off**: Quem tentava adivinhar a senha ganha mais cinco tentativas, contra uma senha que acabou de mudar.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff
