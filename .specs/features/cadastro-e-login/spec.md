@@ -229,9 +229,9 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | --- | --- | --- | --- |
 | AUTH-01 | P1: Cadastrar minha loja | T23 | Implementing |
 | AUTH-02 | P1: Cadastrar minha loja | T23 | Implementing |
-| AUTH-03 | P1: Cadastrar minha loja | T16, T29, T32 | Pending |
+| AUTH-03 | P1: Cadastrar minha loja | T16, T29, T32 | Implementing |
 | AUTH-04 | P1: Cadastrar minha loja | T2, T16, T29 | Implementing |
-| AUTH-05 | P1: Cadastrar minha loja | T23, T29, T32 | Pending |
+| AUTH-05 | P1: Cadastrar minha loja | T23, T29, T32 | Implementing |
 | AUTH-06 | P1: Cadastrar minha loja | T4, T23, T29 | Implementing |
 | AUTH-07 | P1: Cadastrar minha loja | T23, T29 | Implementing |
 | AUTH-08 | P1: Cadastrar minha loja | T11, T29 | Implementing |
@@ -241,7 +241,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-12 | P1: Cadastrar minha loja | T9, T11, T29 | Implementing |
 | AUTH-13 | P1: Cadastrar minha loja | T23 | Implementing |
 | AUTH-14 | P1: Entrar no painel | T21 | Implementing |
-| AUTH-15 | P1: Entrar no painel | T13, T21, T32 | Pending |
+| AUTH-15 | P1: Entrar no painel | T13, T21, T32 | Implementing |
 | AUTH-16 | P1: Entrar no painel | T13, T21 | Implementing |
 | AUTH-17 | P1: Entrar no painel | T10, T13 | Implementing |
 | AUTH-18 | P1: Entrar no painel | T10, T13 | Implementing |
@@ -254,12 +254,12 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-25 | P1: Manter a sessão e sair | T12 | Implementing |
 | AUTH-26 | P1: Manter a sessão e sair | T12 | Implementing |
 | AUTH-27 | P1: Manter a sessão e sair | T12 | Implementing |
-| AUTH-28 | P1: Manter a sessão e sair | T14, T24, T32 | Pending |
+| AUTH-28 | P1: Manter a sessão e sair | T14, T24, T32 | Implementing |
 | AUTH-29 | P1: Manter a sessão e sair | T12, T14 | Implementing |
 | AUTH-30 | P1: Manter a sessão e sair | T12, T14 | Implementing |
 | AUTH-31 | P1: Manter a sessão e sair | T20 | Implementing |
 | AUTH-32 | P1: Manter a sessão e sair | T1, T6, T18, T34 | Implementing |
-| AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Pending |
+| AUTH-33 | P1: Manter a sessão e sair | T20, T21, T32 | Implementing |
 | AUTH-34 | P1: Separar os dados de cada loja | T17, T27 | Implementing |
 | AUTH-35 | P1: Separar os dados de cada loja | T4, T27 | Implementing |
 | AUTH-36 | P1: Separar os dados de cada loja | T3, T28 | Implementing |
@@ -289,8 +289,8 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-60 | P1: Cadastrar minha loja | T29 | Implementing |
 | AUTH-61 | P1: Cadastrar minha loja | T29 | Implementing |
 | AUTH-62 | P1: Cadastrar minha loja | T29 | Implementing |
-| AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Pending |
-| AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Pending |
+| AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Implementing |
+| AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Implementing |
 | AUTH-65 | P1: Entrar no painel | T30 | Implementing |
 | AUTH-66 | P1: Entrar no painel | T22 | Implementing |
 | AUTH-67 | P1: Entrar no painel | T20, T21 | Implementing |

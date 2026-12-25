@@ -712,10 +712,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O teste não usa api falsa
-- [ ] Sair em um navegador mantém o outro conectado
-- [ ] Um vínculo revogado com a página aberta leva a `/sem-loja` na ação seguinte
-- [ ] A verificação `full` passa
+- [x] O teste não usa api falsa
+- [x] Sair em um navegador mantém o outro conectado
+- [x] Um vínculo revogado com a página aberta leva a `/sem-loja` na ação seguinte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
