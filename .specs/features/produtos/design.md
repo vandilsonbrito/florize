@@ -356,6 +356,7 @@ CREATE UNIQUE INDEX product_images_product_idx ON product_images (tenant_id, pro
 |---|---|---|
 | Endereço da api | `/products`, com a loja da sessão | A loja nunca vem de quem chama |
 | Autorização de envio | 5 minutos | Cobre uma foto de 10 MB em conexão lenta: a validade conta no início do envio no S3 |
+| Envio sem avanço | 1 minuto | Um armazenamento que trava sem fechar a conexão vira a falha da PROD-25, com "Tentar de novo". Menos que isso poderia interromper uma conexão lenta |
 | Fotos do produto | Apagar e inserir as linhas a cada salvamento | São no máximo 6, e a posição fica sempre certa |
 | Porcentagem do envio | `XMLHttpRequest` | O `fetch` não informa o progresso do envio |
 | Interruptor no formulário | `Switch`, como na captura | O comentário do componente pede caixa de seleção em formulários; a captura vale mais, e o comentário é corrigido |
