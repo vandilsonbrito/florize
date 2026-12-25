@@ -43,6 +43,6 @@ import { TeamService } from './team.service.js';
     StoreRepository,
     MembershipRepository,
   ],
-  exports: [StoresService, MembershipsService],
+  exports: [InvitationsService, StoresService, MembershipsService],
 })
 export class TenantsModule {}

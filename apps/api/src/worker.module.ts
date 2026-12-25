@@ -1,5 +1,6 @@
 import { Module, type DynamicModule } from '@nestjs/common';
 import type { PinoLogger } from 'nestjs-pino';
+import { InvitationEmailTask } from './notifications/invitation-email.task.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PasswordResetEmailTask } from './notifications/password-reset-email.task.js';
 import type { WorkerEnv } from './shared/config/env.js';
@@ -18,15 +19,20 @@ export class WorkerModule {
   ): DynamicModule {
     const runner = {
       provide: OutboxRunner,
-      inject: [DatabaseService, OutboxRepository, PasswordResetEmailTask],
+      inject: [DatabaseService, OutboxRepository, InvitationEmailTask, PasswordResetEmailTask],
       useFactory: (
         database: DatabaseService,
         outbox: OutboxRepository,
+        invitationEmail: InvitationEmailTask,
         passwordResetEmail: PasswordResetEmailTask,
       ) =>
         new OutboxRunner(database, outbox, logger, {
           // One entry for each type of task that the api adds to the outbox.
-          handlers: { 'password_reset.email': passwordResetEmail, ...extraHandlers },
+          handlers: {
+            'invitation.email': invitationEmail,
+            'password_reset.email': passwordResetEmail,
+            ...extraHandlers,
+          },
           maxAttempts: env.OUTBOX_MAX_ATTEMPTS,
           retryBaseSeconds: env.OUTBOX_RETRY_BASE_SECONDS,
         }),
