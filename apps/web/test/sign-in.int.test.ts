@@ -171,12 +171,35 @@ describe('/entrar', () => {
     expect(api.received(SIGN_IN)).toHaveLength(1);
   });
 
+  it('keeps what was typed when the person tries to send before the page is ready', async () => {
+    let load = () => {};
+    const scriptsAfter = new Promise<void>((resolve) => (load = resolve));
+    const page = await browser.openPage({ path: '/entrar', scriptsAfter });
+    await findEmail(page).fill(EMAIL);
+    await findPassword(page).fill(PASSWORD);
+
+    // Without `force`, Playwright would wait for the button to be ready.
+    await page.getByRole('button', { name: 'Entrar' }).click({ force: true });
+    await findPassword(page).press('Enter');
+    load();
+    await waitForForm(page);
+
+    expect(await findEmail(page).inputValue()).toBe(EMAIL);
+    expect(await findPassword(page).inputValue()).toBe(PASSWORD);
+    expect(api.received(SIGN_IN)).toEqual([]);
+    await page.getByRole('button', { name: 'Entrar' }).click();
+    await page.waitForURL('**/painel/pedidos');
+  });
+
   it('never puts the password in the address, even without JavaScript', async () => {
     const page = await browser.openPage({ path: '/entrar', javaScriptEnabled: false });
     const requests: string[] = [];
     page.on('request', (request) => requests.push(`${request.method()} ${request.url()}`));
 
-    await signIn(page);
+    await findEmail(page).fill(EMAIL);
+    await findPassword(page).fill(PASSWORD);
+    // The button waits for the JavaScript, so the browser is told to send the form.
+    await page.locator('form').evaluate((form: HTMLFormElement) => form.submit());
 
     await expect.poll(() => findPassword(page).inputValue()).toBe('');
     expect(requests).toContain(`POST ${browser.url}/entrar`);

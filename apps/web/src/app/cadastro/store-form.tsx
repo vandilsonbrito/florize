@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
 import { Field } from '../../components/field/field';
 import { useApiForm } from '../../lib/use-api-form';
+import { useIsReady } from '../../lib/use-is-ready';
 import styles from '../access-form.module.css';
 import { AccountFields } from './account-fields';
 
@@ -16,6 +17,12 @@ export function StoreForm({ hasAccount }: { hasAccount: boolean }) {
     nextPage: '/painel/agenda',
     action: 'criar a loja',
   });
+  const isReady = useIsReady();
+
+  // What was typed before the JavaScript arrived raised no `change` event.
+  useEffect(() => {
+    setSlug(form.current?.querySelector<HTMLInputElement>('[name="slug"]')?.value ?? '');
+  }, [form]);
 
   return (
     // `post` keeps the password out of the address when the browser sends the form by itself.
@@ -43,7 +50,7 @@ export function StoreForm({ hasAccount }: { hasAccount: boolean }) {
           isEmailTaken={getFieldCode('email') === 'EMAIL_TAKEN'}
         />
       )}
-      <Button type="submit" size="large" fullWidth saving={isSending}>
+      <Button type="submit" size="large" fullWidth disabled={!isReady} saving={isSending}>
         Criar loja
       </Button>
     </form>

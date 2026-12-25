@@ -13,6 +13,8 @@ export interface PageOptions extends Omit<BrowserContextOptions, 'viewport'> {
   width?: number;
   /** Files that fail to load, as in `**\/*.woff2`. */
   block?: string;
+  /** Keeps the JavaScript from arriving until then. The page opens without waiting for it. */
+  scriptsAfter?: Promise<void>;
   /**
    * Stops the clock of the page at this moment, as in `2027-05-07T13:00:00Z`. From then on, time
    * only passes with `page.clock.runFor(milliseconds)`.
@@ -42,6 +44,7 @@ export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestB
       path = COMPONENTS_PAGE,
       width = 1280,
       block,
+      scriptsAfter,
       clockStoppedAt,
       ...options
     } = {}) {
@@ -52,7 +55,15 @@ export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestB
         await page.clock.install({ time: clockStoppedAt });
         await page.clock.pauseAt(clockStoppedAt);
       }
-      await page.goto(`${url}${path}`);
+      if (scriptsAfter !== undefined) {
+        await page.route('**/*.js', async (route) => {
+          await scriptsAfter;
+          await route.continue();
+        });
+      }
+      await page.goto(`${url}${path}`, {
+        waitUntil: scriptsAfter === undefined ? 'load' : 'domcontentloaded',
+      });
       if (path === COMPONENTS_PAGE) {
         await page.locator('[data-hydrated]').waitFor({ state: 'attached' });
       }

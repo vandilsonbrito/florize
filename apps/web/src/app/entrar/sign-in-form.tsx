@@ -5,6 +5,7 @@ import { Alert } from '../../components/alert/alert';
 import { Button } from '../../components/button/button';
 import { Field } from '../../components/field/field';
 import { useApiForm } from '../../lib/use-api-form';
+import { useIsReady } from '../../lib/use-is-ready';
 import styles from '../access-form.module.css';
 
 export function SignInForm() {
@@ -13,6 +14,8 @@ export function SignInForm() {
     nextPage: '/painel/pedidos',
     action: 'entrar',
   });
+
+  const isReady = useIsReady();
 
   // The api does not say which of the two is wrong. The password is the one nobody can see.
   useEffect(() => {
@@ -38,7 +41,14 @@ export function SignInForm() {
         autoComplete="current-password"
         error={getFieldError('password')}
       />
-      <Button type="submit" size="large" fullWidth saving={isSending} savingText="Entrando">
+      <Button
+        type="submit"
+        size="large"
+        fullWidth
+        disabled={!isReady}
+        saving={isSending}
+        savingText="Entrando"
+      >
         Entrar
       </Button>
     </form>

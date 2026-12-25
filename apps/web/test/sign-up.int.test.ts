@@ -189,12 +189,33 @@ describe('/cadastro', () => {
     await expect.poll(() => readPath(page)).toBe('/entrar');
   });
 
+  it('keeps what was typed before the page is ready, and shows it in the help', async () => {
+    let load = () => {};
+    const scriptsAfter = new Promise<void>((resolve) => (load = resolve));
+    const page = await browser.openPage({ path: '/cadastro', scriptsAfter });
+    for (const label of LABELS) await find(page, label).fill(VALUES[label]);
+
+    // Without `force`, Playwright would wait for the button to be ready.
+    await page.getByRole('button', { name: 'Criar loja' }).click({ force: true });
+    await find(page, 'Senha').press('Enter');
+    load();
+    await waitForForm(page);
+
+    expect(await readValues(page)).toEqual(Object.values(VALUES));
+    await expect
+      .poll(() => readDescription(find(page, 'Endereço da loja online')))
+      .toBe('É o final do link da vitrine: /loja/casa-jacinta');
+    expect(api.received(SIGN_UP)).toEqual([]);
+  });
+
   it('never puts the password in the address, even without JavaScript', async () => {
     const page = await browser.openPage({ path: '/cadastro', javaScriptEnabled: false });
     const requests: string[] = [];
     page.on('request', (request) => requests.push(`${request.method()} ${request.url()}`));
 
-    await fillAndSend(page);
+    for (const label of LABELS) await find(page, label).fill(VALUES[label]);
+    // The button waits for the JavaScript, so the browser is told to send the form.
+    await page.locator('form').evaluate((form: HTMLFormElement) => form.submit());
 
     await expect.poll(() => find(page, 'Senha').inputValue()).toBe('');
     expect(requests).toContain(`POST ${browser.url}/cadastro`);
