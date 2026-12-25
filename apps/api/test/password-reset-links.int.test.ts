@@ -219,4 +219,58 @@ describe('/password-reset-links/:token', () => {
     expect(api.rawLogs()).not.toContain(token);
     expect(api.rawLogs()).not.toContain(NEW_PASSWORD);
   });
+
+  const logIn = async (ip: string, password: string, email: string = EMAIL) => {
+    const response = await fetch(`${api.url}/api/v1/session`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'http://localhost:3000',
+        // Written by the reverse proxy in front of the api.
+        'X-Forwarded-For': ip,
+      },
+      body: JSON.stringify({ email, password }),
+    });
+    return response.status;
+  };
+  /** Five wrong passwords, and the sixth attempt, even with the right one, is refused. */
+  async function block(ip: string, email: string = EMAIL): Promise<void> {
+    for (let index = 0; index < 5; index += 1) {
+      expect(await logIn(ip, 'senha errada qualquer', email)).toBe(401);
+    }
+    expect(await logIn(ip, OLD_PASSWORD, email)).toBe(429);
+  }
+
+  it('TEAM-90 lets the person in at once after a new password', async () => {
+    const [first, second] = [`198.18.${tests}.1`, `198.18.${tests}.2`];
+    await block(first);
+    await block(second);
+    const token = await requestToken();
+
+    expect((await submit(token)).status).toBe(204);
+
+    expect(await logIn(first, NEW_PASSWORD)).toBe(204);
+    expect(await logIn(second, NEW_PASSWORD)).toBe(204);
+  });
+
+  it('TEAM-90 keeps the errors when the link or the password is refused', async () => {
+    const ip = `198.18.${tests}.1`;
+    await block(ip);
+    const token = await requestToken();
+
+    expect((await submit(token, 'curta')).status).toBe(422);
+    expect((await submit(`${token}x`)).status).toBe(404);
+
+    expect(await logIn(ip, OLD_PASSWORD)).toBe(429);
+  });
+
+  it('TEAM-90 keeps the errors of other e-mails, also of one that ends the same', async () => {
+    const ip = `198.18.${tests}.1`;
+    const others = [`ana${EMAIL}`, EMAIL.slice(1)];
+    for (const email of others) await block(ip, email);
+
+    await submit(await requestToken());
+
+    for (const email of others) expect(await logIn(ip, OLD_PASSWORD, email)).toBe(429);
+  });
 });

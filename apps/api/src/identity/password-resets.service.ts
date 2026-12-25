@@ -11,6 +11,7 @@ import { normalizeEmail } from './normalize-email.js';
 import { hashPassword } from './password-hash.js';
 import { PasswordResetRepository } from './password-reset.repository.js';
 import { SessionsService } from './sessions.service.js';
+import { SignInService } from './sign-in.service.js';
 
 const REQUEST_LIMIT = { limit: 5, windowMs: 60 * 60 * 1_000 };
 const LINK_LIFETIME_MS = 60 * 60 * 1_000;
@@ -26,6 +27,7 @@ export class PasswordResetsService {
     private readonly resets: PasswordResetRepository,
     private readonly outbox: OutboxService,
     private readonly sessions: SessionsService,
+    private readonly signIn: SignInService,
   ) {}
 
   /**
@@ -58,13 +60,17 @@ export class PasswordResetsService {
     // Spares the slow hash for a link that is already dead.
     if (!(await this.isValid(token))) throw new NotFoundError();
     const passwordHash = await hashPassword(password);
-    await this.database.inTransaction(async (tx) => {
+    const changedUserId = await this.database.inTransaction(async (tx) => {
       const userId = await this.resets.consume(tx, hashLinkToken(token), new Date());
       if (!userId) throw new NotFoundError();
       await this.accounts.changePassword(tx, userId, passwordHash);
       // After the password: a session opened meanwhile is already visible here.
       await this.sessions.closeAll(tx, userId);
+      return userId;
     });
+    // Only once the new password is saved: the errors were about the old one.
+    const [contact] = await this.accounts.findContacts([changedUserId]);
+    this.signIn.forgetErrors(contact!.email);
   }
 
   private createLink(userId: string): Promise<void> {

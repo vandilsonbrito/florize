@@ -49,6 +49,13 @@ export class SignInService {
     }
   }
 
+  /** Lets the account try again from any address, as after a new password. */
+  forgetErrors(email: string): void {
+    const address = normalizeEmail(email);
+    // The key is the address of the caller, which has no space, and then the e-mail.
+    this.limiter.forget((key) => key.slice(key.indexOf(' ') + 1) === address);
+  }
+
   private async openSession(
     email: string,
     password: string,

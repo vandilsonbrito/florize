@@ -38,7 +38,15 @@ export class AttemptLimiter {
     if (oldest !== undefined && recent.length >= limit) {
       throw new TooManyAttemptsError(Math.ceil((oldest + windowMs - Date.now()) / 1_000));
     }
-    return work(() => this.attempts.set(key, [...recent, Date.now()]));
+    // Read again when counting: the errors may have been forgotten during the work.
+    return work(() => this.attempts.set(key, [...this.findRecent(key), Date.now()]));
+  }
+
+  /** Forgets the errors of the keys that match. */
+  forget(matches: (key: string) => boolean): void {
+    for (const key of this.attempts.keys()) {
+      if (matches(key)) this.attempts.delete(key);
+    }
   }
 
   private findRecent(key: string): number[] {
