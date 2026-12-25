@@ -283,6 +283,23 @@ describe('invitations of a store', () => {
   };
   const CHANGED = { status: 409, body: { code: 'INVITATION_CHANGED' } };
 
+  it('TEAM-16 lists only active people and open invitations of the own store', async () => {
+    const removed = await api.signUp('Carla Dias', { tenantId: stores.a, role: 'staff' });
+    await api.changeMembership(removed, 'revoked_at = now()');
+    for (const ending of ['acceptedAt', 'cancelledAt', 'replacedAt']) {
+      await end(await inviteId(`${ending}@example.com`), { [ending]: new Date() });
+    }
+    await inviteExpired();
+    await inviteId('de-b@example.com', ownerOfB);
+    const id = await inviteId('aberto@example.com');
+
+    const people = await api.send('GET', '/team/members', { cookie: owner.cookie });
+
+    const { items } = people.body as { items: { name: string }[] };
+    expect(items.map(({ name }) => name)).toEqual(['Marina Lopes', 'Tiago Reis']);
+    expect((await readList()).items).toEqual([{ id, email: 'aberto@example.com' }]);
+  });
+
   it('TEAM-24 TEAM-74 resends as a new invitation of 7 days from now, with a task', async () => {
     const first = await inviteExpired();
     await api.database.query(

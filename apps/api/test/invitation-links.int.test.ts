@@ -80,7 +80,7 @@ describe('/invitation-links/:token', () => {
       ['existing_account', async () => void (await createInvited())],
       ['other_store', async () => void (await createInvited(stores.b))],
     ])(
-      'TEAM-29 TEAM-37 TEAM-40 answers %s without telling the other store',
+      'TEAM-29 returns only the first name of who invited, TEAM-37 TEAM-40 with %s',
       async (status, prepare) => {
         await prepare();
         const { token } = await inviteToken();

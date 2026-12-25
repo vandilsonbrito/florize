@@ -75,14 +75,26 @@ describe('POST /password-resets', () => {
   const readTokens = () => service.client.passwordResetToken.findMany();
   const readTasks = () => service.client.outboxMessage.findMany();
 
+  /** What the log says of the last request, without what changes from one request to another. */
+  async function readRequestLog() {
+    await api.waitForLog(({ msg }) => msg === 'request completed');
+    const records = api
+      .logs()
+      .map((record) => ({ ...record, time: 0, correlationId: 0, responseTime: 0, durationMs: 0 }));
+    api.clearLogs();
+    return records;
+  }
+
   it('TEAM-57 TEAM-59 answers the same with and without an account, and adds a task only for it', async () => {
     const unknown = await request(UNKNOWN_EMAIL);
+    const unknownLog = await readRequestLog();
     expect(await readTokens()).toEqual([]);
     expect(await readTasks()).toEqual([]);
 
     const known = await request();
 
     expect(known).toEqual(unknown);
+    expect(await readRequestLog()).toEqual(unknownLog);
     expect(known).toMatchObject({ status: 204, body: '' });
     expect(await readTasks()).toHaveLength(1);
   });
