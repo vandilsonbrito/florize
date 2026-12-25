@@ -499,9 +499,9 @@ T23
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
-- [ ] Com o armazenamento parado no meio, a foto falha e entra ao tentar de novo
-- [ ] A verificação `full` passa
+- [x] A jornada passa três vezes seguidas
+- [x] Com o armazenamento parado no meio, a foto falha e entra ao tentar de novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
