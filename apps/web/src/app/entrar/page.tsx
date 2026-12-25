@@ -17,8 +17,10 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: PageProps<'/entrar'>) {
   const access = await getAccess();
   if (access) redirect(access.store ? '/painel/pedidos' : '/sem-loja');
+  const { sessao, senha } = await searchParams;
+  const hasNewPassword = senha === 'trocada';
   // From here on, a cookie that is still there belongs to a session that ended.
-  const hasSessionEnded = (await searchParams).sessao === 'encerrada' || (await hasSessionCookie());
+  const hasSessionEnded = !hasNewPassword && (sessao === 'encerrada' || (await hasSessionCookie()));
 
   return (
     <main className={styles.page}>
@@ -27,6 +29,7 @@ export default async function Page({ searchParams }: PageProps<'/entrar'>) {
           <Logo variant="principal" height={44} />
         </div>
         <h1 className={styles.title}>Entrar no painel</h1>
+        {hasNewPassword && <Alert tone="success" title="Senha trocada. Entre com a senha nova." />}
         {hasSessionEnded && (
           <Alert tone="info" title="Sua sessão terminou">
             Entre de novo para continuar.
