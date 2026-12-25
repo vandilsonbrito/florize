@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 38,
+  "next_id": 44,
   "lessons": [
     {
       "id": "L-001",
@@ -670,6 +670,114 @@
       ],
       "created": "2026-12-25T17:54:03Z",
       "last_seen": "2026-12-25T17:54:03Z"
+    },
+    {
+      "id": "L-038",
+      "key": "weak_test::regra que vale ao criar e ao editar precisa de um teste em cada caminho tirar a regra de um deles nao faz falhar o teste do outro",
+      "text": "Regra que vale ao criar e ao editar precisa de um teste em cada caminho: tirar a regra de um deles não faz falhar o teste do outro.",
+      "signal": "weak_test",
+      "scope": "apps/api, criar e editar",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-22 (apps/api, criar e editar)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
+    },
+    {
+      "id": "L-039",
+      "key": "weak_test::para provar que uma situacao e conferida depois da trava segure a linha em outra transacao mude a linha solte e veja a resposta",
+      "text": "Para provar que uma situação é conferida depois da trava, segure a linha em outra transação, mude a linha, solte e veja a resposta.",
+      "signal": "weak_test",
+      "scope": "apps/api, concorrência",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-51 (apps/api, concorrência)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
+    },
+    {
+      "id": "L-040",
+      "key": "weak_test::teste de limpar ou mudar a busca comeca na segunda pagina na primeira manter a pagina nao faz nada falhar",
+      "text": "Teste de limpar ou mudar a busca começa na segunda página: na primeira, manter a página não faz nada falhar.",
+      "signal": "weak_test",
+      "scope": "apps/web, listas com páginas",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-54 (apps/web, listas com páginas)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
+    },
+    {
+      "id": "L-041",
+      "key": "ac_gap::depois de uma resposta perdida a nova tentativa manda tudo o que a tela mostra o servidor pode ter gravado outra coisa",
+      "text": "Depois de uma resposta perdida, a nova tentativa manda tudo o que a tela mostra: o servidor pode ter gravado outra coisa.",
+      "signal": "ac_gap",
+      "scope": "apps/web, formulários com nova tentativa",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-67 (apps/web, formulários com nova tentativa)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
+    },
+    {
+      "id": "L-042",
+      "key": "ac_gap::todo envio tem um limite de tempo sem avanco alem do limite total um servico travado nao fecha a conexao",
+      "text": "Todo envio tem um limite de tempo sem avanço, além do limite total: um serviço travado não fecha a conexão.",
+      "signal": "ac_gap",
+      "scope": "apps/web, envio de arquivos",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-25 (apps/web, envio de arquivos)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
+    },
+    {
+      "id": "L-043",
+      "key": "gate_fail::o id do criterio fica no titulo do teste em um comentario a prova nao aparece na saida",
+      "text": "O ID do critério fica no título do teste: em um comentário, a prova não aparece na saída.",
+      "signal": "gate_fail",
+      "scope": "títulos dos testes",
+      "status": "candidate",
+      "features": [
+        "produtos"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PROD-13 (títulos dos testes)"
+      ],
+      "created": "2026-12-25T22:58:15Z",
+      "last_seen": "2026-12-25T22:58:15Z"
     }
   ]
 }

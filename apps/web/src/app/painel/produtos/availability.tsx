@@ -5,6 +5,7 @@ import { createContext, useContext, useRef, useState, useTransition, type ReactN
 import { Alert } from '../../../components/alert/alert';
 import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
+import { TITLE_ID } from './list-title';
 import type { ProductItem } from './products';
 
 type Product = Pick<ProductItem, 'id' | 'name' | 'isAvailable'>;
@@ -83,6 +84,8 @@ function useChanges(address: string) {
     // again with the api down would replace the page, and the message with it.
     if (saved === before && failure && failure.code !== 'PRODUCT_ARCHIVED') return show(id);
     show(id, saved);
+    // The row is about to leave, with the switch that had the focus.
+    if (failure?.code === 'PRODUCT_ARCHIVED') document.getElementById(TITLE_ID)?.focus();
     startRefresh(() => {
       router.refresh();
       show(id);

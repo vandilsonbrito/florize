@@ -4,6 +4,8 @@ import type { PreparedPhoto } from './prepare-photo';
 
 // The time for which an authorization is valid.
 const TIMEOUT_MS = 5 * 60_000;
+// Not less: on a slow network the browser can go a long while without telling the progress.
+const STALL_MS = 60_000;
 
 const NO_ANSWER = 'A conexão caiu ou o armazenamento não respondeu.';
 
@@ -42,10 +44,21 @@ function putFile(
     request.open('PUT', url);
     for (const [name, value] of Object.entries(headers)) request.setRequestHeader(name, value);
     request.timeout = TIMEOUT_MS;
-    request.upload.onprogress = ({ loaded, total }) =>
+    let stall: ReturnType<typeof setTimeout>;
+    const waitForProgress = () => {
+      clearTimeout(stall);
+      stall = setTimeout(() => request.abort(), STALL_MS);
+    };
+    request.upload.onprogress = ({ loaded, total }) => {
+      waitForProgress();
       onPercent(Math.round((loaded / total) * 100));
-    // Called after a success, an error and a timeout. Without an answer, the status is 0.
-    request.onloadend = () => resolve(request.status >= 200 && request.status < 300);
+    };
+    // Called after a success, an error, a timeout and an abort. Without an answer, the status is 0.
+    request.onloadend = () => {
+      clearTimeout(stall);
+      resolve(request.status >= 200 && request.status < 300);
+    };
     request.send(file);
+    waitForProgress();
   });
 }

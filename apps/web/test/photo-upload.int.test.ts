@@ -245,4 +245,12 @@ describe('PhotoUpload', () => {
     expect(right).toBeLessThanOrEqual(320);
     expect(isCut).toBe(false);
   });
+
+  it('PROD-66 keeps the focus in the component after a photo is removed', async () => {
+    const { example, picker } = await openUpload();
+
+    await example.getByRole('button', { name: 'Remover foto 2', exact: true }).press('Enter');
+
+    await expect.poll(() => isFocused(picker)).toBe(true);
+  });
 });

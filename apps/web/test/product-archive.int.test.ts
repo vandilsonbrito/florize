@@ -131,4 +131,17 @@ describe('archiving a product', () => {
     await findOpener(page).click();
     expect(await alert.count()).toBe(0);
   });
+
+  it('PROD-66 gives the focus to the title of the list after archiving', async () => {
+    const page = await open();
+    await findOpener(page).click();
+
+    await findConfirm(page).click();
+    await page.waitForURL((url) => url.pathname === LIST);
+    await page.getByRole('table').waitFor();
+
+    await expect
+      .poll(() => isFocused(page.getByRole('heading', { level: 1, name: 'Produtos' })))
+      .toBe(true);
+  });
 });

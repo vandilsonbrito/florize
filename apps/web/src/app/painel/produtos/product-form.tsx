@@ -11,6 +11,7 @@ import { ProductPhotos } from './product-photos';
 import type { Product } from './products';
 import styles from './products.module.css';
 import { SaveFailure } from './save-failure';
+import { askForTitleFocus } from './saved-notice';
 import { usePhotoUploads } from './use-photo-uploads';
 import { useSaveProduct } from './use-save-product';
 
@@ -57,6 +58,11 @@ function FormHeader({ product, isSaving, isSending }: FormHeaderProps) {
   const isReady = useIsReady();
   const waitId = useId();
 
+  function cancel(): void {
+    askForTitleFocus();
+    router.push('/painel/produtos');
+  }
+
   return (
     <header className={styles.header}>
       <div>
@@ -64,11 +70,7 @@ function FormHeader({ product, isSaving, isSending }: FormHeaderProps) {
         {product && <p className={styles.subtitle}>{product.name}</p>}
       </div>
       <div className={styles.actions}>
-        <Button
-          variant="secondary"
-          unavailable={isSaving}
-          onClick={() => router.push('/painel/produtos')}
-        >
+        <Button variant="secondary" unavailable={isSaving} onClick={cancel}>
           Cancelar
         </Button>
         <Button

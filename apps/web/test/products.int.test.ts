@@ -266,6 +266,17 @@ describe('the products', () => {
     expect(readAddress(page)).toBe('');
   });
 
+  it('PROD-54 goes to the first page when the search is cleared on the second one', async () => {
+    api.products = Array.from({ length: 25 }, (_, i) => product(`rosa-${i}`, `Rosa ${i}`));
+    const page = await open(`${PATH}?busca=rosa&pagina=2`);
+    expect(await findRows(page).count()).toBe(5);
+
+    await findSearch(page).fill('');
+
+    await expect.poll(() => findRows(page).count()).toBe(20);
+    expect(readAddress(page)).toBe('');
+  });
+
   it('PROD-55 says what was not found, and offers to clear the search', async () => {
     const page = await open();
     await findSearch(page).fill('girassol');
@@ -437,5 +448,25 @@ describe('the products', () => {
     expect(await findMain(page).getByRole('alert').innerText()).toContain(
       'Este produto foi arquivado.',
     );
+    // The switch that had the focus left the page with the row.
+    expect(await isFocused(findMain(page).getByRole('heading', { level: 1 }))).toBe(true);
+  });
+
+  it.each([
+    ['girassol', 'Nada encontrado para “girassol”.'],
+    ['tulipas', '1 arranjo encontrado'],
+    ['astrom', '2 arranjos encontrados'],
+  ])('PROD-66 announces what the search for "%s" found', async (search, message) => {
+    const page = await open();
+    const region = findMain(page)
+      .getByRole('status')
+      .filter({ hasText: /encontrad/i });
+    // The region is there before the search, or a screen reader could miss what enters it.
+    const status = await findMain(page).getByRole('status').first().elementHandle();
+
+    await findSearch(page).fill(search);
+
+    await expect.poll(() => region.allInnerTexts()).toEqual([message]);
+    expect(await status?.innerText()).toBe(message);
   });
 });

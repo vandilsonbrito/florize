@@ -127,6 +127,7 @@ describe('the form of a product', () => {
         name: 'Girassóis',
         description: 'Cinco girassóis.',
         priceCents: 18900,
+        isAvailable: true,
         photoIds: ['photo-1'],
       },
     ]);
@@ -239,6 +240,27 @@ describe('the form of a product', () => {
     expect(ids).toHaveLength(2);
     expect(ids[1]).toBe(ids[0]);
     expect(api.products.filter(({ name }) => name === 'Girassóis')).toHaveLength(1);
+  });
+
+  it('PROD-08 PROD-67 puts on sale a new product whose first answer was lost', async () => {
+    const page = await open(NEW);
+    await fill(page, 'Girassóis', '10');
+    // The api stores the product, and the answer does not arrive.
+    await page.route('**/api/v1/products', async (route) => {
+      await route.fetch();
+      await route.abort();
+    });
+    await findSave(page).click();
+    await page.getByRole('alert').filter({ hasText: NOTHING_SAVED }).waitFor();
+    expect(api.products.find(({ name }) => name === 'Girassóis')?.isAvailable).toBe(false);
+    await page.unroute('**/api/v1/products');
+    await choose(page, 'a.jpg');
+    await expect.poll(() => findPhotos(page).count()).toBe(1);
+    expect(await findSwitch(page).innerText()).toBe('Ligado');
+
+    await save(page);
+
+    expect((await readRow(page, 'Girassóis'))[3]).toBe('Ligado');
   });
 
   it.each([
@@ -418,4 +440,32 @@ describe('the form of a product', () => {
     expect(await page.getByRole('textbox').count()).toBe(0);
     expect(api.requests.filter(({ route }) => route.includes('/product'))).toEqual([]);
   });
+
+  it('PROD-66 breaks a long name instead of widening the page', async () => {
+    api.products = [product('tulipas', 'a'.repeat(80))];
+    const page = await browser.openPage({ ...SIGNED_IN, path: EDIT, width: 320 });
+    pages.push(page);
+    await waitForForm(page);
+
+    const isWider = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+
+    expect(isWider).toBe(false);
+  });
+
+  it.each(['Salvar produto', 'Cancelar'])(
+    'PROD-66 gives the focus to the title of the list after "%s"',
+    async (name) => {
+      const page = await open();
+
+      await page.getByRole('button', { name }).click();
+      await waitForList(page);
+      await page.getByRole('table').waitFor();
+
+      await expect
+        .poll(() => isFocused(page.getByRole('heading', { level: 1, name: 'Produtos' })))
+        .toBe(true);
+    },
+  );
 });

@@ -1,7 +1,9 @@
+import { HeadObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Client } from 'pg';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toSearchName } from '../src/catalog/search-name.js';
-import { CatalogApi } from './catalog-api.js';
+import { CatalogApi, type Product } from './catalog-api.js';
+import { STORAGE_CREDENTIALS } from './seaweedfs.js';
 import type { Person } from './store-api.js';
 
 interface ProductPage {
@@ -158,12 +160,21 @@ describe('the list of products', () => {
 
   it('PROD-79 repeats and loses nothing between pages of products of the same date', async () => {
     await insert(numbered(7));
+    const readPages = async (search = '') => {
+      const items = [];
+      for (let page = 1; page <= 4; page += 1) {
+        items.push(...(await readList(`?page=${page}&pageSize=2${search}`)).items);
+      }
+      return items;
+    };
+    // Of different dates: from the newest to the oldest.
+    for (const search of ['', '&search=arranjo']) {
+      const found = (await readPages(search)).map(({ name }) => name);
+      expect(found, search).toEqual(numbered(7).reverse());
+    }
     await catalog.asSuperuser((client) => client.query('UPDATE products SET created_at = now()'));
 
-    const ids = [];
-    for (let page = 1; page <= 4; page += 1) {
-      ids.push(...(await readList(`?page=${page}&pageSize=2`)).items.map(({ id }) => id));
-    }
+    const ids = (await readPages()).map(({ id }) => id);
 
     expect(ids).toHaveLength(7);
     expect(ids).toEqual([...new Set(ids)].sort().reverse());
@@ -201,5 +212,68 @@ describe('the list of products', () => {
     expect([one.items, hundred.items]).toEqual([1, 100]);
     expect(one.queries).toBeGreaterThan(0);
     expect(hundred.queries).toBe(one.queries);
+  });
+
+  async function isStored(key: string): Promise<boolean> {
+    const { S3_BUCKET, S3_REGION, S3_ENDPOINT } = catalog.storage.env;
+    const client = new S3Client({
+      region: S3_REGION,
+      endpoint: S3_ENDPOINT,
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: STORAGE_CREDENTIALS.AWS_ACCESS_KEY_ID,
+        secretAccessKey: STORAGE_CREDENTIALS.AWS_SECRET_ACCESS_KEY,
+      },
+    });
+    const found = await client.send(new HeadObjectCommand({ Bucket: S3_BUCKET, Key: key })).then(
+      () => true,
+      () => false,
+    );
+    client.destroy();
+    return found;
+  }
+
+  it('PROD-29 PROD-84 shows nothing of a photo sent and not saved, and keeps its file', async () => {
+    const product = await catalog.createProduct({}, 2);
+    const seen = async () => {
+      const { items, summary, totalItems } = await readList();
+      const { photos } = (await catalog.read(product.id)).body as Product;
+      return {
+        // Without the signature, which changes with the hour.
+        items: items.map((item) => ({ ...item, photoUrl: item.photoUrl?.split('?')[0] })),
+        summary,
+        totalItems,
+        photos: photos.map(({ id }) => id),
+      };
+    };
+    const before = await seen();
+
+    const unsaved = await catalog.uploadPhoto();
+
+    expect(await seen()).toEqual(before);
+    expect(await isStored(`${catalog.stores.a}/${unsaved}`)).toBe(true);
+  });
+
+  it('PROD-35 counts on sale only with the switch on, a photo and not archived', async () => {
+    const products = [];
+    for (const name of ['Fica', 'Desligado', 'Sem foto', 'Arquivado']) {
+      products.push(await catalog.createProduct({ name }));
+    }
+    const [, off, bare, archived] = products;
+    const onSale = async () => {
+      const { items, summary } = await readList();
+      const shown = items.filter((item) => item.isAvailable).map((item) => item.name);
+      return [summary.onSale, ...shown.sort()];
+    };
+    expect(await onSale()).toEqual([4, 'Arquivado', 'Desligado', 'Fica', 'Sem foto']);
+
+    await catalog.setAvailability(off!.id, { isAvailable: false });
+    expect(await onSale()).toEqual([3, 'Arquivado', 'Fica', 'Sem foto']);
+
+    await catalog.update(bare!.id, { name: 'Sem foto', isAvailable: true, photoIds: [] });
+    expect(await onSale()).toEqual([2, 'Arquivado', 'Fica']);
+
+    await catalog.requestArchive(archived!.id);
+    expect(await onSale()).toEqual([1, 'Fica']);
   });
 });

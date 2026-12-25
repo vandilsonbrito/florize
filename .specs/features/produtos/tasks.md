@@ -499,9 +499,9 @@ T23
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
-- [ ] Com o armazenamento parado no meio, a foto falha e entra ao tentar de novo
-- [ ] A verificação `full` passa
+- [x] A jornada passa três vezes seguidas
+- [x] Com o armazenamento parado no meio, a foto falha e entra ao tentar de novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -516,9 +516,9 @@ T23
 
 **Done when**:
 
-- [ ] Sem violações AA a 320, 640 e 960 px
-- [ ] Todo controle funciona só com o teclado, e o foco volta ao lugar certo ao fechar a janela
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 320, 640 e 960 px
+- [x] Todo controle funciona só com o teclado, e o foco volta ao lugar certo ao fechar a janela
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -533,8 +533,8 @@ T23
 
 **Done when**:
 
-- [ ] A foto autorizada pela api do contêiner é enviada, conferida ao salvar e aberta pelo endereço da lista
-- [ ] A verificação `stack` passa
+- [x] A foto autorizada pela api do contêiner é enviada, conferida ao salvar e aberta pelo endereço da lista
+- [x] A verificação `stack` passa
 
 **Tests**: integration
 **Gate**: stack
@@ -814,5 +814,5 @@ Proof: run stack | ✓ PROD-14
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** fase 1 (T1 a T3) no PR #21; fases 2 a 4 (T4 a T20) no PR #22; fase 5 (T21 a T23); Verifier em `95621ac` (api), em `fc8961b` (telas) e em `112343d` (achados fechados)
 **Walked:** none

@@ -71,6 +71,12 @@ export function PhotoUpload({
     onRetry?.(failureId);
   }
 
+  function remove(photoId: string) {
+    // Before the photo leaves the page with the focus.
+    picker.current?.focus();
+    onRemove(photoId);
+  }
+
   function receiveFiles(files: File[]) {
     const result = validatePhotos(files);
     setRejected(result.rejected);
@@ -103,7 +109,7 @@ export function PhotoUpload({
       onDrop={handleDrop}
     >
       <div className={styles.row}>
-        {photos.length > 0 && <PhotoList photos={photos} onRemove={onRemove} />}
+        {photos.length > 0 && <PhotoList photos={photos} onRemove={remove} />}
         <FilePicker ref={picker} isDragging={isDragging} onFiles={receiveFiles} />
       </div>
       {messages.length > 0 && <RejectedFiles messages={messages} />}
