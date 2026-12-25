@@ -170,6 +170,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C73, C75, tasks.md (provas)
 - last seen: 2026-12-25T11:46:29Z
 
+### L-027 - A tela não guarda cópia do que é do servidor: depois de mudar, peça a página de novo e teste Voltar e duas abas.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, estado do servidor` · harmful: 0
+- features: configuracao-da-loja
+- evidence: CONF-24 (apps/web, estado do servidor)
+- last seen: 2026-12-25T14:38:44Z
+
+### L-028 - Quando a resposta de salvar chega, só troque o campo que ainda está como foi enviado.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `apps/web, formulários` · harmful: 0
+- features: configuracao-da-loja
+- evidence: CONF-03 (apps/web, formulários)
+- last seen: 2026-12-25T14:38:45Z
+
+### L-029 - Teste de valores salvos usa valores diferentes dos iniciais, ou um valor fixo na tela passa.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/web, testes de formulário` · harmful: 0
+- features: configuracao-da-loja
+- evidence: CONF-02 (apps/web, testes de formulário)
+- last seen: 2026-12-25T14:38:45Z
+
+### L-030 - O teste de dado pessoal em log passa por toda rota que muda o dado, aceita e recusada, e não por atalho no banco.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `apps/api, testes de log` · harmful: 0
+- features: configuracao-da-loja
+- evidence: CONF-37 (apps/api, testes de log)
+- last seen: 2026-12-25T14:38:45Z
+
+### L-031 - O Next.js manda o título separado da página: espere o título e tire document-title do axe quando a página é pedida de novo.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `apps/web, testes com axe` · harmful: 0
+- features: configuracao-da-loja
+- evidence: CONF-38 (apps/web, testes com axe)
+- last seen: 2026-12-25T14:38:45Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

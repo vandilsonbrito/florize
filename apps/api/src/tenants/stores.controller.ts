@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
 import { newStoreSchema, type NewStoreInput } from './store.schemas.js';
 import { StoresService } from './stores.service.js';
@@ -15,5 +15,12 @@ export class StoresController {
     @Body({ schema: newStoreSchema }) { storeName, slug }: NewStoreInput,
   ): Promise<void> {
     await this.stores.createForAccount({ name: storeName, slug, ownerId: user!.id });
+  }
+
+  /** The guard has already answered 404 unless the store of the address is published. */
+  @Access('storefront')
+  @Get(':slug')
+  find(@Current() { store }: CurrentAccess): Promise<{ name: string }> {
+    return this.stores.findPublicProfile(store!.tenantId);
   }
 }

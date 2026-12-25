@@ -20,6 +20,12 @@ export interface Access {
   store: Store | null;
 }
 
+/** What a call of the server of the web to the api needs to be made in the name of the person. */
+export async function getSessionHeaders(): Promise<{ Cookie: string } | undefined> {
+  const session = (await cookies()).get(SESSION_COOKIE);
+  return session && { Cookie: `${SESSION_COOKIE}=${session.value}` };
+}
+
 export async function hasSessionCookie(): Promise<boolean> {
   return (await cookies()).has(SESSION_COOKIE);
 }
@@ -29,12 +35,10 @@ export async function hasSessionCookie(): Promise<boolean> {
  * question to the api. An api that does not answer is an error, and not the end of the session.
  */
 export const getAccess = cache(async (): Promise<Access | null> => {
-  const session = (await cookies()).get(SESSION_COOKIE);
-  if (!session) return null;
+  const headers = await getSessionHeaders();
+  if (!headers) return null;
 
-  const response = await apiFetch('/api/v1/me', {
-    headers: { Cookie: `${SESSION_COOKIE}=${session.value}` },
-  });
+  const response = await apiFetch('/api/v1/me', { headers });
   if (response.status === 401) return null;
   if (!response.ok) throw new Error(`GET /me answered ${response.status}`);
   return (await response.json()) as Access;
