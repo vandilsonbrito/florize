@@ -1,6 +1,7 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { text } from 'node:stream/consumers';
+import { catalog, listProducts, type Product } from './fake-products';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
@@ -145,6 +146,9 @@ export class FakeApi {
   members: Member[] = [];
   invitations: Invitation[] = [];
 
+  /** The products that are not archived, from the newest to the oldest. */
+  products: Product[] = [];
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
@@ -184,6 +188,7 @@ export class FakeApi {
     this.hold = undefined;
     this.settings = { ...SETTINGS };
     this.resetTeam();
+    this.products = catalog();
     this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
     this.answers.clear();
@@ -257,8 +262,17 @@ export class FakeApi {
       default:
         if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
+        if (route.includes('/products')) return this.followProductContract(route);
         return this.followTeamContract(route, body);
     }
+  }
+
+  private followProductContract(route: string): Answer {
+    const url = new URL(route.replace('GET ', ''), 'http://localhost');
+    if (route.startsWith('GET ') && url.pathname === '/api/v1/products') {
+      return listProducts(this.products, url.searchParams);
+    }
+    return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
   }
 
   /** The same answer with and without an account. */

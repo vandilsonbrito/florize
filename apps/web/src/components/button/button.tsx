@@ -16,7 +16,11 @@ interface ButtonBaseProps {
   icon?: ReactNode;
 }
 
-type LinkProps = { href: string };
+type LinkProps = {
+  href: string;
+  /** When the text alone does not say which one, as in one "Editar" for each row. */
+  'aria-label'?: string;
+};
 
 type ActionProps = {
   href?: undefined;
@@ -48,7 +52,7 @@ export function Button({
 
   if (props.href !== undefined) {
     return (
-      <Link href={props.href} className={className}>
+      <Link href={props.href} className={className} aria-label={props['aria-label']}>
         {content}
       </Link>
     );

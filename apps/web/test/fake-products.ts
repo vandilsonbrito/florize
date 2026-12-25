@@ -1,0 +1,70 @@
+/** The product routes of the fake api, as in `produtos/design.md`. */
+export interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+  photos: { id: string; url: string }[];
+}
+
+/** A photo that the browser draws without asking for anything. */
+export const PHOTO_URL =
+  'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"/>';
+
+export const product = (id: string, name: string, changes: Partial<Product> = {}): Product => ({
+  id,
+  name,
+  description: null,
+  priceCents: 18900,
+  isAvailable: true,
+  photos: [{ id: `${id}-photo`, url: PHOTO_URL }],
+  ...changes,
+});
+
+/** The list of the capture, from the newest to the oldest. */
+export const catalog = (): Product[] => [
+  product('astromelias', 'Buquê de astromélias', { photos: photos('astromelias', 3) }),
+  product('zinias', 'Zínias do campo', { priceCents: 11900, photos: photos('zinias', 2) }),
+  product('cravos', 'Cravos rosa', { priceCents: 12900, photos: photos('cravos', 2) }),
+  product('tulipas', 'Tulipas', { priceCents: 15900, photos: photos('tulipas', 4) }),
+  product('lavandas', 'Lavandas no vaso', { priceCents: 9900 }),
+  product('anemonas', 'Anêmonas', { priceCents: 14900, photos: photos('anemonas', 2) }),
+  product('lilas', 'Astromélias lilás', { priceCents: 13900, isAvailable: false }),
+];
+
+function photos(productId: string, count: number): Product['photos'] {
+  return Array.from({ length: count }, (_, index) => ({
+    id: `${productId}-photo-${index}`,
+    url: PHOTO_URL,
+  }));
+}
+
+const normalize = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
+
+export function listProducts(products: Product[], query: URLSearchParams) {
+  const search = normalize(query.get('search') ?? '');
+  const found = products.filter(({ name }) => normalize(name).includes(search));
+  const page = Number(query.get('page') ?? 1);
+  const pageSize = Math.min(Number(query.get('pageSize') ?? 20), 100);
+  const items = found.slice((page - 1) * pageSize, page * pageSize).map((item) => ({
+    id: item.id,
+    name: item.name,
+    priceCents: item.priceCents,
+    isAvailable: item.isAvailable,
+    photoCount: item.photos.length,
+    photoUrl: item.photos[0]?.url ?? null,
+  }));
+  const summary = {
+    total: products.length,
+    onSale: products.filter(({ isAvailable }) => isAvailable).length,
+  };
+  return {
+    status: 200,
+    body: { items, page, pageSize, totalItems: found.length, summary },
+  };
+}

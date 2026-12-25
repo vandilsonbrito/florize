@@ -1,0 +1,34 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 200px;
+}
+
+.photo {
+  flex: none;
+  width: 52px;
+  height: 60px;
+  border-radius: var(--raio-controle);
+  background: var(--cinza-claro);
+  object-fit: cover;
+}
