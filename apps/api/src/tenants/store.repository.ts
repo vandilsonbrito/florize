@@ -12,6 +12,14 @@ export interface StoreSettings {
   isPublished: boolean;
 }
 
+/** What the publication rule reads from the store itself. */
+export interface LockedStore {
+  phone: string | null;
+  pickupAddress: string | null;
+  isPickupEnabled: boolean;
+  isPublished: boolean;
+}
+
 const SETTINGS = {
   name: true,
   slug: true,
@@ -42,5 +50,21 @@ export class StoreRepository {
   /** `tenants` has no row-level security: this filter is all that keeps a store from another. */
   findSettings({ client, tenantId }: TenantTransaction): Promise<StoreSettings> {
     return client.tenant.findUniqueOrThrow({ where: { id: tenantId }, select: SETTINGS });
+  }
+
+  /** Another change to the same store waits here until this transaction ends. */
+  async lock({ client, tenantId }: TenantTransaction): Promise<LockedStore> {
+    const [store] = await client.$queryRaw<LockedStore[]>`
+      SELECT phone, pickup_address AS "pickupAddress", is_pickup_enabled AS "isPickupEnabled",
+             is_published AS "isPublished"
+      FROM tenants WHERE id = ${tenantId}::uuid FOR UPDATE`;
+    return store!;
+  }
+
+  updateSettings(
+    { client, tenantId }: TenantTransaction,
+    data: Omit<StoreSettings, 'isPublished'>,
+  ): Promise<StoreSettings> {
+    return client.tenant.update({ where: { id: tenantId }, data, select: SETTINGS });
   }
 }
