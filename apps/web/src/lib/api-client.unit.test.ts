@@ -37,6 +37,14 @@ describe('sendToApi', () => {
     });
   });
 
+  it('CONF-03 gives the body of the answer to who asks for it', async () => {
+    answer(200, { name: 'Casa Jacinta' });
+    const onBody = vi.fn();
+
+    expect(await sendToApi('PUT', '/api/v1/store/settings', {}, onBody)).toBeNull();
+    expect(onBody).toHaveBeenCalledExactlyOnceWith({ name: 'Casa Jacinta' });
+  });
+
   it('gives the code and the fields of a refusal', async () => {
     const fields = [
       { path: 'slug', code: 'SLUG_TAKEN' },
