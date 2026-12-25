@@ -24,6 +24,9 @@ export interface TestStorage {
   /** The server keeps its connections open and stops answering. */
   freeze(): Promise<void>;
   unfreeze(): Promise<void>;
+  /** The server closes its connections and refuses new ones. The data and the port are kept. */
+  shutDown(): Promise<void>;
+  startAgain(): Promise<void>;
   stop(): Promise<void>;
 }
 
@@ -50,6 +53,11 @@ export async function startSeaweedfs(): Promise<TestStorage> {
     env,
     freeze: () => docker('pause'),
     unfreeze: () => docker('unpause'),
+    shutDown: () => docker('kill'),
+    async startAgain() {
+      await docker('start');
+      await waitForBucket(env.S3_ENDPOINT);
+    },
     async stop() {
       await container.stop();
     },

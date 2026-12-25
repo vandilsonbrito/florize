@@ -24,6 +24,8 @@ export interface TestDatabase {
   url(role: Role): string;
   /** Opens a connection as the role, runs one statement and closes the connection. */
   query<Row extends QueryResultRow>(role: Role, sql: string, values?: unknown[]): Promise<Row[]>;
+  /** Runs one statement as the superuser, whom no policy hides anything from. */
+  queryAsSuperuser<Row extends QueryResultRow>(sql: string, values?: unknown[]): Promise<Row[]>;
   /** The database keeps its connections open and stops answering. */
   freeze(): Promise<void>;
   unfreeze(): Promise<void>;
@@ -51,6 +53,20 @@ export async function startPostgres(): Promise<TestDatabase> {
   const url = (role: Role) =>
     `postgresql://${role}:${PASSWORDS[role]}@${container.getHost()}:${container.getPort()}/${DATABASE}`;
 
+  async function runOn<Row extends QueryResultRow>(
+    connectionString: string,
+    sql: string,
+    values?: unknown[],
+  ) {
+    const client = new Client({ connectionString });
+    await client.connect();
+    try {
+      return (await client.query<Row>(sql, values)).rows;
+    } finally {
+      await client.end();
+    }
+  }
+
   const docker = async (command: string) => {
     await run('docker', [command, container.getId()]);
   };
@@ -58,15 +74,8 @@ export async function startPostgres(): Promise<TestDatabase> {
   return {
     container,
     url,
-    async query<Row extends QueryResultRow>(role: Role, sql: string, values?: unknown[]) {
-      const client = new Client({ connectionString: url(role) });
-      await client.connect();
-      try {
-        return (await client.query<Row>(sql, values)).rows;
-      } finally {
-        await client.end();
-      }
-    },
+    query: (role, sql, values) => runOn(url(role), sql, values),
+    queryAsSuperuser: (sql, values) => runOn(container.getConnectionUri(), sql, values),
     freeze: () => docker('pause'),
     unfreeze: () => docker('unpause'),
     shutDown: () => docker('stop'),
