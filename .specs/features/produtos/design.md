@@ -151,7 +151,7 @@ Os caracteres `%` e `_`, que o banco entende como "qualquer texto", são tratado
 
 - **Criação repetida (PROD-08).** A segunda gravação com o mesmo ID vale como edição: fica um produto só, com os últimos dados enviados. Isso cobre a pessoa que corrige um campo depois de uma queda de conexão.
 - **À venda.** Uma função pura decide: `photoCount > 0 && (requested ?? current)`. Produto novo começa com `current = true`.
-- **Interruptor (PROD-39).** O formulário só manda `isAvailable` se a pessoa mexeu nele. Sem o campo, vale o que está no banco.
+- **Interruptor (PROD-39).** Na edição, o formulário só manda `isAvailable` se a pessoa mexeu nele. Sem o campo, vale o que está no banco. Um produto novo sempre manda o que a tela mostra: se a resposta do primeiro salvamento se perde, a nova tentativa não herda o "desligado" de um produto que foi gravado sem foto.
 - **Trava (PROD-78).** Ligar o interruptor também trava a linha do produto antes de contar as fotos. Uma das duas mudanças espera a outra, e o resultado é sempre "indisponível".
 - **Arquivar.** Preenche `archived_at` e desliga. Repetir não muda a data.
 - **Logs.** `product created`, `product updated`, `product availability changed`, `product archived` e `photo refused`, com `tenantId`, `userId` e o ID. Nunca com nome, endereço assinado ou SHA-256.
@@ -343,8 +343,9 @@ CREATE UNIQUE INDEX product_images_product_idx ON product_images (tenant_id, pro
 | Fotos sem uso ficam guardadas | AD-040 | O espaço só cresce | Já aceito; a limpeza vem antes de lojas reais |
 | A foto pequena mantém a localização do celular | AD-024, item 42 | Pode revelar um endereço | Já aceito |
 | Calcular o SHA-256 exige HTTPS ou `localhost` | `prepare-photo.ts` | Não envia fotos por um endereço HTTP comum | O ambiente publicado usa HTTPS (AD-025) |
-| O teste de integração baixa a imagem do SeaweedFS, de 1,08 GB | `ci.yml` | O job `integration` fica mais lento | Limite atual de 15 min; medir no primeiro PR |
+| O teste de integração baixa a imagem do SeaweedFS, de 1,08 GB | `ci.yml` | O job `integration` fica mais lento | Medido: 9 min 13 s com a api e as telas, no limite de 15 min |
 | No S3 real, sem a permissão `s3:ListBucket`, um arquivo inexistente responde 403, e não 404 | `s3-photo-storage.ts` | Uma foto não enviada daria 503 em vez de 422 | `publicacao-aws` dá essa permissão à api, só no bucket das fotos |
+| Dois salvamentos ao mesmo tempo que trocam fotos entre dois produtos | `products.service.ts` | Um responde 500, e não 422 | Aceito: a tela não monta esse pedido, só `owner` consegue, e nada é gravado errado |
 | Safari e Firefox | `prepare-photo.ts` | A redução foi conferida só no Chromium | Conferir no Safari real antes de publicar |
 
 ---
