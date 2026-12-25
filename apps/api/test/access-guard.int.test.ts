@@ -253,6 +253,9 @@ describe('public routes of the api', () => {
     expect(open.sort()).toEqual([
       'DELETE /session',
       'GET /health',
+      'GET /password-reset-links/:token',
+      'POST /password-reset-links/:token',
+      'POST /password-resets',
       'POST /session',
       'POST /signup',
     ]);
