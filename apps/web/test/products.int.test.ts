@@ -266,6 +266,17 @@ describe('the products', () => {
     expect(readAddress(page)).toBe('');
   });
 
+  it('PROD-54 goes to the first page when the search is cleared on the second one', async () => {
+    api.products = Array.from({ length: 25 }, (_, i) => product(`rosa-${i}`, `Rosa ${i}`));
+    const page = await open(`${PATH}?busca=rosa&pagina=2`);
+    expect(await findRows(page).count()).toBe(5);
+
+    await findSearch(page).fill('');
+
+    await expect.poll(() => findRows(page).count()).toBe(20);
+    expect(readAddress(page)).toBe('');
+  });
+
   it('PROD-55 says what was not found, and offers to clear the search', async () => {
     const page = await open();
     await findSearch(page).fill('girassol');
