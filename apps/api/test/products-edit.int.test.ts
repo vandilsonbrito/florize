@@ -288,4 +288,32 @@ describe('reading and editing a product', () => {
     expect(answer.status).toBe(200);
     expect(await readProduct(product.id)).toMatchObject({ name: 'Zínias', isAvailable: false });
   });
+
+  it('PROD-25 keeps no transaction open while the storage does not answer', async () => {
+    const product = await catalog.createProduct();
+    const added = await catalog.uploadPhoto();
+    // Those of a save that does not wait for the storage last milliseconds.
+    const open = `SELECT 1 FROM pg_stat_activity
+      WHERE usename = 'florize_app' AND xact_start < now() - interval '1 second'`;
+    const samples: number[] = [];
+    let isAnswered = false;
+
+    await catalog.storage.freeze();
+    const answer = catalog
+      .update(product.id, { photoIds: [added] })
+      .finally(() => (isAnswered = true));
+    await catalog
+      .asSuperuser(async (client) => {
+        while (!isAnswered) {
+          samples.push((await client.query(open)).rowCount!);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+      })
+      .finally(() => catalog.storage.unfreeze());
+
+    expect((await answer).status).toBe(503);
+    // Long enough to have seen one.
+    expect(samples.length).toBeGreaterThan(20);
+    expect(samples.filter(Boolean)).toEqual([]);
+  });
 });
