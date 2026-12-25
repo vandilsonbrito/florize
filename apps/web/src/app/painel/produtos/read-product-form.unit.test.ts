@@ -22,6 +22,13 @@ describe('readProductForm', () => {
     expect(readProductForm(atLimit)).toHaveProperty('values');
   });
 
+  it('PROD-70 counts an emoji as one character, as the api does', () => {
+    const typed = { name: '🌷'.repeat(80), description: '🌷'.repeat(1000), price: '1' };
+
+    expect(readProductForm(typed)).toHaveProperty('values');
+    expect(readProductForm({ ...typed, name: '🌷'.repeat(81) })).toHaveProperty('errors.name');
+  });
+
   it('PROD-09 PROD-10 PROD-69 names all that is wrong at once', () => {
     expect(readProductForm({ name: ' ', description: 'b'.repeat(1001), price: '0' })).toEqual({
       errors: {

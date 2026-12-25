@@ -4,6 +4,9 @@ import { readPrice } from './price';
 const MAX_NAME = 80;
 const MAX_DESCRIPTION = 1000;
 
+/** As the api does: an emoji is one, and not the two of `length`. */
+const countCharacters = (text: string) => [...text].length;
+
 export interface ProductValues {
   name: string;
   description: string | null;
@@ -24,8 +27,8 @@ export function readProductForm(typed: {
   const errors: ProductErrors = {};
 
   if (!name) errors.name = 'Informe o nome do arranjo.';
-  if (name.length > MAX_NAME) errors.name = 'Use até 80 caracteres.';
-  if (description.length > MAX_DESCRIPTION) errors.description = 'Use até 1.000 caracteres.';
+  if (countCharacters(name) > MAX_NAME) errors.name = 'Use até 80 caracteres.';
+  if (countCharacters(description) > MAX_DESCRIPTION) errors.description = 'Use até 1.000 caracteres.';
   if ('error' in price) errors.price = price.error;
 
   if ('error' in price || Object.keys(errors).length > 0) return { errors };
