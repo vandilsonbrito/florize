@@ -326,6 +326,7 @@ interface PaymentDeadlineProps {
 - Estado interno: diferença entre os relógios, calculada uma vez ao iniciar, e o tempo restante. O primeiro desenho usa `endsAt - serverNow`, igual no servidor e no navegador.
 - `role="timer"` não anuncia (`aria-live` implícito `off`, segundo a MDN). Os avisos vão para uma segunda região, oculta e sempre montada.
 - Limites a registrar no design: o tempo entre o servidor responder e a página iniciar entra como folga a mais, de poucos segundos; e uma página recuperada do cache do navegador traz um `serverNow` velho, então a tela precisa buscar de novo. O servidor continua sendo quem expira.
+- Limite aceito pelo usuário em 2026-12-24 ("sim, aceito esse limite do contador"): se o relógio do aparelho for mudado com a página aberta, o prazo mostra um tempo errado até a página ser recarregada. Um contador que ignora o relógio pode parar com a tela do celular bloqueada, e quem decide se a reserva venceu é o servidor.
 
 ### TimeSlotPicker
 

@@ -38,7 +38,9 @@ export function ExtraExample() {
       <PhotoUpload
         photos={photos.map((photo, index) => ({ ...photo, isMain: index === 0 }))}
         uploads={[]}
-        onFilesAccepted={(files) => setReceived(files.map((file) => file.name))}
+        onFilesAccepted={(files) =>
+          setReceived((previous) => [...previous, ...files.map((file) => file.name)])
+        }
         onRemove={(photoId) => setPhotos(photos.filter(({ id }) => id !== photoId))}
       />
       <span role="status">{`Arquivos recebidos: ${received.join(', ') || 'nenhum'}`}</span>

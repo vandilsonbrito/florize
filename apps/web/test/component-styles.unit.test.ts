@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { findFixedValues, readScale } from './fixed-values';
+import { findFixedColours, findFixedValues, readScale } from './fixed-values';
 
 const SOURCE = fileURLToPath(new URL('../src/', import.meta.url));
 const TOKENS = 'styles/tokens.css';
@@ -9,9 +9,9 @@ const TOKENS = 'styles/tokens.css';
 const readSource = (path: string) => readFile(`${SOURCE}${path}`, 'utf8');
 const scale = readScale(await readSource(TOKENS));
 // Every file counts, the ones of the future included: there is no list to update.
-const files = (await readdir(SOURCE, { recursive: true })).filter(
-  (path) => path.endsWith('.css') && path !== TOKENS,
-);
+const sources = await readdir(SOURCE, { recursive: true });
+const files = sources.filter((path) => path.endsWith('.css') && path !== TOKENS);
+const components = sources.filter((path) => /^components\/.*(?<!\.test)\.tsx$/.test(path));
 
 describe('styles', () => {
   it('DSYS-51 reads the scale from the tokens and finds the files', () => {
@@ -85,6 +85,29 @@ describe('styles', () => {
     'width: calc(100px * tan(45deg))',
   ])('DSYS-51 accepts %s', (declarations) => {
     expect(findFixedValues(`.red:hover { ${declarations}; }`, scale)).toEqual([]);
+  });
+
+  it('DSYS-51 finds the code of the components', () => {
+    expect(components).toContain('components/button/button.tsx');
+  });
+
+  it.each(components)('DSYS-51 takes the colours from the tokens: %s', async (path) => {
+    expect(findFixedColours(await readSource(path))).toEqual([]);
+  });
+
+  it.each([
+    ["<b style={{ color: '#B5486F' }} />", '#B5486F'],
+    ['<path fill="#fff" />', '#fff'],
+    ["<b style={{ background: 'white' }} />", 'white'],
+    ['<path stroke="rgb(181 72 111)" />', 'rgb('],
+  ])('DSYS-51 refuses %s in a component', (code, colour) => {
+    expect(findFixedColours(code)).toEqual([colour]);
+  });
+
+  it('DSYS-51 accepts tokens, and colours in the comments of a component', () => {
+    const code = `/* white */ <path fill="currentColor" style={{ color: 'var(--tinta)' }} /> // red`;
+
+    expect(findFixedColours(code)).toEqual([]);
   });
 
   it('DSYS-51 ignores what is in a comment', () => {

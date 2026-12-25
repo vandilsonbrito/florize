@@ -61,6 +61,22 @@ describe('CepField', () => {
     expect(await readCaret()).toBe(5);
   });
 
+  it('DSYS-99 deletes the number after the cursor with the Delete key', async () => {
+    const { page, cep, moveCaret, readCaret } = await openCep();
+    await cep.fill('80420-123');
+
+    // Right before the hyphen, and then in another place.
+    await moveCaret(5);
+    await page.keyboard.press('Delete');
+    expect(await cep.inputValue()).toBe('80420-23');
+    expect(await readCaret()).toBe(5);
+
+    await moveCaret(1);
+    await page.keyboard.press('Delete');
+    expect(await cep.inputValue()).toBe('84202-3');
+    expect(await readCaret()).toBe(1);
+  });
+
   it('DSYS-100 asks for the lookup once, when the CEP reaches 8 numbers', async () => {
     const { page, cep, region, moveCaret, readLookups } = await openCep();
 

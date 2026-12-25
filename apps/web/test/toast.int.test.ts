@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findExample, startBrowser, type TestBrowser } from './browser';
 
@@ -88,6 +88,34 @@ describe('Toast', () => {
     expect(await readToast()).not.toBe('');
   });
 
+  it('DSYS-76 stays stopped when another toast takes its place under the mouse', async () => {
+    const { page, example, region, readToast } = await openToast(WITHOUT_ACTION);
+    await region.hover();
+
+    await example.getByRole('button', { name: WITH_ACTION }).press('Enter');
+    await expect.poll(readToast).toContain('Cravos rosa');
+    await page.clock.runFor(60_000);
+    expect(await readToast()).not.toBe('');
+    await page.mouse.move(0, 0);
+
+    await expectToLast(page, readToast, 8_000);
+  });
+
+  it.each([
+    ['the mouse', (button: Locator) => button.click()],
+    ['the keyboard', (button: Locator) => button.press('Enter')],
+  ])('DSYS-76 counts again after an action with %s closes the last toast', async (_, act) => {
+    const { page, example, region, readToast } = await openToast(WITH_ACTION);
+    await act(region.getByRole('button', { name: 'Desfazer' }));
+    await expect.poll(readToast).toBe('');
+    await page.mouse.move(0, 0);
+
+    await example.getByRole('button', { name: WITHOUT_ACTION }).press('Enter');
+    await expect.poll(readToast).not.toBe('');
+
+    await expectToLast(page, readToast, 8_000);
+  });
+
   it('DSYS-77 tells the page about the action and goes away', async () => {
     const { example, region, readToast } = await openToast(WITH_ACTION);
     expect(await example.getByText('Desfeito 0 vezes').count()).toBe(1);
@@ -128,5 +156,23 @@ describe('Toast', () => {
       right: 16,
       bottom: 16,
     });
+  });
+
+  it('leaves space for the message when the action has a long name', async () => {
+    const { region } = await openToast(WITH_ACTION, 320);
+
+    const widths = await region.evaluate((element) => {
+      const button = element.querySelector('button');
+      const message = element.querySelector('span');
+      if (!button || !message) throw new Error('No message or no action');
+      button.textContent = 'Devolver os cravos rosa ao carrinho';
+      return {
+        message: message.getBoundingClientRect().width,
+        space: element.clientWidth - button.getBoundingClientRect().width,
+      };
+    });
+
+    expect(widths.message).toBeGreaterThan(200);
+    expect(widths.space).toBeGreaterThanOrEqual(0);
   });
 });

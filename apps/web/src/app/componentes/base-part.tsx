@@ -24,10 +24,8 @@ export function BasePart() {
         <Example name="field" kind="sheet" title="Campo e seleção">
           <Field />
         </Example>
-        <Example name="checkbox" kind="sheet" title="Caixa de marcação">
+        <Example name="checkbox" kind="sheet" title="Caixa de marcação e interruptor">
           <Checkbox />
-        </Example>
-        <Example name="switch" kind="sheet" title="Interruptor">
           <Switch />
         </Example>
         <Example name="status-badge" kind="sheet" title="Etiqueta">
@@ -42,12 +40,14 @@ export function BasePart() {
         <Example name="alert" kind="sheet" title="Alerta">
           <Alert />
         </Example>
-        <Example name="toast" kind="sheet" title="Aviso temporário">
-          <Toast />
-        </Example>
-        <Example name="confirm-dialog" kind="sheet" title="Janela de confirmação">
-          <ConfirmDialog />
-        </Example>
+        <div className={styles.stack}>
+          <Example name="toast" kind="sheet" title="Aviso temporário">
+            <Toast />
+          </Example>
+          <Example name="confirm-dialog" kind="sheet" title="Janela de confirmação">
+            <ConfirmDialog />
+          </Example>
+        </div>
         <Example name="table" kind="sheet" title="Tabela">
           <Table />
         </Example>

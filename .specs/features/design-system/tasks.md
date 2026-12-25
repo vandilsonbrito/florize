@@ -786,9 +786,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-base.png`, com as diferenças aprovadas
-- [ ] O teste confere a altura da parte
-- [ ] A verificação `full` passa
+- [x] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-base.png`, com as diferenças aprovadas
+- [x] O teste confere a altura da parte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -805,9 +805,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-florize.png`
-- [ ] O teste confere a altura da parte
-- [ ] A verificação `full` passa
+- [x] Imagem gerada a 1280 px com escala 1,5, igual a `.specs/features/design-system/captures/componentes-florize.png`
+- [x] O teste confere a altura da parte
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -824,9 +824,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Um prazo curto chega a zero no exemplo
-- [ ] Pedido de retirada e de entrega na linha do tempo
-- [ ] A verificação `full` passa
+- [x] Um prazo curto chega a zero no exemplo
+- [x] Pedido de retirada e de entrega na linha do tempo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -843,9 +843,9 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Larguras de 320, 375, 768, 1024 e 1280 px
-- [ ] Texto longo e e-mail sem espaço em cada componente de texto livre
-- [ ] A verificação `full` passa
+- [x] Larguras de 320, 375, 768, 1024 e 1280 px
+- [x] Texto longo e e-mail sem espaço em cada componente de texto livre
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -862,10 +862,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] Etiquetas de WCAG 2.0 a 2.2, níveis A e AA, incluindo `wcag22aa`
-- [ ] O teste falha com um defeito plantado
-- [ ] Itens que o axe não decide têm justificativa no teste
-- [ ] A verificação `full` passa
+- [x] Etiquetas de WCAG 2.0 a 2.2, níveis A e AA, incluindo `wcag22aa`
+- [x] O teste falha com um defeito plantado
+- [x] Itens que o axe não decide têm justificativa no teste
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -882,10 +882,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] O teste do FUND-03 inclui o endereço novo
-- [ ] A página responde 200 na imagem Docker
-- [ ] README em português e inglês com o endereço
-- [ ] A verificação `stack` passa
+- [x] O teste do FUND-03 inclui o endereço novo
+- [x] A página responde 200 na imagem Docker
+- [x] README em português e inglês com o endereço
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
@@ -1081,7 +1081,7 @@ Proof: run integration | ✓ DSYS-108
 Proof: run integration | ✓ DSYS-109
 
 **C62** - WHILE um arquivo está sendo enviado, o EnvioDeFotos SHALL mostrar o nome do arquivo e a porcentagem. (DSYS-110, AC 28)
-Proof: run unit | ✓ DSYS-110
+Proof: run integration | ✓ DSYS-110
 
 **C63** - WHEN alguém aciona "Remover foto" THEN o EnvioDeFotos SHALL informar à tela qual foto deve sair. (DSYS-111, AC 29)
 Proof: run integration | ✓ DSYS-111
@@ -1099,7 +1099,7 @@ Proof: run integration | ✓ DSYS-114
 Proof: run unit | ✓ DSYS-137
 
 **C68** - IF a tela informa que a antecedência de um horário venceu THEN o SeletorDeHorario SHALL mostrá-lo riscado e indisponível, com o texto "Prazo encerrado". (DSYS-138, AC 34)
-Proof: run unit | ✓ DSYS-138
+Proof: run integration | ✓ DSYS-138
 
 **C69** - The página de componentes SHALL mostrar os 28 componentes de `docs/design/design-system/componentes/`, cada um identificado pelo nome. (DSYS-115, AC 1)
 Proof: run integration | ✓ DSYS-115
@@ -1135,7 +1135,7 @@ Proof: run unit | ✓ DSYS-124
 Proof: run integration | ✓ DSYS-125
 
 **C80** - The MenuDoPainel SHALL mostrar só os itens recebidos e marcar a página atual com `aria-current="page"`. (DSYS-126, AC 12)
-Proof: run unit | ✓ DSYS-126
+Proof: run integration | ✓ DSYS-126
 
 **C81** - WHEN uma pessoa percorre a página com o teclado THEN cada controle SHALL mostrar o foco com contorno de 3 px na cor `foco`. (DSYS-127, AC 13)
 Proof: run integration | ✓ DSYS-127
@@ -1147,7 +1147,7 @@ Proof: run integration | ✓ DSYS-128
 Proof: run integration | ✓ DSYS-129
 
 **C84** - The MenuDoPainel SHALL mostrar o nome da loja, o nome da pessoa e o botão "Sair". (DSYS-139, AC 16)
-Proof: run unit | ✓ DSYS-139
+Proof: run integration | ✓ DSYS-139
 
 **C85** - WHEN alguém aciona "Sair" THEN o MenuDoPainel SHALL informar o pedido à tela, que encerra a sessão em `cadastro-e-login`. (DSYS-140, AC 17)
 Proof: run integration | ✓ DSYS-140
@@ -1172,8 +1172,8 @@ Proof: run unit | ✓ DSYS-134
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`
-**Walked:** none
+**Dispatched:** batch 1 (fase 1, T1 a T8) em `f2e3044`; fases 2 a 6 (T9 a T32), uma por agente, em `f95f310`; fase 7 (T33 a T38) em `60aa485`; Verifier e agente de telas, em paralelo, em `f5c7adf`
+**Walked:** `/componentes` em `30c9023`, com a web compilada, `API_URL=http://localhost:1` e `COMPONENTS_PAGE=on`. As duas capturas ficam nas partes 1 e 2, ao abrir a página em uma janela de 1280 px, escala 1,5, com `reducedMotion: 'reduce'` e o relógio parado em `2027-05-07T16:13:20Z`; nenhuma ação é necessária. Os 163 testes de tela rodaram também nos motores do Firefox (159 passam; os outros 4 leem o nome da fonte com aspas) e do Safari (144 passam). No do Safari, o Tab pula botões e links por padrão e o clique não dá foco a botões, o que os testes supõem. Conferido à parte nele: a tabela rola pelas setas, e a janela prende o foco e o devolve a quem a abriu pelo teclado. Defeito encontrado: ao trocar de opção pelas setas, o motor do Safari não mostrava o contorno do foco; corrigido em `3710d2e` e conferido no mesmo motor
 
 ---
 

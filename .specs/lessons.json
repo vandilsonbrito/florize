@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 12,
+  "next_id": 24,
   "lessons": [
     {
       "id": "L-001",
@@ -202,6 +202,222 @@
       ],
       "created": "2026-12-24T20:10:33Z",
       "last_seen": "2026-12-24T20:10:33Z"
+    },
+    {
+      "id": "L-012",
+      "key": "ac_gap::teste o que acontece quando um item ja escolhido deixa de estar disponivel com a pagina aberta",
+      "text": "Teste o que acontece quando um item já escolhido deixa de estar disponível com a página aberta.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F1, C40, time-slot-picker.tsx:33 (web)"
+      ],
+      "created": "2026-12-25T01:57:06Z",
+      "last_seen": "2026-12-25T01:57:06Z"
+    },
+    {
+      "id": "L-013",
+      "key": "ac_gap::teste campos com um valor que chega sem foco como o do preenchimento automatico",
+      "text": "Teste campos com um valor que chega sem foco, como o do preenchimento automático.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F2, C13, field.tsx:48 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-014",
+      "key": "ac_gap::teste o arraste de arquivos sobre cada parte do componente e nao so sobre o botao",
+      "text": "Teste o arraste de arquivos sobre cada parte do componente, e não só sobre o botão.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F4, C59, photo-upload.tsx:108 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-015",
+      "key": "ac_gap::teste colar um texto novo sobre um campo ja preenchido e nao so com o campo vazio",
+      "text": "Teste colar um texto novo sobre um campo já preenchido, e não só com o campo vazio.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F5, C51, cep.ts:37 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-016",
+      "key": "ac_gap::em campos com mascara teste as teclas backspace e delete dos dois lados do separador",
+      "text": "Em campos com máscara, teste as teclas Backspace e Delete dos dois lados do separador.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F6, C51, cep.ts:21 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-017",
+      "key": "ac_gap::teste a troca de um elemento por outro com o mouse ja em cima dele",
+      "text": "Teste a troca de um elemento por outro com o mouse já em cima dele.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F7, C27, toast.tsx:32 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-018",
+      "key": "weak_test::um teste que proibe um valor no codigo procura em todos os tipos de arquivo que podem ter esse valor",
+      "text": "Um teste que proíbe um valor no código procura em todos os tipos de arquivo que podem ter esse valor.",
+      "signal": "weak_test",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F8, C2, component-styles.unit.test.ts:13 (web)"
+      ],
+      "created": "2026-12-25T01:57:07Z",
+      "last_seen": "2026-12-25T01:57:07Z"
+    },
+    {
+      "id": "L-019",
+      "key": "weak_test::a prova de um criterio aponta para o teste que confere o criterio inteiro",
+      "text": "A prova de um critério aponta para o teste que confere o critério inteiro.",
+      "signal": "weak_test",
+      "scope": "provas",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F9, C68, C84, tasks.md (provas)"
+      ],
+      "created": "2026-12-25T01:57:08Z",
+      "last_seen": "2026-12-25T01:57:08Z"
+    },
+    {
+      "id": "L-020",
+      "key": "weak_test::confira o que um comando do ci executa e nao so que o ci chama o comando",
+      "text": "Confira o que um comando do CI executa, e não só que o CI chama o comando.",
+      "signal": "weak_test",
+      "scope": "ci",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F10, C87, ci.unit.test.ts:78 (ci)"
+      ],
+      "created": "2026-12-25T01:57:08Z",
+      "last_seen": "2026-12-25T01:57:08Z"
+    },
+    {
+      "id": "L-021",
+      "key": "ac_gap::todo texto livre entra no teste de palavra longa em 320 px",
+      "text": "Todo texto livre entra no teste de palavra longa em 320 px.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F11, C89, time-slot-picker.module.css (web)"
+      ],
+      "created": "2026-12-25T01:57:08Z",
+      "last_seen": "2026-12-25T01:57:08Z"
+    },
+    {
+      "id": "L-022",
+      "key": "ac_gap::confira o foco pelo teclado tambem nos motores do safari e do firefox",
+      "text": "Confira o foco pelo teclado também nos motores do Safari e do Firefox.",
+      "signal": "ac_gap",
+      "scope": "web",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F12, C81, base.css (web)"
+      ],
+      "created": "2026-12-25T01:57:08Z",
+      "last_seen": "2026-12-25T01:57:08Z"
+    },
+    {
+      "id": "L-023",
+      "key": "gate_fail::ligue o relogio falso antes do instante em que ele vai parar para o teste nao depender da velocidade da maquina",
+      "text": "Ligue o relógio falso antes do instante em que ele vai parar, para o teste não depender da velocidade da máquina.",
+      "signal": "gate_fail",
+      "scope": "testes",
+      "status": "candidate",
+      "features": [
+        "design-system"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C49, apps/web/test/browser.ts:50 (testes)"
+      ],
+      "created": "2026-12-25T01:57:08Z",
+      "last_seen": "2026-12-25T01:57:08Z"
     }
   ]
 }

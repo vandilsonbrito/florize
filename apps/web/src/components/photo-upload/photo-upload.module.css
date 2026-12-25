@@ -82,11 +82,6 @@
   background: var(--rosa-nevoa);
 }
 
-/* Going from the button to its text while dragging would count as leaving the button. */
-.picker > * {
-  pointer-events: none;
-}
-
 .pickerIcon {
   flex: none;
   width: 26px;

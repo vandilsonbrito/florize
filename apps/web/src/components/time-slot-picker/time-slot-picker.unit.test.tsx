@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PickerDay, PickerSlot } from './availability';
-import { TimeSlotPicker } from './time-slot-picker';
+import { SlotList, TimeSlotPicker } from './time-slot-picker';
 
 const SLOT: PickerSlot = { id: 'a', label: '8h às 10h', vacancies: 5, isPastLeadTime: false };
 const DAY: PickerDay = {
@@ -77,6 +77,25 @@ describe('TimeSlotPicker', () => {
 
     expect(dayButton).toMatch(/^<button [^>]*\bdisabled=""/);
     expect(readText(dayButton)).toBe(`sex. 7 de maio, ${note}`);
+  });
+
+  it('DSYS-88 makes the slots of a day that closed unavailable, with nothing selected', () => {
+    const { dayButton, slotButton } = render({ day: { isClosed: true } });
+    const slotAlone = renderToStaticMarkup(
+      <SlotList
+        day={{ ...DAY, isClosed: true }}
+        quantity={2}
+        selectedSlotId="a"
+        onSelect={() => {}}
+      />,
+    );
+
+    expect(dayButton).not.toContain('aria-pressed="true"');
+    for (const slot of [slotButton, slotAlone]) {
+      expect(slot).toMatch(/<button [^>]*\bdisabled=""/);
+      expect(slot).toContain('aria-pressed="false"');
+      expect(readText(slot)).toBe('8h às 10h Fechado');
+    }
   });
 
   it('DSYS-134 has nothing selected when the chosen slot no longer serves the cart', () => {

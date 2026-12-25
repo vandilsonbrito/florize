@@ -17,15 +17,17 @@ export function FlorizePart() {
         <Example name="time-slot-picker" kind="sheet" title="Seletor de data e horário">
           <TimeSlotPicker />
         </Example>
-        <Example name="capacity-indicator" kind="sheet" title="Indicador de capacidade">
-          <CapacityIndicator />
-        </Example>
-        <Example name="payment-deadline" kind="sheet" title="Aviso de prazo para pagar">
-          <PaymentDeadline />
-        </Example>
-        <Example name="cep-field" kind="sheet" title="Campo de CEP">
-          <CepField />
-        </Example>
+        <div className={styles.stack}>
+          <Example name="capacity-indicator" kind="sheet" title="Indicador de capacidade">
+            <CapacityIndicator />
+          </Example>
+          <Example name="payment-deadline" kind="sheet" title="Aviso de prazo para pagar">
+            <PaymentDeadline />
+          </Example>
+          <Example name="cep-field" kind="sheet" title="Campo de CEP">
+            <CepField />
+          </Example>
+        </div>
         <Example name="order-card" kind="sheet" title="Cartão de pedido para a produção">
           <OrderCard />
         </Example>

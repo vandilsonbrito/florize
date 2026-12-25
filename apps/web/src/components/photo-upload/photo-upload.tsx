@@ -31,6 +31,7 @@ export interface PhotoUploadProps {
 
 export function PhotoUpload({ photos, uploads, onFilesAccepted, onRemove }: PhotoUploadProps) {
   const [rejected, setRejected] = useState<RejectedPhoto[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
 
   function receiveFiles(files: File[]) {
     const result = validatePhotos(files);
@@ -38,11 +39,34 @@ export function PhotoUpload({ photos, uploads, onFilesAccepted, onRemove }: Phot
     if (result.accepted.length > 0) onFilesAccepted(result.accepted);
   }
 
+  function handleDragOver(event: DragEvent) {
+    // Without this, the browser does not allow the drop.
+    event.preventDefault();
+    setIsDragging(true);
+  }
+
+  function handleDragLeave({ currentTarget, relatedTarget }: DragEvent) {
+    // Going from one part of the component to another is not leaving it.
+    if (!currentTarget.contains(relatedTarget as Node | null)) setIsDragging(false);
+  }
+
+  function handleDrop(event: DragEvent) {
+    // Without this, the browser leaves the page to open the file.
+    event.preventDefault();
+    setIsDragging(false);
+    receiveFiles(Array.from(event.dataTransfer.files));
+  }
+
   return (
-    <div className={styles.upload}>
+    <div
+      className={styles.upload}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
       <div className={styles.row}>
         {photos.length > 0 && <PhotoList photos={photos} onRemove={onRemove} />}
-        <FilePicker onFiles={receiveFiles} />
+        <FilePicker isDragging={isDragging} onFiles={receiveFiles} />
       </div>
       {rejected.length > 0 && <RejectedFiles files={rejected} />}
       {uploads.map((upload) => (
@@ -57,8 +81,9 @@ function PhotoList({ photos, onRemove }: Pick<PhotoUploadProps, 'photos' | 'onRe
     <ul className={styles.photos}>
       {photos.map(({ id, src, alt, isMain }, index) => (
         <li key={id} className={styles.photo}>
+          {/* Dragged by accident, a photo would arrive as a new file. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- the address comes from the file storage */}
-          <img className={styles.image} src={src} alt={alt} />
+          <img className={styles.image} src={src} alt={alt} draggable={false} />
           {isMain && <span className={styles.main}>Principal</span>}
           <span className={styles.remove}>
             <IconButton
@@ -73,9 +98,13 @@ function PhotoList({ photos, onRemove }: Pick<PhotoUploadProps, 'photos' | 'onRe
   );
 }
 
-function FilePicker({ onFiles }: { onFiles(files: File[]): void }) {
+interface FilePickerProps {
+  isDragging: boolean;
+  onFiles(files: File[]): void;
+}
+
+function FilePicker({ isDragging, onFiles }: FilePickerProps) {
   const input = useRef<HTMLInputElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.currentTarget.files ?? []);
@@ -84,28 +113,12 @@ function FilePicker({ onFiles }: { onFiles(files: File[]): void }) {
     onFiles(files);
   }
 
-  function handleDragOver(event: DragEvent) {
-    // Without this, the browser does not allow the drop.
-    event.preventDefault();
-    setIsDragging(true);
-  }
-
-  function handleDrop(event: DragEvent) {
-    // Without this, the browser leaves the page to open the file.
-    event.preventDefault();
-    setIsDragging(false);
-    onFiles(Array.from(event.dataTransfer.files));
-  }
-
   return (
     <>
       <button
         type="button"
         className={joinClasses(styles.picker, isDragging && styles.dragging)}
         onClick={() => input.current?.click()}
-        onDragOver={handleDragOver}
-        onDragLeave={() => setIsDragging(false)}
-        onDrop={handleDrop}
       >
         <ImagePlus className={styles.pickerIcon} strokeWidth={1.8} />
         <span>Enviar fotos</span>
