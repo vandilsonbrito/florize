@@ -1,0 +1,8 @@
+/* The capture shows this second title at the same level, 32 px below the first field. */
+.title {
+  margin: 18px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}

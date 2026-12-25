@@ -1,0 +1,12 @@
+/* The menu beside the content, as in the screens of the dashboard. */
+.screen {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--linha);
+}
+
+.content {
+  flex: 999 1 280px;
+  min-width: 0;
+  padding: var(--espaco-24);
+}

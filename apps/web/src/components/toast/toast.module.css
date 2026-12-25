@@ -1,0 +1,39 @@
+.region {
+  position: fixed;
+  right: 0;
+  bottom: var(--espaco-16);
+  left: 0;
+  z-index: 1;
+  width: min(464px, 100% - 2 * var(--espaco-16));
+  margin: 0 auto;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-12);
+  max-width: 464px;
+  min-height: 56px;
+  padding: var(--espaco-8) var(--espaco-8) var(--espaco-8) var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toast button {
+  flex: none;
+  padding: 0 var(--espaco-12);
+  color: var(--branco);
+}
