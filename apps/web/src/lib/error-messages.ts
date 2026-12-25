@@ -47,6 +47,10 @@ const FIELD_MESSAGES = new Map([
   ['INVALID_TIMEZONE', 'Escolha um fuso horário da lista.'],
   ['OUT_OF_RANGE', 'Use um número inteiro de 1 a 365.'],
   ['ALREADY_IN_TEAM', 'Esta pessoa já está na equipe.'],
+  ['description TOO_LONG', 'Use até 1.000 caracteres.'],
+  ['INVALID_PRICE', 'Use um preço de R$ 0,01 a R$ 10.000,00.'],
+  ['INVALID_PHOTO', 'Uma das fotos não foi aceita. Remova a foto e envie de novo.'],
+  ['TOO_MANY_PHOTOS', 'Cada produto tem até 6 fotos.'],
   ['INVITATION_OPEN', 'Já existe um convite aberto para este e-mail.'],
 ]);
 

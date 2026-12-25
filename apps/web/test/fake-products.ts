@@ -69,8 +69,16 @@ export function listProducts(products: Product[], query: URLSearchParams) {
   };
 }
 
-/** The answer of a route that changes one product, or `null` when the route is another one. */
-export function changeProduct(products: Product[], route: string, body: string) {
+/** The answer of a route about one product, or `null` when the route is another one. */
+export function followProduct(products: Product[], route: string, body: string) {
+  if (route === 'POST /api/v1/products') return saveProduct(products, body);
+  const single = /^(GET|PUT) \/api\/v1\/products\/([^/?]+)$/.exec(route);
+  if (single) {
+    const [, method, id] = single;
+    const item = products.find((found) => found.id === id);
+    if (!item) return { status: 404, body: { code: 'NOT_FOUND' } };
+    return method === 'GET' ? { status: 200, body: item } : saveProduct(products, body, item);
+  }
   const availability = /^PUT \/api\/v1\/products\/([^/]+)\/availability$/.exec(route);
   if (!availability) return null;
   const item = products.find(({ id }) => id === availability[1]);
@@ -81,4 +89,40 @@ export function changeProduct(products: Product[], route: string, body: string) 
   }
   item.isAvailable = isAvailable;
   return { status: 204 };
+}
+
+/** What the body of `POST` and `PUT /products` has. */
+export interface ProductBody {
+  id?: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable?: boolean;
+  photoIds: string[];
+}
+
+/**
+ * As the api: `description` and `photoIds` always come, a product without a photo is not on sale,
+ * and without `isAvailable` what is stored stays.
+ */
+function saveProduct(products: Product[], body: string, stored?: Product) {
+  const sent = JSON.parse(body) as ProductBody;
+  const missing = ['description', 'photoIds'].filter((key) => !(key in sent));
+  if (missing.length) {
+    const fields = missing.map((path) => ({ path, code: 'REQUIRED' }));
+    return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+  }
+  // A new product sent again with the same id stays one.
+  const current = stored ?? products.find(({ id }) => id === sent.id);
+  const saved: Product = {
+    id: current?.id ?? sent.id!,
+    name: sent.name,
+    description: sent.description || null,
+    priceCents: sent.priceCents,
+    isAvailable: sent.photoIds.length > 0 && (sent.isAvailable ?? current?.isAvailable ?? true),
+    photos: sent.photoIds.map((id) => ({ id, url: PHOTO_URL })),
+  };
+  if (current) products.splice(products.indexOf(current), 1, saved);
+  else products.unshift(saved);
+  return { status: stored ? 200 : 201, body: saved };
 }

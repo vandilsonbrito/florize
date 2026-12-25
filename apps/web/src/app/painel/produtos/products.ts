@@ -22,3 +22,13 @@ export interface ProductPage {
   /** The whole store. */
   summary: ProductSummary;
 }
+
+/** One product, with all that the form shows. */
+export interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  isAvailable: boolean;
+  photos: { id: string; url: string }[];
+}

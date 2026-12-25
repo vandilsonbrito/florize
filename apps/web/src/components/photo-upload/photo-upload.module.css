@@ -23,7 +23,7 @@
 
 .photo {
   position: relative;
-  width: 120px;
+  width: var(--photo-width, 120px);
   aspect-ratio: 4 / 5;
   border-radius: var(--raio-controle);
   background: var(--cinza-claro);

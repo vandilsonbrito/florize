@@ -2,7 +2,7 @@ import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'no
 import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
-import { catalog, changeProduct, listProducts, type Product } from './fake-products';
+import { catalog, followProduct, listProducts, type Product } from './fake-products';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
@@ -290,7 +290,7 @@ export class FakeApi {
     if (route.startsWith('GET ') && url.pathname === '/api/v1/products') {
       return listProducts(this.products, url.searchParams);
     }
-    const changed = changeProduct(this.products, route, body);
+    const changed = followProduct(this.products, route, body);
     return changed ?? { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
   }
 

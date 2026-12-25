@@ -15,6 +15,7 @@ import type { ProductPage } from './products';
 import { ProductsHeader } from './products-header';
 import { ProductsSkeleton } from './products-skeleton';
 import { SaleSummary } from './sale-summary';
+import { SavedToast } from './saved-toast';
 import styles from './products.module.css';
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default async function Page({ searchParams }: PageProps) {
       <Suspense fallback={<ProductsSkeleton />}>
         <Products query={query} isOwner={store.role === 'owner'} />
       </Suspense>
+      <SavedToast />
     </DashboardShell>
   );
 }

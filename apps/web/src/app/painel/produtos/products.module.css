@@ -38,6 +38,9 @@
 }
 
 .photos {
+  /* The size of the design, larger than the one of the design system. */
+  --photo-width: 153px;
+
   display: flex;
   flex-direction: column;
   gap: var(--espaco-12);
@@ -46,4 +49,59 @@
 .photos h2 {
   margin: 0;
   font-size: 18px;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+/* Takes a whole line of the header, and no space without the text. */
+.wait {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto-suave);
+  text-align: right;
+}
+
+.wait:empty {
+  position: absolute;
+}
+
+/* Two halves, one below the other when they get too narrow. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 18px;
+  min-width: min(100%, 360px);
+}
+
+.price {
+  max-width: 200px;
+}
+
+.sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12);
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+@media (width < 420px) {
+  .photos {
+    --photo-width: 120px;
+  }
 }
