@@ -292,7 +292,7 @@ As telas do Florize já foram desenhadas, mas só existem em HTML de referência
 | DSYS-139 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
 | DSYS-140 | P1: Consultar o catálogo completo em uma página | T30 | Implementing |
 | DSYS-141 | P1: Consultar o catálogo completo em uma página | T5 | Implementing |
-| DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Pending |
+| DSYS-142 | P1: Consultar o catálogo completo em uma página | T38 | Implementing |
 
 O ID aparece no fim de cada critério.
 

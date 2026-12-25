@@ -97,10 +97,21 @@ describe('local environment', () => {
 
     expect(addresses).toEqual([
       `http://localhost:${WEB_PORT}`,
+      `http://localhost:${WEB_PORT}/componentes`,
       `http://localhost:${API_PORT}/api/v1/health`,
       `http://localhost:${MAILPIT_UI_PORT}`,
     ]);
     for (const address of addresses ?? []) expect((await fetch(address)).status, address).toBe(200);
+  });
+
+  it('DSYS-142 shows the address of the components page, which opens in the image', async () => {
+    const [address = ''] = firstOutput.match(/http:\S+\/componentes/) ?? [];
+    expect(address).toBe(`http://localhost:${stack.ports.WEB_PORT}/componentes`);
+
+    const response = await fetch(address);
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('Componentes próprios do Florize');
   });
 
   it('publishes ports only on this machine and runs the project images as a common user', async () => {

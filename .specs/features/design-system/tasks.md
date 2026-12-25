@@ -882,10 +882,10 @@ T37 → T38
 
 **Done when**:
 
-- [ ] O teste do FUND-03 inclui o endereço novo
-- [ ] A página responde 200 na imagem Docker
-- [ ] README em português e inglês com o endereço
-- [ ] A verificação `stack` passa
+- [x] O teste do FUND-03 inclui o endereço novo
+- [x] A página responde 200 na imagem Docker
+- [x] README em português e inglês com o endereço
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
