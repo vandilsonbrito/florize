@@ -1,4 +1,6 @@
 export { AccountsService } from './accounts.service.js';
+export { IdentityModule } from './identity.module.js';
 export { hashPassword } from './password-hash.js';
 export { clearSessionCookie, readSessionCookie, writeSessionCookie } from './session-cookie.js';
 export { SessionsService } from './sessions.service.js';
+export { SignInService } from './sign-in.service.js';
