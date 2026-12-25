@@ -95,6 +95,13 @@ describe('the team', () => {
     ]);
   });
 
+  it('TEAM-16 writes the role in the medium weight of the design', async () => {
+    const page = await open();
+
+    const role = page.getByText('Dona ou dono', { exact: true });
+    expect(await role.evaluate((element) => getComputedStyle(element).fontWeight)).toBe('500');
+  });
+
   it('TEAM-55 says which row is the person who is looking, without a way to remove', async () => {
     const page = await open();
 
