@@ -174,10 +174,10 @@ T23
 
 **Done when**:
 
-- [ ] Só `owner` recebe a autorização, e o arquivo vai para o caminho da loja da sessão
-- [ ] 10.485.760 bytes são aceitos, e 10.485.761, recusados com `PHOTO_TOO_LARGE`; tipo diferente, com `INVALID_PHOTO_TYPE`
-- [ ] A recusa entra no log com o ID de correlação, sem endereço assinado nem SHA-256
-- [ ] A verificação `full` passa
+- [x] Só `owner` recebe a autorização, e o arquivo vai para o caminho da loja da sessão
+- [x] 10.485.760 bytes são aceitos, e 10.485.761, recusados com `PHOTO_TOO_LARGE`; tipo diferente, com `INVALID_PHOTO_TYPE`
+- [x] A recusa entra no log com o ID de correlação, sem endereço assinado nem SHA-256
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -192,11 +192,11 @@ T23
 
 **Done when**:
 
-- [ ] Os limites exatos de nome, descrição e preço são aceitos, e o valor seguinte, recusado com o código do design
-- [ ] Todos os campos inválidos aparecem de uma vez
-- [ ] Descrição vazia ou só com espaços vira nula
-- [ ] Mais de 6 fotos ou foto repetida são recusadas
-- [ ] A verificação `quick` passa
+- [x] Os limites exatos de nome, descrição e preço são aceitos, e o valor seguinte, recusado com o código do design
+- [x] Todos os campos inválidos aparecem de uma vez
+- [x] Descrição vazia ou só com espaços vira nula
+- [x] Mais de 6 fotos ou foto repetida são recusadas
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -211,12 +211,12 @@ T23
 
 **Done when**:
 
-- [ ] O mesmo ID enviado duas vezes, em sequência ou ao mesmo tempo, deixa um produto só, com os últimos dados
-- [ ] Texto com extensão `.jpg`, foto não enviada e foto de outra loja são recusados com `INVALID_PHOTO`, sem gravar nada
-- [ ] Sem foto, o produto é salvo e fica indisponível
-- [ ] Uma loja no corpo é ignorada
-- [ ] Com o armazenamento parado, responde 503 e não grava nada
-- [ ] A verificação `full` passa
+- [x] O mesmo ID enviado duas vezes, em sequência ou ao mesmo tempo, deixa um produto só, com os últimos dados
+- [x] Texto com extensão `.jpg`, foto não enviada e foto de outra loja são recusados com `INVALID_PHOTO`, sem gravar nada
+- [x] Sem foto, o produto é salvo e fica indisponível
+- [x] Uma loja no corpo é ignorada
+- [x] Com o armazenamento parado, responde 503 e não grava nada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -231,12 +231,12 @@ T23
 
 **Done when**:
 
-- [ ] Dois salvamentos ao mesmo tempo terminam com os dados e as fotos de um deles, sem mistura
-- [ ] Sem `isAvailable`, vale a disponibilidade que está no banco
-- [ ] Tirar a última foto deixa o produto indisponível; pôr uma foto não o liga sozinho
-- [ ] A foto removida sai da resposta, e o arquivo continua no armazenamento
-- [ ] Editar só o preço funciona com o armazenamento parado
-- [ ] A verificação `full` passa
+- [x] Dois salvamentos ao mesmo tempo terminam com os dados e as fotos de um deles, sem mistura
+- [x] Sem `isAvailable`, vale a disponibilidade que está no banco
+- [x] Tirar a última foto deixa o produto indisponível; pôr uma foto não o liga sozinho
+- [x] A foto removida sai da resposta, e o arquivo continua no armazenamento
+- [x] Editar só o preço funciona com o armazenamento parado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -251,12 +251,12 @@ T23
 
 **Done when**:
 
-- [ ] "zinia" encontra "Zínias do campo", e "%" e "_" só encontram nomes com esses caracteres
-- [ ] A ordem é do mais novo ao mais antigo, sem repetir nem perder item entre páginas com a mesma data
-- [ ] `summary` não muda com a busca nem com a página
-- [ ] Um pedido de 500 por página devolve 100
-- [ ] A lista usa um número fixo de consultas, com 1 ou com 100 produtos
-- [ ] A verificação `full` passa
+- [x] "zinia" encontra "Zínias do campo", e "%" e "_" só encontram nomes com esses caracteres
+- [x] A ordem é do mais novo ao mais antigo, sem repetir nem perder item entre páginas com a mesma data
+- [x] `summary` não muda com a busca nem com a página
+- [x] Um pedido de 500 por página devolve 100
+- [x] A lista usa um número fixo de consultas, com 1 ou com 100 produtos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -271,10 +271,10 @@ T23
 
 **Done when**:
 
-- [ ] `owner` e `staff` ligam e desligam; repetir responde sucesso
-- [ ] Sem foto, responde 409 `PRODUCT_WITHOUT_PHOTO`
-- [ ] Ligar ao mesmo tempo em que outra pessoa salva sem fotos termina indisponível, em 20 rodadas
-- [ ] A verificação `full` passa
+- [x] `owner` e `staff` ligam e desligam; repetir responde sucesso
+- [x] Sem foto, responde 409 `PRODUCT_WITHOUT_PHOTO`
+- [x] Ligar ao mesmo tempo em que outra pessoa salva sem fotos termina indisponível, em 20 rodadas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -289,11 +289,11 @@ T23
 
 **Done when**:
 
-- [ ] O produto sai da lista, da busca e das contagens
-- [ ] Repetir responde sucesso e mantém a data
-- [ ] Editar e ligar um arquivado respondem 409 `PRODUCT_ARCHIVED`
-- [ ] Nome, preço e fotos continuam no banco
-- [ ] A verificação `full` passa
+- [x] O produto sai da lista, da busca e das contagens
+- [x] Repetir responde sucesso e mantém a data
+- [x] Editar e ligar um arquivado respondem 409 `PRODUCT_ARCHIVED`
+- [x] Nome, preço e fotos continuam no banco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -308,10 +308,10 @@ T23
 
 **Done when**:
 
-- [ ] Para cada rota: 401 sem sessão, 403 com vínculo revogado e, nas de `owner`, 403 para `staff` antes de procurar o produto
-- [ ] Com o produto da loja B, a loja A recebe o mesmo corpo de um produto inexistente, e nada muda
-- [ ] Cada mudança gera um registro com o ID de correlação, sem nome, endereço assinado nem SHA-256
-- [ ] A verificação `full` passa
+- [x] Para cada rota: 401 sem sessão, 403 com vínculo revogado e, nas de `owner`, 403 para `staff` antes de procurar o produto
+- [x] Com o produto da loja B, a loja A recebe o mesmo corpo de um produto inexistente, e nada muda
+- [x] Cada mudança gera um registro com o ID de correlação, sem nome, endereço assinado nem SHA-256
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
