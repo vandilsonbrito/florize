@@ -230,15 +230,15 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-01 | P1: Cadastrar minha loja | T23 | Pending |
 | AUTH-02 | P1: Cadastrar minha loja | T23 | Pending |
 | AUTH-03 | P1: Cadastrar minha loja | T16, T29, T32 | Pending |
-| AUTH-04 | P1: Cadastrar minha loja | T2, T16, T29 | Pending |
+| AUTH-04 | P1: Cadastrar minha loja | T2, T16, T29 | Implementing |
 | AUTH-05 | P1: Cadastrar minha loja | T23, T29, T32 | Pending |
 | AUTH-06 | P1: Cadastrar minha loja | T4, T23, T29 | Pending |
 | AUTH-07 | P1: Cadastrar minha loja | T23, T29 | Pending |
-| AUTH-08 | P1: Cadastrar minha loja | T11, T29 | Pending |
-| AUTH-09 | P1: Cadastrar minha loja | T29 | Pending |
-| AUTH-10 | P1: Cadastrar minha loja | T29 | Pending |
+| AUTH-08 | P1: Cadastrar minha loja | T11, T29 | Implementing |
+| AUTH-09 | P1: Cadastrar minha loja | T29 | Implementing |
+| AUTH-10 | P1: Cadastrar minha loja | T29 | Implementing |
 | AUTH-11 | P1: Cadastrar minha loja | T23 | Pending |
-| AUTH-12 | P1: Cadastrar minha loja | T9, T11, T29 | Pending |
+| AUTH-12 | P1: Cadastrar minha loja | T9, T11, T29 | Implementing |
 | AUTH-13 | P1: Cadastrar minha loja | T23 | Pending |
 | AUTH-14 | P1: Entrar no painel | T21 | Pending |
 | AUTH-15 | P1: Entrar no painel | T13, T21, T32 | Pending |
@@ -279,16 +279,16 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-50 | P1: Ver o painel conforme o papel | T25 | Pending |
 | AUTH-51 | P1: Ver o painel conforme o papel | T24, T25, T31 | Pending |
 | AUTH-52 | P1: Ver o painel conforme o papel | T33 | Pending |
-| AUTH-53 | Edge Cases | T9, T29 | Pending |
-| AUTH-54 | Edge Cases | T9, T13, T29 | Pending |
+| AUTH-53 | Edge Cases | T9, T29 | Implementing |
+| AUTH-54 | Edge Cases | T9, T13, T29 | Implementing |
 | AUTH-55 | Edge Cases | T12 | Implementing |
 | AUTH-56 | Edge Cases | T5, T13, T19, T29 | Pending |
 | AUTH-57 | Edge Cases | T7, T13 | Implementing |
-| AUTH-58 | Edge Cases | T7, T13, T29 | Pending |
+| AUTH-58 | Edge Cases | T7, T13, T29 | Implementing |
 | AUTH-59 | P1: Cadastrar minha loja | T23, T29 | Pending |
-| AUTH-60 | P1: Cadastrar minha loja | T29 | Pending |
-| AUTH-61 | P1: Cadastrar minha loja | T29 | Pending |
-| AUTH-62 | P1: Cadastrar minha loja | T29 | Pending |
+| AUTH-60 | P1: Cadastrar minha loja | T29 | Implementing |
+| AUTH-61 | P1: Cadastrar minha loja | T29 | Implementing |
+| AUTH-62 | P1: Cadastrar minha loja | T29 | Implementing |
 | AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Pending |
 | AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Pending |
 | AUTH-65 | P1: Entrar no painel | T30 | Pending |

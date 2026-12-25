@@ -1,3 +1,4 @@
+export { newAccountSchema } from './account.schemas.js';
 export { AccountsService } from './accounts.service.js';
 export { IdentityModule } from './identity.module.js';
 export { hashPassword } from './password-hash.js';

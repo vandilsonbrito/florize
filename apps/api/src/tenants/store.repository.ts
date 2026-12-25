@@ -9,6 +9,11 @@ export class StoreRepository {
     return client.tenant.create({ data, select: { id: true } });
   }
 
+  async existsBySlug({ client }: Transaction, slug: string): Promise<boolean> {
+    const store = await client.tenant.findUnique({ where: { slug }, select: { id: true } });
+    return store !== null;
+  }
+
   findPublishedBySlug({ client }: Transaction, slug: string): Promise<{ id: string } | null> {
     return client.tenant.findUnique({ where: { slug, isPublished: true }, select: { id: true } });
   }

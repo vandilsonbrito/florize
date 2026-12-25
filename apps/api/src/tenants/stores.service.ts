@@ -26,6 +26,10 @@ export class StoresService {
     return store;
   }
 
+  isSlugTaken(slug: string): Promise<boolean> {
+    return this.stores.existsBySlug(this.database, slug);
+  }
+
   /** The same `null` for a store that does not exist and for one that is not published. */
   async findPublishedBySlug(slug: string): Promise<{ tenantId: string } | null> {
     // It comes from the address of the page, and the database refuses some characters with an error.

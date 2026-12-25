@@ -656,11 +656,11 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Uma falha provocada em cada gravação deixa as quatro tabelas vazias
-- [ ] Dois cadastros simultâneos com o mesmo endereço, e com o mesmo e-mail, criam exatamente um
-- [ ] Cada limite é testado no valor aceito e no seguinte
-- [ ] A resposta não contém senha nem hash
-- [ ] A verificação `full` passa
+- [x] Uma falha provocada em cada gravação deixa as quatro tabelas vazias
+- [x] Dois cadastros simultâneos com o mesmo endereço, e com o mesmo e-mail, criam exatamente um
+- [x] Cada limite é testado no valor aceito e no seguinte
+- [x] A resposta não contém senha nem hash
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -250,6 +250,11 @@ describe('public routes of the api', () => {
       if (status !== 401) open.push(`${method} ${path}`);
     }
 
-    expect(open.sort()).toEqual(['DELETE /session', 'GET /health', 'POST /session']);
+    expect(open.sort()).toEqual([
+      'DELETE /session',
+      'GET /health',
+      'POST /session',
+      'POST /signup',
+    ]);
   });
 });
