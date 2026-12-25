@@ -63,8 +63,9 @@ describe('web process', () => {
 
     expect(await api.waitForLog('request completed')).toMatchObject({
       correlationId: 'from-the-browser-1',
-      route: 'unmatched',
-      statusCode: 404,
+      route: '/api/v1/me',
+      // Its database is off.
+      statusCode: 503,
     });
   });
 
