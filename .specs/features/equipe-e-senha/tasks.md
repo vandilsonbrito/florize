@@ -102,6 +102,8 @@ T22 → T24
 T22 → T25
 T26 → T27
 T28 → T29
+T27 → T35
+T28 → T35
 ```
 
 ### Phase 5: Fechamento
@@ -698,6 +700,23 @@ T31 → T33
 **Gate**: full
 **Commit**: `feat(web): create a new password`
 
+#### T35: Oferecer "Esqueci a senha" no convite
+
+**What**: Link para `/recuperar-senha` no formulário de quem já tem conta
+**Where**: `apps/web/src/app/convite/[token]/existing-account-form.tsx`
+**Depends on**: T27, T28
+**Requirement**: TEAM-91
+
+**Done when**:
+
+- [ ] O link abre `/recuperar-senha`, e o convite continua valendo
+- [ ] Quem cria a conta agora não vê o link
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): offer the password recovery in the invitation`
+
 ### Phase 5 tasks: Fechamento
 
 #### T30: Enviar o e-mail de convite
@@ -1072,6 +1091,9 @@ Proof: run stack | ✓ TEAM-13 receives the e-mail through the containers
 **C97** - WHEN a pessoa salva a senha nova por um link válido THEN o sistema SHALL zerar os erros de senha contados para o e-mail da conta, em qualquer IP, e aceitar a senha nova na hora. (TEAM-90, AC 14)
 Proof: run integration | ✓ TEAM-90 lets the person in at once after a new password
 
+**C98** - WHEN a pessoa usa "Esqueci a senha" na página do convite THEN o sistema SHALL abrir `/recuperar-senha`, sem mudar o convite. (TEAM-91, AC 11)
+Proof: run integration | ✓ TEAM-91 opens the password recovery from the invitation
+
 ---
 
 ## Handoff
@@ -1137,6 +1159,7 @@ Phase 2, Phase 3, Phase 4 → Phase 5
 | T32: Conferir larguras, teclado e axe | `team-accessibility.int.test.ts` | OK |
 | T33: Receber o e-mail no ambiente em contêineres | `environment.stack.test.ts` | OK |
 | T34: Liberar a entrada depois da senha nova | `attempt-limiter.ts` | OK |
+| T35: Oferecer "Esqueci a senha" no convite | `existing-account-form.tsx` | OK |
 
 Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos de apoio citados em **What** e, quando existem, o `index.ts` e o `*.module.ts` do módulo.
 
@@ -1180,6 +1203,7 @@ Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos d
 | T32 | T31 | T31 | OK |
 | T33 | T31 | T31 | OK |
 | T34 | T8, T12 | T12 | OK |
+| T35 | T27, T28 | T27, T28 | OK |
 
 ---
 
@@ -1221,3 +1245,4 @@ Além do arquivo de `Where`, cada tarefa edita só os testes dela, os arquivos d
 | T32 | Páginas da web | integration | integration | OK |
 | T33 | Ambiente em contêineres | e2e | e2e | OK |
 | T34 | Services, repositórios, tarefas e rotas | integration | integration | OK |
+| T35 | Páginas da web | integration | integration | OK |

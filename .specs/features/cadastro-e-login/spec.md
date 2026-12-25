@@ -309,6 +309,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | --- | --- | --- |
 | `estado-painel-sem-permissao`: "Só a dona pode abrir a equipe" | "Só a dona ou o dono pode abrir a equipe", com o nome da área pedida | y - AD-024 (item 1) |
 | `estado-painel-sem-permissao`: "Você entrou como funcionário." | "Você entrou como funcionária ou funcionário." | y - AD-024 (item 1) |
+| `painel-01a-login`: botão principal com 50 px de altura | 54 px, o tamanho grande do design system | y - AD-042 |
 
 ## Sources
 

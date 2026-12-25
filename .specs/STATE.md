@@ -322,4 +322,12 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
+### AD-042 (active)
+- **Decision**: O botão principal das páginas de entrada tem 54 px de altura, o tamanho grande do design system, e não os 50 px das capturas.
+- **Reason**: O mesmo botão fica igual em todo o sistema e é mais fácil de tocar no celular. Resposta do usuário: "pode manter 54".
+- **Trade-off**: As telas ficam alguns pixels mais altas que as capturas.
+- **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff

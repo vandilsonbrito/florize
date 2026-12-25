@@ -41,6 +41,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Convidar quem já está na equipe ou já tem convite aberto na loja | Recusado, com erro no campo | Só revela o que a loja já vê na própria lista | y - AD-024 (item 28) |
 | Limite da recuperação de senha | 5 pedidos por hora, por e-mail e IP | Evita encher a caixa de alguém | y - AD-024 (item 29) |
 | Entrar depois de criar a senha nova pelo link | Os erros de senha daquele e-mail são zerados, em qualquer IP: a entrada é liberada na hora | Só quem tem acesso ao e-mail abre o link, e a pessoa não acha que a senha nova falhou | y - AD-041 |
+| Quem tem conta e esqueceu a senha ao aceitar um convite | A página do convite tem o link "Esqueci a senha" | Sem ele, a pessoa teria de achar sozinha a página de recuperação | y - resposta em 25/12/2026: "incluir o link" |
 | Palavras para o papel | "Dona ou dono" e "Funcionária ou funcionário" | O sistema não guarda gênero | y - AD-024 (item 1) |
 | Limites de nome, e-mail e senha | Nome até 80, e-mail até 254, senha de 10 a 128 | É a mesma conta de `cadastro-e-login` | y - AD-024 (item 31) |
 | Prazo para apagar do banco sessões, tokens, convites e mensagens concluídas | Nada é apagado por tempo nesta versão; o prazo é definido antes de qualquer uso real | A demonstração usa dados fictícios | y - AD-024 (item 32) |
@@ -185,6 +186,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 8. WHEN a mesma conta aceita ao mesmo tempo convites de duas lojas THEN o sistema SHALL deixar exatamente um vínculo ativo e mostrar o motivo da TEAM-40 no outro convite (TEAM-44)
 9. WHEN uma pessoa removida da loja aceita um convite novo da mesma loja THEN o sistema SHALL reativar o acesso dela como `staff` (TEAM-45)
 10. The system SHALL manter o nome e a senha da conta ao aceitar um convite (TEAM-46)
+11. WHEN a pessoa usa "Esqueci a senha" na página do convite THEN o sistema SHALL abrir `/recuperar-senha`, sem mudar o convite (TEAM-91)
 
 **Independent Test**: Com uma pessoa ativa na loja B, convidar pela loja A, abrir o link e ver o motivo; comparar a tela da loja A antes e depois. Remover a pessoa da loja B e aceitar o mesmo link.
 
@@ -354,8 +356,9 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-88 | P2: Cancelar um convite aberto | T18 | Pending |
 | TEAM-89 | P2: Recuperar a senha | T11 | Pending |
 | TEAM-90 | P2: Recuperar a senha | T34 | Pending |
+| TEAM-91 | P2: Aceitar o convite com uma conta existente | T35 | Pending |
 
-**Coverage:** 90 total, 90 mapped to tasks, 0 unmapped
+**Coverage:** 91 total, 91 mapped to tasks, 0 unmapped
 
 ---
 
@@ -369,6 +372,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | `painel-07a-equipe`: convite aberto só com "Reenviar convite" | Também "Cancelar convite" | y - AD-018 |
 | `painel-07a-equipe`: menu com o papel "dona" | "dona ou dono" | y - AD-024 (item 1) |
 | `painel-07a-equipe`: menu sem controle para sair | Botão "Sair" junto do nome da loja e da pessoa | y - AD-024 (item 2) |
+| `painel-01c-convite` e `painel-01d-recuperar-senha`: botão principal com 50 px de altura | 54 px, o tamanho grande do design system | y - AD-042 |
 
 ## Sources
 
