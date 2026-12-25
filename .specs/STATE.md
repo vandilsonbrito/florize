@@ -314,6 +314,14 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-040 (active)
+- **Decision**: Fotos de produto são reduzidas no navegador, antes do envio, até 1.600 pixels no maior lado, e a original não é guardada. O arquivo de uma foto removida ou não salva fica no armazenamento. A descrição do produto é opcional; sem ela, a página do produto não mostra esse trecho.
+- **Reason**: A loja abre rápido sem gasto no servidor, nenhuma tarefa corre o risco de apagar foto em uso, e o cadastro é mais rápido. Resposta do usuário às opções 1A, 2A e 3A: "sim, pode criar os três terminais e aprovo a spec de produtos".
+- **Trade-off**: Não dá para gerar uma foto maior depois, e quem tem o endereço de uma foto removida ainda a abre. A limpeza fica para antes do uso por lojas reais.
+- **Scope**: produtos, vitrine-e-carrinho
+- **Date**: 2026-12-25
+- **Status**: active
+
 ### AD-041 (active)
 - **Decision**: Criar a senha nova pelo link do e-mail zera os erros de senha daquele e-mail, em qualquer IP, e libera a entrada na hora.
 - **Reason**: Só quem tem acesso ao e-mail abre o link. Sem isso, a pessoa esperaria até 15 minutos e acharia que a senha nova falhou. Resposta do usuário: "pode liberar na hora sim".
@@ -327,6 +335,14 @@
 - **Reason**: O mesmo botão fica igual em todo o sistema e é mais fácil de tocar no celular. Resposta do usuário: "pode manter 54".
 - **Trade-off**: As telas ficam alguns pixels mais altas que as capturas.
 - **Scope**: cadastro-e-login, equipe-e-senha
+- **Date**: 2026-12-25
+- **Status**: active
+
+### AD-043 (active)
+- **Decision**: As fotos ficam em um armazenamento fechado, acessado com a biblioteca oficial da AWS. O envio usa um endereço assinado que vale 5 minutos e só para aquele arquivo (tipo, tamanho e SHA-256). A leitura usa um endereço assinado, válido por até 2 horas.
+- **Reason**: Uma foto conferida não pode ser trocada depois, e o mesmo código serve no ambiente local e na AWS. Resposta do usuário: "aprovo o plano, pode seguir e mergear os três PRs".
+- **Trade-off**: 19 MB a mais na api, e o navegador baixa as fotos de novo a cada hora.
+- **Scope**: produtos, vitrine-e-carrinho, publicacao-aws
 - **Date**: 2026-12-25
 - **Status**: active
 

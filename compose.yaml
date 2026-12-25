@@ -15,6 +15,12 @@ x-app-database: &app-database
 x-link-secret: &link-secret
   LINK_TOKEN_SECRET: local-only-link-token-secret-of-florize
 
+# Of this environment only, shared by the file server and the api.
+x-storage: &storage
+  AWS_ACCESS_KEY_ID: local-only-access-key
+  AWS_SECRET_ACCESS_KEY: local-only-secret-key
+  S3_BUCKET: florize-photos
+
 services:
   postgres:
     image: postgres:18.7-alpine
@@ -63,9 +69,13 @@ services:
       dockerfile: apps/api/Dockerfile
       target: runtime
     environment:
-      <<: [*app-database, *link-secret]
+      <<: [*app-database, *link-secret, *storage]
       # The addresses that may send changes to the api.
       WEB_ORIGIN: http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}
+      S3_REGION: us-east-1
+      # The api reads inside the network. The browser uploads through the published port.
+      S3_ENDPOINT: http://seaweedfs:8333
+      S3_PUBLIC_ENDPOINT: http://127.0.0.1:${S3_PORT:-8333}
     ports:
       - 127.0.0.1:${API_PORT:-3001}:3001
     # The process takes up to 10 seconds to stop.
@@ -141,10 +151,7 @@ services:
   seaweedfs:
     image: chrislusf/seaweedfs:4.59
     command: [mini, -dir=/data]
-    environment:
-      AWS_ACCESS_KEY_ID: local-only-access-key
-      AWS_SECRET_ACCESS_KEY: local-only-secret-key
-      S3_BUCKET: florize-photos
+    environment: *storage
     ports:
       - 127.0.0.1:${S3_PORT:-8333}:8333
     volumes:

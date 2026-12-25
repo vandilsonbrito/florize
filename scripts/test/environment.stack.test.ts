@@ -159,10 +159,36 @@ describe('local environment', () => {
       .map(([, value]) => value)
       .concat(urls.map((url) => url.password).filter((password) => password !== ''));
 
-    expect(secrets).toHaveLength(10);
+    expect(secrets).toHaveLength(12);
     for (const secret of secrets) expect(secret).toMatch(/^local-only-/);
     expect(urls).toHaveLength(5);
     for (const url of urls) expect(Object.keys(config.services)).toContain(url.hostname);
+  });
+
+  it('PROD-27 gives the storage to the api only, with the port in use, default or not', async () => {
+    const variables = async (service: string) => (await stack.inspect(service)).Config.Env;
+    const api = await variables('api');
+    expect(api).toContain('S3_BUCKET=florize-photos');
+    expect(api).toContain('S3_ENDPOINT=http://seaweedfs:8333');
+    // The one the browser reaches: the upload is signed for it.
+    expect(api).toContain(`S3_PUBLIC_ENDPOINT=http://127.0.0.1:${stack.ports.S3_PORT}`);
+    for (const service of ['worker', 'web', 'migrate']) {
+      const names = await variables(service);
+      expect(
+        names.filter((entry) => /^(S3|AWS)_/.test(entry)),
+        service,
+      ).toEqual([]);
+    }
+
+    // Without any variable of this machine, as after a clone.
+    const { stdout } = await run('docker', ['compose', 'config', '--format', 'json'], {
+      cwd: stack.directory,
+      env: { PATH: process.env.PATH, HOME: process.env.HOME },
+    });
+    const config = JSON.parse(stdout) as {
+      services: Record<string, { environment: Record<string, string> }>;
+    };
+    expect(config.services.api!.environment.S3_PUBLIC_ENDPOINT).toBe('http://127.0.0.1:8333');
   });
 
   it('FUND-20 gives the api and the worker the application role, and the migrations another one', async () => {

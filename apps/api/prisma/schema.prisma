@@ -21,6 +21,7 @@ model Tenant {
   createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   memberships     Membership[]
   invitations     Invitation[]
+  products        Product[]
 
   @@map("tenants")
 }
@@ -107,4 +108,34 @@ model PasswordResetToken {
   user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@map("password_reset_tokens")
+}
+
+model Product {
+  tenantId    String         @map("tenant_id") @db.Uuid
+  id          String         @db.Uuid
+  name        String
+  searchName  String         @map("search_name")
+  description String?
+  priceCents  Int            @map("price_cents")
+  isAvailable Boolean        @map("is_available")
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  archivedAt  DateTime?      @map("archived_at") @db.Timestamptz(3)
+  tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  images      ProductImage[]
+
+  @@id([tenantId, id])
+  @@map("products")
+}
+
+model ProductImage {
+  tenantId  String  @map("tenant_id") @db.Uuid
+  id        String  @db.Uuid
+  productId String  @map("product_id") @db.Uuid
+  s3Key     String  @map("s3_key")
+  position  Int
+  product   Product @relation(fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+
+  @@id([tenantId, id])
+  @@unique([tenantId, productId, position], map: "product_images_product_idx")
+  @@map("product_images")
 }
