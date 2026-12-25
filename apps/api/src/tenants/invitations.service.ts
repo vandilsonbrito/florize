@@ -43,11 +43,13 @@ export class InvitationsService {
     const address = normalizeEmail(email);
     await this.refuseIfInTeam(invite.tenantId, address);
     try {
-      return await this.database.inTransaction(async (tx) => {
+      const invitation = await this.database.inTransaction(async (tx) => {
         const now = new Date();
         await this.invitations.replaceExpired(tx, { ...invite, email: address }, now);
         return this.create(tx, { ...invite, email: address }, now);
       });
+      this.recordCreated(invite.tenantId, invite.invitedBy);
+      return invitation;
     } catch (error) {
       // The database decides, so that two requests at the same time create one invitation.
       if (getViolatedConstraint(error) !== 'invitations_one_open_idx') throw error;
@@ -57,8 +59,11 @@ export class InvitationsService {
   }
 
   /** A new invitation, with a new link: the previous one stops working. */
-  resend(key: { tenantId: string; id: string }, invitedBy: string): Promise<InvitationSummary> {
-    return this.database.inTransaction(async (tx) => {
+  async resend(
+    key: { tenantId: string; id: string },
+    invitedBy: string,
+  ): Promise<InvitationSummary> {
+    const resent = await this.database.inTransaction(async (tx) => {
       const invitation = await this.invitations.find(tx, key);
       if (!invitation) throw new NotFoundError();
       const now = new Date();
@@ -67,6 +72,8 @@ export class InvitationsService {
       const { tenantId } = key;
       return this.create(tx, { tenantId, email: invitation.email, invitedBy }, now);
     });
+    this.recordCreated(key.tenantId, invitedBy);
+    return resent;
   }
 
   async cancel(key: { tenantId: string; id: string }): Promise<void> {
@@ -122,7 +129,11 @@ export class InvitationsService {
     });
     const { tenantId, email } = invite;
     await this.outbox.add(tx, { type: 'invitation.email', recordId: id, tenantId });
-    this.log.log({ tenantId, userId: invite.invitedBy }, 'invitation created');
     return { id, email };
+  }
+
+  /** Only after the commit: a transaction undone leaves no invitation to tell of. */
+  private recordCreated(tenantId: string, userId: string): void {
+    this.log.log({ tenantId, userId }, 'invitation created');
   }
 }

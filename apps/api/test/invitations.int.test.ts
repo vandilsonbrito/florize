@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SessionsService } from '../src/identity/index.js';
+import { DatabaseService } from '../src/shared/database/database.service.js';
 import { createLinkToken, hashLinkToken } from '../src/shared/links/link-token.js';
 import { OutboxService } from '../src/shared/outbox/outbox.service.js';
 import { InvitationsService } from '../src/tenants/invitations.service.js';
@@ -156,6 +157,32 @@ describe('invitations of a store', () => {
     const rows = await readRows();
     expect(rows.map(({ replacedAt }) => replacedAt !== null)).toEqual([true, false]);
     expect((await readList(person)).totalItems).toBe(1);
+  });
+
+  it('TEAM-02 leaves no invitation, and no record of one, when the transaction fails', async () => {
+    const created = () => api.app.logs().filter(({ msg }) => msg === 'invitation created');
+    const { id } = (await invite('antes@example.com')).body as { id: string };
+    expect(created()).toHaveLength(1);
+    const rows = await readRows();
+    api.app.clearLogs();
+    // Everything is written, and then the transaction is undone, as when the commit fails.
+    const database = api.app.app.get(DatabaseService);
+    const inTransaction = database.inTransaction.bind(database);
+    vi.spyOn(database, 'inTransaction').mockImplementation((work) =>
+      inTransaction(async (tx) => {
+        await work(tx);
+        throw new Error('commit failed');
+      }),
+    );
+
+    const invited = await invite();
+    const resent = await api.send('POST', `/team/invitations/${id}/resend`, {
+      cookie: owner.cookie,
+    });
+
+    expect([invited.status, resent.status]).toEqual([500, 500]);
+    expect(await readRows()).toEqual(rows);
+    expect(created()).toEqual([]);
   });
 
   it('TEAM-02 undoes the invitation when the task cannot be saved', async () => {
