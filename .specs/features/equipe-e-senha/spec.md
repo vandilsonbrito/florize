@@ -276,7 +276,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-08 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
 | TEAM-09 | P1: Executar tarefas sem perder nenhuma | T5 | Implementing |
 | TEAM-10 | P1: Executar tarefas sem perder nenhuma | T2, T4 | Implementing |
-| TEAM-11 | P1: Executar tarefas sem perder nenhuma | T31 | Pending |
+| TEAM-11 | P1: Executar tarefas sem perder nenhuma | T31 | Implementing |
 | TEAM-12 | P1: Executar tarefas sem perder nenhuma | T3, T5, T6 | Implementing |
 | TEAM-13 | P1: Executar tarefas sem perder nenhuma | T1, T13, T31, T33 | Implementing |
 | TEAM-14 | P1: Executar tarefas sem perder nenhuma | T13, T14, T30 | Implementing |

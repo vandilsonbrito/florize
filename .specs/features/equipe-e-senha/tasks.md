@@ -747,13 +747,13 @@ T31 → T33
 
 **Done when**:
 
-- [ ] O teste não usa api falsa
-- [ ] Convidar, aceitar pelo link do Mailpit, chegar ao painel e ser removido
-- [ ] Com o Mailpit parado, o convite é aceito pela api, e o e-mail chega quando ele volta
-- [ ] Com o worker morto no meio do envio, o e-mail chega em dez de dez execuções
-- [ ] Trocar a senha pelo link encerra as sessões de dois navegadores
-- [ ] Nenhum log da jornada contém e-mail, nome, senha ou token
-- [ ] A verificação `full` passa
+- [x] O teste não usa api falsa
+- [x] Convidar, aceitar pelo link do Mailpit, chegar ao painel e ser removido
+- [x] Com o Mailpit parado, o convite é aceito pela api, e o e-mail chega quando ele volta
+- [x] Com o worker morto no meio do envio, o e-mail chega em dez de dez execuções
+- [x] Trocar a senha pelo link encerra as sessões de dois navegadores
+- [x] Nenhum log da jornada contém e-mail, nome, senha ou token
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
