@@ -7,6 +7,13 @@ export interface NewAccount {
   passwordHash: string;
 }
 
+/** How to address the person who has an account. */
+export interface Contact {
+  id: string;
+  name: string;
+  email: string;
+}
+
 /** Never leaves this module. */
 export interface Credentials {
   id: string;
@@ -29,6 +36,19 @@ export class AccountRepository {
       select: { name: true },
     });
     return name;
+  }
+
+  async findId(tx: Transaction, email: string): Promise<string | null> {
+    const account = await tx.client.user.findUnique({ where: { email }, select: { id: true } });
+    return account?.id ?? null;
+  }
+
+  findContacts(tx: Transaction, userIds: string[]): Promise<Contact[]> {
+    return tx.client.user.findMany({
+      where: { id: { in: userIds } },
+      select: { id: true, name: true, email: true },
+      take: userIds.length,
+    });
   }
 
   findCredentials(tx: Transaction, email: string): Promise<Credentials | null> {

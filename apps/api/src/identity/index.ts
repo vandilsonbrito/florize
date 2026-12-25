@@ -1,3 +1,4 @@
+export type { Contact } from './account.repository.js';
 export { newAccountSchema } from './account.schemas.js';
 export { AccountsService } from './accounts.service.js';
 export { IdentityModule } from './identity.module.js';
