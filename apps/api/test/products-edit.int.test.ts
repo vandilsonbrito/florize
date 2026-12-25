@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { CatalogApi, DATA, type Product } from './catalog-api.js';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { CatalogApi, DATA, JPG, type Product } from './catalog-api.js';
 
 const NOT_FOUND = { code: 'NOT_FOUND', message: 'Not found' };
 
@@ -217,5 +217,103 @@ describe('reading and editing a product', () => {
 
     expect(answer.status).toBe(422);
     expect(await catalog.snapshot()).toEqual(before);
+  });
+
+  it.each([
+    ['a text sent as a photo', () => catalog.uploadPhoto(Buffer.from('not an image at all'))],
+    ['a photo that was not sent', async () => randomUUID()],
+    ['a photo of another store', () => catalog.uploadPhoto(JPG, catalog.ownerOfB)],
+  ])('PROD-22 refuses %s on a saved product, changing nothing', async (_case, upload) => {
+    const product = await catalog.createProduct();
+    const added = await upload();
+    const before = await catalog.snapshot();
+
+    const answer = await catalog.update(product.id, {
+      name: 'Zínias',
+      photoIds: [...photoIds(product), added],
+    });
+
+    expect(answer.status).toBe(422);
+    expect(answer.body).toMatchObject({ fields: [{ path: 'photoIds', code: 'INVALID_PHOTO' }] });
+    expect(await catalog.snapshot()).toEqual(before);
+  });
+
+  const WAITING = `SELECT 1 FROM pg_stat_activity
+    WHERE usename = 'florize_app' AND wait_event_type = 'Lock'`;
+
+  /** Holds the row, starts the save, changes the row and only then lets the save go on. */
+  const saveWhileHeld = (id: string, change: string, body: object) =>
+    catalog.asSuperuser(async (holder) => {
+      await holder.query('BEGIN');
+      await holder.query('SELECT 1 FROM products WHERE id = $1 FOR UPDATE', [id]);
+      const answer = catalog.update(id, body);
+      // By then the save has read the product once, and waits for the row.
+      await vi.waitFor(async () => {
+        const waiting = await catalog.asSuperuser((other) => other.query(WAITING));
+        expect(waiting.rowCount).toBe(1);
+      });
+      await holder.query(`UPDATE products SET ${change} WHERE id = $1`, [id]);
+      await holder.query('COMMIT');
+      return answer;
+    });
+
+  it('PROD-51 refuses a save that was on the way when the product was archived', async () => {
+    const product = await catalog.createProduct();
+    const before = await catalog.snapshot();
+
+    const answer = await saveWhileHeld(product.id, 'archived_at = now(), is_available = false', {
+      name: 'Zínias',
+      photoIds: photoIds(product),
+    });
+
+    expect(answer.status).toBe(409);
+    expect(answer.body).toMatchObject({ code: 'PRODUCT_ARCHIVED' });
+    const after = await catalog.snapshot();
+    expect(JSON.parse(after.products![0]!)).toEqual({
+      ...(JSON.parse(before.products![0]!) as object),
+      is_available: false,
+      archived_at: expect.any(String),
+    });
+    expect({ ...after, products: [] }).toEqual({ ...before, products: [] });
+  });
+
+  it('PROD-39 keeps off a product turned off while a save without the switch was on the way', async () => {
+    const product = await catalog.createProduct();
+
+    const answer = await saveWhileHeld(product.id, 'is_available = false', {
+      name: 'Zínias',
+      photoIds: photoIds(product),
+    });
+
+    expect(answer.status).toBe(200);
+    expect(await readProduct(product.id)).toMatchObject({ name: 'Zínias', isAvailable: false });
+  });
+
+  it('PROD-25 keeps no transaction open while the storage does not answer', async () => {
+    const product = await catalog.createProduct();
+    const added = await catalog.uploadPhoto();
+    // Those of a save that does not wait for the storage last milliseconds.
+    const open = `SELECT 1 FROM pg_stat_activity
+      WHERE usename = 'florize_app' AND xact_start < now() - interval '1 second'`;
+    const samples: number[] = [];
+    let isAnswered = false;
+
+    await catalog.storage.freeze();
+    const answer = catalog
+      .update(product.id, { photoIds: [added] })
+      .finally(() => (isAnswered = true));
+    await catalog
+      .asSuperuser(async (client) => {
+        while (!isAnswered) {
+          samples.push((await client.query(open)).rowCount!);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+      })
+      .finally(() => catalog.storage.unfreeze());
+
+    expect((await answer).status).toBe(503);
+    // Long enough to have seen one.
+    expect(samples.length).toBeGreaterThan(20);
+    expect(samples.filter(Boolean)).toEqual([]);
   });
 });
