@@ -22,6 +22,8 @@ describe('the address of the list', () => {
     ],
     [{ pagina: '1.5' }, { search: '', page: 1 }],
     [{ pagina: 'abc' }, { search: '', page: 1 }],
+    [{ pagina: '1000000' }, { search: '', page: 1_000_000 }],
+    [{ pagina: '99999999' }, { search: '', page: 1_000_000 }],
     [{ busca: 'x'.repeat(81) }, { search: 'x'.repeat(80), page: 1 }],
   ])('PROD-56 reads %o', (params, query) => {
     expect(readListQuery(params)).toEqual(query);
