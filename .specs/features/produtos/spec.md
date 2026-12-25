@@ -1,5 +1,7 @@
 # Produtos Specification
 
+**Approved**: 2026-12-25 - user: "sim, pode criar os três terminais e aprovo a spec de produtos"
+
 ## Problem Statement
 
 A loja precisa colocar seus arranjos à venda com foto, preço e descrição, e tirar um deles de venda no momento em que a flor acaba. Sem isso, o cliente compra algo que a equipe não consegue montar. Esta spec cobre o cadastro no painel; o que o cliente vê fica em `vitrine-e-carrinho`.
@@ -19,7 +21,9 @@ A loja precisa colocar seus arranjos à venda com foto, preço e descrição, e 
 | Menu do painel, sessão e tela de acesso negado | Pertencem a `cadastro-e-login` |
 | Estoque de insumos e quantidade disponível por produto | Fora da v1.0 (PRD, seção 5). A disponibilidade é só ligada ou desligada |
 | Lista de arquivados e restauração | O arquivamento é definitivo (AD-024, item 34) |
-| Retirar a localização gravada na foto | Recusado pelo usuário (AD-024, item 42) |
+| Etapa própria para retirar a localização gravada na foto | Recusado pelo usuário (AD-024, item 42). Ela sai só como efeito da redução (PROD-82) |
+| Guardar a foto original quando ela é reduzida | O sistema guarda só a versão reduzida (AD-040) |
+| Apagar do armazenamento a foto removida ou não salva | Fica para antes do uso por lojas reais (AD-040) |
 | Trocar a ordem das fotos ou a principal | Fora da v1.0 (AD-024, item 41) |
 | Categorias, variações de tamanho, promoções | Nenhum requisito nem captura prevê |
 | Apagar um produto do banco | Produtos são arquivados, nunca apagados (DATABASE_DESIGN, seção 1) |
@@ -52,7 +56,10 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | Um produto pode ficar à venda sem foto? | Não. Ele pode ser salvo, mas fica indisponível, inclusive quando a última foto é removida | A US-03 fala em arranjo "com foto e preço" | y - AD-024, item 35 |
 | Limites de texto e preço | Nome até 80, descrição até 1.000, preço até R$ 10.000,00. Nomes repetidos são aceitos | Todo campo externo precisa de um limite | y - AD-024, item 40 |
 | Trocar a foto principal ou a ordem das fotos | Não na v1.0. Vale a ordem de envio, e a primeira é a principal | A captura não desenha esse controle | y - AD-024, item 41 |
-| Retirar da foto a localização (GPS) gravada pelo celular | **Recusado pelo usuário.** O sistema não retira a localização | Resposta do usuário: "não precisa tirar a loc das imgs". Risco aceito: uma foto tirada em casa pode revelar o endereço a quem baixar o arquivo | y - AD-024, recusa do item 42 |
+| Retirar da foto a localização (GPS) gravada pelo celular | **Recusado pelo usuário.** O sistema não retira a localização | Resposta do usuário: "não precisa tirar a loc das imgs". Risco aceito: uma foto tirada em casa pode revelar o endereço a quem baixar o arquivo. A redução da PROD-82 retira a localização das fotos grandes; as pequenas seguem com ela | y - AD-024, recusa do item 42 |
+| Tamanho da foto guardada | O navegador reduz a foto antes do envio, até 1.600 pixels no maior lado. A original não fica guardada | Loja rápida (RNF-08) sem gasto no servidor. Opção 1A | y - AD-040 |
+| Arquivo de foto removida ou não salva | Sai das telas e fica no armazenamento. Quem já tem o endereço ainda abre a foto | Evita uma tarefa que poderia apagar foto em uso. A limpeza vem antes do uso por lojas reais. Opção 2A | y - AD-040 |
+| Descrição do produto | Opcional | Cadastro mais rápido; a US-03 pede só foto e preço. Opção 3A | y - AD-040 |
 | Ordem da lista, busca, produto novo e salvamentos seguidos | Do mais novo ao mais antigo; busca ignora acentos e maiúsculas; produto novo começa ligado; vale o último salvamento | Mesma ordem da vitrine | y - AD-024, item 43 |
 
 **Open questions:** none - all resolved or logged above
@@ -77,7 +84,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 6. WHILE o formulário está aberto, WHEN `owner` muda o interruptor "À venda na loja" THEN o sistema SHALL aplicar a mudança só ao usar "Salvar produto". (RF-06) `PROD-06`
 7. WHILE um salvamento está em andamento o sistema SHALL mostrar "Salvando" no botão e ignorar novos acionamentos dele. (RF-06) `PROD-07`
 8. IF o mesmo salvamento de produto novo chega duas vezes, por clique duplo ou nova tentativa após queda de conexão, THEN o sistema SHALL manter um só produto. (RF-06) `PROD-08`
-9. IF nome ou descrição está vazio ou só tem espaços THEN o sistema SHALL não salvar e mostrar, abaixo do campo, o que falta. (RF-06) `PROD-09`
+9. IF o nome está vazio ou só tem espaços THEN o sistema SHALL não salvar e mostrar, abaixo do campo, o que falta. (RF-06) `PROD-09`
 10. IF o preço está vazio, não é um número, é menor que R$ 0,01, é maior que R$ 10.000,00 ou tem mais de duas casas decimais THEN o sistema SHALL não salvar e mostrar, abaixo do campo, como corrigir. (RF-06, RNF-10, AD-024 item 40) `PROD-10`
 11. WHEN `owner` salva o preço "189,00" THEN o sistema SHALL guardar o inteiro 18900, em centavos. (RNF-10) `PROD-11`
 12. IF o salvamento falha por erro do servidor ou queda de conexão THEN o sistema SHALL manter na tela tudo o que foi digitado, dizer que nada foi salvo e permitir tentar de novo. (RF-06) `PROD-12`
@@ -88,6 +95,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 17. WHEN o nome tem 80 caracteres, a descrição tem 1.000 e o preço é R$ 10.000,00 THEN o sistema SHALL salvar o produto. (AD-024 item 40) `PROD-70`
 18. WHEN `owner` salva um produto com o mesmo nome de outro da loja THEN o sistema SHALL aceitar os dois. (AD-024 item 40) `PROD-71`
 19. WHEN dois formulários do mesmo produto são salvos, um depois do outro, THEN o sistema SHALL manter nome, descrição, preço e fotos do último salvamento. (AD-024 item 43) `PROD-72`
+20. WHEN `owner` salva um produto com a descrição vazia ou só com espaços THEN o sistema SHALL salvar o produto sem descrição. (AD-040) `PROD-81`
 
 **Independent Test**: Entrar como `owner`, criar um produto, editar o preço, cancelar uma segunda edição e conferir a lista após cada passo.
 
@@ -121,6 +129,9 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 18. WHEN `owner` remove a última foto de um produto à venda e usa "Salvar produto" THEN o sistema SHALL salvar, tirar o produto de venda e dizer que ele precisa de uma foto para voltar. (AD-024 item 35) `PROD-74`
 19. WHEN `owner` põe uma foto em um produto indisponível e salva sem ligar o interruptor THEN o sistema SHALL mantê-lo indisponível. (AD-024 item 35) `PROD-75`
 20. The system SHALL manter as fotos na ordem em que foram enviadas, sem oferecer troca de ordem nem de foto principal. (AD-024 item 41) `PROD-76`
+21. WHEN o maior lado da foto escolhida passa de 1.600 pixels THEN o sistema SHALL reduzi-la no navegador, antes do envio, para 1.600 pixels no maior lado, com a mesma proporção, o mesmo formato e o mesmo lado para cima. (RNF-08, AD-040) `PROD-82`
+22. WHEN o maior lado da foto escolhida tem até 1.600 pixels THEN o sistema SHALL enviá-la sem alteração. (AD-040) `PROD-83`
+23. WHEN uma foto é removida de um produto salvo, ou enviada e não salva, THEN o sistema SHALL tirá-la das telas e manter o arquivo no armazenamento. (AD-040) `PROD-84`
 
 **Independent Test**: No formulário, enviar de uma vez um JPG válido, um HEIC, um texto renomeado para `.jpg` e um arquivo acima do limite. Só o primeiro entra, e cada recusa tem nome e motivo.
 
@@ -228,12 +239,12 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 | Dimension | Where it is covered |
 | --- | --- |
-| Input validation & bounds | PROD-09, PROD-10, PROD-20 a PROD-23, PROD-63, PROD-68 a PROD-70. O número exato de bytes de "10 MB" é escolha do Design, com o mesmo valor na tela e no servidor |
+| Input validation & bounds | PROD-09, PROD-10, PROD-20 a PROD-23, PROD-63, PROD-68 a PROD-70, PROD-81 a PROD-83. O número exato de bytes de "10 MB" é escolha do Design, com o mesmo valor na tela e no servidor |
 | Failure / partial-failure states | PROD-12, PROD-24, PROD-25, PROD-37, PROD-61 |
 | Idempotency / retry / duplicate handling | PROD-07, PROD-08, PROD-38, PROD-52 |
 | Auth boundaries & rate limits | PROD-27, PROD-40 a PROD-45, PROD-80. Limite de tentativas: N/A because o RNF-05 só o exige em login, recuperação de senha e checkout |
 | Concurrency / ordering | PROD-39, PROD-51, PROD-72, PROD-78 |
-| Data lifecycle / expiry | PROD-28, PROD-29, PROD-50. A limpeza de arquivos órfãos no armazenamento é assunto do Design |
+| Data lifecycle / expiry | PROD-28, PROD-29, PROD-50, PROD-84. A limpeza dos arquivos sem uso vem antes do uso por lojas reais (AD-040) |
 | Observability | PROD-65 |
 | External-dependency failure | PROD-25 (armazenamento de fotos) |
 | State-transition integrity | PROD-35, PROD-46, PROD-49, PROD-51, PROD-73 a PROD-75, PROD-77 |
@@ -332,8 +343,12 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | PROD-78 | P1: Ver a lista e tirar um arranjo de venda | Specify | Pending |
 | PROD-79 | P1: Ver a lista e tirar um arranjo de venda | Specify | Pending |
 | PROD-80 | P1: Limitar o que cada papel e cada loja acessa | Specify | Pending |
+| PROD-81 | P1: Cadastrar e editar um arranjo | Specify | Pending |
+| PROD-82 | P1: Enviar e remover fotos | Specify | Pending |
+| PROD-83 | P1: Enviar e remover fotos | Specify | Pending |
+| PROD-84 | P1: Enviar e remover fotos | Specify | Pending |
 
-**Coverage:** 80 total, 0 mapped to tasks, 80 unmapped ⚠️ (as tarefas ainda não existem)
+**Coverage:** 84 total, 0 mapped to tasks, 84 unmapped ⚠️ (as tarefas ainda não existem)
 
 ---
 
@@ -350,7 +365,7 @@ O que as capturas não desenham (arquivar, visão de `staff`, paginação, produ
 
 - `docs/product/REQUIREMENTS.md` - RF-06, RN-01, RN-11, RN-16, RNF-03, RNF-06, RNF-07, RNF-10, permissões e limites
 - `docs/product/USER_STORIES.md` - US-03
-- `.specs/STATE.md` - AD-007 (limites), AD-009 (busca por nome), AD-010 (telas sem imagem), AD-024 (itens 1, 2, 33 a 35 e 40 a 43)
+- `.specs/STATE.md` - AD-007 (limites), AD-009 (busca por nome), AD-010 (telas sem imagem), AD-024 (itens 1, 2, 33 a 35 e 40 a 43), AD-040 (fotos e descrição)
 - `docs/architecture/C4_MODEL.md` e `ADR/0003-multi-tenancy.md` - envio direto da foto e isolamento por loja
 - `docs/design/design-system/componentes/` - EnvioDeFotos, Interruptor, Janela, Paginacao, Tabela, Campo, MenuDoPainel
 - ![painel-04a-produtos](captures/painel-04a-produtos.png) - binding - lista de produtos com busca, preço, número de fotos, interruptor e "Editar", vista por `owner`

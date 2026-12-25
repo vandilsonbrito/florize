@@ -314,4 +314,12 @@
 - **Date**: 2026-12-24
 - **Status**: active
 
+### AD-040 (active)
+- **Decision**: Fotos de produto são reduzidas no navegador, antes do envio, até 1.600 pixels no maior lado, e a original não é guardada. O arquivo de uma foto removida ou não salva fica no armazenamento. A descrição do produto é opcional; sem ela, a página do produto não mostra esse trecho.
+- **Reason**: A loja abre rápido sem gasto no servidor, nenhuma tarefa corre o risco de apagar foto em uso, e o cadastro é mais rápido. Resposta do usuário às opções 1A, 2A e 3A: "sim, pode criar os três terminais e aprovo a spec de produtos".
+- **Trade-off**: Não dá para gerar uma foto maior depois, e quem tem o endereço de uma foto removida ainda a abre. A limpeza fica para antes do uso por lojas reais.
+- **Scope**: produtos, vitrine-e-carrinho
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff
