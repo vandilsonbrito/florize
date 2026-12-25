@@ -7,6 +7,8 @@ const FAILURE_MESSAGES = new Map([
   ['NO_ACTIVE_STORE', 'Sua conta não participa mais desta loja.'],
   ['FORBIDDEN', 'Só a dona ou o dono pode fazer isso.'],
   ['VALIDATION_FAILED', 'Confira os dados e tente de novo.'],
+  ['INVITATION_CHANGED', 'Este convite mudou. A lista foi atualizada.'],
+  ['CANNOT_REMOVE_OWNER', 'Não dá para remover a dona ou o dono da loja.'],
 ]);
 
 /** `action` completes the general text, as in "Não foi possível entrar agora." */
@@ -42,6 +44,8 @@ const FIELD_MESSAGES = new Map([
   ['pickupAddress TOO_LONG', 'Use até 200 caracteres.'],
   ['INVALID_TIMEZONE', 'Escolha um fuso horário da lista.'],
   ['OUT_OF_RANGE', 'Use um número inteiro de 1 a 365.'],
+  ['ALREADY_IN_TEAM', 'Esta pessoa já está na equipe.'],
+  ['INVITATION_OPEN', 'Já existe um convite aberto para este e-mail.'],
 ]);
 
 export function getFieldMessage(path: string, code: string): string {

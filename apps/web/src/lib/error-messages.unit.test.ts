@@ -33,6 +33,13 @@ describe('getFailureMessage', () => {
     expect(failWith(code)).toBe(text);
   });
 
+  it.each([
+    ['TEAM-80', 'INVITATION_CHANGED', 'Este convite mudou. A lista foi atualizada.'],
+    ['TEAM-51', 'CANNOT_REMOVE_OWNER', 'Não dá para remover a dona ou o dono da loja.'],
+  ])('%s explains %s', (_, code, text) => {
+    expect(failWith(code)).toBe(text);
+  });
+
   it.each(['SERVICE_UNAVAILABLE', 'INTERNAL_ERROR', 'INVALID_ORIGIN', 'SOMETHING_NEW', 'toString'])(
     'AUTH-22 asks to try again, without a technical text: %s',
     (code) => {
@@ -73,6 +80,13 @@ describe('getFieldMessage', () => {
     ['CONF-21', 'maxAdvanceDays', 'OUT_OF_RANGE', 'Use um número inteiro de 1 a 365.'],
   ])('%s says how to fix %s with %s', (_, path, code, text) => {
     expect(getFieldMessage(path, code)).toBe(text);
+  });
+
+  it.each([
+    ['TEAM-77', 'ALREADY_IN_TEAM', 'Esta pessoa já está na equipe.'],
+    ['TEAM-78', 'INVITATION_OPEN', 'Já existe um convite aberto para este e-mail.'],
+  ])('%s says on the e-mail field what %s means', (_, code, text) => {
+    expect(getFieldMessage('email', code)).toBe(text);
   });
 
   it('has a general text for an unknown code', () => {
