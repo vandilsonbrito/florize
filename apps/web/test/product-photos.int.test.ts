@@ -3,6 +3,7 @@ import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, SIGNED_IN } from './fake-api';
+import { waitForForm } from './forms';
 
 const PATH = '/painel/produtos/novo';
 const AUTHORIZE = 'POST /api/v1/product-photos';
@@ -40,7 +41,8 @@ describe('the photos of a product', () => {
   async function open(): Promise<Page> {
     const page = await browser.openPage({ ...SIGNED_IN, path: PATH });
     pages.push(page);
-    await page.waitForLoadState('networkidle');
+    // Before React answers, a chosen file would be lost.
+    await waitForForm(page);
     return page;
   }
 
