@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Client } from 'pg';
-import { AccountsService, SessionsService } from '../src/identity/index.js';
+import { AccountsService, hashPassword, SessionsService } from '../src/identity/index.js';
 import { createLinkToken } from '../src/shared/links/link-token.js';
 import { InvitationsService } from '../src/tenants/invitations.service.js';
 import { MembershipsService } from '../src/tenants/memberships.service.js';
@@ -306,6 +306,156 @@ describe('/invitation-links/:token', () => {
 
     it('TEAM-32 answers 404 to a link that does not work', async () => {
       expect(await accept('nothing')).toMatchObject(NOT_FOUND);
+    });
+  });
+
+  describe('accepting with an existing account', () => {
+    const PASSWORD = 'girassol amarelo';
+    let passwordHash: string;
+    let tests = 0;
+    /** Another one in each test, so that the errors of a test do not count in the next. */
+    let ip: string;
+
+    beforeAll(async () => {
+      passwordHash = await hashPassword(PASSWORD);
+    });
+
+    beforeEach(() => {
+      tests += 1;
+      ip = `203.0.113.${tests}`;
+    });
+
+    async function createAccount(tenantId?: string): Promise<Person> {
+      const person = await createInvited(tenantId);
+      await api.database.query('florize_app', 'UPDATE users SET password_hash = $1 WHERE id = $2', [
+        passwordHash,
+        person.userId,
+      ]);
+      return person;
+    }
+    const join = (token: string, password: string = PASSWORD, from = ip) =>
+      api.send('POST', `/invitation-links/${token}/acceptance`, {
+        body: { password },
+        // Written by the reverse proxy in front of the api.
+        headers: { 'X-Forwarded-For': from },
+      });
+    const readAccount = (id: string) =>
+      api.service.client.user.findUniqueOrThrow({ where: { id } });
+    const readMemberships = (userId: string) =>
+      api.service.client.membership.findMany({ where: { userId } });
+    const readOwnerList = async () =>
+      (await api.send('GET', '/team/invitations', { cookie: owner.cookie })).body;
+
+    it('TEAM-38 TEAM-46 joins as staff and signs in, keeping name and password', async () => {
+      const person = await createAccount();
+      const account = await readAccount(person.userId);
+      const { id, token } = await inviteToken();
+
+      const answer = await join(token);
+
+      expect(answer).toMatchObject({ status: 204, text: '' });
+      const cookie = answer.setCookie!.split(';')[0]!;
+      const me = await api.send('GET', '/me', { cookie });
+      expect(me.body).toMatchObject({ store: { name: 'Loja A', role: 'staff' } });
+      expect((await readInvitation(id)).acceptedAt).not.toBeNull();
+      expect(await readAccount(person.userId)).toEqual(account);
+    });
+
+    it('TEAM-39 answers 401 to a wrong password and keeps the invitation open', async () => {
+      const person = await createAccount();
+      const { id, token } = await inviteToken();
+
+      expect(await join(token, 'senha errada qualquer')).toMatchObject({
+        status: 401,
+        body: { code: 'INVALID_CREDENTIALS' },
+      });
+      expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
+      expect(await readMemberships(person.userId)).toEqual([]);
+    });
+
+    it('TEAM-39 counts the errors in the same limit as the sign in', async () => {
+      await createAccount();
+      const { token } = await inviteToken();
+      for (let index = 0; index < 5; index += 1) await join(token, 'senha errada qualquer');
+
+      const signIn = await api.send('POST', '/session', {
+        body: { email: EMAIL, password: PASSWORD },
+        headers: { 'X-Forwarded-For': ip },
+      });
+
+      expect(signIn.status).toBe(429);
+      expect((await join(token)).status).toBe(429);
+    });
+
+    it('TEAM-41 TEAM-42 answers 409 to who is in another store, without checking the password', async () => {
+      const person = await createAccount(stores.b);
+      const { id, token } = await inviteToken();
+      const list = await readOwnerList();
+
+      const statuses = [];
+      for (let index = 0; index < 6; index += 1) {
+        statuses.push((await join(token, 'senha errada qualquer')).status);
+      }
+
+      expect(statuses).toEqual([409, 409, 409, 409, 409, 409]);
+      expect((await join(token)).body).toMatchObject({ code: 'ALREADY_HAS_STORE' });
+      expect(await readOwnerList()).toEqual(list);
+      expect(await readInvitation(id)).toMatchObject({ acceptedAt: null });
+      expect(await readMemberships(person.userId)).toMatchObject([{ tenantId: stores.b }]);
+    });
+
+    it('TEAM-44 leaves one membership when two stores are accepted at once, 20 times', async () => {
+      const person = await createAccount();
+      for (let round = 0; round < 20; round += 1) {
+        await api.database.query('florize_migrator', 'DELETE FROM invitations');
+        await api.database.query('florize_migrator', 'DELETE FROM memberships WHERE user_id = $1', [
+          person.userId,
+        ]);
+        const ofA = await inviteToken();
+        const ofB = await inviteToken(EMAIL, { tenantId: stores.b, inviter: ownerOfB });
+
+        // Two addresses: attempts of the same one run one at a time.
+        const answers = await Promise.all([
+          join(ofA.token, PASSWORD, `198.51.${round}.1`),
+          join(ofB.token, PASSWORD, `198.51.${round}.2`),
+        ]);
+
+        expect(answers.map(({ status }) => status).sort(), `round ${round}`).toEqual([204, 409]);
+        expect(await readMemberships(person.userId), `round ${round}`).toHaveLength(1);
+        const open = await api.service.client.invitation.count({ where: { acceptedAt: null } });
+        expect(open, `round ${round}`).toBe(1);
+      }
+    });
+
+    it('TEAM-45 gives back the access of who was removed from the same store', async () => {
+      const person = await createAccount(stores.a);
+      await api.changeMembership(person, 'revoked_at = now()');
+      const { token } = await inviteToken();
+
+      expect((await join(token)).status).toBe(204);
+
+      expect(await readMemberships(person.userId)).toMatchObject([
+        { tenantId: stores.a, role: 'staff', revokedAt: null },
+      ]);
+    });
+
+    it('TEAM-34 accepts once when the same invitation is sent twice together', async () => {
+      await createAccount();
+      const { token } = await inviteToken();
+
+      const answers = await Promise.all([
+        join(token, PASSWORD, `192.0.2.1`),
+        join(token, PASSWORD, `192.0.2.2`),
+      ]);
+
+      expect(answers.map(({ status }) => status).sort()).toEqual([204, 404]);
+    });
+
+    it('TEAM-32 answers 404 to a dead link and 401 when the e-mail has no account', async () => {
+      const { token } = await inviteToken();
+
+      expect(await join('nothing')).toMatchObject(NOT_FOUND);
+      expect((await join(token)).status).toBe(401);
     });
   });
 });
