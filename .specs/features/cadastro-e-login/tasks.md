@@ -748,10 +748,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] O cadastro feito pelo endereço da web grava no banco do ambiente
-- [ ] A mesma escrita com outro `Origin` responde 403
-- [ ] Os dados continuam depois de reiniciar o ambiente
-- [ ] A verificação `stack` passa
+- [x] O cadastro feito pelo endereço da web grava no banco do ambiente
+- [x] A mesma escrita com outro `Origin` responde 403
+- [x] Os dados continuam depois de reiniciar o ambiente
+- [x] A verificação `stack` passa
 
 **Tests**: e2e
 **Gate**: stack
