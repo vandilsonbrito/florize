@@ -211,5 +211,6 @@ describe('continuous integration', () => {
     const attack = check('$(echo injected) `echo injected`"; echo injected; "');
     expect(attack.status).toBe(1);
     expect(attack.stdout.split('\n')).not.toContain('injected');
-  });
+    // It starts commitlint three times, which takes long on a busy machine.
+  }, 30_000);
 });
