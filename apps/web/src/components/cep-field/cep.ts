@@ -20,22 +20,29 @@ interface CepInput {
 export function applyCepInput(previous: string, raw: string, caret: number): CepInput {
   const isHyphenDeleted = raw === previous && caret === NUMBERS_BEFORE_HYPHEN;
   // The hyphen comes back by itself, so deleting it deletes the number before it.
-  const start = raw.slice(0, isHyphenDeleted ? caret - 1 : caret);
-  const typed = keepNumbers(start + raw.slice(caret));
-  const digits = limitLength(previous, typed);
-  const ignoredCount = typed.length - digits.length;
+  const typedBefore = keepNumbers(raw.slice(0, isHyphenDeleted ? caret - 1 : caret));
+  const [before, after] = limitLength(previous, typedBefore, keepNumbers(raw.slice(caret)));
+  const digits = before + after;
 
   return {
     digits,
-    caret: formatCaret(keepNumbers(start).length - ignoredCount),
+    caret: formatCaret(before.length),
     isNewComplete: digits.length === CEP_LENGTH && digits !== previous,
   };
 }
 
-/** A complete CEP does not change when one more number arrives, not even in the middle. */
-function limitLength(previous: string, typed: string): string {
-  if (typed.length > CEP_LENGTH && previous.length === CEP_LENGTH) return previous;
-  return typed.slice(0, CEP_LENGTH);
+/**
+ * Cuts the numbers before and after the cursor to the length of a CEP. A complete CEP does not
+ * change when more numbers arrive, not even in the middle, but another one can take its place.
+ */
+function limitLength(previous: string, before: string, after: string): [string, string] {
+  const extra = before.length + after.length - CEP_LENGTH;
+  if (extra <= 0) return [before, after];
+
+  const beforeTyping = before.slice(0, -extra);
+  if (beforeTyping + after === previous) return [beforeTyping, after];
+  const start = before.slice(0, CEP_LENGTH);
+  return [start, after.slice(0, CEP_LENGTH - start.length)];
 }
 
 /** The cursor counts numbers, and the hyphen moves it one place. */
