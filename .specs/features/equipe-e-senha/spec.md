@@ -262,29 +262,29 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| TEAM-01 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-02 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-03 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-04 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-05 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-06 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-07 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-08 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-09 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-10 | P1: Executar tarefas sem perder nenhuma | - | Pending |
+| TEAM-01 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-02 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-03 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-04 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-05 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-06 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-07 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-08 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-09 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-10 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
 | TEAM-11 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-12 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-13 | P1: Executar tarefas sem perder nenhuma | - | Pending |
+| TEAM-12 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
+| TEAM-13 | P1: Executar tarefas sem perder nenhuma | - | Implementing |
 | TEAM-14 | P1: Executar tarefas sem perder nenhuma | - | Pending |
 | TEAM-15 | P1: Executar tarefas sem perder nenhuma | - | Pending |
-| TEAM-16 | P2: Convidar uma pessoa para a equipe | - | Pending |
+| TEAM-16 | P2: Convidar uma pessoa para a equipe | - | Implementing |
 | TEAM-17 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-18 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-19 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-20 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-21 | P2: Convidar uma pessoa para a equipe | - | Pending |
+| TEAM-21 | P2: Convidar uma pessoa para a equipe | - | Implementing |
 | TEAM-22 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-23 | P2: Convidar uma pessoa para a equipe | - | Pending |
+| TEAM-23 | P2: Convidar uma pessoa para a equipe | - | Implementing |
 | TEAM-24 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-25 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-26 | P2: Convidar uma pessoa para a equipe | - | Pending |
@@ -293,14 +293,14 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-29 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-30 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-31 | P2: Aceitar o convite criando a conta | - | Pending |
-| TEAM-32 | P2: Aceitar o convite criando a conta | - | Pending |
+| TEAM-32 | P2: Aceitar o convite criando a conta | - | Implementing |
 | TEAM-33 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-34 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-35 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-36 | P2: Aceitar o convite criando a conta | - | Pending |
 | TEAM-37 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-38 | P2: Aceitar o convite com uma conta existente | - | Pending |
-| TEAM-39 | P2: Aceitar o convite com uma conta existente | - | Pending |
+| TEAM-38 | P2: Aceitar o convite com uma conta existente | - | Implementing |
+| TEAM-39 | P2: Aceitar o convite com uma conta existente | - | Implementing |
 | TEAM-40 | P2: Aceitar o convite com uma conta existente | - | Pending |
 | TEAM-41 | P2: Aceitar o convite com uma conta existente | - | Pending |
 | TEAM-42 | P2: Aceitar o convite com uma conta existente | - | Pending |
@@ -322,10 +322,10 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-58 | P2: Recuperar a senha | - | Pending |
 | TEAM-59 | P2: Recuperar a senha | - | Pending |
 | TEAM-60 | P2: Recuperar a senha | - | Pending |
-| TEAM-61 | P2: Recuperar a senha | - | Pending |
+| TEAM-61 | P2: Recuperar a senha | - | Implementing |
 | TEAM-62 | P2: Recuperar a senha | - | Pending |
 | TEAM-63 | P2: Recuperar a senha | - | Pending |
-| TEAM-64 | P2: Recuperar a senha | - | Pending |
+| TEAM-64 | P2: Recuperar a senha | - | Implementing |
 | TEAM-65 | P2: Recuperar a senha | - | Pending |
 | TEAM-66 | P2: Recuperar a senha | - | Pending |
 | TEAM-67 | P2: Recuperar a senha | - | Pending |
@@ -340,7 +340,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | TEAM-76 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-77 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-78 | P2: Convidar uma pessoa para a equipe | - | Pending |
-| TEAM-79 | P2: Convidar uma pessoa para a equipe | - | Pending |
+| TEAM-79 | P2: Convidar uma pessoa para a equipe | - | Implementing |
 | TEAM-80 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-81 | P2: Convidar uma pessoa para a equipe | - | Pending |
 | TEAM-82 | P2: Cancelar um convite aberto | - | Pending |
