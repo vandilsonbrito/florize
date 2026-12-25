@@ -5,8 +5,19 @@ export const config = { matcher: '/api/:path*' };
 
 const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset)-links\//;
 
-// They are about one connection, and not about what is sent on.
-const HOP_HEADERS = ['host', 'connection', 'keep-alive', 'transfer-encoding', 'content-length'];
+// They are about one connection, and not about what is sent on. `fetch` refuses the last two.
+const HOP_HEADERS = [
+  'host',
+  'connection',
+  'keep-alive',
+  'transfer-encoding',
+  'content-length',
+  'expect',
+  'upgrade',
+];
+
+// `fetch` refuses a body with these.
+const WITHOUT_BODY = ['GET', 'HEAD'];
 
 // More than the api takes to give up on a database that does not answer.
 const TIMEOUT_MS = 10_000;
@@ -30,7 +41,7 @@ async function forward(request: NextRequest, url: URL): Promise<Response> {
     const answer = await fetch(url, {
       method: request.method,
       headers,
-      body: request.method === 'GET' ? null : await request.arrayBuffer(),
+      body: WITHOUT_BODY.includes(request.method) ? null : await request.arrayBuffer(),
       redirect: 'manual',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
