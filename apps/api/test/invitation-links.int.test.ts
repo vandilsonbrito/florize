@@ -361,6 +361,28 @@ describe('/invitation-links/:token', () => {
       expect(await readAccount(person.userId)).toEqual(account);
     });
 
+    it.each([
+      [
+        'the membership',
+        (failure: Error) =>
+          vi.spyOn(api.app.app.get(MembershipsService), 'join').mockRejectedValue(failure),
+      ],
+      [
+        'the session',
+        (failure: Error) =>
+          vi.spyOn(api.app.app.get(SessionsService), 'open').mockRejectedValue(failure),
+      ],
+    ])('TEAM-38 keeps the invitation open when %s fails', async (_step, breakStep) => {
+      await createAccount();
+      const { token } = await inviteToken();
+      const before = await readState();
+      breakStep(new Error('database gone'));
+
+      expect((await join(token)).status).toBe(500);
+
+      expect(await readState()).toEqual(before);
+    });
+
     it('TEAM-39 answers 401 to a wrong password and keeps the invitation open', async () => {
       const person = await createAccount();
       const { id, token } = await inviteToken();
