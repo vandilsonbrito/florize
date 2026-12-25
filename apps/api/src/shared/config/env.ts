@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+// What the two processes need.
 const envSchema = z.object({
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }).refine(isUsableDatabaseUrl),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3001),
@@ -15,6 +16,16 @@ const envSchema = z.object({
     .pipe(z.array(z.string().refine(isWebOrigin))),
 });
 
+// Only the api reaches the photo storage, so the worker never gets its variables. The credentials
+// are not here: the library of AWS reads them by their standard names.
+const apiEnvSchema = envSchema.extend({
+  S3_BUCKET: z.string().min(1),
+  S3_REGION: z.string().min(1),
+  // Only for a storage of our own: how the api reaches it, and how the browser does.
+  S3_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
+  S3_PUBLIC_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
+});
+
 // Only the worker sends e-mails, so the api never gets the password of the service.
 const workerEnvSchema = envSchema.extend({
   SMTP_URL: z.url({ protocol: /^smtps?$/ }),
@@ -24,6 +35,7 @@ const workerEnvSchema = envSchema.extend({
 });
 
 export type Env = z.infer<typeof envSchema>;
+export type ApiEnv = z.infer<typeof apiEnvSchema>;
 export type WorkerEnv = z.infer<typeof workerEnvSchema>;
 
 /** Injection token for the validated environment. */
@@ -53,8 +65,8 @@ function isWebOrigin(value: string): boolean {
   return /^https?:/.test(value) && URL.parse(value)?.origin === value;
 }
 
-export function loadEnv(source: NodeJS.ProcessEnv): Env {
-  return load(envSchema, source);
+export function loadEnv(source: NodeJS.ProcessEnv): ApiEnv {
+  return load(apiEnvSchema, source);
 }
 
 export function loadWorkerEnv(source: NodeJS.ProcessEnv): WorkerEnv {
