@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { PinoLogger } from 'nestjs-pino';
+import { runWithCorrelationId } from '../logging/correlation-context.js';
 import { CORRELATION_ID_HEADER, resolveCorrelationId } from './correlation-id.js';
 
 type ExpressRequest = IncomingMessage & { route?: { path?: unknown } };
@@ -15,27 +16,24 @@ export function requestLog(rootLogger: PinoLogger) {
     const correlationId = resolveCorrelationId(received?.toString());
     response.setHeader(CORRELATION_ID_HEADER, correlationId);
 
-    rootLogger.runInContext(
-      () => {
-        // Taken here because the event below runs outside the context.
-        const { logger } = rootLogger;
-        response.once('close', () => {
-          const isAnswered = response.writableFinished;
-          logger.info(
-            {
-              method: request.method,
-              route: routePattern(request),
-              // An interrupted request still has the default status, which nobody received.
-              statusCode: isAnswered ? response.statusCode : undefined,
-              durationMs: Math.round(performance.now() - start),
-            },
-            isAnswered ? 'request completed' : 'request aborted',
-          );
-        });
-        next();
-      },
-      { bindings: { correlationId } },
-    );
+    runWithCorrelationId(rootLogger, correlationId, () => {
+      // Taken here because the event below runs outside the context.
+      const { logger } = rootLogger;
+      response.once('close', () => {
+        const isAnswered = response.writableFinished;
+        logger.info(
+          {
+            method: request.method,
+            route: routePattern(request),
+            // An interrupted request still has the default status, which nobody received.
+            statusCode: isAnswered ? response.statusCode : undefined,
+            durationMs: Math.round(performance.now() - start),
+          },
+          isAnswered ? 'request completed' : 'request aborted',
+        );
+      });
+      next();
+    });
   };
 }
 
