@@ -6,6 +6,7 @@
 
 .heading {
   font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .days {

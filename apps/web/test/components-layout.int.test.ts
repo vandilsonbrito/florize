@@ -164,6 +164,7 @@ const FREE_TEXTS: [name: ComponentName, kind: ExampleKind, text: string][] = [
   ['confirm-dialog', 'extra', 'Cancelar e estornar'],
   ['timeline', 'extra', 'Pagamento confirmado'],
   ['timeline', 'extra', 'qui., 6 de maio'],
+  ['time-slot-picker', 'sheet', 'Sexta, 7 de maio'],
   ['checkbox', 'extra', 'Enviar com cartão'],
   ['checkbox', 'extra', 'Quem vai receber?'],
   ['checkbox', 'extra', 'Outra pessoa'],
