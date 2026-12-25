@@ -5,12 +5,13 @@ import { MembershipsService } from './memberships.service.js';
 import { SignupController } from './signup.controller.js';
 import { SignupService } from './signup.service.js';
 import { StoreRepository } from './store.repository.js';
+import { StoresController } from './stores.controller.js';
 import { StoresService } from './stores.service.js';
 
 /** The stores and who takes part in each one. */
 @Module({
   imports: [IdentityModule],
-  controllers: [SignupController],
+  controllers: [SignupController, StoresController],
   providers: [
     StoresService,
     MembershipsService,

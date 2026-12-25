@@ -291,13 +291,13 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-62 | P1: Cadastrar minha loja | T29 | Implementing |
 | AUTH-63 | P1: Entrar no painel | T26, T31, T32 | Pending |
 | AUTH-64 | P1: Entrar no painel | T23, T30, T32 | Pending |
-| AUTH-65 | P1: Entrar no painel | T30 | Pending |
+| AUTH-65 | P1: Entrar no painel | T30 | Implementing |
 | AUTH-66 | P1: Entrar no painel | T22 | Pending |
 | AUTH-67 | P1: Entrar no painel | T20, T21 | Pending |
 | AUTH-68 | P1: Ver o painel conforme o papel | T24 | Pending |
 | AUTH-69 | P1: Ver o painel conforme o papel | T20, T26 | Pending |
 | AUTH-70 | P1: Entrar no painel | T10, T13 | Implementing |
-| AUTH-71 | Edge Cases | T2, T17, T30 | Pending |
+| AUTH-71 | Edge Cases | T2, T17, T30 | Implementing |
 
 **Coverage:** 71 total, 71 mapped to tasks, 0 unmapped
 

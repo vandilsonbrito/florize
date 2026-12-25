@@ -14,6 +14,8 @@ const slug = z
 
 export const newStoreSchema = z.object({ storeName: requiredText(MAX_NAME_LENGTH), slug });
 
+export type NewStoreInput = z.infer<typeof newStoreSchema>;
+
 export const signupSchema = newStoreSchema.extend(newAccountSchema.shape);
 
 export type SignupInput = z.infer<typeof signupSchema>;

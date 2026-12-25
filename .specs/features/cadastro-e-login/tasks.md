@@ -675,10 +675,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Com vínculo ativo responde 409 `ALREADY_HAS_STORE`
-- [ ] Duas chamadas simultâneas da mesma conta criam uma loja e um vínculo
-- [ ] A criação junto com um vínculo `staff` gravado por SQL deixa um só ativo e nenhuma loja sem dono
-- [ ] A verificação `full` passa
+- [x] Com vínculo ativo responde 409 `ALREADY_HAS_STORE`
+- [x] Duas chamadas simultâneas da mesma conta criam uma loja e um vínculo
+- [x] A criação junto com um vínculo `staff` gravado por SQL deixa um só ativo e nenhuma loja sem dono
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
