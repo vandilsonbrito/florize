@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "COMPONENTS_PAGE=on next dev",
+    "dev": "COMPONENTS_PAGE=on next dev --hostname 127.0.0.1",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit"
   },

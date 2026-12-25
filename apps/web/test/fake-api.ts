@@ -1,0 +1,153 @@
+import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { text } from 'node:stream/consumers';
+
+const SESSION_COOKIE = '__Host-florize_session';
+const TOKEN = 'token-of-the-session';
+const COOKIE_RULES = 'Path=/; HttpOnly; Secure; SameSite=Lax';
+
+/** What `GET /me` answers. */
+export interface Person {
+  user: { name: string };
+  store: { name: string; slug: string; role: 'owner' | 'staff'; ownerName: string } | null;
+}
+
+const STORE = { name: 'Casa Jacinta', slug: 'casa-jacinta', ownerName: 'Marina Lopes' };
+export const OWNER: Person = {
+  user: { name: 'Marina Lopes' },
+  store: { ...STORE, role: 'owner' },
+};
+export const STAFF: Person = { user: { name: 'Tiago Reis' }, store: { ...STORE, role: 'staff' } };
+export const WITHOUT_STORE: Person = { user: { name: 'Tiago Reis' }, store: null };
+
+/** The header that a browser with a session sends. */
+export const SESSION_HEADER = `${SESSION_COOKIE}=${TOKEN}`;
+
+/** Options of `openPage` for a browser that already has a session. */
+export const SIGNED_IN = {
+  storageState: {
+    cookies: [
+      {
+        name: SESSION_COOKIE,
+        value: TOKEN,
+        domain: 'localhost',
+        path: '/',
+        expires: -1,
+        httpOnly: true,
+        secure: true,
+        sameSite: 'Lax' as const,
+      },
+    ],
+    origins: [],
+  },
+};
+
+interface ReceivedRequest {
+  /** As in `POST /api/v1/session`. */
+  route: string;
+  headers: IncomingHttpHeaders;
+  body: string;
+}
+
+interface Answer {
+  status: number;
+  headers?: Record<string, string>;
+  /** Sent as JSON, unless it is already a text. */
+  body?: unknown;
+  /** The answer waits for this. */
+  after?: Promise<void>;
+}
+
+/** Follows the contract of `.specs/features/cadastro-e-login/design.md`, without a database. */
+export class FakeApi {
+  url = '';
+  requests: ReceivedRequest[] = [];
+  /** Who the session belongs to. With `null`, the session is over. */
+  person: Person | null = OWNER;
+  /** Drops every connection without an answer. */
+  isOff = false;
+
+  private answers = new Map<string, Answer>();
+  private server = createServer((request, response) => {
+    void this.receive(request).then(async (answer) => {
+      if (!answer) return request.socket.destroy();
+      await answer.after;
+      const { status, headers, body = '' } = answer;
+      const isText = typeof body === 'string';
+      response.writeHead(status, {
+        'Content-Type': isText ? 'text/plain' : 'application/json',
+        ...headers,
+      });
+      response.end(isText ? body : JSON.stringify(body));
+    });
+  });
+
+  async start(): Promise<void> {
+    await new Promise<void>((resolve) => this.server.listen(0, resolve));
+    this.url = `http://localhost:${(this.server.address() as AddressInfo).port}`;
+  }
+
+  stop(): void {
+    this.server.closeAllConnections();
+    this.server.close();
+  }
+
+  /** Back to the start, for the next test. */
+  reset(): void {
+    this.requests = [];
+    this.person = OWNER;
+    this.isOff = false;
+    this.answers.clear();
+  }
+
+  /** Changes the answer of one route, as in `POST /api/v1/session`. */
+  answer(route: string, answer: Answer): void {
+    this.answers.set(route, answer);
+  }
+
+  received(route: string): ReceivedRequest[] {
+    return this.requests.filter((request) => request.route === route);
+  }
+
+  private async receive(request: IncomingMessage): Promise<Answer | null> {
+    const route = `${request.method} ${request.url}`;
+    const body = await text(request);
+    this.requests.push({ route, headers: request.headers, body });
+    if (this.isOff) return null;
+    return this.answers.get(route) ?? this.followContract(route, request.headers, body);
+  }
+
+  private followContract(route: string, headers: IncomingHttpHeaders, body: string): Answer {
+    const isSignedIn = this.person !== null && headers.cookie?.includes(SESSION_HEADER);
+    const newSession = { 'Set-Cookie': `${SESSION_HEADER}; Max-Age=2592000; ${COOKIE_RULES}` };
+    switch (route) {
+      case 'GET /api/v1/me':
+        return isSignedIn
+          ? { status: 200, body: this.person }
+          : { status: 401, body: { code: 'UNAUTHENTICATED', message: 'No session' } };
+      case 'POST /api/v1/session':
+        return { status: 204, headers: newSession };
+      case 'DELETE /api/v1/session':
+        return {
+          status: 204,
+          headers: { 'Set-Cookie': `${SESSION_COOKIE}=; Max-Age=0; ${COOKIE_RULES}` },
+        };
+      case 'POST /api/v1/signup':
+        this.createStore(body, (JSON.parse(body) as { name: string }).name);
+        return { status: 201, headers: newSession, body: {} };
+      case 'POST /api/v1/stores':
+        this.createStore(body, this.person?.user.name ?? '');
+        return { status: 201, body: {} };
+      default:
+        return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+    }
+  }
+
+  private createStore(body: string, ownerName: string): void {
+    const { storeName, slug } = JSON.parse(body) as { storeName: string; slug: string };
+    this.person = {
+      user: { name: ownerName },
+      store: { name: storeName, slug, role: 'owner', ownerName },
+    };
+  }
+}

@@ -28,10 +28,12 @@ export interface TestBrowser {
   stop(): Promise<void>;
 }
 
-/** Starts the server of the image and one browser. Call it once per test file, in `beforeAll`. */
-export async function startBrowser(): Promise<TestBrowser> {
-  // Nothing listens on port 1: the components never need the api.
-  const url = await startWeb({ API_URL: 'http://localhost:1', COMPONENTS_PAGE: 'on' });
+/**
+ * Starts the server of the image and one browser. Call it once per test file, in `beforeAll`.
+ * Nothing listens on port 1: the components never need the api.
+ */
+export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestBrowser> {
+  const url = await startWeb({ API_URL: apiUrl, COMPONENTS_PAGE: 'on' });
   const browser = await chromium.launch();
 
   return {
