@@ -31,8 +31,10 @@ export function readFormValues(form: HTMLFormElement): Record<string, unknown> {
   return { ...values, maxAdvanceDays: Number(values.maxAdvanceDays) || 0 };
 }
 
-export function fillForm(form: HTMLFormElement, settings: StoreSettings): void {
+/** Shows what was saved, except in a field that the person changed after it was `sent`. */
+export function fillForm(form: HTMLFormElement, settings: StoreSettings, sent: FormData): void {
   for (const [name, value] of Object.entries(toFieldValues(settings))) {
-    (form.elements.namedItem(name) as HTMLInputElement).value = value;
+    const field = form.elements.namedItem(name) as HTMLInputElement;
+    if (field.value === sent.get(name)) field.value = value;
   }
 }

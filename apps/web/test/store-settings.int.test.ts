@@ -588,4 +588,21 @@ describe('the store settings', () => {
     await page.getByText('Alterações salvas.').waitFor();
     expect(await page.getByRole('alertdialog').count()).toBe(0);
   });
+
+  it('CONF-03 keeps what is typed while saving, and normalizes what was not touched', async () => {
+    const page = await open();
+    await fill(page, { 'Nome da loja': 'Flores Um', 'Endereço para retirada': '  Rua Nova, 1  ' });
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+    await save(page);
+    await page.getByRole('button', { name: 'Salvando' }).waitFor();
+    await fill(page, { 'Nome da loja': 'Flores Dois', Telefone: '4130000210' });
+    answer();
+
+    await page.getByText('Alterações salvas.').waitFor();
+    expect(await readField(page, 'Nome da loja')).toBe('Flores Dois');
+    expect(await readField(page, 'Telefone')).toBe('4130000210');
+    expect(await readField(page, 'Endereço para retirada')).toBe('Rua Nova, 1');
+  });
 });

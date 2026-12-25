@@ -47,6 +47,7 @@ export function useSaveSettings(slug: string) {
     setIsSaving(true);
     setFailure(null);
     setToast(null);
+    const sent = new FormData(element);
     const newFailure = await sendToApi(
       'PUT',
       '/api/v1/store/settings',
@@ -54,7 +55,7 @@ export function useSaveSettings(slug: string) {
       (body) => {
         const saved = body as StoreSettings;
         savedSlug.current = saved.slug;
-        fillForm(element, saved);
+        fillForm(element, saved, sent);
       },
     );
     setIsSaving(false);
