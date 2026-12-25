@@ -1,3 +1,4 @@
+import { connect, createServer, type AddressInfo, type Socket } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Controller, Get, Module } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -13,6 +14,9 @@ const LIMIT_MS = 5_000;
 const STORE = '0197a1b2-0000-7000-8000-00000000000a';
 const UNAVAILABLE = { code: 'SERVICE_UNAVAILABLE', message: 'Service unavailable' };
 const ROUTES = ['query', 'manual-query', 'transaction', 'store-transaction'];
+
+/** Replaced by the test that cuts the connections. */
+let cutConnections = () => {};
 
 @Controller('users')
 class UsersController {
@@ -38,12 +42,45 @@ class UsersController {
     return this.database.withTenant(STORE, ({ client }) => client.user.count());
   }
 
+  @Get('query-after-cut')
+  queryAfterCut() {
+    cutConnections();
+    // The driver still believes that its connection is open.
+    return this.database.client.user.count();
+  }
+
   @Get('slow-transaction')
   slowTransaction() {
     return this.database.inTransaction(
       ({ client }) => client.$queryRaw`SELECT pg_sleep(1.5)::text`,
     );
   }
+}
+
+/** Stands between the api and the database, to cut the open connections at an exact moment. */
+async function startProxy(databaseUrl: string) {
+  const { hostname, port } = new URL(databaseUrl);
+  const open = new Set<Socket>();
+  const server = createServer((socket) => {
+    const upstream = connect(Number(port), hostname);
+    for (const side of [socket, upstream]) side.on('error', () => side.destroy());
+    socket.on('close', () => upstream.destroy());
+    socket.pipe(upstream).pipe(socket);
+    open.add(socket);
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+  const url = new URL(databaseUrl);
+  url.hostname = '127.0.0.1';
+  url.port = String((server.address() as AddressInfo).port);
+  return {
+    url: url.href,
+    cutConnections() {
+      for (const socket of open) socket.resetAndDestroy();
+      open.clear();
+    },
+    stop: () => server.close(),
+  };
 }
 
 function startApi(databaseUrl: string): Promise<TestApp> {
@@ -132,6 +169,23 @@ describe('a route that uses the database', () => {
       await database.startAgain();
     }
     expect(await waitUntilUp('query')).toBe(200);
+  });
+
+  it('AUTH-56 answers 503 when the connection was just cut, and 200 to the next request', async () => {
+    const proxy = await startProxy(database.url('florize_app'));
+    const behindProxy = await startApi(proxy.url);
+    cutConnections = proxy.cutConnections;
+    try {
+      expect((await call('query', behindProxy)).status).toBe(200);
+
+      const answer = await call('query-after-cut', behindProxy);
+
+      expect(answer).toMatchObject({ status: 503, body: UNAVAILABLE });
+      expect((await call('query', behindProxy)).status).toBe(200);
+    } finally {
+      await behindProxy.app.close();
+      proxy.stop();
+    }
   });
 
   // `localhost`, used above, is two addresses, and the error for a single one is different.
