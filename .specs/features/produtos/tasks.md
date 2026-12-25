@@ -533,8 +533,8 @@ T23
 
 **Done when**:
 
-- [ ] A foto autorizada pela api do contêiner é enviada, conferida ao salvar e aberta pelo endereço da lista
-- [ ] A verificação `stack` passa
+- [x] A foto autorizada pela api do contêiner é enviada, conferida ao salvar e aberta pelo endereço da lista
+- [x] A verificação `stack` passa
 
 **Tests**: integration
 **Gate**: stack
