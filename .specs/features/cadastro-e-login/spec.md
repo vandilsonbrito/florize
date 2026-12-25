@@ -278,7 +278,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | AUTH-49 | P1: Ver o painel conforme o papel | T27 | Implementing |
 | AUTH-50 | P1: Ver o painel conforme o papel | T25 | Implementing |
 | AUTH-51 | P1: Ver o painel conforme o papel | T24, T25, T31 | Implementing |
-| AUTH-52 | P1: Ver o painel conforme o papel | T33 | Pending |
+| AUTH-52 | P1: Ver o painel conforme o papel | T33 | Implementing |
 | AUTH-53 | Edge Cases | T9, T29 | Implementing |
 | AUTH-54 | Edge Cases | T9, T13, T29 | Implementing |
 | AUTH-55 | Edge Cases | T12 | Implementing |

@@ -730,10 +730,10 @@ T32 → T34
 
 **Done when**:
 
-- [ ] Em 320, 640 e 960 px não há rolagem horizontal, com nomes de 80 caracteres
-- [ ] O axe não acusa violação WCAG 2.2 AA, também com erros visíveis
-- [ ] Cadastrar e entrar funcionam só com o teclado, com foco visível
-- [ ] A verificação `full` passa
+- [x] Em 320, 640 e 960 px não há rolagem horizontal, com nomes de 80 caracteres
+- [x] O axe não acusa violação WCAG 2.2 AA, também com erros visíveis
+- [x] Cadastrar e entrar funcionam só com o teclado, com foco visível
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
