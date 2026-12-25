@@ -553,7 +553,7 @@ Proof: run integration | ✓ VITR-68
 Proof: run integration | ✓ VITR-69
 
 **C26** - IF alguém abre a página da loja, de um produto ou do carrinho de uma loja não publicada THEN o sistema SHALL responder 404 com a página não encontrada. (VITR-13, AC 1)
-Proof: run integration | ✓ VITR-13
+Proof: run stack | ✓ VITR-13
 
 **C27** - IF o endereço de loja não existe THEN o sistema SHALL responder 404 com a mesma página, sem diferença visível em relação à loja não publicada. (VITR-14, AC 2)
 Proof: run integration | ✓ VITR-14
@@ -718,7 +718,7 @@ Proof: run integration | ✓ VITR-46
 Proof: run integration | ✓ VITR-90
 
 **C81** - WHEN `pagamento-asaas` esvazia o carrinho de uma loja THEN o sistema SHALL manter iguais os carrinhos das outras lojas no mesmo navegador. (VITR-91, AC 8)
-Proof: run integration | ✓ VITR-91
+Proof: run unit | ✓ VITR-91
 
 **C82** - WHEN o endereço online da loja muda THEN o sistema SHALL manter o carrinho ligado à loja, no endereço novo, sem mostrá-lo em outra loja que passe a usar o endereço antigo. (VITR-92, AC 9)
 Proof: run integration | ✓ VITR-92
