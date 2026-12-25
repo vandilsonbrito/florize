@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { AccountRepository } from './account.repository.js';
 import { AccountsService } from './accounts.service.js';
 import { OutboxModule } from '../shared/outbox/outbox.module.js';
+import { PasswordResetLinksController } from './password-reset-links.controller.js';
 import { PasswordResetRepository } from './password-reset.repository.js';
 import { PasswordResetsController } from './password-resets.controller.js';
 import { PasswordResetsService } from './password-resets.service.js';
@@ -13,7 +14,7 @@ import { SignInService } from './sign-in.service.js';
 /** Accounts, passwords and sessions. */
 @Module({
   imports: [OutboxModule],
-  controllers: [SessionController, PasswordResetsController],
+  controllers: [SessionController, PasswordResetsController, PasswordResetLinksController],
   providers: [
     AccountRepository,
     AccountsService,
@@ -23,6 +24,6 @@ import { SignInService } from './sign-in.service.js';
     SessionsService,
     SignInService,
   ],
-  exports: [AccountsService, SessionsService, SignInService],
+  exports: [AccountsService, PasswordResetsService, SessionsService, SignInService],
 })
 export class IdentityModule {}

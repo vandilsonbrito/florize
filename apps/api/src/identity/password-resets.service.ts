@@ -2,12 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { ENV, type Env } from '../shared/config/env.js';
 import { DatabaseService } from '../shared/database/database.service.js';
+import { NotFoundError } from '../shared/errors/app-errors.js';
 import { createLinkToken, hashLinkToken } from '../shared/links/link-token.js';
 import { OutboxService } from '../shared/outbox/outbox.service.js';
 import { AttemptLimiter } from '../shared/rate-limit/attempt-limiter.js';
 import { AccountsService } from './accounts.service.js';
 import { normalizeEmail } from './normalize-email.js';
+import { hashPassword } from './password-hash.js';
 import { PasswordResetRepository } from './password-reset.repository.js';
+import { SessionsService } from './sessions.service.js';
 
 const REQUEST_LIMIT = { limit: 5, windowMs: 60 * 60 * 1_000 };
 const LINK_LIFETIME_MS = 60 * 60 * 1_000;
@@ -22,6 +25,7 @@ export class PasswordResetsService {
     private readonly accounts: AccountsService,
     private readonly resets: PasswordResetRepository,
     private readonly outbox: OutboxService,
+    private readonly sessions: SessionsService,
   ) {}
 
   /**
@@ -34,6 +38,24 @@ export class PasswordResetsService {
       countAttempt();
       const userId = await this.accounts.findIdByEmail(address);
       if (userId) await this.createLink(userId);
+    });
+  }
+
+  isValid(token: string): Promise<boolean> {
+    return this.resets.isValid(this.database, hashLinkToken(token), new Date());
+  }
+
+  /** Changes the password, uses the link and ends every session of the account. */
+  async changePassword(token: string, password: string): Promise<void> {
+    // Spares the slow hash for a link that is already dead.
+    if (!(await this.isValid(token))) throw new NotFoundError();
+    const passwordHash = await hashPassword(password);
+    await this.database.inTransaction(async (tx) => {
+      const userId = await this.resets.consume(tx, hashLinkToken(token), new Date());
+      if (!userId) throw new NotFoundError();
+      await this.accounts.changePassword(tx, userId, passwordHash);
+      // After the password: a session opened meanwhile is already visible here.
+      await this.sessions.closeAll(tx, userId);
     });
   }
 

@@ -47,6 +47,10 @@ export class SessionsService {
     return { user: session.user };
   }
 
+  closeAll(tx: Transaction, userId: string): Promise<void> {
+    return this.sessions.deleteByUser(tx, userId);
+  }
+
   close(token: string): Promise<void> {
     return this.sessions.delete(this.database, hashToken(token));
   }
