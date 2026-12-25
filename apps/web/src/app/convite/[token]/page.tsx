@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { AccessPage } from '../../access-page';
-import { NewAccountForm } from './new-account-form';
+import { InvitationAnswer } from './invitation-answer';
 import { readInvitation } from './read-invitation';
 
 export default async function Page({ params }: PageProps<'/convite/[token]'>) {
@@ -9,14 +9,9 @@ export default async function Page({ params }: PageProps<'/convite/[token]'>) {
   const invitation = await readInvitation(token);
   if (!invitation) notFound();
 
-  const { inviterName, storeName, email } = invitation;
   return (
-    <AccessPage title={`${inviterName} convidou você para a ${storeName}`}>
-      <p>
-        Você entra como funcionária ou funcionário: vê os pedidos e a agenda, avança o preparo e
-        marca produtos como indisponíveis.
-      </p>
-      <NewAccountForm token={token} email={email} />
+    <AccessPage title={`${invitation.inviterName} convidou você para a ${invitation.storeName}`}>
+      <InvitationAnswer token={token} {...invitation} />
     </AccessPage>
   );
 }

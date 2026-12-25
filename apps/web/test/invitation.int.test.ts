@@ -1,11 +1,13 @@
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi, INVITATION_TOKEN } from './fake-api';
+import { ANDRE_LINK, FakeApi, INVITATION_TOKEN, PASSWORD } from './fake-api';
 import { isFocused, readDescription } from './forms';
 
 const PATH = `/convite/${INVITATION_TOKEN}`;
 const POST_ACCOUNT = `POST /api/v1/invitation-links/${INVITATION_TOKEN}/account`;
+const POST_ACCEPTANCE = `POST /api/v1/invitation-links/${INVITATION_TOKEN}/acceptance`;
+const OTHER_STORE_TEXT = 'Este e-mail já participa de outra loja. Cada conta participa de uma só.';
 const ROLE_TEXT =
   'Você entra como funcionária ou funcionário: vê os pedidos e a agenda, avança o preparo e marca produtos como indisponíveis.';
 
@@ -156,5 +158,99 @@ describe('the invitation link', () => {
     expect(api.received(POST_ACCOUNT)[0]!.headers.referer).toBeUndefined();
     // The api limits the attempts by the address of who sends them.
     expect(api.received(POST_ACCOUNT)[0]!.headers['x-forwarded-for']).toBeDefined();
+  });
+
+  const setStatus = (status: 'existing_account' | 'other_store') =>
+    api.invitationLinks.set(INVITATION_TOKEN, { ...ANDRE_LINK, status });
+
+  async function acceptWithAccount(password: string): Promise<Page> {
+    setStatus('existing_account');
+    const page = await open();
+    await findField(page, 'Sua senha').fill(password);
+    await findAccept(page).click();
+    return page;
+  }
+
+  it('TEAM-37 asks only for the password that the person already has', async () => {
+    setStatus('existing_account');
+
+    const page = await open();
+
+    expect(await readTitle(page)).toBe('Marina convidou você para a Casa Jacinta');
+    expect(await findField(page, 'E-mail').inputValue()).toBe('andre@exemplo.com');
+    expect(await findField(page, 'E-mail').getAttribute('readonly')).not.toBeNull();
+    expect(await page.getByRole('main').locator('input').count()).toBe(2);
+    expect(await findField(page, 'Sua senha').getAttribute('autocomplete')).toBe(
+      'current-password',
+    );
+  });
+
+  it('TEAM-38 takes the person to the orders of the store, without a way back', async () => {
+    const page = await acceptWithAccount(PASSWORD);
+
+    await page.waitForURL('**/painel/pedidos');
+    expect(api.received(POST_ACCEPTANCE).map(({ body }) => JSON.parse(body))).toEqual([
+      { password: PASSWORD },
+    ]);
+    await page.goBack();
+    expect(await findAccept(page).count()).toBe(0);
+  });
+
+  it('TEAM-39 says that the password is wrong and keeps the page', async () => {
+    const page = await acceptWithAccount('senha-errada');
+
+    await page.getByRole('alert').filter({ hasText: 'Senha incorreta.' }).waitFor();
+    expect(await findField(page, 'Sua senha').inputValue()).toBe('senha-errada');
+    expect(await isFocused(findField(page, 'Sua senha'))).toBe(true);
+    expect(new URL(page.url()).pathname).toBe(PATH);
+  });
+
+  it('TEAM-39 says how long to wait after too many attempts', async () => {
+    api.answer(POST_ACCEPTANCE, {
+      status: 429,
+      headers: { 'Retry-After': '120' },
+      body: { code: 'TOO_MANY_ATTEMPTS' },
+    });
+
+    const page = await acceptWithAccount(PASSWORD);
+
+    await page.getByText('Muitas tentativas. Tente de novo em 2 minutos.').waitFor();
+  });
+
+  it('TEAM-40 explains who is in another store, without a way to accept', async () => {
+    setStatus('other_store');
+
+    const page = await open();
+
+    expect(await page.getByRole('main').innerText()).toContain(OTHER_STORE_TEXT);
+    expect(await page.getByRole('main').innerText()).toContain('andre@exemplo.com');
+    expect(await page.locator('form, input, button').count()).toBe(0);
+  });
+
+  it('TEAM-40 changes the form for the explanation when the api refuses', async () => {
+    setStatus('existing_account');
+    const page = await open();
+    setStatus('other_store');
+
+    await findField(page, 'Sua senha').fill(PASSWORD);
+    await findAccept(page).click();
+
+    await page.getByText(OTHER_STORE_TEXT).waitFor();
+    expect(await findAccept(page).count()).toBe(0);
+  });
+
+  it('TEAM-37 asks for the current password when the account appears in the meantime', async () => {
+    const page = await open();
+    setStatus('existing_account');
+    api.answer(POST_ACCOUNT, {
+      status: 409,
+      body: { code: 'EMAIL_TAKEN', fields: [{ path: 'email', code: 'EMAIL_TAKEN' }] },
+    });
+
+    await findField(page, 'Seu nome').fill('André Luz');
+    await findField(page, 'Crie uma senha').fill('uma-senha-longa');
+    await findAccept(page).click();
+
+    await findField(page, 'Sua senha').waitFor();
   });
 });
