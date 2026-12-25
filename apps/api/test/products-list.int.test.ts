@@ -160,12 +160,21 @@ describe('the list of products', () => {
 
   it('PROD-79 repeats and loses nothing between pages of products of the same date', async () => {
     await insert(numbered(7));
+    const readPages = async (search = '') => {
+      const items = [];
+      for (let page = 1; page <= 4; page += 1) {
+        items.push(...(await readList(`?page=${page}&pageSize=2${search}`)).items);
+      }
+      return items;
+    };
+    // Of different dates: from the newest to the oldest.
+    for (const search of ['', '&search=arranjo']) {
+      const found = (await readPages(search)).map(({ name }) => name);
+      expect(found, search).toEqual(numbered(7).reverse());
+    }
     await catalog.asSuperuser((client) => client.query('UPDATE products SET created_at = now()'));
 
-    const ids = [];
-    for (let page = 1; page <= 4; page += 1) {
-      ids.push(...(await readList(`?page=${page}&pageSize=2`)).items.map(({ id }) => id));
-    }
+    const ids = (await readPages()).map(({ id }) => id);
 
     expect(ids).toHaveLength(7);
     expect(ids).toEqual([...new Set(ids)].sort().reverse());
