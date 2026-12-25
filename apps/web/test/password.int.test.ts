@@ -1,11 +1,14 @@
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi } from './fake-api';
+import { FakeApi, RESET_TOKEN, SIGNED_IN, OWNER } from './fake-api';
 import { isFocused, readDescription } from './forms';
 
 const PATH = '/recuperar-senha';
 const POST_RESET = 'POST /api/v1/password-resets';
+const LINK = `/recuperar-senha/${RESET_TOKEN}`;
+const POST_PASSWORD = `POST /api/v1/password-reset-links/${RESET_TOKEN}`;
+const CHANGED = 'Senha trocada. Entre com a senha nova.';
 const SENT_TEXT = 'Se houver uma conta com esse endereço, o link chega em alguns minutos.';
 
 describe('the password recovery', () => {
@@ -109,5 +112,90 @@ describe('the password recovery', () => {
 
     await page.getByRole('heading', { name: 'Entrar no painel' }).waitFor();
     expect(new URL(page.url()).pathname).toBe('/entrar');
+  });
+
+  async function save(password: string): Promise<Page> {
+    const page = await open(LINK);
+    await findField(page, 'Senha nova').fill(password);
+    await findButton(page, 'Salvar senha').click();
+    return page;
+  }
+
+  it('TEAM-64 asks for the new password, without using the link', async () => {
+    const page = await open(LINK);
+
+    expect(await page.getByRole('heading', { level: 1 }).innerText()).toBe('Criar uma senha nova');
+    const field = findField(page, 'Senha nova');
+    expect(await field.getAttribute('autocomplete')).toBe('new-password');
+    expect(await readDescription(field)).toContain('Pelo menos 10 caracteres.');
+    expect(await page.locator('meta[name="referrer"]').getAttribute('content')).toBe('no-referrer');
+    expect(api.requests.filter(({ route }) => route.startsWith('POST'))).toEqual([]);
+  });
+
+  it.each([
+    ['unknown', '/recuperar-senha/nao-existe'],
+    ['malformed', '/recuperar-senha/um.dois'],
+  ])('TEAM-61 answers 404 with the same page for a link that is %s', async (_, path) => {
+    expect((await fetch(`${browser.url}${path}`)).status).toBe(404);
+
+    const page = await open(path);
+    expect(await page.getByRole('heading', { level: 1 }).innerText()).toBe(
+      'Este link não vale mais',
+    );
+    await page.getByRole('link', { name: 'Pedir outro link' }).click();
+    await page.getByRole('heading', { name: 'Recuperar a senha' }).waitFor();
+  });
+
+  it('TEAM-61 shows that the link is over when it ends before the form is sent', async () => {
+    const page = await open(LINK);
+    api.resetTokens.clear();
+
+    await findField(page, 'Senha nova').fill('uma-senha-longa');
+    await findButton(page, 'Salvar senha').click();
+
+    await page.getByRole('heading', { name: 'Este link não vale mais' }).waitFor();
+  });
+
+  it('TEAM-62 says on the field that the password is short, and keeps it', async () => {
+    const page = await save('curta');
+
+    await page.getByText('Use pelo menos 10 caracteres.').last().waitFor();
+    expect(await readDescription(findField(page, 'Senha nova'))).toContain(
+      'Use pelo menos 10 caracteres.',
+    );
+    expect(await isFocused(findField(page, 'Senha nova'))).toBe(true);
+    expect(await findField(page, 'Senha nova').inputValue()).toBe('curta');
+  });
+
+  it('TEAM-64 goes to the sign in with the confirmation, and not as an ended session', async () => {
+    api.person = OWNER;
+    const page = await browser.openPage({ ...SIGNED_IN, path: LINK });
+    pages.push(page);
+    await page.waitForLoadState('networkidle');
+
+    await findField(page, 'Senha nova').fill('uma-senha-longa');
+    await findButton(page, 'Salvar senha').click();
+
+    await page.getByText(CHANGED).waitFor();
+    expect(new URL(page.url()).pathname).toBe('/entrar');
+    expect(await readMain(page)).not.toContain('Sua sessão terminou');
+    expect(api.received(POST_PASSWORD).map(({ body }) => JSON.parse(body))).toEqual([
+      { password: 'uma-senha-longa' },
+    ]);
+  });
+
+  it('TEAM-64 does not bring the form back with the back button', async () => {
+    const page = await open('/entrar');
+    await page.goto(`${browser.url}${LINK}`);
+    await page.waitForLoadState('networkidle');
+    await findField(page, 'Senha nova').fill('uma-senha-longa');
+    await findButton(page, 'Salvar senha').click();
+    await page.getByText(CHANGED).waitFor();
+
+    await page.goBack();
+    await page.waitForLoadState('networkidle');
+
+    expect(new URL(page.url()).pathname).not.toBe(LINK);
+    expect(await findButton(page, 'Salvar senha').count()).toBe(0);
   });
 });

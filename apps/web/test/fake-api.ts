@@ -106,6 +106,8 @@ export const ANDRE_LINK: InvitationLink = {
   storeName: 'Casa Jacinta',
   email: 'andre@exemplo.com',
 };
+export const RESET_TOKEN = 'token-of-the-password_43';
+
 /** The password of who already has an account. */
 export const PASSWORD = 'senha-que-ja-usa';
 
@@ -146,6 +148,9 @@ export class FakeApi {
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
+  /** The password links that still work. */
+  resetTokens = new Set<string>();
+
   private answers = new Map<string, Answer>();
   private server = createServer((request, response) => {
     void this.receive(request).then(async (answer) => {
@@ -179,6 +184,7 @@ export class FakeApi {
     this.hold = undefined;
     this.settings = { ...SETTINGS };
     this.resetTeam();
+    this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
     this.answers.clear();
   }
@@ -249,6 +255,7 @@ export class FakeApi {
       case 'POST /api/v1/password-resets':
         return this.askForLink(body);
       default:
+        if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
         return this.followTeamContract(route, body);
     }
@@ -260,6 +267,25 @@ export class FakeApi {
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { status: 204 };
     const fields = [{ path: 'email', code: email ? 'INVALID_EMAIL' : 'REQUIRED' }];
     return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+  }
+
+  private followResetContract(route: string, body: string): Answer {
+    const [method, path = ''] = route.split(' ');
+    const token = path.split('/').at(-1)!;
+    if (!this.resetTokens.has(token)) return { status: 404, body: { code: 'NOT_FOUND' } };
+    if (method === 'GET') return { status: 204 };
+    const { password } = JSON.parse(body) as { password: string };
+    if (password.length < 10) {
+      const fields = [{ path: 'password', code: 'TOO_SHORT' }];
+      return { status: 422, body: { code: 'VALIDATION_FAILED', fields } };
+    }
+    // The link is used, and every session of the account ends.
+    this.resetTokens.delete(token);
+    this.person = null;
+    return {
+      status: 204,
+      headers: { 'Set-Cookie': `${SESSION_COOKIE}=; Max-Age=0; ${COOKIE_RULES}` },
+    };
   }
 
   private followLinkContract(route: string, body: string): Answer {

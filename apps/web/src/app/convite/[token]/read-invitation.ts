@@ -1,4 +1,5 @@
 import { apiFetch } from '../../../lib/api-fetch';
+import { isLinkToken } from '../../../lib/link-token';
 
 export interface Invitation {
   status: 'new_account' | 'existing_account' | 'other_store';
@@ -8,12 +9,9 @@ export interface Invitation {
   email: string;
 }
 
-// What a token is made of. Anything else could change the path of the question to the api.
-const TOKEN = /^[\w-]+$/;
-
 /** What the link opens, or `null` when it does not work, whatever the reason is. */
 export async function readInvitation(token: string): Promise<Invitation | null> {
-  if (!TOKEN.test(token)) return null;
+  if (!isLinkToken(token)) return null;
 
   const response = await apiFetch(`/api/v1/invitation-links/${token}`);
   if (response.status === 404) return null;
