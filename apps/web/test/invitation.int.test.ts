@@ -278,4 +278,32 @@ describe('the invitation link', () => {
     expect(types).toEqual(expect.arrayContaining(['document', 'stylesheet', 'script', 'image']));
     expect(requests.filter(({ referer }) => referer.includes(path))).toEqual([]);
   });
+
+  it('TEAM-32 does not ask the api about a malformed link', async () => {
+    await open('/convite/um.dois');
+
+    expect(api.requests.filter(({ route }) => route.includes('um.dois'))).toEqual([]);
+  });
+
+  it.each([
+    ['new_account', 'Crie uma senha', POST_ACCOUNT],
+    ['existing_account', 'Sua senha', POST_ACCEPTANCE],
+  ] as const)(
+    'TEAM-31 sends one acceptance for a double submit: %s',
+    async (status, label, sent) => {
+      api.invitationLinks.set(INVITATION_TOKEN, { ...ANDRE_LINK, status });
+      const page = await open();
+      if (status === 'new_account') await findField(page, 'Seu nome').fill('André Luz');
+      await findField(page, label).fill(PASSWORD);
+      let answer = () => {};
+      api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+      await findAccept(page).dblclick();
+      await findField(page, label).press('Enter');
+      answer();
+
+      await page.waitForURL('**/painel/pedidos');
+      expect(api.received(sent)).toHaveLength(1);
+    },
+  );
 });

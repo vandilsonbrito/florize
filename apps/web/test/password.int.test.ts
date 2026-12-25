@@ -211,4 +211,24 @@ describe('the password recovery', () => {
     expect(types).toEqual(expect.arrayContaining(['document', 'stylesheet', 'script', 'image']));
     expect(requests.filter(({ referer }) => referer.includes(path))).toEqual([]);
   });
+
+  it('TEAM-61 does not ask the api about a malformed link', async () => {
+    await open('/recuperar-senha/um.dois');
+
+    expect(api.requests.filter(({ route }) => route.includes('um.dois'))).toEqual([]);
+  });
+
+  it('TEAM-64 sends one new password for a double submit', async () => {
+    const page = await open(LINK);
+    await findField(page, 'Senha nova').fill('uma-senha-longa');
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+    await findButton(page, 'Salvar senha').dblclick();
+    await findField(page, 'Senha nova').press('Enter');
+    answer();
+
+    await page.getByText(CHANGED).waitFor();
+    expect(api.received(POST_PASSWORD)).toHaveLength(1);
+  });
 });

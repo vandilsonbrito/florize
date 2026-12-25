@@ -49,6 +49,22 @@ describe('the calls with a token in the address', () => {
     expect(response.status).toBe(200);
   });
 
+  it('TEAM-70 gives up on an api that takes more than 10 seconds', async () => {
+    const server = await startApi();
+    // The time is over at once, so the test does not wait for it.
+    const limit = vi
+      .spyOn(AbortSignal, 'timeout')
+      .mockReturnValue(AbortSignal.abort(new DOMException('', 'TimeoutError')));
+    const written = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const response = await proxy(post());
+    server.close();
+
+    expect(limit).toHaveBeenCalledWith(10_000);
+    expect(response.status).toBe(503);
+    expect(written.mock.calls).toEqual([['proxy: the api did not answer (TimeoutError)']]);
+  });
+
   it('TEAM-70 sends them to the api with the body and who sent them', async () => {
     const api = vi.fn<typeof fetch>(() =>
       Promise.resolve(
