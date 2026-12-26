@@ -152,9 +152,9 @@ T17
 
 **Done when**:
 
-- [ ] Todo horário mostrado como possível é reservado, e nenhum dos outros
-- [ ] Vaga tomada depois da consulta: a reserva responde 409
-- [ ] A verificação `full` passa
+- [x] Todo horário mostrado como possível é reservado, e nenhum dos outros
+- [x] Vaga tomada depois da consulta: a reserva responde 409
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
