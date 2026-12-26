@@ -146,7 +146,8 @@ export function useClosures({ isShown, reloadDay, notify }: ClosuresOptions) {
 function checkClosure({ date, reason }: ClosureDraft): Partial<ClosureDraft> {
   return {
     ...(!isDate(date) && { date: 'Escolha uma data.' }),
-    ...(reason.trim().length > 100 && { reason: LONG_REASON }),
+    // As the api does: an emoji is one, and not the two of `length`.
+    ...([...reason.trim()].length > 100 && { reason: LONG_REASON }),
   };
 }
 

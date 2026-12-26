@@ -146,7 +146,7 @@ function changeClosure(schedule: FakeSchedule, method: string, date: string, bod
     reason: string | null;
     expectedReservedUnits: number;
   };
-  if (reason !== null && reason.length > 100) return refuse('reason', 'TOO_LONG');
+  if (reason !== null && [...reason].length > 100) return refuse('reason', 'TOO_LONG');
   const reservedUnits = readDay(schedule, date).windows.reduce(
     (total, window) => total + window.reserved,
     0,
