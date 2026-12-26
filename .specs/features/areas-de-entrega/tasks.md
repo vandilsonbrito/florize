@@ -284,7 +284,7 @@ T18
 - [x] A tela confere com a captura, com as diferenças aprovadas
 - [x] Com 101 áreas, todas aparecem
 - [x] `staff` vê o acesso negado, sem dados
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -302,7 +302,7 @@ T18
 - [x] Cada erro aparece no campo certo, e o que foi digitado fica
 - [x] O conflito diz o nome e a faixa da outra área
 - [x] Um clique duplo cria uma área só
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -318,7 +318,7 @@ T18
 **Done when**:
 
 - [x] Uma recusa ou falha volta o interruptor e diz o motivo
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -335,7 +335,7 @@ T18
 
 - [x] O cartão avisa que o endereço aparece na página da loja
 - [x] Sem endereço em loja publicada, o interruptor volta e aparece o link para Configurações
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -353,7 +353,7 @@ T18
 - [x] Só o resultado do último CEP aparece, mesmo com respostas fora de ordem
 - [x] Desligar uma área com o CEP dela na tela atualiza o resultado
 - [x] Apagar um número durante a consulta não deixa resultado aparecer
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -370,7 +370,7 @@ T18
 
 - [x] A 390 e a 1.280 px, o endereço aparece com a retirada ligada e some com ela desligada
 - [x] As fotos da página da loja são refeitas
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -388,7 +388,7 @@ T18
 **Done when**:
 
 - [x] A jornada passa três vezes seguidas
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -404,7 +404,7 @@ T18
 **Done when**:
 
 - [x] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -421,7 +421,7 @@ T18
 
 - [x] Sem violações AA a 390, 640 e 1.280 px
 - [x] Cadastrar, ligar e testar só com o teclado
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
