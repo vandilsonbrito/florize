@@ -288,7 +288,7 @@ describe('the closed dates and the blocked times of the schedule', () => {
 
     await findBlocks(page).getByRole('button', { name: 'Bloquear horário' }).click();
 
-    await page.getByText('Horário bloqueado.').waitFor();
+    await page.getByText('Horário bloqueado.', { exact: true }).waitFor();
     await findBlocks(page).locator('li').waitFor();
     expect(Object.keys(api.schedule.records)).toEqual([getRecordKey(FRIDAY, '10:00')]);
     await page.getByRole('textbox', { name: 'Vagas, sexta, 10h às 12h, bloqueado' }).waitFor();
