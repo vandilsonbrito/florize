@@ -1,10 +1,16 @@
 import { Client } from 'pg';
 
 /**
- * These four hold tenant_id but are read before the tenant is known, so row-level security
+ * These five hold tenant_id but are read before the tenant is known, so row-level security
  * cannot filter them. The list comes from docs/architecture/DATABASE_DESIGN.md.
  */
-const EXCEPTIONS = ['memberships', 'invitations', 'provider_checkouts', 'outbox_messages'];
+const EXCEPTIONS = [
+  'memberships',
+  'invitations',
+  'provider_checkouts',
+  'outbox_messages',
+  'order_links',
+];
 
 /**
  * Lists tables, partitioned ones included, that hold tenant_id without RLS enabled and forced. Looks

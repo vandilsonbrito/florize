@@ -112,10 +112,10 @@ T27
 
 **Done when**:
 
-- [ ] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
-- [ ] `check-rls` passa, com `order_links` entre as exceções
-- [ ] A loja A não lê nem altera pedidos da loja B
-- [ ] A verificação `full` passa
+- [x] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
+- [x] `check-rls` passa, com `order_links` entre as exceções
+- [x] A loja A não lê nem altera pedidos da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
