@@ -22,6 +22,7 @@ export function useAvailability(slug: string, quantity: number, date: string | n
     // While another week comes, the one on the screen stays, with what has the focus.
     data: answer.latest,
     hasFailed: answer.hasFailed,
+    isGone: answer.isGone,
     retry: answer.retry,
   };
 }

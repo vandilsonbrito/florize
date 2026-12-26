@@ -20,6 +20,7 @@ export function useDelivery(slug: string, cep: string) {
     answer: fee.data,
     address: address.data?.address ?? null,
     hasFailed: fee.hasFailed,
+    isGone: fee.isGone,
     retry() {
       fee.retry();
       address.retry();

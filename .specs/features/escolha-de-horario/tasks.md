@@ -327,9 +327,9 @@ T17
 
 **Done when**:
 
-- [ ] "Tentar de novo" mantém o CEP
-- [ ] Um 404 mostra página não encontrada, e não a falha
-- [ ] A verificação `full` passa
+- [x] "Tentar de novo" mantém o CEP
+- [x] Um 404 mostra página não encontrada, e não a falha
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

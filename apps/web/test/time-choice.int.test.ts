@@ -275,7 +275,7 @@ describe('the choice of the day and the time', () => {
   it('HORA-44 does not stay loading when the times do not come', async () => {
     api.answer(`${AVAILABILITY}?quantity=2`, { status: 500 });
     const page = await visit(PATH, 2);
-    await page.getByRole('heading', { name: 'Não foi possível carregar os horários' }).waitFor();
+    await page.getByRole('heading', { name: 'Não conseguimos carregar os horários' }).waitFor();
     api.followContractOn(`${AVAILABILITY}?quantity=2`);
 
     await page.getByRole('button', { name: 'Tentar de novo' }).click();
@@ -388,7 +388,8 @@ describe('the choice of the day and the time', () => {
   const findMethod = (page: Page, name: 'Entrega' | 'Retirada') =>
     page.getByRole('button', { name, exact: true });
   // The space that the price has is one that does not break.
-  const readText = async (page: Page) => (await readMain(page)).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n');
+  const readText = async (page: Page) =>
+    (await readMain(page)).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n');
   const waitForText = (page: Page, text: string) =>
     expect.poll(() => readText(page)).toContain(text);
 
@@ -761,5 +762,72 @@ describe('the choice of the day and the time', () => {
     await expectUsable(page, `the step with a choice at ${width} px`);
     await goOn(page);
     await expectUsable(page, `the step of the data at ${width} px`);
+  });
+  const FAILURE = 'Não conseguimos carregar os horários';
+  const findFailure = (page: Page) => page.getByRole('heading', { name: FAILURE });
+  const findTalk = (page: Page) => page.getByRole('link', { name: 'Falar com a loja' });
+
+  async function openFailed(options: PageOptions = {}): Promise<Page> {
+    api.answer(`${AVAILABILITY}?quantity=2`, { status: 500 });
+    const page = await visit(PATH, 2, options);
+    await findFailure(page).waitFor();
+    return page;
+  }
+
+  it.each([320, 390, 1280])('HORA-41 shows the failure of the capture at %i px', async (width) => {
+    const page = await openFailed({ width });
+
+    expect(await readText(page)).toContain(
+      'Pode ser a sua internet ou um problema nosso. Seu carrinho está salvo.',
+    );
+    expect(await page.getByRole('button', { name: 'Tentar de novo' }).count()).toBe(1);
+    expect(await findTalk(page).count()).toBe(1);
+    expect(await findUse(page).count()).toBe(0);
+    expect(await page.getByRole('link', { name: 'Voltar' }).count()).toBe(1);
+    await expectUsable(page, `the failure at ${width} px`);
+  });
+
+  it('HORA-42 comes back with the times and the CEP already given', async () => {
+    const nextWeek = `${AVAILABILITY}?quantity=2&date=2027-05-13`;
+    const page = await open();
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    api.answer(nextWeek, { status: 500 });
+    await findOtherDate(page).click();
+    await findFailure(page).waitFor();
+    api.followContractOn(nextWeek);
+
+    await page.getByRole('button', { name: 'Tentar de novo' }).click();
+
+    await findDay(page, 13).waitFor();
+    expect(await findCep(page).inputValue()).toBe('80420-000');
+    await waitForText(page, 'Batel, Curitiba. Entrega por R$ 18,00.');
+  });
+
+  it('HORA-43 talks to the store on WhatsApp, without an order number', async () => {
+    const page = await openFailed();
+
+    expect(await findTalk(page).getAttribute('href')).toBe('https://wa.me/5541999990000');
+  });
+
+  it('HORA-43 offers no conversation to a store without a phone', async () => {
+    store().phone = '';
+
+    const page = await openFailed();
+
+    expect(await findTalk(page).count()).toBe(0);
+  });
+
+  it.each([
+    ['another week', (page: Page) => findOtherDate(page).click()],
+    ['a CEP', (page: Page) => findCep(page).fill('80420000')],
+  ])('HORA-71 shows no page for a store unpublished before %s is asked', async (_case, ask) => {
+    const page = await open();
+    api.stores.delete(SLUG);
+
+    await ask(page);
+
+    await page.getByRole('heading', { name: 'Página não encontrada' }).waitFor();
+    expect(await findFailure(page).count()).toBe(0);
   });
 });

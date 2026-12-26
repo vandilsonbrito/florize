@@ -43,6 +43,7 @@ export function useTimeChoice(slug: string, store: Store, quantity: number) {
   useEffect(() => saveTimeChoice(store.id, choice));
 
   return {
+    isGone: availability.isGone || delivery.isGone,
     method,
     setMethod,
     cep,

@@ -1,13 +1,14 @@
 'use client';
 
+import { notFound } from 'next/navigation';
 import { CheckoutSteps } from '../../../../components/checkout-steps/checkout-steps';
 import { countArrangements, subtotalCents, type CartItem } from '../../../../lib/cart/cart';
 import { useCart } from '../../../../lib/cart/use-cart';
-import { LoadError } from '../../load-error';
 import type { Store } from '../read-store';
 import { DayAndTime } from './day-and-time';
 import { EmptyCartSummary, OrderSummary } from './order-summary';
 import { ReceiveChoice } from './receive-choice';
+import { ScheduleFailure } from './schedule-failure';
 import { ScheduleSkeleton } from './schedule-skeleton';
 import styles from './schedule.module.css';
 import { useTimeChoice } from './use-time-choice';
@@ -33,8 +34,10 @@ function Schedule({ slug, store, items }: { slug: string; store: Store; items: C
   const choice = useTimeChoice(slug, store, quantity);
   const { availability, days, selection } = choice;
 
+  // The store was unpublished while the person was here: the page is gone, and nothing failed.
+  if (choice.isGone) notFound();
   if (availability.hasFailed) {
-    return <LoadError title="Não foi possível carregar os horários" retry={availability.retry} />;
+    return <ScheduleFailure phone={store.phone} retry={availability.retry} />;
   }
 
   const subtotal = subtotalCents(
