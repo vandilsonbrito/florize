@@ -212,6 +212,7 @@ T20
 - [ ] 7 reservados aceitam 7 vagas e recusam 6, com `reservedUnits` na resposta
 - [ ] Uma redução e uma reserva simultâneas nunca deixam mais reservas do que vagas, em 20 rodadas
 - [ ] Ajustar uma data não muda a semana nem outra data
+- [ ] Um horário novo escondido por um registro antigo responde 404, sem criar registro
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -230,6 +231,8 @@ T20
 - [ ] Bloquear mantém os reservados e recusa reserva nova; liberar volta a aceitar
 - [ ] Bloquear duas vezes responde sucesso e não muda nada
 - [ ] Liberar mantém o registro e as vagas
+- [ ] Liberar um horário sem registro não cria um; um horário escondido responde 404 ao bloquear e ao liberar
+- [ ] A lista vem em páginas
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -241,12 +244,14 @@ T20
 **What**: `PUT` e `DELETE /store/schedule/closures/{date}` e a lista
 **Where**: `apps/api/src/scheduling/application/closures.ts`
 **Depends on**: T7
-**Requirement**: AGEN-41, AGEN-42, AGEN-43, AGEN-44, AGEN-45, AGEN-46, AGEN-47, AGEN-55, AGEN-57, AGEN-64, AGEN-78, AGEN-79, AGEN-80, AGEN-81, AGEN-85
+**Requirement**: AGEN-41, AGEN-42, AGEN-43, AGEN-44, AGEN-45, AGEN-46, AGEN-47, AGEN-55, AGEN-57, AGEN-64, AGEN-78, AGEN-79, AGEN-80, AGEN-81, AGEN-85, AGEN-106
 
 **Done when**:
 
 - [ ] Reabrir devolve os horários, menos os bloqueados
 - [ ] O fechamento espera uma reserva em andamento, e nenhuma é aceita depois dele
+- [ ] Com reservas emendadas de 20 conexões, o fechamento termina em menos de 2 s
+- [ ] Se o total reservado mudou desde a leitura, responde 409 com o número novo e não fecha
 - [ ] 100 caracteres de motivo são aceitos, e 101 não
 - [ ] A verificação `full` passa
 
@@ -350,12 +355,11 @@ T20
 **What**: Gravação, recusas, nova tentativa e o aviso das datas
 **Where**: `apps/web/src/app/painel/agenda/schedule-screen.tsx`
 **Depends on**: T14
-**Requirement**: AGEN-02, AGEN-06, AGEN-09, AGEN-13, AGEN-15, AGEN-22, AGEN-23, AGEN-24, AGEN-50, AGEN-74, AGEN-75, AGEN-94
+**Requirement**: AGEN-06, AGEN-09, AGEN-13, AGEN-15, AGEN-22, AGEN-23, AGEN-24, AGEN-50, AGEN-74
 
 **Done when**:
 
 - [ ] O aviso das datas só some quando é dispensado ou ao sair da página
-- [ ] Vagas digitadas em "Por data" continuam na tela e não são enviadas
 - [ ] A recusa de horários cruzados diz o dia e os dois horários
 - [ ] A verificação `full` passa
 
@@ -368,10 +372,11 @@ T20
 **What**: Aba "Por data", com o alerta como em `.specs/features/agenda-e-capacidade/captures/estado-painel-capacidade-menor.png`
 **Where**: `apps/web/src/app/painel/agenda/day-tab.tsx`
 **Depends on**: T15
-**Requirement**: AGEN-08, AGEN-26, AGEN-27, AGEN-28, AGEN-29, AGEN-31, AGEN-32, AGEN-43, AGEN-60, AGEN-65, AGEN-76, AGEN-77, AGEN-83, AGEN-84
+**Requirement**: AGEN-02, AGEN-08, AGEN-26, AGEN-27, AGEN-28, AGEN-29, AGEN-31, AGEN-32, AGEN-43, AGEN-60, AGEN-65, AGEN-75, AGEN-76, AGEN-77, AGEN-83, AGEN-84, AGEN-94
 
 **Done when**:
 
+- [ ] O link do aviso abre a data; vagas digitadas aqui continuam na tela ao salvar a semana, e não são enviadas
 - [ ] O alerta confere com a captura e leva o dia, o horário e a quantidade reais
 - [ ] `?data=2027-01-02` abre a data; uma data inválida abre hoje
 - [ ] Uma data passada não tem nenhum controle de edição
@@ -391,7 +396,7 @@ T20
 **Done when**:
 
 - [ ] Bloquear um horário que segue a semana avisa antes; um que já tem registro não repete o aviso
-- [ ] Fechar uma data com 30 reservados diz 30 e só fecha depois da confirmação
+- [ ] Fechar uma data com 30 reservados diz 30 e só fecha depois da confirmação; se o total mudou, pede de novo com o número novo
 - [ ] Desistir não muda nada
 - [ ] A verificação `full` passa
 

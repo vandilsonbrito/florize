@@ -293,7 +293,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
 | AGEN-01 | P1: Montar a semana padrão | T13, T19 | Pending |
-| AGEN-02 | P1: Montar a semana padrão | T11, T15, T20 | Pending |
+| AGEN-02 | P1: Montar a semana padrão | T11, T16, T20 | Pending |
 | AGEN-03 | P1: Montar a semana padrão | T12, T13 | Pending |
 | AGEN-04 | P1: Montar a semana padrão | T13 | Pending |
 | AGEN-05 | P1: Montar a semana padrão | T3, T12, T14 | Pending |
@@ -366,7 +366,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | AGEN-72 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
 | AGEN-73 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
 | AGEN-74 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15 | Pending |
-| AGEN-75 | P1: Trocar a semana sem mexer no que já foi reservado | T15, T19 | Pending |
+| AGEN-75 | P1: Trocar a semana sem mexer no que já foi reservado | T16, T19 | Pending |
 | AGEN-76 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
 | AGEN-77 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
 | AGEN-78 | P1: Ajustar as vagas de um dia | T7, T8, T9 | Pending |
@@ -385,7 +385,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | AGEN-91 | P1: Montar a semana padrão | T2, T3, T14 | Pending |
 | AGEN-92 | P1: Montar a semana padrão | T3 | Pending |
 | AGEN-93 | P1: Montar a semana padrão | T3 | Pending |
-| AGEN-94 | P1: Montar a semana padrão | T15 | Pending |
+| AGEN-94 | P1: Montar a semana padrão | T16 | Pending |
 | AGEN-95 | P1: Montar a semana padrão | T3 | Pending |
 | AGEN-96 | P1: Definir a antecedência mínima | T4 | Pending |
 | AGEN-97 | P1: Ocupar e devolver vagas | T4 | Pending |
@@ -397,7 +397,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | AGEN-103 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
 | AGEN-104 | P1: Bloquear e liberar um horário | T17 | Pending |
 | AGEN-105 | P1: Bloquear e liberar um horário | T8 | Pending |
-| AGEN-106 | P1: Fechar e reabrir uma data | T17 | Pending |
+| AGEN-106 | P1: Fechar e reabrir uma data | T9, T17 | Pending |
 
 **Coverage:** 106 total, 106 mapped to tasks, 0 unmapped.
 

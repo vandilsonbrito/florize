@@ -20,11 +20,11 @@ sequenceDiagram
   participant C as quem reserva
   participant B as banco
   participant D as dona ou dono
-  C->>B: trava a loja em modo compartilhado
+  C->>B: entra na fila da loja, junto de outras reservas
   C->>B: cria o registro da data, se não existe
   C->>B: ocupa as vagas, se ainda cabem
   D->>B: salvar a semana, bloquear ou fechar
-  Note over D,B: espera as reservas em andamento
+  Note over D,B: espera só as reservas que chegaram antes
   C->>B: confirma
   B-->>D: segue, já vendo as reservas
 ```
@@ -32,7 +32,7 @@ sequenceDiagram
 | Parte | O que ganha |
 |---|---|
 | `scheduling` (api) | Módulo novo: semana, datas, bloqueios, fechamentos, ocupar e devolver vagas |
-| `tenants` (api) | Entrega a outros módulos o fuso, a antecedência e o limite de dias, com a trava da loja |
+| `tenants` (api) | Entrega a outros módulos o fuso, a antecedência e o limite de dias, e grava a antecedência |
 | Banco | Três tabelas, a extensão `btree_gist` (já vem com o PostgreSQL) e uma permissão |
 | Web | Tela `/painel/agenda` |
 
@@ -68,7 +68,6 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 |---|---|---|
 | Transação da loja | `apps/api/src/shared/database/database.service.ts` | `withTenant` em todo caso de uso |
 | Acesso por papel | `apps/api/src/tenants/access.guard.ts` | Leitura para a equipe; `@Access('owner')` em toda escrita |
-| Trava da loja | `apps/api/src/tenants/store.repository.ts` | `lock`, com uma versão compartilhada para a reserva |
 | Restrição violada | `apps/api/src/shared/database/database-errors.ts` | Só como segunda barreira |
 | Grade | `apps/web/src/components/schedule-editor/` | Ganha um espaço para as ações da linha |
 | Abas | `apps/web/src/components/tabs/tabs.tsx` | Passa a aceitar a aba aberta por fora |
@@ -108,7 +107,9 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 
 `index.ts` expõe só `reserve` e `release`. Quem chama é dono da transação, então uma recusa desfaz tudo, inclusive o registro recém-criado.
 
-**Ordem das travas:** loja, depois horário. Reservar trava a loja em modo compartilhado: várias reservas andam juntas. Salvar a semana, ajustar, bloquear e fechar travam a loja só para si. Devolver vagas mexe só na linha do horário.
+**Ordem das travas:** fila da loja, depois horário. A fila é uma trava do PostgreSQL ligada ao ID da loja (`pg_advisory_xact_lock`), que acaba com a transação. As reservas entram nela juntas; salvar a semana, ajustar, bloquear e fechar entram sozinhas. Quem chega depois não passa na frente de quem espera. Devolver vagas mexe só na linha do horário.
+
+**Pagamento atrasado:** `pagamento-asaas` precisa reservar sem exigir a antecedência (PAGA-62). Essa opção nasce lá, junto do primeiro uso e do teste dela.
 
 ### Contrato HTTP
 
@@ -119,9 +120,10 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 | `GET /store/schedule/days/{date}` | equipe | 200, dia | 422 |
 | `PUT /store/schedule/days/{date}/windows/{id}` | `owner` | 200, dia | 404; 409 `CAPACITY_BELOW_RESERVED`; 422 |
 | `PUT` e `DELETE .../windows/{id}/block` | `owner` | 200, dia | 404; 422 |
-| `GET /store/schedule/blocks` | equipe | 200, lista | - |
-| `GET /store/schedule/closures` | equipe | 200, lista | - |
-| `PUT` e `DELETE /store/schedule/closures/{date}` | `owner` | 204 | 422 |
+| `GET /store/schedule/blocks` | equipe | 200, página | 422 |
+| `GET /store/schedule/closures` | equipe | 200, página | 422 |
+| `PUT /store/schedule/closures/{date}` | `owner` | 204 | 409 `RESERVED_CHANGED`; 422 |
+| `DELETE /store/schedule/closures/{date}` | `owner` | 204 | 422 |
 
 ```json
 { "today": "2026-12-26", "minLeadHours": 2,
@@ -138,8 +140,10 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 - `followsWeek` é falso quando existe registro próprio. A tela usa isso para o aviso antes de bloquear.
 - Horários cruzados: 422 com `WINDOWS_OVERLAP` nas duas posições, como `windows.0` e `windows.1`.
 - Vagas abaixo do reservado: 409 com `details.reservedUnits`.
+- Fechar leva `{ "reason": "Feriado", "expectedReservedUnits": 30 }`, o total que a pessoa viu. Se o total mudou, 409 com `details.reservedUnits`, e a tela pede a confirmação com o número novo.
+- Um horário que a data não oferece, inclusive um novo escondido por um registro antigo, responde 404 ao ajustar, bloquear ou liberar, sem criar registro.
 - Data anterior a hoje: 422 com `PAST_DATE` em `date`.
-- A semana aceita até 168 horários (24 por dia). Bloqueios e fechamentos devolvem os 366 primeiros, de hoje em diante.
+- A semana aceita até 168 horários (24 por dia). Bloqueios e fechamentos vêm em páginas, no formato do guia.
 
 ### Tela Agenda (web)
 
@@ -155,7 +159,7 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 | `day-tab.tsx`, `day-windows.tsx`, `use-day.ts` | Horários de uma data |
 | `closures-card.tsx`, `blocks-card.tsx` | Fechar, reabrir, bloquear e liberar |
 
-O que foi digitado fica em `schedule-screen.tsx`, acima das abas, e por isso não se perde ao trocar. "Fechar uma data" lê o dia antes de confirmar, para dizer quantos arranjos estão reservados.
+O que foi digitado fica em `schedule-screen.tsx`, acima das abas, e por isso não se perde ao trocar. "Fechar uma data" lê o dia antes, para dizer quantos arranjos estão reservados, e envia esse total.
 
 ---
 
@@ -170,7 +174,7 @@ Todas com `tenant_id`, chave `(tenant_id, id)` quando há `id`, RLS forçado e p
 | `schedule_closures` | `closed_date`, `reason` | Chave `(tenant_id, closed_date)`; motivo de até 100 caracteres |
 | `tenants` | `min_lead_hours`, que já existe | Só 2, 4 ou 24; a api passa a poder mudar |
 
-**Salvar a semana**, em uma transação: trava a loja; desliga os horários que saíram; cria, religa ou atualiza os que vieram; procura as datas que não mudaram.
+**Salvar a semana**, em uma transação: entra na fila da loja; desliga os horários que saíram; cria, religa ou atualiza os que vieram; procura as datas que não mudaram.
 
 **Datas que não mudaram**: registros de hoje em diante do próprio horário alterado, ou de um horário antigo que cruza com ele.
 
@@ -180,9 +184,9 @@ Todas com `tenant_id`, chave `(tenant_id, id)` quando há `id`, RLS forçado e p
 |---|---|
 | 50 reservas ao mesmo tempo, 10 vagas, data sem registro, 5 rodadas | 10 aceitas em todas, um registro, nenhum erro nem espera infinita |
 | Trocar 8h às 12h por 8h às 10h e 10h às 12h em um salvamento | Aceito, e a data com registro apareceu na lista |
-| Fechar a data com uma reserva em andamento | O fechamento esperou a reserva terminar |
+| Mudar a agenda com 50 reservas emendadas, 5 tentativas, limite de 2 s | Com a fila, as 5 passaram. Travando a linha da loja, as 5 foram recusadas. As reservas andaram na mesma velocidade |
 
-A falha de fechamento prevista no estudo anterior não apareceu na única ordem testada sem a trava. Ela fica por causa da AGEN-86: a reserva lê a semana e cria o registro em dois comandos, e a semana não pode mudar entre eles.
+Por que travar: a reserva lê a semana e ocupa as vagas em comandos separados, e a semana não pode mudar entre eles (AGEN-86).
 
 ---
 
@@ -214,7 +218,8 @@ Dois pull requests para a `develop`: a api; depois a tela, com o fechamento.
 
 | Concern | Location (file:line) | Impact | Mitigation |
 |---|---|---|---|
-| Reservas da mesma loja esperam enquanto a semana é salva | `apps/api/src/tenants/store.repository.ts` | Milissegundos de espera | Transação curta, sem rede dentro |
+| Reservas da mesma loja esperam enquanto a agenda é salva | `apps/api/src/scheduling/infrastructure/` | Uma espera curta | Transação curta, sem rede dentro |
+| Configurações ainda travam a linha da loja | `apps/api/src/tenants/store.repository.ts` | Quando existirem pedidos, salvar Configurações pode não ter vez no pico | Conferir em `checkout-e-reserva`, que cria a tabela de pedidos |
 | `Tabs` apaga o que foi digitado ao trocar de aba | `apps/web/src/components/tabs/tabs.tsx` | Contra a AGEN-02 | Os dados ficam acima das abas. Teste nos dois sentidos |
 | `DATABASE_DESIGN.md` não mostra todas as colunas | `docs/architecture/DATABASE_DESIGN.md` | Documento e banco diferentes | A T1 atualiza o diagrama e os comandos |
 | A captura mostra reservas na semana | `captures/painel-05-agenda.png` | Quem compara estranha | Já está nas diferenças da spec |
@@ -229,5 +234,5 @@ Dois pull requests para a `develop`: a api; depois a tela, com o fechamento.
 |---|---|---|
 | Horário editado | O antigo é desligado e nasce outro | O dia, o início e o fim nunca mudam em um registro |
 | Horário removido e recriado igual | Volta a ser o mesmo | As datas com registro dele continuam ligadas a ele |
-| Confirmação ao fechar | Usa a leitura do dia | Nenhuma rota a mais |
+| Confirmação ao fechar | Leitura do dia e o total visto no envio | Ninguém fecha uma data com um número antigo |
 | Bloquear uma data distante | Aceito, sem limite | A spec só recusa o passado |
