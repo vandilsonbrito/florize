@@ -289,9 +289,9 @@ T20
 
 **Done when**:
 
-- [ ] As abas continuam funcionando sem a nova opção
-- [ ] Setas do teclado mudam a aba também quando ela é aberta por fora
-- [ ] A verificação `full` passa
+- [x] As abas continuam funcionando sem a nova opção
+- [x] Setas do teclado mudam a aba também quando ela é aberta por fora
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -306,10 +306,10 @@ T20
 
 **Done when**:
 
-- [ ] Os dias aparecem de segunda a domingo, e um horário que não existe no dia vira "Fechado"
-- [ ] Ida e volta devolvem a mesma lista
-- [ ] 8h30 aparece como "8h30"
-- [ ] A verificação `quick` passa
+- [x] Os dias aparecem de segunda a domingo, e um horário que não existe no dia vira "Fechado"
+- [x] Ida e volta devolvem a mesma lista
+- [x] 8h30 aparece como "8h30"
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -324,10 +324,10 @@ T20
 
 **Done when**:
 
-- [ ] A aba confere com a captura, com as diferenças aprovadas
-- [ ] Não há número de reservas na semana
-- [ ] A 390 px, só a grade rola na horizontal
-- [ ] A verificação `full` passa
+- [x] A aba confere com a captura, com as diferenças aprovadas
+- [x] Não há número de reservas na semana
+- [x] A 390 px, só a grade rola na horizontal
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -342,10 +342,10 @@ T20
 
 **Done when**:
 
-- [ ] Desistir deixa a grade igual
-- [ ] Sem dia escolhido, com fim antes do início ou às 00:00, o erro aparece no campo
-- [ ] Editar abre com os valores atuais
-- [ ] A verificação `full` passa
+- [x] Desistir deixa a grade igual
+- [x] Sem dia escolhido, com fim antes do início ou às 00:00, o erro aparece no campo
+- [x] Editar abre com os valores atuais
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -360,9 +360,9 @@ T20
 
 **Done when**:
 
-- [ ] O aviso das datas só some quando é dispensado ou ao sair da página
-- [ ] A recusa de horários cruzados diz o dia e os dois horários
-- [ ] A verificação `full` passa
+- [x] O aviso das datas só some quando é dispensado ou ao sair da página
+- [x] A recusa de horários cruzados diz o dia e os dois horários
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -377,11 +377,11 @@ T20
 
 **Done when**:
 
-- [ ] O link do aviso abre a data; vagas digitadas aqui continuam na tela ao salvar a semana, e não são enviadas
-- [ ] O alerta confere com a captura e leva o dia, o horário e a quantidade reais
-- [ ] `?data=2027-01-02` abre a data; uma data inválida abre hoje
-- [ ] Uma data passada não tem nenhum controle de edição
-- [ ] A verificação `full` passa
+- [x] O link do aviso abre a data; vagas digitadas aqui continuam na tela ao salvar a semana, e não são enviadas
+- [x] O alerta confere com a captura e leva o dia, o horário e a quantidade reais
+- [x] `?data=2027-01-02` abre a data; uma data inválida abre hoje
+- [x] Uma data passada não tem nenhum controle de edição
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -396,10 +396,10 @@ T20
 
 **Done when**:
 
-- [ ] Bloquear um horário que segue a semana avisa antes; um que já tem registro não repete o aviso
-- [ ] Fechar uma data com 30 reservados diz 30 e só fecha depois da confirmação; se o total mudou, pede de novo com o número novo
-- [ ] Desistir não muda nada
-- [ ] A verificação `full` passa
+- [x] Bloquear um horário que segue a semana avisa antes; um que já tem registro não repete o aviso
+- [x] Fechar uma data com 30 reservados diz 30 e só fecha depois da confirmação; se o total mudou, pede de novo com o número novo
+- [x] Desistir não muda nada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -414,9 +414,9 @@ T20
 
 **Done when**:
 
-- [ ] Nenhum dos controles da AGEN-54 está na página para `staff`
-- [ ] As duas abas mostram os mesmos dados que a pessoa `owner` vê
-- [ ] A verificação `full` passa
+- [x] Nenhum dos controles da AGEN-54 está na página para `staff`
+- [x] As duas abas mostram os mesmos dados que a pessoa `owner` vê
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
