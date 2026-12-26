@@ -138,11 +138,12 @@ describe('a date of the schedule', () => {
     expect(await records()).toEqual(before);
   });
 
-  it('AGEN-77 AGEN-60 tells that a date ended by the calendar of the store', async () => {
+  it('AGEN-58 AGEN-77 AGEN-60 tells that a date ended by the calendar of the store', async () => {
     await saveWeek(window());
     // Already the 3rd in UTC, and still the 2nd in São Paulo.
     vi.setSystemTime(new Date('2027-01-03T02:00:00Z'));
 
+    expect((await schedule.readWeek()).body).toMatchObject({ today: TODAY });
     expect(await day(PAST)).toMatchObject({ isPast: true, windows: [{ startsAt: '08:00' }] });
     expect(await day(TODAY)).toMatchObject({ isPast: false });
   });

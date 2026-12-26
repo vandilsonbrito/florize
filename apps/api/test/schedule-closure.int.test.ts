@@ -80,6 +80,17 @@ describe('closing a date', () => {
     expect(await schedule.listClosures('?pageSize=0')).toMatchObject({ status: 422 });
   });
 
+  it('AGEN-58 keeps in the list a date that is still today where the store is', async () => {
+    await schedule.close(TODAY);
+
+    // Already the 3rd in UTC, and still the 2nd in São Paulo.
+    vi.setSystemTime(new Date('2027-01-03T02:00:00Z'));
+    expect(await list()).toMatchObject({ items: [{ date: TODAY }], totalItems: 1 });
+
+    vi.setSystemTime(new Date('2027-01-03T03:00:00Z'));
+    expect(await list()).toMatchObject({ items: [], totalItems: 0 });
+  });
+
   it('AGEN-79 closes a date without a reason', async () => {
     expect((await schedule.close(SECOND)).status).toBe(204);
 
