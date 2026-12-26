@@ -239,9 +239,9 @@ T17
 
 **Done when**:
 
-- [ ] Texto estragado ou armazenamento recusado não quebra a tela
-- [ ] A escolha de uma loja não aparece em outra
-- [ ] A verificação `quick` passa
+- [x] Texto estragado ou armazenamento recusado não quebra a tela
+- [x] A escolha de uma loja não aparece em outra
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
