@@ -625,24 +625,46 @@ describe('the page of a store', () => {
       expect(await contact.getAttribute('href')).toBe('https://wa.me/5541999990000');
     });
 
-    it('VITR-66 VITR-67 shows no address, even if the api sends one', async () => {
-      api.answer(GET_STORE, {
-        status: 200,
-        body: {
-          id: 'store-casa-jacinta',
-          name: 'Casa Jacinta',
-          phone: '41999990000',
-          pickupAddress: 'Rua das Camélias, 210',
-        },
-      });
+    const ADDRESS = 'Rua das Camélias, 210, Batel';
+    const setAddress = (address: string | null) => {
+      api.stores.get(SLUG)!.pickupAddress = address;
+    };
 
-      const response = await request(PATH);
+    it.each([390, 1280])(
+      'AREA-73 shows the pickup address in the footer, at %i px',
+      async (width) => {
+        setAddress(ADDRESS);
 
-      expect(response.status).toBe(200);
-      expect(await response.text()).not.toContain('Camélias');
+        const page = await open({ width });
+
+        expect(await page.getByRole('contentinfo').getByText(ADDRESS).isVisible()).toBe(true);
+      },
+    );
+
+    it.each([390, 1280])(
+      'AREA-74 shows no address without one to show, at %i px',
+      async (width) => {
+        const page = await open({ width });
+
+        expect(await page.getByRole('contentinfo').innerText()).toMatch(
+          /^Casa Jacinta\s+Falar com a loja$/,
+        );
+        expect(await (await request(PATH)).text()).not.toContain('Camélias');
+      },
+    );
+
+    it('AREA-73 breaks a long address inside a narrow window', async () => {
+      setAddress('Rua'.padEnd(200, 'a'));
+
+      const page = await open({ width: 320 });
+
+      await page.getByRole('contentinfo').getByText('Rua').waitFor();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+      ).toBeLessThanOrEqual(0);
     });
 
-    it('VITR-68 shows only the name of the store in the footer, without opening hours', async () => {
+    it('VITR-67 VITR-68 shows only the name of the store in the footer, without opening hours', async () => {
       const page = await open({ width: 390 });
 
       expect(await page.getByRole('contentinfo').innerText()).toMatch(

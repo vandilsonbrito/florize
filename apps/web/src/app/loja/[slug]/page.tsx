@@ -31,7 +31,7 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
           </div>
         </section>
       </main>
-      <StoreFooter name={store.name} phone={store.phone} />
+      <StoreFooter {...store} />
     </div>
   );
 }

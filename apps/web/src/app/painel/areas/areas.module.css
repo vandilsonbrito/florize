@@ -1,0 +1,85 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.subtitle,
+.header > div:first-child {
+  overflow-wrap: anywhere;
+}
+
+.header > div:first-child {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  max-width: 480px;
+}
+
+/* The two ends of the range, one below the other when they get too narrow. */
+.range {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: start;
+  gap: var(--espaco-16);
+}
+
+/* Side by side, as in the design, and one below the other when they get too narrow. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--espaco-20);
+}
+
+.pickup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-12);
+}
+
+.pickupRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-8) var(--espaco-16);
+}
+
+.note {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.cepTest {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--espaco-12);
+}
+
+.cep {
+  white-space: nowrap;
+}

@@ -6,7 +6,7 @@ import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import { isDate } from './format-date';
 import { getDayPath, type Closure, type Day } from './schedule';
-import { useList } from './use-list';
+import { useList } from '../../../lib/use-list';
 
 const PATH = '/api/v1/store/schedule/closures';
 const PAST_DATE = 'Use uma data de hoje em diante.';

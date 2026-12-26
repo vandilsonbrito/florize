@@ -27,10 +27,12 @@ const TIMEOUT_MS = 10_000;
  * reverse proxy does this before the request gets here.
  */
 export function proxy(request: NextRequest): NextResponse | Promise<Response> {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
   const url = new URL(`${pathname}${search}`, getApiUrl());
-  // A rewrite that fails writes the whole address in the log, and the token in it is a secret.
-  return PATHS_WITH_TOKEN.test(pathname) ? forward(request, url) : NextResponse.rewrite(url);
+  // A rewrite that fails writes the whole address in the log, with the token or the CEP in it.
+  // The CEP is looked for by its name, because a path can be written in more than one way.
+  const isPrivate = PATHS_WITH_TOKEN.test(pathname) || searchParams.has('cep');
+  return isPrivate ? forward(request, url) : NextResponse.rewrite(url);
 }
 
 async function forward(request: NextRequest, url: URL): Promise<Response> {
@@ -47,7 +49,7 @@ async function forward(request: NextRequest, url: URL): Promise<Response> {
     });
     return new Response(answer.body, { status: answer.status, headers: answer.headers });
   } catch (error) {
-    // Only the name: the message and the request can carry the address, which has the token.
+    // Only the name: the message and the request can carry the address.
     console.error(`proxy: the api did not answer (${(error as Error).name})`);
     return Response.json({ code: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }

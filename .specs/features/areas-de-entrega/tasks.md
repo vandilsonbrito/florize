@@ -263,10 +263,10 @@ T18
 
 **Done when**:
 
-- [ ] "18,00" vira 1800 e "0,00" vira 0
-- [ ] "18.00" pede vírgula nos centavos
-- [ ] Os testes de preço de produto passam sem mudança
-- [ ] A verificação `quick` passa
+- [x] "18,00" vira 1800 e "0,00" vira 0
+- [x] "18.00" pede vírgula nos centavos
+- [x] Os testes de preço de produto passam sem mudança
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -281,10 +281,10 @@ T18
 
 **Done when**:
 
-- [ ] A tela confere com a captura, com as diferenças aprovadas
-- [ ] Com 101 áreas, todas aparecem
-- [ ] `staff` vê o acesso negado, sem dados
-- [ ] A verificação `full` passa
+- [x] A tela confere com a captura, com as diferenças aprovadas
+- [x] Com 101 áreas, todas aparecem
+- [x] `staff` vê o acesso negado, sem dados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -299,10 +299,10 @@ T18
 
 **Done when**:
 
-- [ ] Cada erro aparece no campo certo, e o que foi digitado fica
-- [ ] O conflito diz o nome e a faixa da outra área
-- [ ] Um clique duplo cria uma área só
-- [ ] A verificação `full` passa
+- [x] Cada erro aparece no campo certo, e o que foi digitado fica
+- [x] O conflito diz o nome e a faixa da outra área
+- [x] Um clique duplo cria uma área só
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -317,8 +317,8 @@ T18
 
 **Done when**:
 
-- [ ] Uma recusa ou falha volta o interruptor e diz o motivo
-- [ ] A verificação `full` passa
+- [x] Uma recusa ou falha volta o interruptor e diz o motivo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -329,13 +329,13 @@ T18
 **What**: Cartão "Retirada na loja"
 **Where**: `apps/web/src/app/painel/areas/pickup-card.tsx`
 **Depends on**: T11
-**Requirement**: AREA-27, AREA-28, AREA-32, AREA-52, AREA-66, AREA-67, AREA-77
+**Requirement**: AREA-27, AREA-28, AREA-32, AREA-52, AREA-66, AREA-67, AREA-77, AREA-80
 
 **Done when**:
 
-- [ ] O cartão avisa que o endereço aparece na página da loja
-- [ ] Sem endereço em loja publicada, o interruptor volta e aparece o link para Configurações
-- [ ] A verificação `full` passa
+- [x] O cartão avisa que o endereço aparece na página da loja
+- [x] Sem endereço em loja publicada, o interruptor volta e aparece o link para Configurações
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -350,10 +350,10 @@ T18
 
 **Done when**:
 
-- [ ] Só o resultado do último CEP aparece, mesmo com respostas fora de ordem
-- [ ] Desligar uma área com o CEP dela na tela atualiza o resultado
-- [ ] Apagar um número durante a consulta não deixa resultado aparecer
-- [ ] A verificação `full` passa
+- [x] Só o resultado do último CEP aparece, mesmo com respostas fora de ordem
+- [x] Desligar uma área com o CEP dela na tela atualiza o resultado
+- [x] Apagar um número durante a consulta não deixa resultado aparecer
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -368,9 +368,9 @@ T18
 
 **Done when**:
 
-- [ ] A 390 e a 1.280 px, o endereço aparece com a retirada ligada e some com ela desligada
-- [ ] As fotos da página da loja são refeitas
-- [ ] A verificação `full` passa
+- [x] A 390 e a 1.280 px, o endereço aparece com a retirada ligada e some com ela desligada
+- [x] As fotos da página da loja são refeitas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -387,8 +387,8 @@ T18
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
-- [ ] A verificação `full` passa
+- [x] A jornada passa três vezes seguidas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -403,8 +403,8 @@ T18
 
 **Done when**:
 
-- [ ] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
-- [ ] A verificação `full` passa
+- [x] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -419,9 +419,9 @@ T18
 
 **Done when**:
 
-- [ ] Sem violações AA a 390, 640 e 1.280 px
-- [ ] Cadastrar, ligar e testar só com o teclado
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 390, 640 e 1.280 px
+- [x] Cadastrar, ligar e testar só com o teclado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -671,3 +671,6 @@ Proof: run integration | ✓ AREA-57
 
 **C79** - The system SHALL passar no axe, sem violações de nível AA, com todos os controles operáveis por teclado. (AREA-58, Edge Cases)
 Proof: run integration | ✓ AREA-58
+
+**C80** - The system SHALL dizer no campo "Endereço para retirada", em Configurações: "Só faz entrega? Desligue a retirada em Áreas de entrega.". (AREA-80, AC 17 da retirada)
+Proof: run integration | ✓ AREA-80

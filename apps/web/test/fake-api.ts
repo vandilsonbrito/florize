@@ -1,6 +1,7 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
+import { createAreas, createPickup, followAreas, followPickup, lookupCep } from './fake-areas';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
 import { createSchedule, followSchedule } from './fake-schedule';
@@ -159,6 +160,11 @@ export class FakeApi {
   /** The agenda of the store of the signed in person. */
   schedule = createSchedule();
 
+  /** The delivery areas of the store of the signed in person. */
+  areas = createAreas();
+
+  pickup = createPickup();
+
   /** What the public pages show. */
   stores = publishedStores();
 
@@ -223,6 +229,8 @@ export class FakeApi {
     this.products = catalog();
     this.stores = publishedStores();
     this.schedule = createSchedule();
+    this.areas = createAreas();
+    this.pickup = createPickup();
     this.photoCount = 0;
     this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
@@ -307,6 +315,14 @@ export class FakeApi {
         }
         if (route.includes('/products')) return this.followProductContract(route, body);
         if (route.includes('/store/schedule')) return followSchedule(this.schedule, route, body);
+        if (route.startsWith('GET /api/v1/store/areas/lookup?')) {
+          return lookupCep(this.areas, this.pickup, route);
+        }
+        if (route.includes('/store/areas')) return followAreas(this.areas, route, body);
+        if (route.includes('/store/pickup')) {
+          const { pickup, areas, settings } = this;
+          return followPickup({ pickup, areas, isPublished: settings.isPublished }, route, body);
+        }
         return this.followTeamContract(route, body);
     }
   }

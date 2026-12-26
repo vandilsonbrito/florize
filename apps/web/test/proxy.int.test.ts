@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { findFreePort } from '../../api/test/free-port';
+import type { TestProcess } from '../../api/test/processes';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, SESSION_HEADER } from './fake-api';
 import { startWeb } from './web-server';
@@ -84,6 +86,28 @@ describe('forwarding to the api', () => {
 
     expect(otherApi.received('GET /api/v1/me')).toHaveLength(1);
     expect(api.requests).toEqual([]);
+  });
+
+  it.each([
+    ['of the panel', '/api/v1/store/areas/lookup'],
+    ['of the store page', '/api/v1/stores/flor-de-lis/delivery'],
+    // The api answers these too.
+    ['in capital letters', '/api/v1/STORE/areas/LOOKUP'],
+    ['with an encoded letter', '/api/v1/store/areas/%6Cookup'],
+  ])('AREA-57 keeps the CEP %s out of the log with the api down', async (_, path) => {
+    let web!: TestProcess;
+    const url = await startWeb(
+      { API_URL: `http://localhost:${await findFreePort()}` },
+      (process) => (web = process),
+    );
+
+    const response = await fetch(`${url}${path}?cep=80420123`);
+
+    // What the web writes when a call fails, whether it forwards it or only rewrites it.
+    await expect.poll(() => web.output()).toMatch(/did not answer|Failed to proxy/);
+    expect(web.output()).not.toContain('80420123');
+    expect(response.status).toBe(503);
+    await web.stop('SIGKILL');
   });
 
   it('keeps every other address in the web', async () => {

@@ -198,7 +198,9 @@ describe('delivery areas of a store', () => {
   it('AREA-01 AREA-64 lists every area in the order of registration, even after an edit', async () => {
     const batel = await createArea();
     const centro = await createArea(CENTRO);
-    const off = await areas.addArea({ name: 'Desligada', isActive: false });
+    // By the route as well: a row added straight to the database takes the time of another clock.
+    const off = await createArea({ ...CENTRO, cepStart: '80500000', cepEnd: '80500999' });
+    expect(await areas.turn(off, false)).toMatchObject({ status: 204 });
     await areas.addArea({ name: 'De outra loja' }, areas.stores.b);
 
     await areas.update(batel, { ...BATEL, name: 'Zona nova' });

@@ -131,6 +131,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 14. WHILE a loja publicada tem a retirada ligada e endereço salvo the system SHALL mostrar o endereço no rodapé da vitrine. (AD-024 item 5) `AREA-73`
 15. WHILE a retirada está desligada ou sem endereço the system SHALL deixar o endereço fora do rodapé e da resposta pública da loja. (AD-024 item 5) `AREA-74`
 16. The system SHALL dizer no cartão "Retirada na loja" que, com a retirada ligada, o endereço aparece na página da loja. (AD-049) `AREA-77`
+17. The system SHALL dizer no campo "Endereço para retirada", em Configurações: "Só faz entrega? Desligue a retirada em Áreas de entrega.". (AD-050) `AREA-80`
 
 **Independent Test**: Com uma área ligada, desligar a retirada e conferir que a consulta de um CEP não atendido informa retirada indisponível.
 
@@ -224,87 +225,88 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AREA-01 | P1: Cadastrar as áreas e taxas | T4, T11 | Pending |
-| AREA-02 | P1: Cadastrar as áreas e taxas | T4, T12 | Pending |
-| AREA-03 | P1: Cadastrar as áreas e taxas | T12 | Pending |
-| AREA-04 | P1: Cadastrar as áreas e taxas | T4, T12, T17 | Pending |
-| AREA-05 | P1: Cadastrar as áreas e taxas | T12 | Pending |
-| AREA-06 | P1: Cadastrar as áreas e taxas | T5, T7, T13 | Pending |
-| AREA-07 | P1: Cadastrar as áreas e taxas | T5, T7, T13 | Pending |
-| AREA-08 | P1: Cadastrar as áreas e taxas | T1, T4, T5, T12, T13 | Pending |
-| AREA-09 | P1: Cadastrar as áreas e taxas | T4, T9 | Pending |
-| AREA-10 | P1: Cadastrar as áreas e taxas | T1, T4 | Pending |
-| AREA-11 | P1: Cadastrar as áreas e taxas | T1, T4 | Pending |
-| AREA-12 | P1: Cadastrar as áreas e taxas | T2, T12 | Pending |
-| AREA-13 | P1: Cadastrar as áreas e taxas | T1, T2, T12 | Pending |
-| AREA-14 | P1: Cadastrar as áreas e taxas | T2, T12 | Pending |
-| AREA-15 | P1: Cadastrar as áreas e taxas | T1, T2, T10, T12 | Pending |
-| AREA-16 | P1: Cadastrar as áreas e taxas | T10, T12 | Pending |
-| AREA-17 | P1: Cadastrar as áreas e taxas | T9 | Pending |
-| AREA-18 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-19 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-20 | P1: Saber se um CEP é atendido e por quanto | T7, T17 | Pending |
-| AREA-21 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-22 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-23 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-24 | P1: Saber se um CEP é atendido e por quanto | T2, T7 | Pending |
-| AREA-25 | P1: Saber se um CEP é atendido e por quanto | T2, T7 | Pending |
-| AREA-26 | P1: Saber se um CEP é atendido e por quanto | T7 | Pending |
-| AREA-27 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Pending |
-| AREA-28 | P1: Ligar ou desligar a retirada na loja | T6, T7, T14 | Pending |
-| AREA-29 | P1: Ligar ou desligar a retirada na loja | T7, T17 | Pending |
-| AREA-30 | P1: Ligar ou desligar a retirada na loja | T3, T5, T6 | Pending |
-| AREA-31 | P1: Ligar ou desligar a retirada na loja | T9 | Pending |
-| AREA-32 | P1: Ligar ou desligar a retirada na loja | T14 | Pending |
-| AREA-33 | P1: Ligar ou desligar a retirada na loja | T1, T6 | Pending |
-| AREA-34 | P1: Limitar o acesso ao `owner` da loja | T11 | Pending |
-| AREA-35 | P1: Limitar o acesso ao `owner` da loja | T9 | Pending |
-| AREA-36 | P1: Limitar o acesso ao `owner` da loja | T9 | Pending |
-| AREA-37 | P1: Limitar o acesso ao `owner` da loja | T1, T9 | Pending |
-| AREA-38 | P1: Limitar o acesso ao `owner` da loja | T7 | Pending |
-| AREA-39 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-40 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-41 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-42 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-43 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-44 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-45 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-46 | P2: Testar um CEP no painel | T15, T18 | Pending |
-| AREA-47 | Edge Cases | T2, T11 | Pending |
-| AREA-48 | Edge Cases | T1, T2 | Pending |
-| AREA-49 | Edge Cases | T11 | Pending |
-| AREA-50 | Edge Cases | T11 | Pending |
-| AREA-51 | Edge Cases | T11 | Pending |
-| AREA-52 | Edge Cases | T13, T14 | Pending |
-| AREA-53 | Edge Cases | T12 | Pending |
-| AREA-54 | Edge Cases | T4, T12 | Pending |
-| AREA-55 | Edge Cases | T11, T18 | Pending |
-| AREA-56 | Edge Cases | T4, T11 | Pending |
-| AREA-57 | Edge Cases | T9, T19 | Pending |
-| AREA-58 | Edge Cases | T18 | Pending |
-| AREA-59 | P1: Cadastrar as áreas e taxas | T5, T13, T17 | Pending |
-| AREA-60 | P1: Cadastrar as áreas e taxas | T1, T2, T12 | Pending |
-| AREA-61 | P1: Cadastrar as áreas e taxas | T2, T4 | Pending |
-| AREA-62 | P1: Cadastrar as áreas e taxas | T2, T4, T10, T12 | Pending |
-| AREA-63 | P1: Cadastrar as áreas e taxas | T4 | Pending |
-| AREA-64 | P1: Cadastrar as áreas e taxas | T4, T11 | Pending |
-| AREA-65 | P1: Cadastrar as áreas e taxas | T4 | Pending |
-| AREA-66 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Pending |
-| AREA-67 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Pending |
-| AREA-68 | P1: Ligar ou desligar a retirada na loja | T6 | Pending |
-| AREA-69 | P1: Ligar ou desligar a retirada na loja | T9 | Pending |
-| AREA-70 | P1: Ligar ou desligar a retirada na loja | T9 | Pending |
-| AREA-71 | P1: Ligar ou desligar a retirada na loja | T3, T9 | Pending |
-| AREA-72 | P1: Limitar o acesso ao `owner` da loja | T9 | Pending |
-| AREA-73 | P1: Ligar ou desligar a retirada na loja | T8, T16, T17 | Pending |
-| AREA-74 | P1: Ligar ou desligar a retirada na loja | T8, T16 | Pending |
-| AREA-75 | P1: Cadastrar as áreas e taxas | T4 | Pending |
-| AREA-76 | P1: Cadastrar as áreas e taxas | T10, T12 | Pending |
-| AREA-77 | P1: Ligar ou desligar a retirada na loja | T14 | Pending |
-| AREA-78 | P2: Testar um CEP no painel | T15 | Pending |
-| AREA-79 | P2: Testar um CEP no painel | T15 | Pending |
+| AREA-01 | P1: Cadastrar as áreas e taxas | T4, T11 | Verified |
+| AREA-02 | P1: Cadastrar as áreas e taxas | T4, T12 | Verified |
+| AREA-03 | P1: Cadastrar as áreas e taxas | T12 | Verified |
+| AREA-04 | P1: Cadastrar as áreas e taxas | T4, T12, T17 | Verified |
+| AREA-05 | P1: Cadastrar as áreas e taxas | T12 | Verified |
+| AREA-06 | P1: Cadastrar as áreas e taxas | T5, T7, T13 | Verified |
+| AREA-07 | P1: Cadastrar as áreas e taxas | T5, T7, T13 | Verified |
+| AREA-08 | P1: Cadastrar as áreas e taxas | T1, T4, T5, T12, T13 | Verified |
+| AREA-09 | P1: Cadastrar as áreas e taxas | T4, T9 | Verified |
+| AREA-10 | P1: Cadastrar as áreas e taxas | T1, T4 | Verified |
+| AREA-11 | P1: Cadastrar as áreas e taxas | T1, T4 | Verified |
+| AREA-12 | P1: Cadastrar as áreas e taxas | T2, T12 | Verified |
+| AREA-13 | P1: Cadastrar as áreas e taxas | T1, T2, T12 | Verified |
+| AREA-14 | P1: Cadastrar as áreas e taxas | T2, T12 | Verified |
+| AREA-15 | P1: Cadastrar as áreas e taxas | T1, T2, T10, T12 | Verified |
+| AREA-16 | P1: Cadastrar as áreas e taxas | T10, T12 | Verified |
+| AREA-17 | P1: Cadastrar as áreas e taxas | T9 | Verified |
+| AREA-18 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-19 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-20 | P1: Saber se um CEP é atendido e por quanto | T7, T17 | Verified |
+| AREA-21 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-22 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-23 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-24 | P1: Saber se um CEP é atendido e por quanto | T2, T7 | Verified |
+| AREA-25 | P1: Saber se um CEP é atendido e por quanto | T2, T7 | Verified |
+| AREA-26 | P1: Saber se um CEP é atendido e por quanto | T7 | Verified |
+| AREA-27 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Verified |
+| AREA-28 | P1: Ligar ou desligar a retirada na loja | T6, T7, T14 | Verified |
+| AREA-29 | P1: Ligar ou desligar a retirada na loja | T7, T17 | Verified |
+| AREA-30 | P1: Ligar ou desligar a retirada na loja | T3, T5, T6 | Verified |
+| AREA-31 | P1: Ligar ou desligar a retirada na loja | T9 | Verified |
+| AREA-32 | P1: Ligar ou desligar a retirada na loja | T14 | Verified |
+| AREA-33 | P1: Ligar ou desligar a retirada na loja | T1, T6 | Verified |
+| AREA-34 | P1: Limitar o acesso ao `owner` da loja | T11 | Verified |
+| AREA-35 | P1: Limitar o acesso ao `owner` da loja | T9 | Verified |
+| AREA-36 | P1: Limitar o acesso ao `owner` da loja | T9 | Verified |
+| AREA-37 | P1: Limitar o acesso ao `owner` da loja | T1, T9 | Verified |
+| AREA-38 | P1: Limitar o acesso ao `owner` da loja | T7 | Verified |
+| AREA-39 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-40 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-41 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-42 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-43 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-44 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-45 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-46 | P2: Testar um CEP no painel | T15, T18 | Verified |
+| AREA-47 | Edge Cases | T2, T11 | Verified |
+| AREA-48 | Edge Cases | T1, T2 | Verified |
+| AREA-49 | Edge Cases | T11 | Verified |
+| AREA-50 | Edge Cases | T11 | Verified |
+| AREA-51 | Edge Cases | T11 | Verified |
+| AREA-52 | Edge Cases | T13, T14 | Verified |
+| AREA-53 | Edge Cases | T12 | Verified |
+| AREA-54 | Edge Cases | T4, T12 | Verified |
+| AREA-55 | Edge Cases | T11, T18 | Verified |
+| AREA-56 | Edge Cases | T4, T11 | Verified |
+| AREA-57 | Edge Cases | T9, T19 | Verified |
+| AREA-58 | Edge Cases | T18 | Verified |
+| AREA-59 | P1: Cadastrar as áreas e taxas | T5, T13, T17 | Verified |
+| AREA-60 | P1: Cadastrar as áreas e taxas | T1, T2, T12 | Verified |
+| AREA-61 | P1: Cadastrar as áreas e taxas | T2, T4 | Verified |
+| AREA-62 | P1: Cadastrar as áreas e taxas | T2, T4, T10, T12 | Verified |
+| AREA-63 | P1: Cadastrar as áreas e taxas | T4 | Verified |
+| AREA-64 | P1: Cadastrar as áreas e taxas | T4, T11 | Verified |
+| AREA-65 | P1: Cadastrar as áreas e taxas | T4 | Verified |
+| AREA-66 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Verified |
+| AREA-67 | P1: Ligar ou desligar a retirada na loja | T6, T14 | Verified |
+| AREA-68 | P1: Ligar ou desligar a retirada na loja | T6 | Verified |
+| AREA-69 | P1: Ligar ou desligar a retirada na loja | T9 | Verified |
+| AREA-70 | P1: Ligar ou desligar a retirada na loja | T9 | Verified |
+| AREA-71 | P1: Ligar ou desligar a retirada na loja | T3, T9 | Verified |
+| AREA-72 | P1: Limitar o acesso ao `owner` da loja | T9 | Verified |
+| AREA-73 | P1: Ligar ou desligar a retirada na loja | T8, T16, T17 | Verified |
+| AREA-74 | P1: Ligar ou desligar a retirada na loja | T8, T16 | Verified |
+| AREA-75 | P1: Cadastrar as áreas e taxas | T4 | Verified |
+| AREA-76 | P1: Cadastrar as áreas e taxas | T10, T12 | Verified |
+| AREA-77 | P1: Ligar ou desligar a retirada na loja | T14 | Verified |
+| AREA-78 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-79 | P2: Testar um CEP no painel | T15 | Verified |
+| AREA-80 | P1: Ligar ou desligar a retirada na loja | T14 | Verified |
 
-**Coverage:** 79 total, 79 mapped to tasks, 0 unmapped.
+**Coverage:** 80 total, 80 mapped to tasks, 0 unmapped.
 
 ---
 
@@ -323,7 +325,7 @@ O que a captura não desenha (formulário de área, CEP atendido, retirada desli
 
 - `docs/product/REQUIREMENTS.md` - RF-05, RF-09, RN-01, RN-11, RN-12, RN-23, RN-26, RN-27, RNF-03, RNF-06, RNF-07, RNF-10 e permissões
 - `docs/product/USER_STORIES.md` - US-05
-- `.specs/STATE.md` - AD-008 (ViaCEP não decide taxa), AD-009 (testar CEP e retirada), AD-010 (valores iniciais e telas sem imagem), AD-013 e AD-014 (loja publicada e endereço de retirada), AD-024 (itens 1, 2, 5 e 43 a 45), AD-048, AD-049
+- `.specs/STATE.md` - AD-008 (ViaCEP não decide taxa), AD-009 (testar CEP e retirada), AD-010 (valores iniciais e telas sem imagem), AD-013 e AD-014 (loja publicada e endereço de retirada), AD-024 (itens 1, 2, 5 e 43 a 45), AD-048, AD-049, AD-050
 - `docs/architecture/DATABASE_DESIGN.md`, seção "Faixas de CEP" - faixa com as duas pontas incluídas e áreas ativas sem cruzamento
 - `docs/architecture/ADR/0003-multi-tenancy.md` - isolamento por loja
 - ![painel-06-areas-de-entrega](captures/painel-06-areas-de-entrega.png) - binding - lista de áreas com faixa, taxa e interruptor, teste de CEP com região não atendida e retirada ligada
