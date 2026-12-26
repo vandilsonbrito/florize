@@ -174,10 +174,10 @@ T20
 
 **Done when**:
 
-- [ ] Devolver 3 de 10 permite só mais 3
-- [ ] Devolver mais do que o reservado é recusado e não muda nada
-- [ ] Com 0 reservados, o registro continua, e mudar a semana não muda aquela data
-- [ ] A verificação `full` passa
+- [x] Devolver 3 de 10 permite só mais 3
+- [x] Devolver mais do que o reservado é recusado e não muda nada
+- [x] Com 0 reservados, o registro continua, e mudar a semana não muda aquela data
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

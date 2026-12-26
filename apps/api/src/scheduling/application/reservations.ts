@@ -35,6 +35,16 @@ export class Reservations {
     if (!slotId) throw new ConflictError('SLOT_UNAVAILABLE');
     return slotId;
   }
+
+  /**
+   * Gives places back, never more than are reserved. It touches only the record, so it does not
+   * wait in the queue of the store.
+   */
+  async release(tx: TenantTransaction, slotId: string, units: number): Promise<void> {
+    assertUnits(units);
+    const released = await this.slots.givePlaces(tx, slotId, units);
+    if (!released) throw new ConflictError('RELEASE_ABOVE_RESERVED');
+  }
 }
 
 /** A negative quantity would do the opposite of what was asked. It is a mistake of who calls. */

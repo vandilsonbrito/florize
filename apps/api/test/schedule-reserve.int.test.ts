@@ -52,6 +52,11 @@ describe('reservation of the capacity', () => {
       reservations.reserve(tx, { windowId, date, units }),
     );
 
+  const release = (slotId: string, units: number) =>
+    schedule.api.service.withTenant(schedule.stores.a, (tx) =>
+      reservations.release(tx, slotId, units),
+    );
+
   const sql = (text: string, values: unknown[] = []) =>
     schedule.api.database.queryAsSuperuser(text, values);
 
@@ -261,6 +266,41 @@ describe('reservation of the capacity', () => {
     expect(await records()).toMatchObject([{ window_id: morning }]);
   });
 
+  it('AGEN-101 takes again only the places that were given back', async () => {
+    const [id] = await saveWeek(window());
+    const slotId = await reserve(id!, NEXT_SATURDAY, 10);
+
+    await release(slotId, 3);
+
+    expect(await records()).toMatchObject([{ reserved_units: 7 }]);
+    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 4));
+    await expect(reserve(id!, NEXT_SATURDAY, 3)).resolves.toBe(slotId);
+  });
+
+  it('AGEN-102 refuses to give back more than what is reserved', async () => {
+    const [id] = await saveWeek(window());
+    const slotId = await reserve(id!, NEXT_SATURDAY, 4);
+    const before = await records();
+
+    await expect(release(slotId, 5)).rejects.toMatchObject({ code: 'RELEASE_ABOVE_RESERVED' });
+    for (const units of [-3, 0, 1.5, Number.NaN]) {
+      await expect(release(slotId, units), `${units}`).rejects.toThrow(RangeError);
+    }
+
+    expect(await records()).toEqual(before);
+  });
+
+  it('AGEN-90 keeps the record, apart from the week, after every place is given back', async () => {
+    const [id] = await saveWeek(window());
+    const slotId = await reserve(id!, NEXT_SATURDAY, 3);
+
+    await release(slotId, 3);
+    await saveWeek(window('08:00', '12:00', { capacity: 2 }));
+
+    expect(await records()).toMatchObject([{ id: slotId, capacity_units: 10, reserved_units: 0 }]);
+    await expect(reserve(id!, NEXT_SATURDAY, 8)).resolves.toBe(slotId);
+  });
+
   it('AGEN-100 refuses the time of another store like one that does not exist', async () => {
     await schedule.saveWeek([window()], {}, schedule.ownerOfB);
     const [ofB] = await schedule.rows(schedule.stores.b);
@@ -285,6 +325,11 @@ describe('reservation of the capacity', () => {
       await reserve(ofB!.id, NEXT_SATURDAY, 1, schedule.stores.b);
 
       await expectRefused(() => reserveUnprotected(ofB!.id));
+      const [slotOfB] = (await records()) as { id: string }[];
+      await expect(
+        unprotected.withTenant(schedule.stores.a, (tx) => reservations.release(tx, slotOfB!.id, 1)),
+      ).rejects.toMatchObject({ code: 'RELEASE_ABOVE_RESERVED' });
+      expect(await records()).toMatchObject([{ reserved_units: 1 }]);
       // A caller that goes on after the refusal still leaves nothing written in the other store.
       const before = await records();
       await unprotected.withTenant(schedule.stores.a, async (tx) => {

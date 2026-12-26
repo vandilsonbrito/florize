@@ -64,4 +64,19 @@ export class SlotRepository {
       RETURNING s.id`;
     return record?.id;
   }
+
+  /** Tells if the places were given back. It is one command for the same reason as above. */
+  async givePlaces(
+    { client, tenantId }: TenantTransaction,
+    slotId: string,
+    units: number,
+  ): Promise<boolean> {
+    const changed = await client.$executeRaw`
+      UPDATE capacity_slots
+      SET reserved_units = reserved_units - ${units}::int
+      WHERE tenant_id = ${tenantId}::uuid
+        AND id = ${slotId}::uuid
+        AND reserved_units >= ${units}::int`;
+    return changed === 1;
+  }
 }
