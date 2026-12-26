@@ -177,7 +177,9 @@ describe('adding an arrangement to the cart', () => {
     await findMessage(page).fill('segredo do cartão');
 
     await add(page);
-    await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
+    // The cart asks for the prices after it opens, and that request must be read too.
+    const hasCheck = () => api.requests.some(({ route }) => route.includes('?ids='));
+    await expect.poll(hasCheck, { timeout: 10_000 }).toBe(true);
 
     const received = api.requests.map((request) => `${request.route} ${request.body}`);
     expect(sent.length).toBeGreaterThan(0);
