@@ -136,11 +136,11 @@ T20
 
 **Done when**:
 
-- [ ] Uma semana recusada não grava horário nem antecedência
-- [ ] Dois salvamentos ao mesmo tempo terminam com uma das duas semanas inteira
-- [ ] Trocar 8h às 12h por dois horários de 2 horas é aceito em um salvamento
-- [ ] Enviar a mesma semana duas vezes não cria nada a mais
-- [ ] A verificação `full` passa
+- [x] Uma semana recusada não grava horário nem antecedência
+- [x] Dois salvamentos ao mesmo tempo terminam com uma das duas semanas inteira
+- [x] Trocar 8h às 12h por dois horários de 2 horas é aceito em um salvamento
+- [x] Enviar a mesma semana duas vezes não cria nada a mais
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
