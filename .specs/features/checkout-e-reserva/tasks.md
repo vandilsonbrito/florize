@@ -414,9 +414,9 @@ T27
 
 **Done when**:
 
-- [ ] Mesmo conteúdo, mesma chave; qualquer mudança, chave nova
-- [ ] Pedido expirado apaga a chave
-- [ ] A verificação `quick` passa
+- [x] Mesmo conteúdo, mesma chave; qualquer mudança, chave nova
+- [x] Pedido expirado apaga a chave
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
