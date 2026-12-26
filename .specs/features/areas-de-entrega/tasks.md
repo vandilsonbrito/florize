@@ -119,10 +119,10 @@ T18
 
 **Done when**:
 
-- [ ] `80420000`, `80420-000` e com espaços nas pontas são aceitos; `8-0420000` não
-- [ ] Taxa de 0 a 99999 centavos; 100000 e -1 são recusadas
-- [ ] 60 caracteres no nome são aceitos, e 61 não
-- [ ] A verificação `quick` passa
+- [x] `80420000`, `80420-000` e com espaços nas pontas são aceitos; `8-0420000` não
+- [x] Taxa de 0 a 99999 centavos; 100000 e -1 são recusadas
+- [x] 60 caracteres no nome são aceitos, e 61 não
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
