@@ -17,9 +17,11 @@ import { pageSchema, type Page, type PageQuery } from '../../shared/http/paginat
 import { DeliveryAreas } from '../application/delivery-areas.service.js';
 import type { DeliveryArea } from '../infrastructure/delivery-area.repository.js';
 import {
+  areaSwitchSchema,
   createAreaSchema,
   updateAreaSchema,
   type AreaInput,
+  type AreaSwitchInput,
   type NewAreaInput,
 } from './delivery-area.schemas.js';
 
@@ -65,5 +67,16 @@ export class DeliveryAreasController {
     @Body({ schema: updateAreaSchema }) data: AreaInput,
   ): Promise<DeliveryArea> {
     return this.areas.update(store!.tenantId, id, data);
+  }
+
+  @Put(':id/active')
+  @LoggedChange('area switch')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  setActive(
+    @Current() { store }: CurrentAccess,
+    @Param('id', idPipe) id: string,
+    @Body({ schema: areaSwitchSchema }) { isActive }: AreaSwitchInput,
+  ): Promise<void> {
+    return this.areas.setActive(store!.tenantId, id, isActive);
   }
 }

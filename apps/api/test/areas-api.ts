@@ -66,6 +66,11 @@ export class AreasApi {
     return this.api.send('PUT', `/store/areas/${id}`, { cookie: person?.cookie, body });
   }
 
+  turn(id: string, isActive: unknown, person: Person | null = this.owner) {
+    const options = { cookie: person?.cookie, body: { isActive } };
+    return this.api.send('PUT', `/store/areas/${id}/active`, options);
+  }
+
   read(id: string, person: Person | null = this.owner) {
     return this.api.send('GET', `/store/areas/${id}`, { cookie: person?.cookie });
   }

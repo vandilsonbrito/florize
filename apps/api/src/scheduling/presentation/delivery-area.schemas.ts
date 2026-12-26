@@ -30,7 +30,10 @@ export const createAreaSchema = fields
   .extend({ id: z.uuid('INVALID').transform((value) => value.toLowerCase()) })
   .refine(endsAtOrAfterStart, RANGE_REFUSAL);
 
+export const areaSwitchSchema = z.object({ isActive: z.boolean({ error: 'REQUIRED' }) });
+
 export const cepQuerySchema = z.object({ cep });
 
+export type AreaSwitchInput = z.infer<typeof areaSwitchSchema>;
 export type AreaInput = z.infer<typeof updateAreaSchema>;
 export type NewAreaInput = z.infer<typeof createAreaSchema>;

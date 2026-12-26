@@ -174,9 +174,9 @@ T18
 
 **Done when**:
 
-- [ ] Desligar a última forma de entrega de loja publicada responde 409 e não muda nada
-- [ ] Religar uma faixa que agora cruza com outra é recusado
-- [ ] A verificação `full` passa
+- [x] Desligar a última forma de entrega de loja publicada responde 409 e não muda nada
+- [x] Religar uma faixa que agora cruza com outra é recusado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -10,6 +10,8 @@ import {
   type DeliveryArea,
 } from '../infrastructure/delivery-area.repository.js';
 
+type Range = Pick<DeliveryArea, 'id' | 'cepStart' | 'cepEnd'>;
+
 interface Save {
   id: string;
   data: AreaData;
@@ -47,11 +49,27 @@ export class DeliveryAreas {
     return this.save(tenantId, { id, data, canCreate: false });
   }
 
+  /** Turning off is refused when it would leave a published store without a way of receiving. */
+  async setActive(tenantId: string, id: string, isActive: boolean): Promise<void> {
+    let area: DeliveryArea | undefined;
+    try {
+      await this.database.withTenant(tenantId, async (tx) => {
+        const store = await this.publication.lock(tx);
+        area = await this.findOrFail(tx, id);
+        await this.areas.setActive(tx, id, isActive);
+        if (!isActive) await this.publication.assertKeepsPublished(tx, store);
+      });
+    } catch (error) {
+      // Only an area that was found can be refused by the database.
+      throw area ? await this.explain(error, tenantId, area) : error;
+    }
+  }
+
   private async save(tenantId: string, save: Save): Promise<DeliveryArea> {
     try {
       return await this.database.withTenant(tenantId, (tx) => this.write(tx, save));
     } catch (error) {
-      throw await this.explain(error, tenantId, save);
+      throw await this.explain(error, tenantId, { id: save.id, ...save.data });
     }
   }
 
@@ -74,10 +92,10 @@ export class DeliveryAreas {
    * Says which area a refused range crosses. The database refuses it; the other area is read
    * after, in another transaction, and may have changed by then.
    */
-  private async explain(error: unknown, tenantId: string, { id, data }: Save): Promise<unknown> {
+  private async explain(error: unknown, tenantId: string, refused: Range): Promise<unknown> {
     if (getViolatedConstraint(error) !== 'delivery_zones_no_overlap') return error;
     const other = await this.database.withTenant(tenantId, (tx) =>
-      this.areas.findOverlapping(tx, data, id),
+      this.areas.findOverlapping(tx, refused, refused.id),
     );
     return new ConflictError('AREA_OVERLAP', { details: other ? { ...other } : undefined });
   }

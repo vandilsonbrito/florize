@@ -108,6 +108,15 @@ export class DeliveryAreaRepository implements ActiveDeliveryAreas {
     return toRange(row);
   }
 
+  async setActive(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    isActive: boolean,
+  ): Promise<void> {
+    const where = { tenantId_id: { tenantId, id } };
+    await client.deliveryZone.update({ where, data: { isActive }, select: { id: true } });
+  }
+
   /** Whether the area is on stays as it is. */
   async update(
     { client, tenantId }: TenantTransaction,
