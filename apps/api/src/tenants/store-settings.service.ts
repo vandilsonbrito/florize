@@ -2,9 +2,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService } from '../shared/database/database.service.js';
 import { ConflictError } from '../shared/errors/app-errors.js';
-import { findPublicationGaps } from './store-publication.js';
+import { StorePublicationService } from './store-publication.service.js';
 import type { StoreSettingsInput } from './store-settings.schema.js';
-import { StoreRepository, type LockedStore, type StoreSettings } from './store.repository.js';
+import { StoreRepository, type StoreSettings } from './store.repository.js';
 
 @Injectable()
 export class StoreSettingsService {
@@ -13,6 +13,7 @@ export class StoreSettingsService {
   constructor(
     private readonly database: DatabaseService,
     private readonly stores: StoreRepository,
+    private readonly publication: StorePublicationService,
   ) {}
 
   get(tenantId: string): Promise<StoreSettings> {
@@ -22,9 +23,8 @@ export class StoreSettingsService {
   async save(tenantId: string, input: StoreSettingsInput): Promise<StoreSettings> {
     try {
       return await this.database.withTenant(tenantId, async (tx) => {
-        const store = await this.stores.lock(tx);
-        // A store that is not published may be left incomplete.
-        if (store.isPublished) assertPublishable({ ...store, ...input });
+        const store = await this.publication.lock(tx);
+        await this.publication.assertKeepsPublished(tx, { ...store, ...input });
         return this.stores.updateSettings(tx, input);
       });
     } catch (error) {
@@ -36,10 +36,10 @@ export class StoreSettingsService {
 
   async setPublished(tenantId: string, userId: string, isPublished: boolean): Promise<void> {
     const hasChanged = await this.database.withTenant(tenantId, async (tx) => {
-      const store = await this.stores.lock(tx);
+      const store = await this.publication.lock(tx);
       // Asking again for the same state is not an error: it may be a double click.
       if (store.isPublished === isPublished) return false;
-      if (isPublished) assertPublishable(store);
+      await this.publication.assertKeepsPublished(tx, { ...store, isPublished });
       await this.stores.updatePublication(tx, isPublished);
       return true;
     });
@@ -48,15 +48,4 @@ export class StoreSettingsService {
     const message = isPublished ? 'store published' : 'store unpublished';
     this.log.log({ tenantId, userId }, message);
   }
-}
-
-function assertPublishable(store: LockedStore): void {
-  // There are no delivery areas yet: `areas-de-entrega` will answer this.
-  const gaps = findPublicationGaps({ ...store, hasActiveDeliveryArea: false });
-  if (gaps.length === 0) return;
-
-  throw new ConflictError('STORE_INCOMPLETE', {
-    message: 'The store does not meet the publication rule',
-    fields: gaps.map((path) => ({ path, code: 'REQUIRED_TO_PUBLISH' })),
-  });
 }

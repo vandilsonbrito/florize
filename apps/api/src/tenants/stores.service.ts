@@ -53,8 +53,11 @@ export class StoresService {
     return store && { tenantId: store.id };
   }
 
-  findPublicProfile(tenantId: string): Promise<StoreProfile> {
-    return this.stores.findProfile(this.database, tenantId);
+  async findPublicProfile(tenantId: string): Promise<StoreProfile> {
+    const found = await this.stores.findProfile(this.database, tenantId);
+    const { isPickupEnabled, pickupAddress, ...profile } = found;
+    // The address may be the home of a person: it is shown only while the pickup is offered.
+    return { ...profile, pickupAddress: isPickupEnabled ? pickupAddress : null };
   }
 
   private async refuseIfTaken({ slug, ownerId }: NewStore): Promise<void> {

@@ -102,12 +102,13 @@ describe('columns of the store settings', () => {
       'max_advance_days = 10',
       'is_published = true',
       'min_lead_hours = 4',
+      'is_pickup_enabled = false',
     ]) {
       expect(await update(id, assignment), assignment).toHaveLength(1);
     }
   });
 
-  it.each(['id = uuidv7()', 'created_at = now()', 'is_pickup_enabled = false'])(
+  it.each(['id = uuidv7()', 'created_at = now()'])(
     'CONF-10 the application may not change: %s',
     async (assignment) => {
       const id = await createStore();
