@@ -155,11 +155,11 @@ T18
 
 **Done when**:
 
-- [ ] Repetir a criação com a taxa corrigida deixa uma área, com a taxa nova
-- [ ] De dois cadastros simultâneos que se cruzam, exatamente um passa, em 20 rodadas
-- [ ] A recusa traz o nome e a faixa da outra área
-- [ ] Editar não muda a posição nem a situação
-- [ ] A verificação `full` passa
+- [x] Repetir a criação com a taxa corrigida deixa uma área, com a taxa nova
+- [x] De dois cadastros simultâneos que se cruzam, exatamente um passa, em 20 rodadas
+- [x] A recusa traz o nome e a faixa da outra área
+- [x] Editar não muda a posição nem a situação
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

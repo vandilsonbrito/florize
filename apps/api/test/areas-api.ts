@@ -58,6 +58,22 @@ export class AreasApi {
     );
   }
 
+  create(body: object, person: Person | null = this.owner) {
+    return this.api.send('POST', '/store/areas', { cookie: person?.cookie, body });
+  }
+
+  update(id: string, body: object, person: Person | null = this.owner) {
+    return this.api.send('PUT', `/store/areas/${id}`, { cookie: person?.cookie, body });
+  }
+
+  read(id: string, person: Person | null = this.owner) {
+    return this.api.send('GET', `/store/areas/${id}`, { cookie: person?.cookie });
+  }
+
+  list(query = '', person: Person | null = this.owner) {
+    return this.api.send('GET', `/store/areas${query}`, { cookie: person?.cookie });
+  }
+
   /** A store that may be published, unless the test says otherwise. */
   async setStore(changes: Record<string, unknown>, tenantId = this.stores.a): Promise<void> {
     const data = { phone: '41900000210', pickupAddress: 'Rua das Camélias, 210', ...changes };
