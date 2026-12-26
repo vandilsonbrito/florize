@@ -1,0 +1,31 @@
+.failure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--espaco-32) var(--espaco-20);
+}
+
+/* The capture leaves twice as much room below the message as above it. */
+.message::before,
+.message::after {
+  content: '';
+  flex: 1;
+}
+
+.message::after {
+  flex-grow: 2;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--espaco-16) var(--espaco-20) var(--espaco-24);
+  border-top: 1px solid var(--linha);
+}

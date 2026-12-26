@@ -1,4 +1,5 @@
 import type { ScheduleRow } from '../../../components/schedule-editor/find-capacity-conflicts';
+import { formatWindow } from '../../../lib/date-texts';
 
 /** A time of the week, as the api gives and takes it. */
 export interface WeekWindow {
@@ -20,15 +21,6 @@ export const WEEKDAYS = [
   { id: '6', label: 'sáb.', accessibleLabel: 'sábado' },
   { id: '0', label: 'dom.', accessibleLabel: 'domingo' },
 ];
-
-/** "08:00" is "8h", and "08:30" is "8h30". */
-export function formatTime(time: string): string {
-  const [hours, minutes] = time.split(':');
-  return `${Number(hours)}h${minutes === '00' ? '' : minutes}`;
-}
-
-export const formatWindow = (startsAt: string, endsAt: string): string =>
-  `${formatTime(startsAt)} às ${formatTime(endsAt)}`;
 
 export const getRowId = (startsAt: string, endsAt: string): string => `${startsAt}-${endsAt}`;
 

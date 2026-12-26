@@ -3,7 +3,8 @@ import { Button } from '../../../components/button/button';
 import { getWeekday } from './format-date';
 import type { Day, DayWindow } from './schedule';
 import type { useDayChanges } from './use-day-changes';
-import { formatWindow, WEEKDAYS } from './week-rows';
+import { formatWindow } from '../../../lib/date-texts';
+import { WEEKDAYS } from './week-rows';
 
 interface DayWindowsProps {
   day: Day;

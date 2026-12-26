@@ -1,5 +1,6 @@
 import type { ScheduleRow } from '../../../components/schedule-editor/find-capacity-conflicts';
-import { formatWindow, getRowId, isCapacity, WEEKDAYS } from './week-rows';
+import { formatWindow } from '../../../lib/date-texts';
+import { getRowId, isCapacity, WEEKDAYS } from './week-rows';
 
 /** What is typed about a time, before it goes into the grid. */
 export interface WindowDraft {

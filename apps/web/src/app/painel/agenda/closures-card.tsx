@@ -9,7 +9,7 @@ import { Card } from '../../../components/card/card';
 import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
 import { Field } from '../../../components/field/field';
 import { CardList } from './card-list';
-import { formatDate } from './format-date';
+import { formatDate } from '../../../lib/date-texts';
 import styles from './schedule.module.css';
 import type { ClosuresControl } from './use-closures';
 

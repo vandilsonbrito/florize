@@ -80,6 +80,7 @@ T8 → T15
 ```
 T16
 T17
+T18
 ```
 
 ---
@@ -222,9 +223,9 @@ T17
 
 **Done when**:
 
-- [ ] Os textos não mudam com o fuso do aparelho
-- [ ] As telas da agenda continuam iguais
-- [ ] A verificação `quick` passa
+- [x] Os textos não mudam com o fuso do aparelho
+- [x] As telas da agenda continuam iguais
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -239,9 +240,9 @@ T17
 
 **Done when**:
 
-- [ ] Texto estragado ou armazenamento recusado não quebra a tela
-- [ ] A escolha de uma loja não aparece em outra
-- [ ] A verificação `quick` passa
+- [x] Texto estragado ou armazenamento recusado não quebra a tela
+- [x] A escolha de uma loja não aparece em outra
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -256,10 +257,10 @@ T17
 
 **Done when**:
 
-- [ ] Com o carrinho vazio, usa 1 arranjo
-- [ ] O primeiro dia e o primeiro horário possíveis abrem marcados
-- [ ] Nada aparece antes de o carrinho ser lido
-- [ ] A verificação `full` passa
+- [x] Com o carrinho vazio, usa 1 arranjo
+- [x] O primeiro dia e o primeiro horário possíveis abrem marcados
+- [x] Nada aparece antes de o carrinho ser lido
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -274,9 +275,9 @@ T17
 
 **Done when**:
 
-- [ ] Nas pontas, o botão correspondente fica indisponível
-- [ ] O foco vai para o grupo novo
-- [ ] A verificação `full` passa
+- [x] Nas pontas, o botão correspondente fica indisponível
+- [x] O foco vai para o grupo novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -291,10 +292,10 @@ T17
 
 **Done when**:
 
-- [ ] A taxa aparece antes do endereço
-- [ ] Só o resultado do último CEP aparece, com respostas fora de ordem
-- [ ] Sem retirada, nenhum texto a sugere
-- [ ] A verificação `full` passa
+- [x] A taxa aparece antes do endereço
+- [x] Só o resultado do último CEP aparece, com respostas fora de ordem
+- [x] Sem retirada, nenhum texto a sugere
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -309,10 +310,10 @@ T17
 
 **Done when**:
 
-- [ ] O total soma a taxa só na entrega
-- [ ] Voltar da etapa de dados recupera a escolha e consulta de novo
-- [ ] Sem rua, a escolha salva diz que o endereço falta
-- [ ] A verificação `full` passa
+- [x] O total soma a taxa só na entrega
+- [x] Voltar da etapa de dados recupera a escolha e consulta de novo
+- [x] Sem rua, a escolha salva diz que o endereço falta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -327,9 +328,9 @@ T17
 
 **Done when**:
 
-- [ ] "Tentar de novo" mantém o CEP
-- [ ] Um 404 mostra página não encontrada, e não a falha
-- [ ] A verificação `full` passa
+- [x] "Tentar de novo" mantém o CEP
+- [x] Um 404 mostra página não encontrada, e não a falha
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -344,9 +345,9 @@ T17
 
 **Done when**:
 
-- [ ] Uma consulta lenta não atrasa a foto nem os arranjos
-- [ ] O teste de velocidade continua abaixo de 2,5 segundos
-- [ ] A verificação `full` passa
+- [x] Uma consulta lenta não atrasa a foto nem os arranjos
+- [x] O teste de velocidade continua abaixo de 2,5 segundos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -363,10 +364,10 @@ T17
 
 **Done when**:
 
-- [ ] Com o ViaCEP certo e fora do ar, a taxa e o total são iguais
-- [ ] Nenhuma vaga é ocupada
-- [ ] A jornada passa três vezes seguidas
-- [ ] A verificação `full` passa
+- [x] Com o ViaCEP certo e fora do ar, a taxa e o total são iguais
+- [x] Nenhuma vaga é ocupada
+- [x] A jornada passa três vezes seguidas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -381,13 +382,30 @@ T17
 
 **Done when**:
 
-- [ ] Sem violações AA a 390 e a 1.280 px
-- [ ] A escolha inteira funciona só com o teclado
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 390 e a 1.280 px
+- [x] A escolha inteira funciona só com o teclado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `test(web): check the choice of a time for accessibility`
+
+#### T18: Dizer que a semana mostrada não tem horário
+
+**What**: A frase que manda ver outra semana
+**Where**: `apps/web/src/app/loja/[slug]/horario/day-and-time.tsx`
+**Depends on**: T10, T11
+**Requirement**: HORA-77
+
+**Done when**:
+
+- [x] A frase aparece só quando os dias mostrados não têm horário possível e outra data tem
+- [x] A frase de HORA-38 continua igual quando nenhuma data serve
+- [x] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): point to another week when the shown one is full`
 
 ---
 
@@ -554,6 +572,9 @@ Proof: run integration | ✓ HORA-68
 **C53** - WHILE a etapa de dados não existe, WHEN o cliente usa "Usar este horário" THEN o sistema SHALL dizer que a etapa ainda não está disponível, manter o carrinho e a escolha, e oferecer a volta aos horários. (HORA-76, AC 13)
 Proof: run integration | ✓ HORA-76
 
+**C76** - IF nenhum dos dias mostrados tem horário possível para o carrinho, mas outra data até o limite tem, THEN o sistema SHALL dizer que não há horários para aquela quantidade nesta semana e pedir para ver outra semana. (HORA-77, AC 14)
+Proof: run integration | ✓ HORA-77
+
 **C54** - IF a consulta de horários falha THEN o sistema SHALL mostrar `.specs/features/escolha-de-horario/captures/estado-vitrine-erro.png`. (HORA-41, AC 1)
 Proof: browser captures/estado-vitrine-erro.running.png
 
@@ -619,3 +640,11 @@ Proof: run integration | ✓ HORA-59
 
 **C75** - WHEN a consulta ao ViaCEP falha THEN o sistema SHALL registrar um log estruturado com ID de correlação e tipo da falha, sem o CEP. (HORA-60, Edge Cases)
 Proof: run integration | ✓ HORA-60
+
+---
+
+## Handoff
+
+**Dispatched:** none
+**Settled mid-build:** none
+**Walked:** em um Chromium automatizado, com a web compilada. Página da loja (`/loja/casa-jacinta`): mostra a próxima vaga. Etapa: na loja, abrir um arranjo, pôr 2 no carrinho e usar "Escolher entrega e horário"; com o CEP 80420000 aparecem bairro, cidade, taxa e total; "Usar este horário" abre a etapa temporária de dados. Só retirada: desligar a única área de entrega. Falha: responder 500 à consulta de horários e abrir `/loja/casa-jacinta/horario`. A jornada (`apps/web/test/time-choice-journey.int.test.ts`) usa api, PostgreSQL, armazenamento de fotos e um ViaCEP falso de verdade. As capturas `.running.png` usam a api falsa (`apps/web/test/fake-api.ts`, hoje em 6 de maio de 2027), em janelas de 390 x 1105 e 390 x 844, escala 2, carrinho com 2 arranjos de R$ 154,00, retirada ligada, CEP 80420000 e o dia 7 escolhido.

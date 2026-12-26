@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatTime, toRows, toWindows, WEEKDAYS, type WeekWindow } from './week-rows';
+import { formatTime } from '../../../lib/date-texts';
+import { toRows, toWindows, WEEKDAYS, type WeekWindow } from './week-rows';
 
 const window = (
   weekday: number,

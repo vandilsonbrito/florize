@@ -2,6 +2,7 @@ import { Button } from '../../../components/button/button';
 import photo from '../../entrar/buque-astromelias.webp';
 import smallPhoto from './buque-celular.webp';
 import styles from './hero.module.css';
+import { NextSlot } from './next-slot';
 
 /** The same for every store: there is no field for it. */
 export function Hero({ slug }: { slug: string }) {
@@ -21,6 +22,7 @@ export function Hero({ slug }: { slug: string }) {
             Ver horários
           </Button>
         </div>
+        <NextSlot slug={slug} />
       </div>
       <picture className={styles.picture}>
         <source media="(max-width: 899px)" srcSet={smallPhoto.src} />

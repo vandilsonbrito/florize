@@ -1,0 +1,21 @@
+.next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* Two lines of a narrow screen, kept before the answer so that the page never jumps. */
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+.next svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--destaque);
+}
+
+@media (min-width: 900px) {
+  .next {
+    min-height: 1.5em;
+  }
+}

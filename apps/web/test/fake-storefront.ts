@@ -1,5 +1,15 @@
 /** The public routes of the fake api, as in `vitrine-e-carrinho/design.md`. */
+import type { AvailableDay } from '../src/app/loja/[slug]/horario/to-picker-days';
+import type { Address } from '../src/lib/time-choice';
+import { answerAvailability, fakeDays } from './fake-availability';
 import { catalog, type Product } from './fake-products';
+
+export interface FakeArea {
+  cepStart: string;
+  cepEnd: string;
+  name: string;
+  feeCents: number;
+}
 
 export interface FakeStore {
   id: string;
@@ -7,8 +17,15 @@ export interface FakeStore {
   phone: string;
   /** `null` with the pickup off or without an address, as the api sends it. */
   pickupAddress: string | null;
+  isDeliveryOffered: boolean;
+  /** The active delivery areas. */
+  areas: FakeArea[];
+  /** What ViaCEP knows, by CEP. */
+  addresses: Map<string, Address>;
   /** From the newest to the oldest. */
   products: Product[];
+  /** Every date from today to the limit of the store. */
+  days: AvailableDay[];
 }
 
 export const SLUG = 'casa-jacinta';
@@ -23,7 +40,28 @@ export const publishedStores = () =>
         name: 'Casa Jacinta',
         phone: '41999990000',
         pickupAddress: null,
+        isDeliveryOffered: true,
+        areas: [
+          { cepStart: '80420000', cepEnd: '80440999', name: 'Batel', feeCents: 1800 },
+          { cepStart: '80010000', cepEnd: '80060999', name: 'Centro', feeCents: 1500 },
+        ],
+        addresses: new Map([
+          [
+            '80420000',
+            {
+              street: 'Rua Comendador Araújo',
+              neighborhood: 'Batel',
+              city: 'Curitiba',
+              state: 'PR',
+            },
+          ],
+          [
+            '80010000',
+            { street: 'Rua XV de Novembro', neighborhood: 'Centro', city: 'Curitiba', state: 'PR' },
+          ],
+        ]),
         products: catalog(),
+        days: fakeDays(),
       },
     ],
   ]);
@@ -33,6 +71,18 @@ const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found'
 // As the api does with `?ids=`: no empty list, and no more than one order takes.
 const UNUSABLE = { status: 422, body: { code: 'VALIDATION_ERROR', message: 'Invalid ids' } };
 const areUsable = (ids: string[]) => ids.every(Boolean) && ids.length <= 20;
+
+function answerCep(store: FakeStore, resource: string, cep: string) {
+  const area = store.areas.find((item) => item.cepStart <= cep && cep <= item.cepEnd);
+  if (resource === '/address') {
+    return { status: 200, body: { address: (area && store.addresses.get(cep)) ?? null } };
+  }
+  const isPickupOffered = store.pickupAddress !== null;
+  const body = area
+    ? { isServed: true, areaName: area.name, feeCents: area.feeCents, isPickupOffered }
+    : { isServed: false, isPickupOffered };
+  return { status: 200, body };
+}
 
 const listed = ({ id, name, priceCents, photos }: Product) => ({
   id,
@@ -51,13 +101,19 @@ const shown = ({ id, name, description, priceCents, photos }: Product) => ({
 
 export function answerStorefront(stores: Map<string, FakeStore>, route: string) {
   const url = new URL(route.replace('GET ', ''), 'http://localhost');
-  const [, slug = '', products, id] =
-    /^\/api\/v1\/stores\/([^/]+)(\/products)?(?:\/([^/]+))?$/.exec(url.pathname) ?? [];
+  const [, slug = '', resource, id] =
+    /^\/api\/v1\/stores\/([^/]+)(\/products|\/availability|\/delivery|\/address)?(?:\/([^/]+))?$/.exec(
+      url.pathname,
+    ) ?? [];
   const store = stores.get(slug);
   if (!store) return NOT_FOUND;
-  if (!products) {
-    const { id, name, phone, pickupAddress } = store;
-    return { status: 200, body: { id, name, phone, pickupAddress } };
+  if (resource === '/availability') return answerAvailability(store.days, url.searchParams);
+  if (resource === '/delivery' || resource === '/address') {
+    return answerCep(store, resource, url.searchParams.get('cep') ?? '');
+  }
+  if (!resource) {
+    const { id, name, phone, pickupAddress, isDeliveryOffered } = store;
+    return { status: 200, body: { id, name, phone, pickupAddress, isDeliveryOffered } };
   }
 
   const onSale = store.products.filter((product) => product.isAvailable);

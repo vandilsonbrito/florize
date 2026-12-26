@@ -1,7 +1,8 @@
 import type { ScheduleRow } from '../../../components/schedule-editor/find-capacity-conflicts';
 import type { ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
-import { formatWindow, getRowId, WEEKDAYS, type WeekWindow } from './week-rows';
+import { formatWindow } from '../../../lib/date-texts';
+import { getRowId, WEEKDAYS, type WeekWindow } from './week-rows';
 
 export interface SaveRefusal {
   title: string;
