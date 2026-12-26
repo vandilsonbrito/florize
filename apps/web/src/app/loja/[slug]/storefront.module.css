@@ -19,6 +19,14 @@
   letter-spacing: -0.02em;
 }
 
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-16);
+  margin-top: var(--espaco-32);
+}
+
 .empty {
   margin: 0;
 }

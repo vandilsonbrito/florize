@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { Hero } from './hero';
-import { ProductGrid } from './product-grid';
+import { MoreProducts } from './more-products';
 import { readProducts } from './read-products';
 import { readStore, type Store } from './read-store';
 import { StoreFooter } from './store-footer';
@@ -20,7 +20,7 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
 }
 
 async function Storefront({ slug, store }: { slug: string; store: Store }) {
-  const { items } = await readProducts(slug);
+  const first = await readProducts(slug);
 
   return (
     <div className={styles.page}>
@@ -34,10 +34,10 @@ async function Storefront({ slug, store }: { slug: string; store: Store }) {
             <h2 id="products-title" className={styles.sectionTitle}>
               Nossos arranjos
             </h2>
-            {items.length === 0 ? (
+            {first.items.length === 0 ? (
               <p className={styles.empty}>Ainda não há arranjos à venda.</p>
             ) : (
-              <ProductGrid slug={slug} items={items} />
+              <MoreProducts slug={slug} first={first} />
             )}
           </div>
         </section>

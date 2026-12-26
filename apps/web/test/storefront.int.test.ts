@@ -2,6 +2,7 @@ import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
+import { expectFocusOn } from './accessibility';
 import { product } from './fake-products';
 import { SLUG } from './fake-storefront';
 
@@ -304,6 +305,109 @@ describe('the page of a store', () => {
       scripts.release();
 
       await page.locator('[data-photo-missing]').waitFor();
+    });
+  });
+
+  describe('more arrangements', () => {
+    const GET_SECOND = `GET /api/v1/stores/${SLUG}/products?page=2&pageSize=24`;
+    const many = (count: number) =>
+      Array.from({ length: count }, (_, index) => product(`p${index + 1}`, `Arranjo ${index + 1}`));
+    const sell = (count: number) => (api.stores.get(SLUG)!.products = many(count));
+    const findMore = (page: Page) =>
+      findSection(page).getByRole('button', { name: 'Ver mais arranjos' });
+    const readNames = async (page: Page) =>
+      (await findCards(page).locator('strong').allInnerTexts()).map((name) => name.trim());
+    const namesUpTo = (count: number) => many(count).map((item) => item.name);
+    const waitForCards = (page: Page, count: number) =>
+      findCards(page)
+        .nth(count - 1)
+        .waitFor();
+
+    it('VITR-59 has no button when the 24 are all of them', async () => {
+      sell(24);
+
+      const page = await open();
+
+      expect(await findCards(page).count()).toBe(24);
+      expect(await findMore(page).count()).toBe(0);
+    });
+
+    it('VITR-57 shows the 24 newest and the button when there are more', async () => {
+      sell(25);
+
+      const page = await open();
+
+      expect(await readNames(page)).toEqual(namesUpTo(24));
+      expect(await findMore(page).isVisible()).toBe(true);
+    });
+
+    it('VITR-58 adds up to 24 below, until there are no more', async () => {
+      sell(50);
+      const page = await open();
+
+      await findMore(page).click();
+      await waitForCards(page, 48);
+      expect(await readNames(page)).toEqual(namesUpTo(48));
+      await findMore(page).click();
+      await waitForCards(page, 50);
+
+      expect(await readNames(page)).toEqual(namesUpTo(50));
+      await findMore(page).waitFor({ state: 'detached' });
+    });
+
+    it('VITR-58 does not repeat one that a new arrangement pushed down', async () => {
+      sell(30);
+      const page = await open();
+      api.stores.get(SLUG)!.products.unshift(product('novo', 'Recém-chegado'));
+
+      await findMore(page).click();
+      await waitForCards(page, 30);
+
+      expect(await readNames(page)).toEqual(namesUpTo(30));
+    });
+
+    it('VITR-58 takes the focus to the first new arrangement', async () => {
+      sell(30);
+      const page = await open();
+
+      await findMore(page).focus();
+      await page.keyboard.press('Enter');
+      await waitForCards(page, 30);
+
+      await expectFocusOn(page, findCards(page).nth(24).getByRole('link'));
+    });
+
+    it('VITR-58 keeps the focus on the list when nothing new came', async () => {
+      sell(25);
+      const page = await open();
+      api.stores.get(SLUG)!.products.pop();
+
+      await findMore(page).focus();
+      await page.keyboard.press('Enter');
+      await findMore(page).waitFor({ state: 'detached' });
+
+      await expectFocusOn(page, findCards(page).nth(23).getByRole('link'));
+    });
+
+    it.each([
+      ['the api fails', { status: 500 }],
+      ['the connection drops', { status: 200, drop: true }],
+    ])('VITR-60 keeps what is shown and tries again when %s', async (_case, failure) => {
+      sell(30);
+      const page = await open();
+      api.answer(GET_SECOND, failure);
+
+      await findMore(page).click();
+      await findSection(page).getByRole('alert').waitFor();
+
+      expect(await findSection(page).getByRole('alert').innerText()).toBe(
+        'Não foi possível carregar mais arranjos',
+      );
+      expect(await readNames(page)).toEqual(namesUpTo(24));
+      api.followContractOn(GET_SECOND);
+      await findMore(page).click();
+      await waitForCards(page, 30);
+      expect(await findSection(page).getByRole('alert').count()).toBe(0);
     });
   });
 
