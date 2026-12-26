@@ -175,6 +175,24 @@ describe('creation of a product', () => {
     expect(await catalog.snapshot()).toEqual(before);
   });
 
+  it.each([
+    ['whose small copy was not sent', () => catalog.uploadPhoto(JPG, catalog.owner, null)],
+    ['of which only the small copy was sent', () => catalog.uploadPhoto(null)],
+    [
+      'whose small copy is a text',
+      () => catalog.uploadPhoto(JPG, catalog.owner, Buffer.from('not an image at all')),
+    ],
+  ])('VITR-56 refuses a photo %s, saving nothing', async (_case, upload) => {
+    const photoIds = [await catalog.uploadPhoto(), await upload()];
+    const before = await catalog.snapshot();
+
+    const answer = await catalog.create({ photoIds });
+
+    expect(answer.status).toBe(422);
+    expect(answer.body).toEqual(INVALID_PHOTO);
+    expect(await catalog.snapshot()).toEqual(before);
+  });
+
   it('PROD-22 refuses a photo of another product, which stays as it was', async () => {
     const { photos } = await catalog.createProduct();
     const before = await catalog.snapshot();

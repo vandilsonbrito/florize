@@ -20,6 +20,13 @@ export interface LockedStore {
   isPublished: boolean;
 }
 
+/** What the storefront shows about a store to anyone. */
+export interface StoreProfile {
+  id: string;
+  name: string;
+  phone: string | null;
+}
+
 const SETTINGS = {
   name: true,
   slug: true,
@@ -79,7 +86,8 @@ export class StoreRepository {
     });
   }
 
-  findName({ client }: Transaction, id: string): Promise<{ name: string }> {
-    return client.tenant.findUniqueOrThrow({ where: { id }, select: { name: true } });
+  findProfile({ client }: Transaction, id: string): Promise<StoreProfile> {
+    const select = { id: true, name: true, phone: true };
+    return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 }

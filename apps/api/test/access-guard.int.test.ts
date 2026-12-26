@@ -257,6 +257,8 @@ describe('public routes of the api', () => {
       'GET /password-reset-links/:token',
       // Open to the customers, and answers 404 unless the store is published.
       'GET /stores/:slug',
+      'GET /stores/:slug/products',
+      'GET /stores/:slug/products/:id',
       'POST /invitation-links/:token/acceptance',
       'POST /invitation-links/:token/account',
       'POST /password-reset-links/:token',

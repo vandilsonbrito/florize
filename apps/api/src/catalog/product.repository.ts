@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { TenantTransaction } from '../shared/database/database.service.js';
 
 export interface ProductRow {
@@ -38,6 +39,26 @@ export interface ListedProduct {
   firstPhotoKey: string | null;
 }
 
+export interface OnSaleProduct {
+  id: string;
+  name: string;
+  priceCents: number;
+  photoKey: string;
+}
+
+export interface OnSaleProductDetails {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  images: StoredPhoto[];
+}
+
+const NEWEST_FIRST: Prisma.ProductOrderByWithRelationInput[] = [
+  { createdAt: 'desc' },
+  { id: 'desc' },
+];
+
 const LISTED = {
   id: true,
   name: true,
@@ -55,6 +76,17 @@ const kept = (tenantId: string, search: string) => ({
   tenantId,
   archivedAt: null,
   searchName: { contains: search.replace(PATTERN_CHARACTERS, '\\$&') },
+});
+
+/**
+ * What the store sells: the switch on and not archived, among the ids if they are given. A product
+ * without a photo never has the switch on.
+ */
+const onSale = (tenantId: string, ids?: string[]) => ({
+  tenantId,
+  archivedAt: null,
+  isAvailable: true,
+  ...(ids && { id: { in: ids } }),
 });
 
 const PRODUCT = {
@@ -77,7 +109,7 @@ export class ProductRepository {
   ): Promise<ListedProduct[]> {
     const rows = await client.product.findMany({
       where: kept(tenantId, search),
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      orderBy: NEWEST_FIRST,
       select: LISTED,
       ...page,
     });
@@ -92,9 +124,45 @@ export class ProductRepository {
     return client.product.count({ where: kept(tenantId, search) });
   }
 
-  countOnSale({ client, tenantId }: TenantTransaction): Promise<number> {
-    const where = { ...kept(tenantId, ''), isAvailable: true };
-    return client.product.count({ where });
+  countOnSale({ client, tenantId }: TenantTransaction, ids?: string[]): Promise<number> {
+    return client.product.count({ where: onSale(tenantId, ids) });
+  }
+
+  /** From the newest to the oldest, each with its main photo. */
+  async listOnSale(
+    { client, tenantId }: TenantTransaction,
+    page: { skip: number; take: number },
+    ids?: string[],
+  ): Promise<OnSaleProduct[]> {
+    const rows = await client.product.findMany({
+      where: onSale(tenantId, ids),
+      orderBy: NEWEST_FIRST,
+      select: {
+        id: true,
+        name: true,
+        priceCents: true,
+        images: { select: { s3Key: true }, orderBy: { position: 'asc' }, take: 1 },
+      },
+      ...page,
+    });
+    return rows.map(({ images, ...product }) => ({ ...product, photoKey: images[0]!.s3Key }));
+  }
+
+  /** `null` for a product that this store does not sell now. */
+  findOnSale(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+  ): Promise<OnSaleProductDetails | null> {
+    return client.product.findFirst({
+      where: onSale(tenantId, [id]),
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        priceCents: true,
+        images: PRODUCT.images,
+      },
+    });
   }
 
   find({ client, tenantId }: TenantTransaction, id: string): Promise<StoredProduct | null> {

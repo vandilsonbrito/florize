@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { CatalogApi, JPG, sha256, type Authorization } from './catalog-api.js';
+import { CatalogApi, JPG, photoFiles, PNG, sha256, type Authorization } from './catalog-api.js';
 
 /** 10 MB, the largest photo that the product accepts. */
 const LARGEST = 10_485_760;
-const PHOTO = { contentType: 'image/jpeg', size: JPG.length, sha256: sha256(JPG) };
+const PHOTO = photoFiles(JPG);
+/** 1 MB, the largest small copy. */
+const LARGEST_SMALL = 1_048_576;
 
 const invalid = (...fields: [string, string][]) => ({
   code: 'VALIDATION_FAILED',
@@ -39,6 +41,67 @@ describe('authorization to upload a photo', () => {
     });
     const sent = await fetch(url, { method: 'PUT', headers, body: new Uint8Array(JPG) });
     expect(sent.status).toBe(200);
+  });
+
+  it('VITR-56 authorizes a JPG copy beside the photo, even when the photo is a PNG', async () => {
+    const body = { ...photoFiles(PNG), contentType: 'image/png' };
+
+    const answer = await catalog.authorizePhoto(body);
+
+    const { id, small } = answer.body as Authorization;
+    expect(new URL(small.url).pathname).toBe(
+      `/${catalog.storage.env.S3_BUCKET}/${catalog.stores.a}/${id}-small`,
+    );
+    expect(small.headers).toEqual({
+      'Content-Type': 'image/jpeg',
+      'x-amz-checksum-sha256': sha256(JPG),
+    });
+    const sent = await fetch(small.url, {
+      method: 'PUT',
+      headers: small.headers,
+      body: new Uint8Array(JPG),
+    });
+    expect(sent.status).toBe(200);
+  });
+
+  it('VITR-56 takes at the address of the copy only the file that was authorized', async () => {
+    const { small } = (await catalog.authorizePhoto(PHOTO)).body as Authorization;
+
+    const sent = await fetch(small.url, {
+      method: 'PUT',
+      headers: small.headers,
+      body: new Uint8Array(Buffer.concat([JPG, JPG])),
+    });
+
+    expect(sent.ok).toBe(false);
+  });
+
+  it('VITR-56 authorizes a small copy of 1 MB', async () => {
+    const small = { ...PHOTO.small, size: LARGEST_SMALL };
+
+    const answer = await catalog.authorizePhoto({ ...PHOTO, small });
+
+    expect(answer.status).toBe(201);
+  });
+
+  it('VITR-56 refuses a small copy of one byte more than 1 MB', async () => {
+    const small = { ...PHOTO.small, size: LARGEST_SMALL + 1 };
+
+    const answer = await catalog.authorizePhoto({ ...PHOTO, small });
+
+    expect(answer.status).toBe(422);
+    expect(answer.body).toEqual(invalid(['small.size', 'PHOTO_TOO_LARGE']));
+  });
+
+  it.each([
+    ['small', undefined, 'small'],
+    ['size', { ...PHOTO.small, size: 0 }, 'small.size'],
+    ['sha256', { ...PHOTO.small, sha256: 'not a digest' }, 'small.sha256'],
+  ])('VITR-56 authorizes nothing with a wrong %s of the copy', async (_name, small, path) => {
+    const answer = await catalog.authorizePhoto({ ...PHOTO, small });
+
+    expect(answer.status).toBe(422);
+    expect(answer.body).toEqual(invalid([path, 'INVALID_PHOTO']));
   });
 
   it('PROD-27 gives no authorization without a session, to staff or to who was removed', async () => {
@@ -118,12 +181,13 @@ describe('authorization to upload a photo', () => {
   });
 
   it('PROD-65 keeps the signed address and the SHA-256 out of the log', async () => {
-    const answer = await catalog.authorizePhoto(PHOTO);
+    const answer = await catalog.authorizePhoto(photoFiles(JPG, PNG));
 
     await catalog.api.app.waitForLog(({ msg }) => msg === 'request completed');
     const logs = catalog.api.app.rawLogs();
     expect(answer.status).toBe(201);
     expect(logs).not.toContain('X-Amz-');
     expect(logs).not.toContain(PHOTO.sha256);
+    expect(logs).not.toContain(sha256(PNG));
   });
 });

@@ -10,6 +10,8 @@ interface Picture {
   width: number;
   height: number;
   type: 'image/jpeg' | 'image/png' | 'image/gif';
+  /** Nothing drawn: every pixel is transparent. */
+  isClear?: boolean;
 }
 
 describe('preparePhoto', () => {
@@ -31,20 +33,20 @@ describe('preparePhoto', () => {
   afterAll(() => browser?.stop());
 
   /** A picture drawn by the browser, with the left half red and the right half blue. */
-  async function draw({ width, height, type }: Picture): Promise<Buffer> {
+  async function draw({ width, height, type, isClear = false }: Picture): Promise<Buffer> {
     const base64 = await page.evaluate(
-      async ({ width, height, type }) => {
+      async ({ width, height, type, isClear }) => {
         const canvas = new OffscreenCanvas(width, height);
         const context = canvas.getContext('2d')!;
         context.fillStyle = 'red';
-        context.fillRect(0, 0, width / 2, height);
+        if (!isClear) context.fillRect(0, 0, width / 2, height);
         context.fillStyle = 'blue';
-        context.fillRect(width / 2, 0, width / 2, height);
+        if (!isClear) context.fillRect(width / 2, 0, width / 2, height);
         const blob = await canvas.convertToBlob({ type });
         const bytes = new Uint8Array(await blob.arrayBuffer());
         return btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''));
       },
-      { width, height, type },
+      { width, height, type, isClear },
     );
     return Buffer.from(base64, 'base64');
   }
@@ -90,6 +92,55 @@ describe('preparePhoto', () => {
       { name, type, base64: content.toString('base64') },
     );
   }
+
+  /** The small copy that `preparePhoto` makes of a file, and how it looks. */
+  function prepareSmall(content: Buffer) {
+    return page.evaluate(async (base64) => {
+      const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+      const result = await window.preparePhoto(new File([bytes], 'foto'));
+      if ('error' in result) throw new Error(result.error);
+      const { file, sha256 } = result.small;
+      const sent = new Uint8Array(await file.arrayBuffer());
+      const bitmap = await createImageBitmap(file);
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d')!;
+      context.drawImage(bitmap, 0, 0);
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', sent));
+      return {
+        width: bitmap.width,
+        height: bitmap.height,
+        fileType: file.type,
+        corner: Array.from(context.getImageData(1, 1, 1, 1).data),
+        isHashOfTheSent: sha256 === btoa(String.fromCharCode(...digest)),
+      };
+    }, content.toString('base64'));
+  }
+
+  it.each([
+    [1600, 1200, 800, 600],
+    [900, 1600, 450, 800],
+    [600, 400, 600, 400],
+  ])(
+    'VITR-56 makes of a photo of %i by %i a JPG copy of %i by %i',
+    async (width, height, smallWidth, smallHeight) => {
+      const result = await prepareSmall(await draw({ width, height, type: 'image/png' }));
+
+      expect(result).toMatchObject({
+        width: smallWidth,
+        height: smallHeight,
+        fileType: 'image/jpeg',
+        isHashOfTheSent: true,
+      });
+    },
+  );
+
+  it('VITR-04 puts a white background behind a transparent PNG in the small copy', async () => {
+    const png = await draw({ width: 1000, height: 1000, type: 'image/png', isClear: true });
+
+    const result = await prepareSmall(png);
+
+    expect(result).toMatchObject({ fileType: 'image/jpeg', corner: [255, 255, 255, 255] });
+  });
 
   it('PROD-82 reduces a turned photo to 1600 pixels, the right side up', async () => {
     const jpg = await draw({ width: 4000, height: 3000, type: 'image/jpeg' });
