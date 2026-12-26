@@ -24,6 +24,8 @@ Cada condição do comando de reserva foi retirada sozinha, e os testes da reser
 
 Na primeira rodada duas retiradas passaram, as duas do filtro de loja: o RLS e o desfazer da transação as escondiam. O teste da AGEN-100 passou a conferir sem RLS, também quando quem chama continua a transação depois da recusa.
 
+O roteiro foi executado de novo depois da T10, com o fechar e o bloquear feitos pelas rotas: as 15 retiradas continuam fazendo ao menos um teste falhar.
+
 ## A fila da loja
 
 **Testes**: `apps/api/test/schedule-*.int.test.ts` (151). Cada trava de `week.repository.ts` foi desligada sozinha, e o arquivo voltou ao normal depois, conferido com `git diff`.
