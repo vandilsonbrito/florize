@@ -30,6 +30,7 @@
         "required_status_checks": [
           { "context": "check", "integration_id": 15368 },
           { "context": "integration", "integration_id": 15368 },
+          { "context": "web", "integration_id": 15368 },
           { "context": "database", "integration_id": 15368 },
           { "context": "stack", "integration_id": 15368 },
           { "context": "commits", "integration_id": 15368 }

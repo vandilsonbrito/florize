@@ -48,7 +48,27 @@ jobs:
 
   integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: pnpm build
+      - name: Run the integration tests of the api
+        run: pnpm exec vitest run --project integration --reporter=verbose
+
+  # Beside the tests of the api, because the two together take too long.
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,8 +83,10 @@ jobs:
       # The version is the one of the lockfile. Only the browser without a window is downloaded.
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps --only-shell chromium
-      - name: Run integration tests
-        run: pnpm test:integration --reporter=verbose
+      - name: Build
+        run: pnpm build
+      - name: Run the tests of the pages
+        run: pnpm exec vitest run --project web --project web-speed --reporter=verbose
 
   database:
     runs-on: ubuntu-24.04

@@ -200,7 +200,7 @@ describe('the schedule, from 320 to 1,280 px', () => {
       await tabTo(page, dialog.getByRole('button', { name: 'Fechar data' }));
       await page.keyboard.press('Enter');
 
-      await page.getByText('Data fechada.').waitFor();
+      await page.getByText('Data fechada.', { exact: true }).waitFor();
       await expectFocusOn(page, opener);
       expect(api.schedule.closures[TODAY]).toBe('Balanço');
     },
