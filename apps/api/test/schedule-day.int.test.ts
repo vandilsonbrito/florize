@@ -148,12 +148,8 @@ describe('a date of the schedule', () => {
   });
 
   it('AGEN-42 AGEN-27 tells that a date is closed, with the reason when there is one', async () => {
-    await sql('INSERT INTO schedule_closures VALUES ($1, $2, $3), ($1, $4, NULL)', [
-      schedule.stores.a,
-      SECOND,
-      'Feriado',
-      THIRD,
-    ]);
+    await schedule.close(SECOND, { reason: 'Feriado' });
+    await schedule.close(THIRD);
 
     expect(await day(SECOND)).toMatchObject({ closure: { reason: 'Feriado' } });
     expect(await day(THIRD)).toMatchObject({ closure: { reason: null } });

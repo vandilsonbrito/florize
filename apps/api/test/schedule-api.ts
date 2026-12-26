@@ -80,6 +80,21 @@ export class ScheduleApi {
     return this.api.send('DELETE', path, { cookie: person?.cookie });
   }
 
+  /** `expectedReservedUnits` is what the person saw as reserved in the date. */
+  close(date: string, body: object = {}, person: Person | null = this.owner) {
+    const path = `/store/schedule/closures/${date}`;
+    const sent = { expectedReservedUnits: 0, ...body };
+    return this.api.send('PUT', path, { cookie: person?.cookie, body: sent });
+  }
+
+  reopen(date: string, person: Person | null = this.owner) {
+    return this.api.send('DELETE', `/store/schedule/closures/${date}`, { cookie: person?.cookie });
+  }
+
+  listClosures(query = '', person: Person | null = this.owner) {
+    return this.api.send('GET', `/store/schedule/closures${query}`, { cookie: person?.cookie });
+  }
+
   listBlocks(query = '', person: Person | null = this.owner) {
     return this.api.send('GET', `/store/schedule/blocks${query}`, { cookie: person?.cookie });
   }

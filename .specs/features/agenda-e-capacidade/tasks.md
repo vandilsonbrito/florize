@@ -249,12 +249,12 @@ T20
 
 **Done when**:
 
-- [ ] Reabrir devolve os horários, menos os bloqueados
-- [ ] O fechamento espera uma reserva em andamento, e nenhuma é aceita depois dele
-- [ ] Com reservas emendadas de 20 conexões, o fechamento termina em menos de 2 s
-- [ ] Se o total reservado mudou desde a leitura, responde 409 com o número novo e não fecha
-- [ ] 100 caracteres de motivo são aceitos, e 101 não
-- [ ] A verificação `full` passa
+- [x] Reabrir devolve os horários, menos os bloqueados
+- [x] O fechamento espera uma reserva em andamento, e nenhuma é aceita depois dele
+- [x] Com reservas emendadas de 20 conexões, o fechamento termina em menos de 2 s
+- [x] Se o total reservado mudou desde a leitura, responde 409 com o número novo e não fecha
+- [x] 100 caracteres de motivo são aceitos, e 101 não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -78,8 +78,10 @@ describe('reservation of the capacity', () => {
   const block = async (windowId: string) =>
     expect((await schedule.block(NEXT_SATURDAY, windowId)).status).toBe(200);
 
-  const closeDate = (date: string, tenantId = schedule.stores.a) =>
-    sql('INSERT INTO schedule_closures (tenant_id, closed_date) VALUES ($1, $2)', [tenantId, date]);
+  const closeDate = async (expectedReservedUnits: number, person = schedule.owner) =>
+    expect((await schedule.close(NEXT_SATURDAY, { expectedReservedUnits }, person)).status).toBe(
+      204,
+    );
 
   const setStore = (assignment: string) =>
     sql(`UPDATE tenants SET ${assignment} WHERE id = $1`, [schedule.stores.a]);
@@ -166,7 +168,7 @@ describe('reservation of the capacity', () => {
   it('AGEN-42 refuses every time of a closed date, with and without a record', async () => {
     const [morning, afternoon] = await saveWeek(window(), window('14:00', '18:00'));
     await reserve(morning!);
-    await closeDate(NEXT_SATURDAY);
+    await closeDate(1);
 
     await expectRefused(() => reserve(morning!));
     await expectRefused(() => reserve(afternoon!));
@@ -339,7 +341,7 @@ describe('reservation of the capacity', () => {
       expect(await records()).toEqual(before);
 
       // The closed date of the other store does not close this one.
-      await closeDate(NEXT_SATURDAY, schedule.stores.b);
+      await closeDate(1, schedule.ownerOfB);
       await expect(reserveUnprotected(mine!)).resolves.toBeDefined();
     } finally {
       await unprotected.onApplicationShutdown();

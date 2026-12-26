@@ -218,6 +218,15 @@ export class SlotRepository {
     });
   }
 
+  /** What all the times of a date keep reserved together. */
+  async sumReserved({ client, tenantId }: TenantTransaction, date: string): Promise<number> {
+    const { _sum } = await client.capacitySlot.aggregate({
+      where: { tenantId, slotDate: new Date(date) },
+      _sum: { reservedUnits: true },
+    });
+    return _sum.reservedUnits ?? 0;
+  }
+
   /** What the record of a time in a date keeps reserved, or nothing when there is no record. */
   async findReserved(
     { client, tenantId }: TenantTransaction,
