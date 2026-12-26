@@ -140,6 +140,24 @@ describe('Field', () => {
     expect(await wasClicked(button)).toBe('true');
   });
 
+  it('DSYS-62 has the new error in place when the click acts, as a form needs', async () => {
+    const { page, email } = await openEmail();
+    const button = await watchButton(page);
+    await button.evaluate(
+      (element, input) =>
+        element.addEventListener('click', () => {
+          element.dataset.sawError = String(input?.getAttribute('aria-invalid') === 'true');
+        }),
+      await email.elementHandle(),
+    );
+    await email.pressSequentially('rafael@exemplo');
+
+    await pressButton(page, button);
+    await page.mouse.up();
+
+    expect(await button.getAttribute('data-saw-error')).toBe('true');
+  });
+
   it('DSYS-64 removes the error when the mouse is released outside the window', async () => {
     const { page, email, message } = await openEmail();
     const button = await watchButton(page);
