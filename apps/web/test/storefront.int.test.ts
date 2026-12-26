@@ -415,7 +415,8 @@ describe('the page of a store', () => {
 
       await findMore(page).focus();
       await page.keyboard.press('Enter');
-      await findMore(page).waitFor({ state: 'detached' });
+      // Not by its name, which is another one while it loads.
+      await findSection(page).getByRole('button').waitFor({ state: 'detached' });
 
       await expectFocusOn(page, findCards(page).nth(23).getByRole('link'));
     });
