@@ -39,11 +39,20 @@ export function followAreas(areas: FakeArea[], route: string, body: string): Ans
     return listPage(areas, url.searchParams);
   }
   if (route === 'POST /api/v1/store/areas') return save(areas, JSON.parse(body) as FakeArea);
-  const [, method, id] = /^(GET|PUT) \/api\/v1\/store\/areas\/([^/]+)$/.exec(route) ?? [];
+  const [, method, id, isSwitch] =
+    /^(GET|PUT) \/api\/v1\/store\/areas\/([^/]+?)(\/active)?$/.exec(route) ?? [];
   const found = areas.find((item) => item.id === id);
   if (!found) return NOT_FOUND;
   if (method === 'GET') return { status: 200, body: found };
+  if (isSwitch) return turn(areas, found, (JSON.parse(body) as FakeArea).isActive);
   return save(areas, { ...(JSON.parse(body) as FakeArea), id: found.id });
+}
+
+function turn(areas: FakeArea[], found: FakeArea, isActive: boolean): Answer {
+  const refusal = isActive ? findOverlap(areas, found) : undefined;
+  if (refusal) return refusal;
+  found.isActive = isActive;
+  return { status: 204 };
 }
 
 /** Creates the area or, with an id that the store has, changes it. */

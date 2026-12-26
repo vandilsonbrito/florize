@@ -179,4 +179,89 @@ describe('the delivery areas', () => {
     );
     await expectUsable(page, 'narrow list');
   });
+
+  const findSwitch = (page: Page, name: string) =>
+    findMain(page).getByRole('switch', { name: `Entrega em ${name}` });
+  const findAlert = (page: Page) => findMain(page).getByRole('alert');
+  const switchRoute = (id: string) => `PUT /api/v1/store/areas/${id}/active`;
+
+  it.each([
+    ['AREA-06', 'Batel', 'batel', false, 'Desligado'],
+    ['AREA-07', 'Santa Felicidade', 'santa-felicidade', true, 'Ligado'],
+  ])('%s turns %s, and keeps its place', async (_criterion, name, id, isActive, text) => {
+    const page = await open();
+
+    await findSwitch(page, name).click();
+
+    await findSwitch(page, name).filter({ hasText: text }).waitFor();
+    await expect.poll(() => api.received(switchRoute(id)).length).toBe(1);
+    expect(JSON.parse(api.received(switchRoute(id))[0]!.body)).toEqual({ isActive });
+    await page.reload();
+    await findSwitch(page, name).filter({ hasText: text }).waitFor();
+    expect((await readRows(page)).map(([first]) => first)).toEqual([
+      'Batel',
+      'Centro',
+      'Água Verde',
+      'Santa Felicidade',
+    ]);
+    expect(await findAlert(page).count()).toBe(0);
+  });
+
+  it('AREA-06 sends one change at a time', async () => {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(switchRoute('batel'), { status: 204, after });
+    const page = await open();
+
+    await findSwitch(page, 'Batel').click();
+    await findSwitch(page, 'Batel').filter({ hasText: 'Desligado' }).waitFor();
+    await findSwitch(page, 'Batel').click();
+    release();
+
+    await page.waitForLoadState('networkidle');
+    expect(api.received(switchRoute('batel'))).toHaveLength(1);
+    expect(await findSwitch(page, 'Batel').innerText()).toBe('Desligado');
+  });
+
+  it('AREA-08 turns the switch back and names the area that the range crosses', async () => {
+    api.areas.push(area('Batel novo', '80440000', '80450999', 2500, false));
+    const page = await open();
+
+    await findSwitch(page, 'Batel novo').click();
+
+    await findAlert(page).waitFor();
+    expect(await findAlert(page).innerText()).toContain('A mudança em Batel novo não foi salva');
+    expect(await findAlert(page).innerText()).toContain(
+      'A faixa cruza com a da área Batel, de 80420-000 a 80440-999.',
+    );
+    expect(await findSwitch(page, 'Batel novo').getAttribute('aria-checked')).toBe('false');
+    await expectUsable(page, 'refused switch');
+  });
+
+  it.each([
+    ['fails', { status: 503, body: { code: 'SERVICE_UNAVAILABLE' } }],
+    ['gets no answer', { status: 0, drop: true }],
+  ])('AREA-52 turns the switch back when the change %s', async (_case, answer) => {
+    api.answer(switchRoute('batel'), answer);
+    const page = await open();
+
+    await findSwitch(page, 'Batel').click();
+
+    await findAlert(page).filter({ hasText: 'A mudança em Batel não foi salva' }).waitFor();
+    expect(await findAlert(page).innerText()).toContain('Não foi possível mudar a área agora.');
+    expect(await findSwitch(page, 'Batel').innerText()).toBe('Ligado');
+  });
+
+  it('AREA-59 keeps on the last way to receive of a published store, and says why', async () => {
+    api.answer(switchRoute('batel'), { status: 409, body: { code: 'STORE_INCOMPLETE' } });
+    const page = await open();
+
+    await findSwitch(page, 'Batel').click();
+
+    await findAlert(page).filter({ hasText: 'A mudança em Batel não foi salva' }).waitFor();
+    expect(await findAlert(page).innerText()).toContain(
+      'Ligue a retirada ou outra área, ou despublique a loja, antes de desligar esta.',
+    );
+    expect(await findSwitch(page, 'Batel').innerText()).toBe('Ligado');
+  });
 });

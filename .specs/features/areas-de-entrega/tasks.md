@@ -317,8 +317,8 @@ T18
 
 **Done when**:
 
-- [ ] Uma recusa ou falha volta o interruptor e diz o motivo
-- [ ] A verificação `full` passa
+- [x] Uma recusa ou falha volta o interruptor e diz o motivo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
