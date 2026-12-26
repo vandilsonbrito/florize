@@ -97,10 +97,10 @@ T17
 
 **Done when**:
 
-- [ ] Às 10h00, com antecedência de 4 horas, o horário das 14h00 é possível; às 10h01, não
-- [ ] Com registro próprio e semana mudada, cada horário usa o número certo
-- [ ] Às 2h UTC de 7 de maio, hoje é 6 de maio em São Paulo
-- [ ] A verificação `full` passa
+- [x] Às 10h00, com antecedência de 4 horas, o horário das 14h00 é possível; às 10h01, não
+- [x] Com registro próprio e semana mudada, cada horário usa o número certo
+- [x] Às 2h UTC de 7 de maio, hoje é 6 de maio em São Paulo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -6,10 +6,12 @@ import { Closures } from './application/closures.js';
 import { DeliveryAreas } from './application/delivery-areas.service.js';
 import { DeliveryLookup } from './application/delivery-lookup.js';
 import { ListBlocks } from './application/list-blocks.js';
+import { ReadAvailability } from './application/read-availability.js';
 import { ReadDay } from './application/read-day.js';
 import { Reservations } from './application/reservations.js';
 import { ReadWeek } from './application/read-week.js';
 import { SaveWeek } from './application/save-week.js';
+import { AvailabilityRepository } from './infrastructure/availability.repository.js';
 import { ClosureRepository } from './infrastructure/closure.repository.js';
 import { DeliveryAreaRepository } from './infrastructure/delivery-area.repository.js';
 import { SlotRepository } from './infrastructure/slot.repository.js';
@@ -31,6 +33,8 @@ import { StorefrontDeliveryController } from './presentation/storefront-delivery
     StorefrontDeliveryController,
   ],
   providers: [
+    ReadAvailability,
+    AvailabilityRepository,
     ReadWeek,
     SaveWeek,
     ReadDay,
