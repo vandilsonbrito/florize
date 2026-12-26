@@ -191,9 +191,9 @@ T18
 
 **Done when**:
 
-- [ ] Loja publicada sem endereço não liga a retirada; não publicada liga
-- [ ] Loja nova começa com a retirada ligada
-- [ ] A verificação `full` passa
+- [x] Loja publicada sem endereço não liga a retirada; não publicada liga
+- [x] Loja nova começa com a retirada ligada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

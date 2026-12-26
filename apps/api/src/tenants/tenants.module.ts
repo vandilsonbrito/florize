@@ -9,6 +9,8 @@ import { InvitationsService } from './invitations.service.js';
 import { MeController } from './me.controller.js';
 import { MembershipRepository } from './membership.repository.js';
 import { MembershipsService } from './memberships.service.js';
+import { PickupController } from './pickup.controller.js';
+import { PickupService } from './pickup.service.js';
 import { SignupController } from './signup.controller.js';
 import { SignupService } from './signup.service.js';
 import { StorePublicationService } from './store-publication.service.js';
@@ -29,6 +31,7 @@ import { TeamService } from './team.service.js';
     SignupController,
     StoresController,
     StoreSettingsController,
+    PickupController,
     TeamController,
     InvitationsController,
     InvitationLinksController,
@@ -38,6 +41,7 @@ import { TeamService } from './team.service.js';
     StoreSettingsService,
     StoreScheduleService,
     StorePublicationService,
+    PickupService,
     MembershipsService,
     SignupService,
     TeamService,

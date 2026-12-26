@@ -79,6 +79,15 @@ export class AreasApi {
     return this.api.send('GET', `/store/areas${query}`, { cookie: person?.cookie });
   }
 
+  pickup(person: Person | null = this.owner) {
+    return this.api.send('GET', '/store/pickup', { cookie: person?.cookie });
+  }
+
+  turnPickup(isEnabled: unknown, person: Person | null = this.owner) {
+    const options = { cookie: person?.cookie, body: { isEnabled } };
+    return this.api.send('PUT', '/store/pickup', options);
+  }
+
   /** A store that may be published, unless the test says otherwise. */
   async setStore(changes: Record<string, unknown>, tenantId = this.stores.a): Promise<void> {
     const data = { phone: '41900000210', pickupAddress: 'Rua das Camélias, 210', ...changes };
