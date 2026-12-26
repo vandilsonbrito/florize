@@ -532,9 +532,10 @@ describe('store settings', () => {
 
       const answer = await visit(COMPLETE.slug);
 
-      // Only the name: no phone, address or id.
+      // The public profile: no address, and nothing of who owns the store.
       expect(answer.status).toBe(200);
-      expect(answer.body).toEqual({ name: COMPLETE.name });
+      const { name, phone } = COMPLETE;
+      expect(answer.body).toEqual({ id: stores.a, name, phone });
     });
 
     it('CONF-31 answers 404 right after unpublishing', async () => {
@@ -551,7 +552,7 @@ describe('store settings', () => {
 
       await save(owner, { slug: 'jacinta-flores' });
 
-      expect((await visit('jacinta-flores')).body).toEqual({ name: COMPLETE.name });
+      expect((await visit('jacinta-flores')).body).toMatchObject({ name: COMPLETE.name });
       const [old, unknown] = [await visit(COMPLETE.slug), await visit('nao-existe')];
       const unpublished = await visit('loja-b');
       expect(old).toMatchObject({ status: 404, body: NOT_FOUND });

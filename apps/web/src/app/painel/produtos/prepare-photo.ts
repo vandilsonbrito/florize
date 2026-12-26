@@ -6,9 +6,12 @@ export interface PreparedPhoto {
   contentType: string;
   /** In base64, of the bytes that are sent. */
   sha256: string;
+  /** A JPG of the same picture, for the lists of the storefront. */
+  small: { file: Blob; sha256: string };
 }
 
 const LARGEST_SIDE = 1600;
+const SMALL_SIDE = 800;
 const JPG_QUALITY = 0.85;
 
 // The first bytes of each format, the same that the api checks.
@@ -24,10 +27,16 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto | { error:
   const bitmap = contentType && (await createImageBitmap(file).catch(() => null));
   if (!bitmap) return { error: `${file.name} não é JPG nem PNG` };
 
-  const scale = LARGEST_SIDE / Math.max(bitmap.width, bitmap.height);
-  const sent = scale < 1 ? await reduce(bitmap, scale, contentType) : file;
+  const side = Math.max(bitmap.width, bitmap.height);
+  const sent = side > LARGEST_SIDE ? await draw(bitmap, LARGEST_SIDE / side, contentType) : file;
+  const small = await draw(bitmap, Math.min(1, SMALL_SIDE / side), 'image/jpeg');
   bitmap.close();
-  return { file: sent, contentType, sha256: await hash(sent) };
+  return {
+    file: sent,
+    contentType,
+    sha256: await hash(sent),
+    small: { file: small, sha256: await hash(small) },
+  };
 }
 
 async function readContentType(file: File): Promise<string | null> {
@@ -36,12 +45,17 @@ async function readContentType(file: File): Promise<string | null> {
   return found ? found[0] : null;
 }
 
-function reduce(bitmap: ImageBitmap, scale: number, type: string): Promise<Blob> {
+function draw(bitmap: ImageBitmap, scale: number, type: string): Promise<Blob> {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   const context = canvas.getContext('2d')!;
   context.imageSmoothingQuality = 'high';
+  // A JPG has no transparency: without this, what was transparent would be black.
+  if (type === 'image/jpeg') {
+    context.fillStyle = 'white';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return new Promise((resolve, reject) => {
     canvas.toBlob(

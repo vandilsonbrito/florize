@@ -346,4 +346,12 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
+### AD-044 (active)
+- **Decision**: Cada foto tem também uma cópia JPG de até 800 pixels, criada no navegador ao enviar e usada nas listas da vitrine. A velocidade da página da loja é medida com o Lighthouse na suíte de testes.
+- **Reason**: A lista de 24 arranjos cai de cerca de 9,6 MB para 1,7 MB sem gastar o servidor, e uma mudança que deixe a página lenta reprova o PR. Resposta do usuário: "aprovo o plano, pode seguir e mergear os três PRs".
+- **Trade-off**: Dois arquivos por foto, e as fotos enviadas antes precisam ser enviadas de novo.
+- **Scope**: produtos, vitrine-e-carrinho, publicacao-aws
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
@@ -59,6 +60,9 @@ describe('the photos of a product', () => {
   const readAuthorized = () =>
     api.received(AUTHORIZE).map(({ body }) => JSON.parse(body) as { size: number });
 
+  const readSent = () =>
+    api.requests.map(({ route }) => route).filter((route) => route.startsWith('PUT /storage/'));
+
   /** An answer that waits until the test lets it go. */
   function hold(route: string, status = 200): () => void {
     let release = () => {};
@@ -88,6 +92,50 @@ describe('the photos of a product', () => {
     await expect.poll(() => findPhotos(page).count()).toBe(2);
     expect(await page.getByRole('progressbar').count()).toBe(0);
   });
+
+  it('VITR-56 sends the small copy first, and then the photo, as the api authorized', async () => {
+    const page = await open();
+
+    await choose(page, jpg('rosas.jpg'));
+
+    await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg']);
+    expect(readSent()).toEqual(['PUT /storage/photo-1-small', 'PUT /storage/photo-1']);
+    const [small] = api.received('PUT /storage/photo-1-small');
+    const sha256 = createHash('sha256').update(small!.bytes).digest('base64');
+    expect(readAuthorized()[0]).toMatchObject({
+      small: { size: small!.bytes.length, sha256 },
+    });
+    expect(small!.headers).toMatchObject({
+      'content-type': 'image/jpeg',
+      'x-amz-checksum-sha256': sha256,
+    });
+  });
+
+  it.each([
+    ['copy', 'PUT /storage/photo-1-small', 1, 0],
+    ['photo', 'PUT /storage/photo-1', 1, 1],
+  ])(
+    'VITR-56 fails the photo once when the %s is refused, and sends both again',
+    async (_name, route, smallSent, largeSent) => {
+      const page = await open();
+      api.answer(route, { status: 500 });
+      await choose(page, jpg('rosas.jpg'));
+      const retry = page.getByRole('button', { name: 'Tentar de novo rosas.jpg' });
+      await retry.waitFor();
+      expect(await page.getByText(/^rosas\.jpg não foi enviada\./).count()).toBe(1);
+      expect(api.received('PUT /storage/photo-1-small')).toHaveLength(smallSent);
+      expect(api.received('PUT /storage/photo-1')).toHaveLength(largeSent);
+      api.followContractOn(route);
+
+      await retry.click();
+
+      await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg']);
+      expect(readSent().slice(smallSent + largeSent)).toEqual([
+        'PUT /storage/photo-2-small',
+        'PUT /storage/photo-2',
+      ]);
+    },
+  );
 
   it('PROD-15 keeps the order of the choice, even when the last one arrives first', async () => {
     const page = await open();
@@ -242,6 +290,18 @@ describe('the photos of a product', () => {
     await expect.poll(() => readPhotos(page)).toEqual(['Foto rosas.jpg']);
   });
 
+  it('VITR-56 gives up a copy that stopped for one minute, without sending the photo', async () => {
+    const page = await open(STOPPED_CLOCK);
+    hold('PUT /storage/photo-1-small');
+    await choose(page, jpg('rosas.jpg'));
+    await expect.poll(() => api.received('PUT /storage/photo-1-small').length).toBe(1);
+
+    await page.clock.runFor(60_000);
+
+    await findFailure(page).waitFor({ timeout: 5_000 });
+    expect(api.received('PUT /storage/photo-1')).toEqual([]);
+  });
+
   /** In the place of the request to the storage, so that the test says when the upload moves. */
   interface FakeUpload {
     upload: { onprogress(event: { loaded: number; total: number }): void };
@@ -256,10 +316,19 @@ describe('the photos of a product', () => {
         upload = {};
         status = 0;
         onloadend = () => {};
-        open() {}
+        isSmall = false;
+        open(_method: string, url: string) {
+          this.isSmall = url.endsWith('-small');
+        }
         setRequestHeader() {}
         send() {
-          (window as FakeWindow).sent = this as unknown as FakeUpload;
+          // The small copy arrives at once: the test drives the upload of the photo.
+          if (this.isSmall) {
+            this.status = 200;
+            queueMicrotask(() => this.onloadend());
+          } else {
+            (window as FakeWindow).sent = this as unknown as FakeUpload;
+          }
         }
         abort() {
           this.onloadend();

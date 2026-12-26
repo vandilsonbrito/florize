@@ -238,6 +238,20 @@ describe('reading and editing a product', () => {
     expect(await catalog.snapshot()).toEqual(before);
   });
 
+  it('VITR-56 saves the price of a product whose photo has no copy, with the storage off', async () => {
+    const product = await catalog.createProduct();
+    // As the photos sent before there was a small copy.
+    await catalog.deleteFile(`${catalog.stores.a}/${product.photos[0]!.id}-small`);
+    await catalog.storage.freeze();
+
+    const answer = await catalog
+      .update(product.id, { priceCents: 100, photoIds: photoIds(product) })
+      .finally(() => catalog.storage.unfreeze());
+
+    expect(answer.status).toBe(200);
+    expect(answer.body).toMatchObject({ priceCents: 100 });
+  });
+
   const WAITING = `SELECT 1 FROM pg_stat_activity
     WHERE usename = 'florize_app' AND wait_event_type = 'Lock'`;
 

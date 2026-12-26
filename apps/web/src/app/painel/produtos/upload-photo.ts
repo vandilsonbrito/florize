@@ -9,35 +9,47 @@ const STALL_MS = 60_000;
 
 const NO_ANSWER = 'A conexão caiu ou o armazenamento não respondeu.';
 
-interface Authorization {
-  id: string;
+interface UploadAddress {
   url: string;
   headers: Record<string, string>;
 }
 
-/** Asks the api for an authorization and sends the file straight to the storage. */
+interface Authorization extends UploadAddress {
+  id: string;
+  small: UploadAddress;
+}
+
+/** Asks the api for an authorization and sends the two files straight to the storage. */
 export async function uploadPhoto(
-  { file, contentType, sha256 }: PreparedPhoto,
+  { file, contentType, sha256, small }: PreparedPhoto,
   onPercent: (percent: number) => void,
 ): Promise<{ photoId: string } | { reason: string }> {
   let authorization: Authorization | undefined;
   const failure = await sendToApi(
     'POST',
     '/api/v1/product-photos',
-    { contentType, size: file.size, sha256 },
+    {
+      contentType,
+      size: file.size,
+      sha256,
+      small: { size: small.file.size, sha256: small.sha256 },
+    },
     (body) => (authorization = body as Authorization),
   );
   if (failure) return { reason: getFailureMessage(failure, 'enviar a foto') };
 
-  const isSent = await putFile(authorization!, file, onPercent);
+  // The small one first. The percentage on the screen is the one of the photo.
+  const isSent =
+    (await putFile(authorization!.small, small.file)) &&
+    (await putFile(authorization!, file, onPercent));
   return isSent ? { photoId: authorization!.id } : { reason: NO_ANSWER };
 }
 
 /** With `XMLHttpRequest`, because `fetch` does not tell how much was sent. */
 function putFile(
-  { url, headers }: Authorization,
+  { url, headers }: UploadAddress,
   file: Blob,
-  onPercent: (percent: number) => void,
+  onPercent: (percent: number) => void = () => {},
 ): Promise<boolean> {
   return new Promise((resolve) => {
     const request = new XMLHttpRequest();

@@ -1,5 +1,7 @@
 # Vitrine e carrinho Specification
 
+**Approved**: 2026-12-25 - user: "aprovo a spec da vitrine-e-carrinho, pode seguir"
+
 ## Problem Statement
 
 O cliente precisa conhecer os arranjos de uma floricultura e montar o pedido pelo celular, sem criar conta. Hoje ele depende de conversar com a loja para saber o que há e quanto custa. Esta spec cobre a página da loja, a página do produto e o carrinho, até o toque que leva à escolha do horário.
@@ -42,6 +44,8 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | Mensagem do cartão com quantidade 2 ou mais | Um cartão igual em cada arranjo. Mensagens diferentes ficam em linhas separadas | A mensagem é guardada por item, e o item tem quantidade | y - AD-024, item 38 |
 | Mudar a mensagem de um item do carrinho | "Editar cartão" abre a página do produto com os dados do item e atualiza a mesma linha | O protótipo já leva "Escrever cartão" à página do produto | y - AD-024, item 8 |
 | Destinos dos botões, sugestões, aviso rosa e prazo do carrinho | "Comprar flores" e "Arranjos" levam a "Nossos arranjos"; "Início", ao topo. O carrinho vazio sugere os 2 mais novos. O aviso some com 1 arranjo. O carrinho não vence | Comportamentos pequenos, fechados juntos | y - AD-024, item 39 |
+| Tela de entrega e horário, até `escolha-de-horario` existir | Uma página simples diz que a etapa ainda não está disponível | A vitrine fica pronta antes da agenda, e a primeira publicação só vem depois das duas | y - usuário, 25/12/2026: "aprovo a spec da vitrine-e-carrinho, pode seguir" |
+| Endereço no rodapé, até `areas-de-entrega` existir | Não aparece, com a retirada ligada ou não | Hoje a loja não consegue desligar a retirada, e o endereço pode ser a casa da pessoa | y - usuário, 25/12/2026: "aprovo a spec da vitrine-e-carrinho, pode seguir" |
 
 **Open questions:** none - all resolved or logged above
 
@@ -78,7 +82,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 19. WHILE o carrinho está vazio, WHEN o cliente usa "Ver horários" ou "Horários" o sistema SHALL abrir a tela de `escolha-de-horario` só para consulta, com 1 arranjo e sem seguir para os dados. (AD-024 item 36) `VITR-63`
 20. WHILE há itens no carrinho, WHEN o cliente usa "Ver horários" ou "Horários" o sistema SHALL abrir a tela de `escolha-de-horario` com a quantidade total do carrinho. (RF-13) `VITR-64`
 21. WHEN o cliente usa "Contato" THEN o sistema SHALL abrir uma conversa no WhatsApp com o telefone da loja, sem número de pedido. (AD-003, AD-024 item 6) `VITR-65`
-22. WHILE a retirada está ligada o sistema SHALL mostrar no rodapé o endereço de retirada da loja. (AD-024 item 5) `VITR-66`
+22. WHILE a loja não tem como ligar ou desligar a retirada, o que chega com `areas-de-entrega`, o sistema SHALL não mostrar o endereço da loja no rodapé. (AD-024 item 5) `VITR-66`
 23. WHILE a retirada está desligada o sistema SHALL não mostrar o endereço da loja no rodapé nem devolvê-lo na consulta pública da página. (AD-024 item 5) `VITR-67`
 24. The system SHALL não mostrar horário de funcionamento no rodapé. (AD-024 item 4) `VITR-68`
 25. The system SHALL usar a mesma foto grande, o título "Flores na hora que você marcar." e o mesmo texto de apoio em todas as lojas. (AD-024 item 7) `VITR-69`
@@ -199,6 +203,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 ## Edge Cases
 
 - WHEN o nome do arranjo ocupa mais de uma linha THEN o sistema SHALL mostrá-lo inteiro, sem cobrir o preço. `VITR-47`
+- WHILE a tela de `escolha-de-horario` não existe, WHEN o cliente abre o endereço dela THEN o sistema SHALL dizer que a etapa ainda não está disponível, manter o carrinho e oferecer a volta à loja. `VITR-93`
 - IF nome, descrição ou mensagem contém marcação HTML THEN o sistema SHALL mostrá-la como texto, sem executá-la. `VITR-48`
 - WHEN uma foto não carrega THEN o sistema SHALL manter o espaço dela e mostrar o nome do arranjo. `VITR-49`
 - WHEN a loja é despublicada com um cliente navegando THEN o sistema SHALL responder 404 na próxima página de loja, produto ou carrinho e não apagar o carrinho do navegador. (RN-27) `VITR-50`
@@ -230,7 +235,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 - `design-system`: componentes.
 - `produtos`: definição de "à venda", ordem das fotos e data de criação do produto.
 - `configuracao-da-loja`: publicação, nome, endereço e telefone da loja.
-- `areas-de-entrega`: retirada ligada ou desligada. O endereço vem de `configuracao-da-loja`.
+- `areas-de-entrega`: retirada ligada ou desligada. É ela que passa a mostrar no rodapé o endereço de quem deixou a retirada ligada.
 - `escolha-de-horario`: "Próxima vaga", tela de horários, consulta para 1 arranjo (VITR-63) e o destino de VITR-37.
 - `checkout-e-reserva`: confere preço e disponibilidade de novo, recusa sem reservar se algo mudou (RN-28) e nunca apaga o carrinho.
 - `pagamento-asaas`: esvazia o carrinho ao mostrar o pedido confirmado.
@@ -333,8 +338,9 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | VITR-90 | P1: Manter o carrinho no navegador | Specify | Pending |
 | VITR-91 | P1: Manter o carrinho no navegador | Specify | Pending |
 | VITR-92 | P1: Manter o carrinho no navegador | Specify | Pending |
+| VITR-93 | Edge Cases | Specify | Pending |
 
-**Coverage:** 92 total, 0 mapped to tasks, 92 unmapped ⚠️ (as tarefas ainda não existem)
+**Coverage:** 93 total, 0 mapped to tasks, 93 unmapped ⚠️ (as tarefas ainda não existem)
 
 ---
 
@@ -348,7 +354,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | `vitrine-01-loja-computador`: sem o nome da loja | O nome da loja aparece em texto | y - AD-002 |
 | `vitrine-01-loja-celular` e `vitrine-01-loja-computador`: sem botão para ver outros arranjos | "Ver mais arranjos" quando há mais de 24 à venda | y - AD-024 (item 37) |
 | `vitrine-01-loja-celular`: horário de funcionamento no rodapé | Nada | y - AD-024 (item 4) |
-| `vitrine-01-loja-celular`: endereço da loja sempre no rodapé | Endereço só com a retirada ligada | y - AD-024 (item 5) |
+| `vitrine-01-loja-celular`: endereço da loja sempre no rodapé | Nada, até `areas-de-entrega`. Depois, só com a retirada ligada | y - AD-024 (item 5) e aprovação da spec |
 | `vitrine-03-carrinho`: item com mensagem sem opção de mudá-la | "Editar cartão" | y - AD-024 (item 8) |
 | `vitrine-03-carrinho`: só o preço atual do item | Preço antigo e novo quando o preço mudou, e marca de indisponível quando o item saiu de venda | y - AD-016 |
 
