@@ -22,8 +22,10 @@ async function fetchAvailability(url: string, signal: AbortSignal): Promise<Avai
   return (await response.json()) as Availability;
 }
 
-export function useAvailability(slug: string, quantity: number) {
-  const url = `/api/v1/stores/${slug}/availability?quantity=${quantity}`;
+/** `date` asks for the group that has it. Without it, comes the one of the first possible time. */
+export function useAvailability(slug: string, quantity: number, date: string | null) {
+  const query = `quantity=${quantity}${date ? `&date=${date}` : ''}`;
+  const url = `/api/v1/stores/${slug}/availability?${query}`;
   const [attempt, setAttempt] = useState(0);
   const [answer, setAnswer] = useState<{ ask: string; data: Availability | null }>();
   const ask = `${attempt} ${url}`;
@@ -41,7 +43,8 @@ export function useAvailability(slug: string, quantity: number) {
 
   const isLoading = answer?.ask !== ask;
   return {
-    data: isLoading ? null : answer.data,
+    // While another week comes, the one on the screen stays, with what has the focus.
+    data: answer?.data ?? null,
     hasFailed: !isLoading && answer.data === null,
     retry: () => setAttempt((count) => count + 1),
   };

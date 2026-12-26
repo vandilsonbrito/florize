@@ -65,7 +65,9 @@ describe('the choice of the day and the time', () => {
   }
 
   const findDays = (page: Page) => page.getByRole('group', { name: 'Dia' }).getByRole('button');
-  const findDay = (page: Page, day: number) => findDays(page).filter({ hasText: ` ${day} de ` });
+  // A text would be trimmed, and "6 de" is also in "16 de".
+  const findDay = (page: Page, day: number) =>
+    findDays(page).filter({ hasText: new RegExp(`\\b${day} de `) });
   const findSlots = (page: Page, date: string) =>
     page.getByRole('group', { name: date }).getByRole('button');
   const findSlot = (page: Page, hours: string) =>
@@ -102,6 +104,7 @@ describe('the choice of the day and the time', () => {
       'seg. 10 de maio, Fechado',
       'ter. 11 de maio, Com vaga',
       'qua. 12 de maio, Com vaga',
+      'Outra data',
     ]);
   });
 
@@ -279,8 +282,95 @@ describe('the choice of the day and the time', () => {
     await findDays(page).first().waitFor();
   });
 
+  const findOtherDate = (page: Page) => page.getByRole('button', { name: 'Outra data' });
+  const findPrevious = (page: Page) => page.getByRole('button', { name: 'Semana anterior' });
+  const findNext = (page: Page) => page.getByRole('button', { name: 'Próxima semana' });
+  const hasFocusOnDays = (page: Page) =>
+    page.getByRole('group', { name: 'Dia' }).evaluate((grid) => grid === document.activeElement);
+
+  it('HORA-15 shows the 7 days that follow "Outra data" in the same grid', async () => {
+    const [closed, soldOut] = [api.stores.get(SLUG)!.days[8]!, api.stores.get(SLUG)!.days[9]!];
+    Object.assign(closed, { isClosed: true, windows: [] });
+    soldOut.windows = soldOut.windows.map((item) => ({ ...item, vacancies: 0 }));
+    const page = await open();
+
+    await findOtherDate(page).press('Enter');
+    await findDay(page, 13).waitFor();
+
+    expect(await read(findDays(page))).toEqual([
+      'qui. 13 de maio, Com vaga',
+      'sex. 14 de maio, Fechado',
+      'sáb. 15 de maio, Esgotado',
+      'dom. 16 de maio, Com vaga',
+      'seg. 17 de maio, Com vaga',
+      'ter. 18 de maio, Com vaga',
+      'qua. 19 de maio, Com vaga',
+    ]);
+    expect(asked().at(-1)).toBe(`${AVAILABILITY}?quantity=2&date=2027-05-13`);
+    expect(await findOtherDate(page).count()).toBe(0);
+    expect(await findPrevious(page).isEnabled()).toBe(true);
+    expect(await findNext(page).isEnabled()).toBe(true);
+    expect(await hasFocusOnDays(page)).toBe(true);
+    expect(await isPressed(findDay(page, 13))).toBe('true');
+    expect(await isPressed(findSlot(page, '10h às 12h'))).toBe('true');
+  });
+
+  it('HORA-15 goes back to the first week, where there is no week before', async () => {
+    const page = await open();
+    await findOtherDate(page).click();
+    await findDay(page, 13).waitFor();
+
+    await findPrevious(page).press('Enter');
+    await findDay(page, 6).waitFor();
+
+    expect(await findPrevious(page).isDisabled()).toBe(true);
+    expect(await findNext(page).isEnabled()).toBe(true);
+    expect(await findOtherDate(page).count()).toBe(0);
+    expect(await hasFocusOnDays(page)).toBe(true);
+  });
+
+  it('HORA-15 stops at the last date that the store takes', async () => {
+    const page = await open();
+    await findOtherDate(page).click();
+
+    for (const first of [13, 20, 27]) {
+      await findDay(page, first).waitFor();
+      await findNext(page).click();
+    }
+    await findDay(page, 3).waitFor();
+
+    expect(await findDays(page).count()).toBe(3);
+    expect(await findNext(page).isDisabled()).toBe(true);
+    expect(await findPrevious(page).isEnabled()).toBe(true);
+  });
+
+  it('HORA-15 offers the week before when the first possible time is in a later one', async () => {
+    for (const day of api.stores.get(SLUG)!.days.slice(0, 7)) {
+      Object.assign(day, { isClosed: true, windows: [] });
+    }
+
+    const page = await open();
+
+    expect(await findDay(page, 13).count()).toBe(1);
+    expect(await findPrevious(page).isEnabled()).toBe(true);
+    expect(await findOtherDate(page).count()).toBe(0);
+  });
+
+  it('HORA-15 has no other date when the limit is within the first 7 days', async () => {
+    const store = api.stores.get(SLUG)!;
+    store.days = store.days.slice(0, 5);
+
+    const page = await open();
+
+    expect(await findDays(page).count()).toBe(5);
+    expect(await findOtherDate(page).count()).toBe(0);
+    expect(await findNext(page).count()).toBe(0);
+  });
+
   it.each([320, 390, 1280])('HORA-59 has no horizontal scroll at %i px', async (width) => {
     const page = await open(3, { width });
+    await findOtherDate(page).click();
+    await findNext(page).waitFor();
 
     const sizes = await page.evaluate(() => [
       document.documentElement.scrollWidth,

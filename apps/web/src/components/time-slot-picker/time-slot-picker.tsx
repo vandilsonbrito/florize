@@ -1,6 +1,7 @@
 'use client';
 
 import { Ban, Calendar, Circle, CircleCheck } from 'lucide-react';
+import type { Ref } from 'react';
 import {
   CLOSED,
   findFirstAvailableSlot,
@@ -46,6 +47,8 @@ export function TimeSlotPicker({ selectedSlotId, ...gridProps }: TimeSlotPickerP
 type DayGridProps = Omit<TimeSlotPickerProps, 'selectedSlotId' | 'onRequestOtherDate'> & {
   /** Without it, the grid has only the days. */
   onRequestOtherDate?: () => void;
+  /** For a screen that moves the focus to the days when they change. */
+  ref?: Ref<HTMLDivElement>;
 };
 
 /** The days alone, for a screen that shows something between them and the slots. */
@@ -55,9 +58,16 @@ export function DayGrid({
   selectedDate,
   onSelect,
   onRequestOtherDate,
+  ref,
 }: DayGridProps) {
   return (
-    <div role="group" aria-label="Dia" className={styles.days}>
+    <div
+      ref={ref}
+      tabIndex={ref ? -1 : undefined}
+      role="group"
+      aria-label="Dia"
+      className={styles.days}
+    >
       {days.map((day) => (
         <DayButton
           key={day.date}

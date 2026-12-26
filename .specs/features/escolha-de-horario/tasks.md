@@ -274,9 +274,9 @@ T17
 
 **Done when**:
 
-- [ ] Nas pontas, o botão correspondente fica indisponível
-- [ ] O foco vai para o grupo novo
-- [ ] A verificação `full` passa
+- [x] Nas pontas, o botão correspondente fica indisponível
+- [x] O foco vai para o grupo novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

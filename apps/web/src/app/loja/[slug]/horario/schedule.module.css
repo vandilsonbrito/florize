@@ -31,8 +31,18 @@
 }
 
 /* The day and its times stand apart from the grid. */
-.schedule > div:not(:first-child, [role='group']) {
+.dayHeading {
   margin-top: var(--espaco-16);
+}
+
+.weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+.weeks > * {
+  flex: 1;
 }
 
 .places,
