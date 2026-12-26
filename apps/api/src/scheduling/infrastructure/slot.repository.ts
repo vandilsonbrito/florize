@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction } from '../../shared/database/database.service.js';
+import type { WeekChanges } from '../domain/week.js';
 
 /** What a reservation asks for, and the rules of the store that it must respect. */
 export interface ReservationRequest {
@@ -78,5 +79,35 @@ export class SlotRepository {
         AND id = ${slotId}::uuid
         AND reserved_units >= ${units}::int`;
     return changed === 1;
+  }
+
+  /**
+   * The dates, from `from` on, whose records keep a change of the week out: the record of a time
+   * that was removed or changed, or one that crosses a time that is new or changed.
+   */
+  async listKeptDates(
+    { client, tenantId }: TenantTransaction,
+    { from, removed, changed }: WeekChanges & { from: string },
+  ): Promise<string[]> {
+    const rows = await client.$queryRaw<{ date: string }[]>`
+      SELECT DISTINCT kept.slot_date::text AS date
+      FROM capacity_slots kept
+      WHERE kept.tenant_id = ${tenantId}::uuid
+        AND kept.slot_date >= ${from}::date
+        AND (
+          EXISTS (
+            SELECT 1 FROM jsonb_to_recordset(${JSON.stringify(removed)}::jsonb)
+              AS gone (weekday int, "startsAt" time, "endsAt" time)
+            WHERE gone.weekday = EXTRACT(DOW FROM kept.slot_date)
+              AND gone."startsAt" = kept.starts_at
+              AND gone."endsAt" = kept.ends_at)
+          OR EXISTS (
+            SELECT 1 FROM jsonb_to_recordset(${JSON.stringify(changed)}::jsonb)
+              AS other (weekday int, "startsAt" time, "endsAt" time)
+            WHERE other.weekday = EXTRACT(DOW FROM kept.slot_date)
+              AND other."startsAt" < kept.ends_at
+              AND kept.starts_at < other."endsAt"))
+      ORDER BY date`;
+    return rows.map(({ date }) => date);
   }
 }

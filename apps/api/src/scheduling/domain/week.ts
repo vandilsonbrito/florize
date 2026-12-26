@@ -14,6 +14,24 @@ export const MAX_WINDOWS = 168;
 export const endsAfterStart = ({ startsAt, endsAt }: { startsAt: string; endsAt: string }) =>
   endsAt > startsAt;
 
+export interface WeekChanges {
+  /** The times that left the week. */
+  removed: WeekWindow[];
+  /** The times that are new or have other places. Another start, end or weekday is a new time. */
+  changed: WeekWindow[];
+}
+
+export function diffWeek(before: WeekWindow[], after: WeekWindow[]): WeekChanges {
+  const places = new Map(before.map((window) => [timeOf(window), window.capacity]));
+  const kept = new Set(after.map(timeOf));
+  return {
+    removed: before.filter((window) => !kept.has(timeOf(window))),
+    changed: after.filter((window) => places.get(timeOf(window)) !== window.capacity),
+  };
+}
+
+const timeOf = ({ weekday, startsAt, endsAt }: WeekWindow) => `${weekday} ${startsAt} ${endsAt}`;
+
 /** The positions of the first two times of a weekday that cross. Times that touch do not. */
 export function findOverlap(windows: WeekWindow[]): [number, number] | null {
   for (const [first, window] of windows.entries()) {

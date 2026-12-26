@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { endsAfterStart, findOverlap, type WeekWindow } from './week.js';
+import { diffWeek, endsAfterStart, findOverlap, type WeekWindow } from './week.js';
 
 const window = (startsAt: string, endsAt: string, weekday = 6): WeekWindow => ({
   weekday,
@@ -46,5 +46,36 @@ describe('rules of the week', () => {
     ['23:00', '23:59'],
   ])('AGEN-91 accepts %s to %s', (startsAt, endsAt) => {
     expect(endsAfterStart({ startsAt, endsAt })).toBe(true);
+  });
+});
+
+describe('what a save changes in the week', () => {
+  const morning = window('08:00', '12:00');
+  const afternoon = window('14:00', '18:00');
+
+  it('AGEN-23 finds nothing when the same week is saved', () => {
+    expect(diffWeek([morning, afternoon], [afternoon, morning])).toEqual({
+      removed: [],
+      changed: [],
+    });
+  });
+
+  it('AGEN-25 finds the time whose places changed', () => {
+    const fewer = { ...morning, capacity: 5 };
+
+    expect(diffWeek([morning, afternoon], [fewer, afternoon])).toEqual({
+      removed: [],
+      changed: [fewer],
+    });
+  });
+
+  it('AGEN-103 takes another start, end or weekday as one time removed and one new', () => {
+    for (const other of [
+      window('09:00', '12:00'),
+      window('08:00', '11:00'),
+      window('08:00', '12:00', 0),
+    ]) {
+      expect(diffWeek([morning], [other])).toEqual({ removed: [morning], changed: [other] });
+    }
   });
 });

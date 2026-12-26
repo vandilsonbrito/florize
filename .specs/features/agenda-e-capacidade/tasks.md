@@ -192,10 +192,10 @@ T20
 
 **Done when**:
 
-- [ ] Cada data aparece uma vez, de hoje em diante e em ordem
-- [ ] Uma data com registro só de outro horário não entra na lista
-- [ ] Mudar 8h às 12h para 14h às 18h oferece os dois na data com registro; para 10h às 14h, só o antigo
-- [ ] A verificação `full` passa
+- [x] Cada data aparece uma vez, de hoje em diante e em ordem
+- [x] Uma data com registro só de outro horário não entra na lista
+- [x] Mudar 8h às 12h para 14h às 18h oferece os dois na data com registro; para 10h às 14h, só o antigo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
