@@ -402,7 +402,16 @@ WHERE c.relkind = 'r'
 
 ### Reservar
 
-Parâmetros: `$1` loja, `$2` janela, `$3` data, `$4` quantidade, `$5` fuso, `$6` antecedência mínima em horas, `$7` limite de dias. Os dois comandos rodam na mesma transação.
+Parâmetros: `$1` loja, `$2` janela, `$3` data, `$4` quantidade, `$5` fuso, `$6` antecedência mínima em horas, `$7` limite de dias, `$8` hora atual. Os comandos rodam na mesma transação, a de quem chama, e uma recusa desfaz tudo.
+
+A hora atual vem do processo, e não do `now()` do banco, para o teste poder fixá-la.
+
+```sql
+-- Reserva, passo 0: entrar na fila da loja, junto de outras reservas
+SELECT pg_advisory_xact_lock_shared(hashtextextended($1, 0));
+```
+
+A fila é uma trava do PostgreSQL ligada ao ID da loja, que acaba com a transação. Salvar a semana, ajustar vagas, bloquear, liberar, fechar e reabrir entram sozinhos (`pg_advisory_xact_lock`), e quem chega depois não passa na frente de quem espera. Sem ela, a semana poderia mudar entre os passos 1 e 2, e o total de uma data poderia mudar durante o fechamento.
 
 ```sql
 -- Reserva, passo 1: garantir o registro da data
@@ -426,8 +435,8 @@ WHERE s.tenant_id = $1::uuid AND s.window_id = $2::uuid AND s.slot_date = $3::da
   AND NOT s.is_blocked
   AND s.reserved_units + $4::int <= s.capacity_units
   AND (s.slot_date + s.starts_at) AT TIME ZONE $5::text
-      >= now() + make_interval(hours => $6::int)
-  AND s.slot_date <= (now() AT TIME ZONE $5::text)::date + $7::int
+      >= $8::timestamptz + make_interval(hours => $6::int)
+  AND s.slot_date <= ($8::timestamptz AT TIME ZONE $5::text)::date + $7::int
   AND NOT EXISTS (
     SELECT 1 FROM schedule_closures c
     WHERE c.tenant_id = s.tenant_id AND c.closed_date = s.slot_date)
@@ -438,7 +447,7 @@ Compras simultâneas fazem fila na linha do horário, e cada uma confere as vaga
 
 Num clique duplo pela última vaga, a segunda requisição também recebe zero linhas, embora o pedido exista. Por isso, antes de responder 409, a aplicação procura a `idempotency_key`. Se encontrar, trata a requisição como repetição (RN-15).
 
-**Pagamento atrasado (RN-14):** o worker trava o pedido e repete o passo 2 com `$6 = 0`. Isso recusa um horário que já começou, foi fechado, bloqueado ou está cheio, sem exigir de novo a antecedência mínima.
+**Pagamento atrasado (RN-14):** o worker trava o pedido e repete os passos 0 e 2 com `$6 = 0`. A opção de reservar sem antecedência ainda não existe no código: nasce em `pagamento-asaas`. Isso recusa um horário que já começou, foi fechado, bloqueado ou está cheio, sem exigir de novo a antecedência mínima.
 
 **Disponibilidade:** parte das janelas ativas e usa `capacity_slots` quando há registro. Precisa incluir também registros de janelas desativadas, que continuam valendo (RN-09), e esconder janelas que cruzam com eles na mesma data (RN-25). O dia da semana de uma janela não será editável: a loja desativa a antiga e cria outra.
 
@@ -457,13 +466,13 @@ WHERE tenant_id = $1::uuid AND id = $2::uuid
 RETURNING slot_id, units;
 ```
 
-**Só se uma linha voltar**, o módulo de agenda executa o segundo, na mesma transação, com o `slot_id` e o `units` recebidos:
+**Só se uma linha voltar**, o módulo de agenda executa o segundo, na mesma transação, com o `slot_id` e o `units` recebidos. Ele mexe só na linha do horário e não entra na fila da loja. Zero linhas significa que a devolução passaria do total reservado, e ela é recusada:
 
 ```sql
 -- Liberação, passo 2: devolver as vagas ao horário
 UPDATE capacity_slots
 SET reserved_units = reserved_units - $3::int
-WHERE tenant_id = $1::uuid AND id = $2::uuid;
+WHERE tenant_id = $1::uuid AND id = $2::uuid AND reserved_units >= $3::int;
 ```
 
 Uma segunda tentativa espera a primeira terminar, encontra o status alterado e recebe zero linhas.
