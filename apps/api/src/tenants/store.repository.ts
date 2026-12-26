@@ -25,6 +25,8 @@ export interface StoreProfile {
   id: string;
   name: string;
   phone: string | null;
+  /** `null` unless the store offers the pickup and has saved where it is. */
+  pickupAddress: string | null;
 }
 
 /** What the schedule of the store depends on. */
@@ -128,8 +130,17 @@ export class StoreRepository {
     });
   }
 
-  findProfile({ client }: Transaction, id: string): Promise<StoreProfile> {
-    const select = { id: true, name: true, phone: true };
+  findProfile(
+    { client }: Transaction,
+    id: string,
+  ): Promise<StoreProfile & { isPickupEnabled: boolean }> {
+    const select = {
+      id: true,
+      name: true,
+      phone: true,
+      pickupAddress: true,
+      isPickupEnabled: true,
+    };
     return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 }

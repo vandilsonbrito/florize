@@ -11,6 +11,7 @@ const SETTINGS = {
   timezone: 'America/Sao_Paulo',
   maxAdvanceDays: 30,
 };
+const PICKUP_ADDRESS = SETTINGS.pickupAddress;
 
 describe('the public profile of a store', () => {
   let api: StoreApi;
@@ -71,28 +72,48 @@ describe('the public profile of a store', () => {
     return rows;
   }
 
-  it('VITR-07 VITR-65 answers the id, the name and the phone, and nothing else', async () => {
+  it('VITR-07 VITR-65 answers the id, the name, the phone and the pickup address, and nothing else', async () => {
     const answer = await visit('casa-jacinta');
 
     expect(answer.status).toBe(200);
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE });
+    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
   });
 
-  it.each([true, false])(
-    'VITR-66 VITR-67 keeps the address to itself with the pickup switch %s',
-    async (isPickupEnabled) => {
-      // No route changes this switch yet.
-      await api.database.query(
-        'florize_migrator',
-        'UPDATE tenants SET is_pickup_enabled = $1 WHERE id = $2',
-        [isPickupEnabled, stores.a],
-      );
+  it('AREA-73 shows the address while the pickup is on', async () => {
+    const answer = await visit('casa-jacinta');
 
-      const answer = await visit('casa-jacinta');
+    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
+  });
 
-      expect(answer.body).toEqual({ id: stores.a, ...PROFILE });
-    },
-  );
+  it('AREA-74 VITR-67 keeps the address to itself while the pickup is off', async () => {
+    // A published store needs another way of receiving before the pickup goes off.
+    await api.database.queryAsSuperuser(
+      `INSERT INTO delivery_zones (tenant_id, id, name, cep_start, cep_end, fee_cents)
+       VALUES ($1, gen_random_uuid(), 'Batel', 80420000, 80440999, 1800)`,
+      [stores.a],
+    );
+    const off = await api.send('PUT', '/store/pickup', {
+      cookie: owner.cookie,
+      body: { isEnabled: false },
+    });
+    expect(off.status).toBe(204);
+
+    const answer = await visit('casa-jacinta');
+
+    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: null });
+  });
+
+  it('AREA-74 answers no address for a store that saved none', async () => {
+    // Without an address, a published store delivers and has the pickup off.
+    await api.database.queryAsSuperuser(
+      'UPDATE tenants SET pickup_address = NULL, is_pickup_enabled = false WHERE id = $1',
+      [stores.a],
+    );
+
+    const answer = await visit('casa-jacinta');
+
+    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: null });
+  });
 
   it('VITR-13 VITR-14 VITR-70 answers the same 404 for every store that is not public', async () => {
     await save({ slug: 'jacinta-flores' });
@@ -112,7 +133,7 @@ describe('the public profile of a store', () => {
 
     const answer = await visit('jacinta-flores');
 
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE });
+    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
   });
 
   it('VITR-50 VITR-71 closes the profile on unpublishing, and changes nothing else', async () => {

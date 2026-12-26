@@ -226,9 +226,9 @@ T18
 
 **Done when**:
 
-- [ ] Com a retirada desligada ou sem endereço, vem `null`
-- [ ] Os testes da VITR-66 passam a seguir a AREA-73 e a AREA-74, e os da VITR-67 continuam
-- [ ] A verificação `full` passa
+- [x] Com a retirada desligada ou sem endereço, vem `null`
+- [x] Os testes da VITR-66 passam a seguir a AREA-73 e a AREA-74, e os da VITR-67 continuam
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
