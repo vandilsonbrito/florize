@@ -68,5 +68,12 @@ export function changeQuantity(items: CartItem[], id: string, quantity: number):
 
 export const removeItem = (items: CartItem[], id: string) => items.filter((item) => item.id !== id);
 
+/** The current price of each arrangement becomes the one the customer saw. */
+export const acceptPrices = (items: CartItem[], prices: Map<string, number>) =>
+  items.map((item) => ({
+    ...item,
+    seenPriceCents: prices.get(item.productId) ?? item.seenPriceCents,
+  }));
+
 export const subtotalCents = (lines: { quantity: number; priceCents: number }[]) =>
   lines.reduce((total, line) => total + line.quantity * line.priceCents, 0);

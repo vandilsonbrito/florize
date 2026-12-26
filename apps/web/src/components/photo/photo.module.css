@@ -1,0 +1,11 @@
+.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-12);
+  overflow: hidden;
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+  text-align: center;
+  background: var(--cinza-claro);
+}

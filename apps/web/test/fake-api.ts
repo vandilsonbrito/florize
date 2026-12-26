@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
+import { answerStorefront, publishedStores } from './fake-storefront';
 
 const SESSION_COOKIE = '__Host-florize_session';
 const TOKEN = 'token-of-the-session';
@@ -154,6 +155,9 @@ export class FakeApi {
   /** The products that are not archived, from the newest to the oldest. */
   products: Product[] = [];
 
+  /** What the public pages show. */
+  stores = publishedStores();
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
@@ -190,6 +194,20 @@ export class FakeApi {
     this.server.close();
   }
 
+  /** Nothing listens at the address until `accept`, so every connection is refused. */
+  async refuse(): Promise<void> {
+    const closed = new Promise((resolve) => this.server.close(resolve));
+    this.server.closeAllConnections();
+    await closed;
+  }
+
+  /** Listens again at the same address. */
+  async accept(): Promise<void> {
+    if (this.server.listening) return;
+    const port = Number(new URL(this.url).port);
+    await new Promise<void>((resolve) => this.server.listen(port, resolve));
+  }
+
   /** Back to the start, for the next test. */
   reset(): void {
     this.requests = [];
@@ -199,6 +217,7 @@ export class FakeApi {
     this.settings = { ...SETTINGS };
     this.resetTeam();
     this.products = catalog();
+    this.stores = publishedStores();
     this.photoCount = 0;
     this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
@@ -275,6 +294,7 @@ export class FakeApi {
       case 'POST /api/v1/password-resets':
         return this.askForLink(body);
       default:
+        if (route.startsWith('GET /api/v1/stores/')) return answerStorefront(this.stores, route);
         if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
         if (route === 'POST /api/v1/product-photos') {

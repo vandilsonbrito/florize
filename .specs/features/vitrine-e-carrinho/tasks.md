@@ -83,6 +83,7 @@ T12 → T13
 T13 → T14
 T14 → T15
 T15 → T16
+T10 → T21
 ```
 
 ### Phase 4: Fechamento
@@ -109,10 +110,10 @@ T20
 
 **Done when**:
 
-- [ ] Uma foto de 1.600×1.200 gera também uma JPG de 800×600; uma menor que 800 px não é aumentada
-- [ ] Um PNG com transparência vira JPG com fundo branco
-- [ ] A foto grande continua igual à de hoje
-- [ ] A verificação `full` passa
+- [x] Uma foto de 1.600×1.200 gera também uma JPG de 800×600; uma menor que 800 px não é aumentada
+- [x] Um PNG com transparência vira JPG com fundo branco
+- [x] A foto grande continua igual à de hoje
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -127,11 +128,11 @@ T20
 
 **Done when**:
 
-- [ ] A autorização da cópia aceita 1.048.576 bytes e recusa 1.048.577
-- [ ] Um produto não é salvo se uma das duas não chegou ou não começa como foto
-- [ ] Se qualquer envio falha, a foto falha uma vez só, e "Tentar de novo" envia as duas
-- [ ] Os testes de `produtos` continuam passando
-- [ ] A verificação `full` passa
+- [x] A autorização da cópia aceita 1.048.576 bytes e recusa 1.048.577
+- [x] Um produto não é salvo se uma das duas não chegou ou não começa como foto
+- [x] Se qualquer envio falha, a foto falha uma vez só, e "Tentar de novo" envia as duas
+- [x] Os testes de `produtos` continuam passando
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -146,11 +147,11 @@ T20
 
 **Done when**:
 
-- [ ] Loja inexistente, não publicada e com endereço antigo recebem o mesmo 404
-- [ ] A resposta tem só `id`, `name` e `phone`, com a retirada ligada ou desligada
-- [ ] Trocar o endereço da loja mantém o ID
-- [ ] Despublicar muda só a publicação: nenhuma outra linha do banco é alterada
-- [ ] A verificação `full` passa
+- [x] Loja inexistente, não publicada e com endereço antigo recebem o mesmo 404
+- [x] A resposta tem só `id`, `name` e `phone`, com a retirada ligada ou desligada
+- [x] Trocar o endereço da loja mantém o ID
+- [x] Despublicar muda só a publicação: nenhuma outra linha do banco é alterada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -165,11 +166,11 @@ T20
 
 **Done when**:
 
-- [ ] Só entram os que estão à venda, do mais novo ao mais antigo, sem repetir entre páginas com a mesma data
-- [ ] Cada item tem só ID, nome, preço e o endereço da cópia pequena
-- [ ] Um pedido de 500 por página devolve 100
-- [ ] O número de consultas não muda com 1 ou com 100 arranjos
-- [ ] A verificação `full` passa
+- [x] Só entram os que estão à venda, do mais novo ao mais antigo, sem repetir entre páginas com a mesma data
+- [x] Cada item tem só ID, nome, preço e o endereço da cópia pequena
+- [x] Um pedido de 500 por página devolve 100
+- [x] O número de consultas não muda com 1 ou com 100 arranjos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -184,10 +185,10 @@ T20
 
 **Done when**:
 
-- [ ] Volta só o que está à venda nesta loja, com o preço atual
-- [ ] 20 IDs são aceitos; 21 ou um ID malformado respondem 422
-- [ ] Os IDs não aparecem em nenhum registro
-- [ ] A verificação `full` passa
+- [x] Volta só o que está à venda nesta loja, com o preço atual
+- [x] 20 IDs são aceitos; 21 ou um ID malformado respondem 422
+- [x] Os IDs não aparecem em nenhum registro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -202,10 +203,10 @@ T20
 
 **Done when**:
 
-- [ ] Indisponível, arquivado, inexistente, malformado e de outra loja recebem o mesmo 404
-- [ ] As fotos vêm grandes e na ordem da loja
-- [ ] A resposta não tem disponibilidade, data nem arquivo interno
-- [ ] A verificação `full` passa
+- [x] Indisponível, arquivado, inexistente, malformado e de outra loja recebem o mesmo 404
+- [x] As fotos vêm grandes e na ordem da loja
+- [x] A resposta não tem disponibilidade, data nem arquivo interno
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -220,10 +221,10 @@ T20
 
 **Done when**:
 
-- [ ] Para cada rota: a loja B nunca aparece pelo endereço da loja A, e uma loja informada pelo cliente é ignorada
-- [ ] Despublicar fecha as três rotas na requisição seguinte
-- [ ] Com o banco parado, a falha entra no log com o ID de correlação e sem a busca
-- [ ] A verificação `full` passa
+- [x] Para cada rota: a loja B nunca aparece pelo endereço da loja A, e uma loja informada pelo cliente é ignorada
+- [x] Despublicar fecha as três rotas na requisição seguinte
+- [x] Com o banco parado, a falha entra no log com o ID de correlação e sem a busca
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -240,11 +241,11 @@ T20
 
 **Done when**:
 
-- [ ] 19 arranjos aceitam mais 1; 20 não aceitam, e o carrinho fica igual
-- [ ] A mesma mensagem soma na linha; outra mensagem cria outra linha
-- [ ] Editar para uma mensagem que já existe junta as duas linhas, sem passar de 20
-- [ ] 200 caracteres com emoji são aceitos, e o 201º é cortado
-- [ ] A verificação `quick` passa
+- [x] 19 arranjos aceitam mais 1; 20 não aceitam, e o carrinho fica igual
+- [x] A mesma mensagem soma na linha; outra mensagem cria outra linha
+- [x] Editar para uma mensagem que já existe junta as duas linhas, sem passar de 20
+- [x] 200 caracteres com emoji são aceitos, e o 201º é cortado
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -259,11 +260,11 @@ T20
 
 **Done when**:
 
-- [ ] Duas abas que adicionam ao mesmo tempo mantêm os dois itens
-- [ ] Texto inválido, versão desconhecida e campos trocados abrem o carrinho vazio, sem erro
-- [ ] Com o armazenamento bloqueado, o carrinho funciona e o aviso aparece
-- [ ] Esvaziar o de uma loja mantém o de outra
-- [ ] A verificação `quick` passa
+- [x] Duas abas que adicionam ao mesmo tempo mantêm os dois itens
+- [x] Texto inválido, versão desconhecida e campos trocados abrem o carrinho vazio, sem erro
+- [x] Com o armazenamento bloqueado, o carrinho funciona e o aviso aparece
+- [x] Esvaziar o de uma loja mantém o de outra
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -280,11 +281,11 @@ T20
 
 **Done when**:
 
-- [ ] Loja não publicada responde com o código 404, e não 200
-- [ ] As duas telas conferem com as capturas, com as diferenças aprovadas
-- [ ] O carregamento confere com `estado-vitrine-carregando.png`
-- [ ] Sem o interruptor de retirada, o endereço não está na página nem na resposta da api
-- [ ] A verificação `full` passa
+- [x] Loja não publicada responde com o código 404, e não 200
+- [x] As duas telas conferem com as capturas, com as diferenças aprovadas
+- [x] O carregamento confere com `estado-vitrine-carregando.png`
+- [x] Sem o interruptor de retirada, o endereço não está na página nem na resposta da api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -299,10 +300,10 @@ T20
 
 **Done when**:
 
-- [ ] Com 24 não há botão; com 25 há, e ele some depois de usado
-- [ ] Um arranjo novo no meio não aparece duas vezes
-- [ ] Depois de carregar, o foco vai para o primeiro arranjo novo
-- [ ] A verificação `full` passa
+- [x] Com 24 não há botão; com 25 há, e ele some depois de usado
+- [x] Um arranjo novo no meio não aparece duas vezes
+- [x] Depois de carregar, o foco vai para o primeiro arranjo novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -317,11 +318,11 @@ T20
 
 **Done when**:
 
-- [ ] A tela confere com a captura
-- [ ] A foto muda com o dedo, com o teclado e com as setas, e "2 de 3" acompanha
-- [ ] Com uma foto só não há contador nem setas; sem descrição, não sobra espaço
-- [ ] A 1.280 px, a coluna tem 560 px e fica no centro
-- [ ] A verificação `full` passa
+- [x] A tela confere com a captura
+- [x] A foto muda com o dedo, com o teclado e com as setas, e "2 de 3" acompanha
+- [x] Com uma foto só não há contador nem setas; sem descrição, não sobra espaço
+- [x] A 1.280 px, a coluna tem 560 px e fica no centro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -336,11 +337,11 @@ T20
 
 **Done when**:
 
-- [ ] O total do botão acompanha a quantidade
-- [ ] A mensagem não aparece no endereço nem em nenhuma requisição
-- [ ] Editar muda a mesma linha; voltar sem salvar não muda nada
-- [ ] Um código de linha que não existe mais abre o arranjo como novo
-- [ ] A verificação `full` passa
+- [x] O total do botão acompanha a quantidade
+- [x] A mensagem não aparece no endereço nem em nenhuma requisição
+- [x] Editar muda a mesma linha; voltar sem salvar não muda nada
+- [x] Um código de linha que não existe mais abre o arranjo como novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -355,11 +356,11 @@ T20
 
 **Done when**:
 
-- [ ] As duas telas conferem com as capturas
-- [ ] Remover o último item mostra o carrinho vazio, com o foco no título
-- [ ] "Voltar" leva ao arranjo de onde a pessoa veio ou, sem ele, à loja
-- [ ] O aviso cita o total de arranjos a partir de 2 e some com 1
-- [ ] A verificação `full` passa
+- [x] As duas telas conferem com as capturas
+- [x] Remover o último item mostra o carrinho vazio, com o foco no título
+- [x] "Voltar" leva ao arranjo de onde a pessoa veio ou, sem ele, à loja
+- [x] O aviso cita o total de arranjos a partir de 2 e some com 1
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -374,11 +375,11 @@ T20
 
 **Done when**:
 
-- [ ] Enquanto confere, os itens aparecem e o botão espera
-- [ ] O preço novo só vira o visto quando a pessoa segue
-- [ ] Com item indisponível, o botão fica parado e diz o que fazer
-- [ ] Se a conferência falha, dá para seguir
-- [ ] A verificação `full` passa
+- [x] Enquanto confere, os itens aparecem e o botão espera
+- [x] O preço novo só vira o visto quando a pessoa segue
+- [x] Com item indisponível, o botão fica parado e diz o que fazer
+- [x] Se a conferência falha, dá para seguir
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -393,13 +394,30 @@ T20
 
 **Done when**:
 
-- [ ] O carrinho continua igual depois de abrir e voltar
-- [ ] Uma loja não publicada responde 404 também aqui
-- [ ] A verificação `full` passa
+- [x] O carrinho continua igual depois de abrir e voltar
+- [x] Uma loja não publicada responde 404 também aqui
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): say that the schedule is not ready`
+
+#### T21: Falar com a loja pelo rodapé
+
+**What**: Link "Falar com a loja" no rodapé da página da loja
+**Where**: `apps/web/src/app/loja/[slug]/store-footer.tsx`
+**Depends on**: T10
+**Requirement**: VITR-94
+
+**Done when**:
+
+- [x] O link abre `https://wa.me/55{telefone}`, sem mensagem pronta, a 390 e a 1.280 px
+- [x] As duas fotos da página da loja são refeitas
+- [x] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): talk to the store from the footer`
 
 ### Phase 4 tasks: Fechamento
 
@@ -756,6 +774,9 @@ Proof: run integration | ✓ VITR-55
 
 **C93** - The system SHALL ter LCP de até 2,5 s na página da loja, medido com o Lighthouse em perfil móvel. (VITR-56, Edge Cases)
 Proof: run integration | ✓ VITR-56 opens the page of a store within 2.5 seconds
+
+**C94** - The system SHALL mostrar no rodapé da página da loja, no celular e no computador, o link "Falar com a loja", que abre uma conversa no WhatsApp com o telefone da loja, sem número de pedido. (VITR-94, AC 26)
+Proof: run integration | ✓ VITR-94
 
 ---
 

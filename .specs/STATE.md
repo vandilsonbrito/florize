@@ -354,4 +354,12 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
+### AD-045 (active)
+- **Decision**: O rodapé da página da loja tem o link "Falar com a loja", no celular e no computador. Ele abre o WhatsApp da loja, sem número de pedido.
+- **Reason**: O design só põe "Contato" no menu do computador, e quem está no celular não teria como falar com a loja antes de comprar. Resposta do usuário: "pode incluir o link Falar com a loja, pode seguir".
+- **Trade-off**: O rodapé ganha um item que não está desenhado.
+- **Scope**: vitrine-e-carrinho
+- **Date**: 2026-12-25
+- **Status**: active
+
 ## Handoff

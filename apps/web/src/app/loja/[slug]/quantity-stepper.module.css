@@ -1,0 +1,22 @@
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.bordered {
+  border: 1px solid var(--borda-controle);
+  border-radius: var(--raio-cartao);
+}
+
+.stepper button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.quantity {
+  min-width: 40px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
