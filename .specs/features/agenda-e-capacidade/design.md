@@ -145,6 +145,9 @@ A AD-011 pede teste de mutação na reserva: estragar o código de propósito e 
 - Um horário que a data não oferece, inclusive um novo escondido por um registro antigo, responde 404 ao ajustar, bloquear ou liberar, sem criar registro.
 - Data anterior a hoje: 422 com `PAST_DATE` em `date`.
 - A semana aceita até 168 horários (24 por dia). Bloqueios e fechamentos vêm em páginas, no formato do guia.
+- `unchangedDates` é a lista de datas, como `["2027-01-02"]`, vazia quando nenhuma ficou de fora.
+- Item de `blocks`: `{ "date": "2027-01-02", "windowId": "018f...", "startsAt": "08:00", "endsAt": "12:00", "reserved": 9 }`.
+- Item de `closures`: `{ "date": "2027-01-02", "reason": "Feriado" }`, e `reason` pode ser `null`.
 
 ### Tela Agenda (web)
 
