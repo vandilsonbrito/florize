@@ -419,8 +419,8 @@ T18
 
 **Done when**:
 
-- [ ] Sem violações AA a 390, 640 e 1.280 px
-- [ ] Cadastrar, ligar e testar só com o teclado
+- [x] Sem violações AA a 390, 640 e 1.280 px
+- [x] Cadastrar, ligar e testar só com o teclado
 - [ ] A verificação `full` passa
 
 **Tests**: integration
