@@ -130,9 +130,9 @@ T27
 
 **Done when**:
 
-- [ ] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
-- [ ] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
-- [ ] A verificação `full` passa
+- [x] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
+- [x] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
