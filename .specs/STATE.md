@@ -394,4 +394,12 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-050 (active)
+- **Decision**: O campo "Endereço para retirada", em Configurações, diz que quem só faz entrega pode desligar a retirada em "Áreas de entrega".
+- **Reason**: Sem isso a pessoa não sabe como publicar só com entrega. Resposta do usuário: "Sim".
+- **Trade-off**: Um texto a mais no formulário.
+- **Scope**: configuracao-da-loja, areas-de-entrega
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff

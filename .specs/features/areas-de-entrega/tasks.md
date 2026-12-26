@@ -329,7 +329,7 @@ T18
 **What**: Cartão "Retirada na loja"
 **Where**: `apps/web/src/app/painel/areas/pickup-card.tsx`
 **Depends on**: T11
-**Requirement**: AREA-27, AREA-28, AREA-32, AREA-52, AREA-66, AREA-67, AREA-77
+**Requirement**: AREA-27, AREA-28, AREA-32, AREA-52, AREA-66, AREA-67, AREA-77, AREA-80
 
 **Done when**:
 
@@ -671,3 +671,6 @@ Proof: run integration | ✓ AREA-57
 
 **C79** - The system SHALL passar no axe, sem violações de nível AA, com todos os controles operáveis por teclado. (AREA-58, Edge Cases)
 Proof: run integration | ✓ AREA-58
+
+**C80** - The system SHALL dizer no campo "Endereço para retirada", em Configurações: "Só faz entrega? Desligue a retirada em Áreas de entrega.". (AREA-80, AC 17 da retirada)
+Proof: run integration | ✓ AREA-80

@@ -131,6 +131,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 14. WHILE a loja publicada tem a retirada ligada e endereço salvo the system SHALL mostrar o endereço no rodapé da vitrine. (AD-024 item 5) `AREA-73`
 15. WHILE a retirada está desligada ou sem endereço the system SHALL deixar o endereço fora do rodapé e da resposta pública da loja. (AD-024 item 5) `AREA-74`
 16. The system SHALL dizer no cartão "Retirada na loja" que, com a retirada ligada, o endereço aparece na página da loja. (AD-049) `AREA-77`
+17. The system SHALL dizer no campo "Endereço para retirada", em Configurações: "Só faz entrega? Desligue a retirada em Áreas de entrega.". (AD-050) `AREA-80`
 
 **Independent Test**: Com uma área ligada, desligar a retirada e conferir que a consulta de um CEP não atendido informa retirada indisponível.
 
@@ -303,8 +304,9 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | AREA-77 | P1: Ligar ou desligar a retirada na loja | T14 | Pending |
 | AREA-78 | P2: Testar um CEP no painel | T15 | Pending |
 | AREA-79 | P2: Testar um CEP no painel | T15 | Pending |
+| AREA-80 | P1: Ligar ou desligar a retirada na loja | T14 | Pending |
 
-**Coverage:** 79 total, 79 mapped to tasks, 0 unmapped.
+**Coverage:** 80 total, 80 mapped to tasks, 0 unmapped.
 
 ---
 
@@ -323,7 +325,7 @@ O que a captura não desenha (formulário de área, CEP atendido, retirada desli
 
 - `docs/product/REQUIREMENTS.md` - RF-05, RF-09, RN-01, RN-11, RN-12, RN-23, RN-26, RN-27, RNF-03, RNF-06, RNF-07, RNF-10 e permissões
 - `docs/product/USER_STORIES.md` - US-05
-- `.specs/STATE.md` - AD-008 (ViaCEP não decide taxa), AD-009 (testar CEP e retirada), AD-010 (valores iniciais e telas sem imagem), AD-013 e AD-014 (loja publicada e endereço de retirada), AD-024 (itens 1, 2, 5 e 43 a 45), AD-048, AD-049
+- `.specs/STATE.md` - AD-008 (ViaCEP não decide taxa), AD-009 (testar CEP e retirada), AD-010 (valores iniciais e telas sem imagem), AD-013 e AD-014 (loja publicada e endereço de retirada), AD-024 (itens 1, 2, 5 e 43 a 45), AD-048, AD-049, AD-050
 - `docs/architecture/DATABASE_DESIGN.md`, seção "Faixas de CEP" - faixa com as duas pontas incluídas e áreas ativas sem cruzamento
 - `docs/architecture/ADR/0003-multi-tenancy.md` - isolamento por loja
 - ![painel-06-areas-de-entrega](captures/painel-06-areas-de-entrega.png) - binding - lista de áreas com faixa, taxa e interruptor, teste de CEP com região não atendida e retirada ligada
