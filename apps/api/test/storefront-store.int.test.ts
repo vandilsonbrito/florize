@@ -14,6 +14,7 @@ const SETTINGS = {
 const PICKUP_ADDRESS = SETTINGS.pickupAddress;
 
 describe('the public profile of a store', () => {
+  let PUBLIC: object;
   let api: StoreApi;
   let stores: TwoStores;
   let owner: Person;
@@ -28,6 +29,7 @@ describe('the public profile of a store', () => {
     owner = await api.signUp('Marina Lopes', { tenantId: stores.a, role: 'owner' });
     await save();
     await setPublished(true);
+    PUBLIC = { id: stores.a, ...PROFILE, isDeliveryOffered: false };
   });
 
   afterAll(async () => {
@@ -44,6 +46,13 @@ describe('the public profile of a store', () => {
     api.send('PUT', '/store/publication', { cookie: owner.cookie, body: { isPublished } });
 
   const visit = (slug: string) => api.send('GET', `/stores/${slug}`);
+
+  const addArea = (tenantId: string, isActive = true) =>
+    api.database.queryAsSuperuser(
+      `INSERT INTO delivery_zones (tenant_id, id, name, cep_start, cep_end, fee_cents, is_active)
+       VALUES ($1, gen_random_uuid(), 'Batel', 80420000, 80440999, 1800, $2)`,
+      [tenantId, isActive],
+    );
 
   /** The answer as it arrives, without what differs in every request. */
   async function rawVisit(slug: string) {
@@ -76,22 +85,18 @@ describe('the public profile of a store', () => {
     const answer = await visit('casa-jacinta');
 
     expect(answer.status).toBe(200);
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
+    expect(answer.body).toEqual({ ...PUBLIC, pickupAddress: PICKUP_ADDRESS });
   });
 
   it('AREA-73 shows the address while the pickup is on', async () => {
     const answer = await visit('casa-jacinta');
 
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
+    expect(answer.body).toEqual({ ...PUBLIC, pickupAddress: PICKUP_ADDRESS });
   });
 
   it('AREA-74 VITR-67 keeps the address to itself while the pickup is off', async () => {
     // A published store needs another way of receiving before the pickup goes off.
-    await api.database.queryAsSuperuser(
-      `INSERT INTO delivery_zones (tenant_id, id, name, cep_start, cep_end, fee_cents)
-       VALUES ($1, gen_random_uuid(), 'Batel', 80420000, 80440999, 1800)`,
-      [stores.a],
-    );
+    await addArea(stores.a);
     const off = await api.send('PUT', '/store/pickup', {
       cookie: owner.cookie,
       body: { isEnabled: false },
@@ -100,7 +105,7 @@ describe('the public profile of a store', () => {
 
     const answer = await visit('casa-jacinta');
 
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: null });
+    expect(answer.body).toEqual({ ...PUBLIC, isDeliveryOffered: true, pickupAddress: null });
   });
 
   it('AREA-74 answers no address for a store that saved none', async () => {
@@ -112,7 +117,27 @@ describe('the public profile of a store', () => {
 
     const answer = await visit('casa-jacinta');
 
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: null });
+    expect(answer.body).toEqual({ ...PUBLIC, pickupAddress: null });
+  });
+
+  it('HORA-22 HORA-23 says that the store delivers only while an area is on', async () => {
+    await addArea(stores.a, false);
+
+    expect((await visit('casa-jacinta')).body).toMatchObject({ isDeliveryOffered: false });
+
+    await api.database.queryAsSuperuser('UPDATE delivery_zones SET is_active = true');
+
+    expect((await visit('casa-jacinta')).body).toEqual({
+      ...PUBLIC,
+      isDeliveryOffered: true,
+      pickupAddress: PICKUP_ADDRESS,
+    });
+  });
+
+  it('HORA-23 does not count the area of another store', async () => {
+    await addArea(stores.b);
+
+    expect((await visit('casa-jacinta')).body).toMatchObject({ isDeliveryOffered: false });
   });
 
   it('VITR-13 VITR-14 VITR-70 answers the same 404 for every store that is not public', async () => {
@@ -133,7 +158,7 @@ describe('the public profile of a store', () => {
 
     const answer = await visit('jacinta-flores');
 
-    expect(answer.body).toEqual({ id: stores.a, ...PROFILE, pickupAddress: PICKUP_ADDRESS });
+    expect(answer.body).toEqual({ ...PUBLIC, pickupAddress: PICKUP_ADDRESS });
   });
 
   it('VITR-50 VITR-71 closes the profile on unpublishing, and changes nothing else', async () => {

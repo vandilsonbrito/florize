@@ -402,4 +402,12 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-051 (active)
+- **Decision**: "Outra data" mostra os 7 dias seguintes na mesma grade, com "Semana anterior" e "Próxima semana". Até o checkout existir, "Usar este horário" abre uma página simples que diz que a etapa de dados ainda não está disponível e mantém o carrinho e a escolha.
+- **Reason**: Reaproveita a grade que já existe e entrega a feature sem esperar a seguinte. Resposta do usuário às opções 1A e 2A: "Sim".
+- **Trade-off**: Uma data distante exige mais toques do que em um calendário do mês, e a página simples será trocada em `checkout-e-reserva`.
+- **Scope**: escolha-de-horario, checkout-e-reserva
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff

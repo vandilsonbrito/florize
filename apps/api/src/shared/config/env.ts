@@ -24,6 +24,8 @@ const apiEnvSchema = envSchema.extend({
   // Only for a storage of our own: how the api reaches it, and how the browser does.
   S3_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
   S3_PUBLIC_ENDPOINT: z.url({ protocol: /^https?$/ }).optional(),
+  // Suggests the address of a CEP. Changed only to reach a fake one.
+  VIACEP_URL: z.url({ protocol: /^https?$/ }).default('https://viacep.com.br/ws'),
 });
 
 // Only the worker sends e-mails, so the api never gets the password of the service.

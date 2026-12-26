@@ -1,5 +1,7 @@
 # Escolha de horário Specification
 
+**Approved**: 2026-12-26 - user: "Sim"
+
 ## Problem Statement
 
 Quem compra flores precisa confiar que o arranjo chega no dia e na hora escolhidos. O Florize cumpre isso mostrando só o que a equipe consegue atender para o carrinho inteiro, com a taxa certa para o CEP. Esta feature entrega a consulta de disponibilidade, a etapa "Entrega e horário" da compra e a linha "Próxima vaga" da página da loja.
@@ -42,6 +44,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Seleção ao abrir a etapa | Primeiro dia e primeiro horário possíveis já marcados | AD-024, item 53 | y |
 | Dias mostrados na etapa | 7 dias seguidos, a partir de hoje | AD-024, item 53 | y |
 | Tempo limite do ViaCEP | 3 segundos | AD-024, item 53 | y |
+| O que "Outra data" abre | Os 7 dias seguintes na mesma grade, com "Semana anterior" e "Próxima semana" | AD-051 | y |
+| Destino de "Usar este horário" até o checkout existir | Uma página simples diz que a etapa de dados ainda não está disponível | AD-051 | y |
 
 **Open questions:** none - all resolved or logged above
 
@@ -71,13 +75,15 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHILE um horário novo cruza, em uma data, com um horário antigo que tem registro próprio the system SHALL deixar o novo fora daquela data **HORA-12** (RN-25, AD-004)
 13. WHEN o cliente alterna entre "Entrega" e "Retirada" THEN the system SHALL manter os mesmos horários e as mesmas vagas **HORA-13** (RN-07)
 14. The system SHALL mostrar 7 dias seguidos a partir de hoje, no fuso da loja, sem passar do limite de dias futuros **HORA-14** (RF-13, RN-05)
-15. WHEN o cliente usa "Outra data" THEN the system SHALL permitir escolher qualquer data com horário possível até o limite de dias futuros, com a mesma indicação de possível, esgotado ou fechado **HORA-15** (RN-05, AD-010)
+15. WHEN o cliente usa "Outra data" THEN the system SHALL mostrar os 7 dias seguintes na mesma grade, com a mesma indicação de possível, esgotado ou fechado, e oferecer "Semana anterior" e "Próxima semana" até o limite de dias futuros **HORA-15** (RN-05, AD-051)
 16. WHILE falta menos que a antecedência mínima da loja para um horário começar, ou ele já começou, the system SHALL mostrá-lo riscado, sem opção de escolha e com o texto "Prazo encerrado" **HORA-61** (RN-04, US-07, AD-024)
 17. WHILE uma data só tem horários bloqueados the system SHALL mostrar o dia sem opção de escolha e com o texto "Fechado" **HORA-62** (RN-06, AD-024)
 18. WHILE uma data tem horários visíveis e nenhum possível para o carrinho, por falta de vagas ou por antecedência, the system SHALL mostrar o dia sem opção de escolha e com o texto "Esgotado" **HORA-63** (RF-13, AD-024)
 19. WHEN uma data tem registro próprio só das 8h às 10h e as vagas das 10h às 12h mudaram na semana padrão THEN the system SHALL usar, naquela data, o registro no primeiro horário e o número novo da semana no segundo **HORA-64** (RN-09, AD-021)
 20. The system SHALL informar ao seletor de horário, para cada dia, se ele está fechado, incluindo o dia só com horários bloqueados, esgotado ou com horário possível **HORA-72** (AD-024, FUND-88)
 21. The system SHALL informar ao seletor de horário, para cada horário visível, as vagas livres e se a antecedência venceu, calculada no servidor **HORA-73** (RN-04, AD-024, FUND-138)
+22. WHEN o visitante usa "Ver horários" na página da loja com arranjos no carrinho THEN the system SHALL calcular os horários para a quantidade total do carrinho **HORA-74** (RF-13, VITR-64)
+23. The system SHALL deixar o motivo de uma data fechada fora da resposta pública de horários **HORA-75** (AD-024, AGEN-81)
 
 **Independent Test**: com um horário de 2 vagas livres, abrir a etapa com 2 arranjos e conseguir escolher; voltar, passar o carrinho para 3 e ver o mesmo horário indisponível com o motivo.
 
@@ -146,6 +152,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 10. WHEN o cliente abre a etapa pela primeira vez e há horário possível THEN the system SHALL deixar marcados o primeiro dia possível e o primeiro horário possível dele **HORA-66** (AD-024)
 11. WHEN o visitante usa "Ver horários" na página da loja, ou abre a etapa direto, com o carrinho vazio, THEN the system SHALL mostrar dias e horários calculados para 1 arranjo **HORA-67** (AD-024)
 12. WHILE o carrinho está vazio the system SHALL não oferecer "Usar este horário" e oferecer um caminho para escolher os arranjos **HORA-68** (AD-024)
+13. WHILE a etapa de dados não existe, WHEN o cliente usa "Usar este horário" THEN the system SHALL dizer que a etapa ainda não está disponível, manter o carrinho e a escolha, e oferecer a volta aos horários **HORA-76** (AD-051)
 
 **Independent Test**: trocar o dia, ver o primeiro horário possível marcado, usar o horário e conferir no banco que nenhuma vaga foi ocupada. Esvaziar o carrinho, usar "Ver horários" e ver a disponibilidade para 1 arranjo, sem caminho para a etapa de dados.
 
@@ -197,7 +204,6 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 - IF a loja não existe ou não está publicada THEN the system SHALL responder 404 às consultas de horário, de CEP e de próxima vaga **HORA-54** (US-06, RN-27)
 - WHEN a loja é despublicada enquanto o cliente está na etapa THEN the system SHALL mostrar página não encontrada na consulta seguinte, e não a tela de falha ao carregar **HORA-71** (RN-27, AD-015)
 - WHEN duas lojas têm horários no mesmo dia THEN the system SHALL devolver só os da loja do endereço acessado **HORA-55** (RN-01)
-- IF uma consulta feita pelo endereço de uma loja cita um horário de outra loja THEN the system SHALL responder 404 **HORA-56** (RN-01)
 - WHEN o cliente digita um segundo CEP antes de a resposta do primeiro chegar THEN the system SHALL mostrar só o resultado do último CEP **HORA-57**
 - WHEN um horário mostrado como possível é preenchido por outra pessoa antes de o cliente pagar THEN the system SHALL deixar a decisão para a reserva em `checkout-e-reserva`, que recusa a compra com 409 **HORA-58** (RN-03)
 - WHEN a tela tem 390 px de largura ou mais THEN the system SHALL mostrar todos os dias e horários sem rolagem horizontal **HORA-59** (RNF-07)
@@ -210,7 +216,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Input validation & bounds | HORA-51, HORA-52, HORA-53 |
 | Failure / partial-failure states | HORA-41, HORA-42, HORA-48 |
 | Idempotency / retry / duplicate handling | N/A because a feature só consulta e não grava nada (HORA-36) |
-| Auth boundaries & rate limits | HORA-54, HORA-71, HORA-55, HORA-56. Limite de tentativas: N/A because a RNF-05 só o exige em login, recuperação de senha e checkout |
+| Auth boundaries & rate limits | HORA-54, HORA-71, HORA-55. Limite de tentativas: N/A because a RNF-05 só o exige em login, recuperação de senha e checkout |
 | Concurrency / ordering | HORA-57, HORA-58 |
 | Data lifecycle / expiry | N/A because nenhum dado novo é guardado no servidor; o CEP só é salvo quando o pedido é criado |
 | Observability | HORA-60 |
@@ -278,7 +284,6 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | HORA-53 | Edge Cases | - | Pending |
 | HORA-54 | Edge Cases | - | Pending |
 | HORA-55 | Edge Cases | - | Pending |
-| HORA-56 | Edge Cases | - | Pending |
 | HORA-57 | Edge Cases | - | Pending |
 | HORA-58 | Edge Cases | - | Pending |
 | HORA-59 | Edge Cases | - | Pending |
@@ -296,8 +301,11 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | HORA-71 | Edge Cases | - | Pending |
 | HORA-72 | P1: Ver só os horários que servem para o carrinho | - | Pending |
 | HORA-73 | P1: Ver só os horários que servem para o carrinho | - | Pending |
+| HORA-74 | P1: Ver só os horários que servem para o carrinho | - | Pending |
+| HORA-75 | P1: Ver só os horários que servem para o carrinho | - | Pending |
+| HORA-76 | P1: Usar o horário escolhido | - | Pending |
 
-**Coverage:** 73 total, 0 mapped to tasks, 73 unmapped (as tarefas ainda não existem).
+**Coverage:** 75 total, 75 mapped to tasks, 0 unmapped. HORA-56 foi retirado: nenhuma consulta desta feature recebe um horário, e HORA-55 prova o isolamento.
 
 ---
 
@@ -310,6 +318,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | "Fechado" só em dia sem horário | Também no dia que só tem horários bloqueados | y - AD-024 (item 20) |
 | Etapa sempre com arranjos no carrinho e "Usar este horário" | Com o carrinho vazio, consulta para 1 arranjo e sem "Usar este horário" | y - AD-024 (item 36) |
 | Bairro e cidade sempre antes da taxa | Só a taxa quando o ViaCEP falha ou não conhece o CEP | y - AD-008 |
+| "Outra data" sem destino desenhado | Os 7 dias seguintes, com "Semana anterior" e "Próxima semana" | y - AD-051 |
 | "Falar com a loja" sem destino definido (`estado-vitrine-erro`) | Abre o WhatsApp da loja | y - AD-003 |
 
 ## Sources
@@ -320,7 +329,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 - `docs/design/design-system/componentes/SeletorDeHorario.md` e `CampoCep.md` - textos dos estados e seleção ao trocar o dia
 - `docs/design/telas/vitrine-04-entrega-e-horario.html` - textos que não cabem na imagem: CEP não atendido, retirada e falta de CEP
 - `docs/design/telas/vitrine-01-loja-celular.html` - texto da próxima vaga. A captura é de `vitrine-e-carrinho`
-- `.specs/STATE.md` - AD-003, AD-004, AD-007 a AD-010, AD-014, AD-015, AD-021, AD-024
+- `.specs/STATE.md` - AD-003, AD-004, AD-007 a AD-010, AD-014, AD-015, AD-021, AD-024, AD-051
 - ![vitrine-04-entrega-e-horario](captures/vitrine-04-entrega-e-horario.png) - binding - etapa de forma de receber, CEP, dia e horário, em 390 px de largura
 - ![estado-vitrine-erro](captures/estado-vitrine-erro.png) - binding - falha ao carregar os horários
 

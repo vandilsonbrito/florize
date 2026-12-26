@@ -22,8 +22,8 @@ export class AreasApi {
 
   private constructor(readonly api: StoreApi) {}
 
-  static async start(): Promise<AreasApi> {
-    return new AreasApi(await StoreApi.start());
+  static async start(variables: NodeJS.ProcessEnv = {}): Promise<AreasApi> {
+    return new AreasApi(await StoreApi.start([], variables));
   }
 
   /** Empties the database and creates the two stores again. */

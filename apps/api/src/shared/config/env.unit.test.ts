@@ -27,6 +27,7 @@ describe('loadEnv', () => {
       PORT: 4000,
       LISTEN_ADDRESS: '127.0.0.1',
       WEB_ORIGIN: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+      VIACEP_URL: 'https://viacep.com.br/ws',
     });
   });
 
