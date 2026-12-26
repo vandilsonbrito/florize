@@ -532,7 +532,8 @@ describe('the page of a store', () => {
     it('VITR-56 asks for the photos far from the screen only when the person gets near', async () => {
       const { page, asked } = await openWithPhotos();
 
-      // Half of them at most: how far ahead the browser asks is its own choice. expect(asked.size).toBeLessThanOrEqual(12);
+      // Half of them at most: how far ahead the browser asks is its own choice.
+      expect(asked.size).toBeLessThanOrEqual(12);
       expect(asked.has(23)).toBe(false);
       await findCards(page).nth(23).scrollIntoViewIfNeeded();
 
