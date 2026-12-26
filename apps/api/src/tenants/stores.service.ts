@@ -3,7 +3,7 @@ import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
 import { ConflictError } from '../shared/errors/app-errors.js';
 import { MembershipRepository } from './membership.repository.js';
-import { StoreRepository } from './store.repository.js';
+import { StoreRepository, type StoreProfile } from './store.repository.js';
 
 const SLUG_CHARACTERS = /^[a-z0-9-]+$/;
 
@@ -53,9 +53,8 @@ export class StoresService {
     return store && { tenantId: store.id };
   }
 
-  /** What the storefront shows about the store. */
-  findPublicProfile(tenantId: string): Promise<{ name: string }> {
-    return this.stores.findName(this.database, tenantId);
+  findPublicProfile(tenantId: string): Promise<StoreProfile> {
+    return this.stores.findProfile(this.database, tenantId);
   }
 
   private async refuseIfTaken({ slug, ownerId }: NewStore): Promise<void> {
