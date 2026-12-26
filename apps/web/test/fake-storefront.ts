@@ -22,6 +22,11 @@ export const publishedStores = () =>
 
 const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
 
+// As the api does with `?ids=`: no empty list, no repeated id, no more than one order takes.
+const UNUSABLE = { status: 422, body: { code: 'VALIDATION_ERROR', message: 'Invalid ids' } };
+const areUsable = (ids: string[]) =>
+  ids.every(Boolean) && new Set(ids).size === ids.length && ids.length <= 20;
+
 const listed = ({ id, name, priceCents, photos }: Product) => ({
   id,
   name,
@@ -52,6 +57,8 @@ export function answerStorefront(stores: Map<string, FakeStore>, route: string) 
     const found = onSale.find((product) => product.id === id);
     return found ? { status: 200, body: shown(found) } : NOT_FOUND;
   }
+  const ids = url.searchParams.get('ids')?.split(',');
+  if (ids && !areUsable(ids)) return UNUSABLE;
   return { status: 200, body: pageOf(onSale, url.searchParams) };
 }
 

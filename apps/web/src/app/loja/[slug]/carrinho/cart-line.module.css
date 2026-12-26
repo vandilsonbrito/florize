@@ -16,7 +16,6 @@
   align-self: start;
   width: 92px;
   height: 115px;
-  padding: var(--espaco-4);
   overflow: hidden;
   border-radius: var(--raio-cartao);
   background: var(--cinza-claro);
@@ -24,6 +23,11 @@
   font-size: 13px;
   text-align: center;
   object-fit: cover;
+}
+
+/* The name, when there is no photo. */
+span.photo {
+  padding: var(--espaco-4);
 }
 
 .head {
@@ -58,6 +62,11 @@
   margin: 0;
 }
 
+.card .notice {
+  color: var(--tinta);
+  font-weight: 600;
+}
+
 .edit {
   display: inline-block;
   padding: var(--espaco-4) 0;
@@ -71,5 +80,7 @@
   align-self: end;
   align-items: center;
   justify-content: space-between;
+  /* Only the button to remove is left in an item that is gone. */
+  min-width: 0;
   margin-left: calc(var(--espaco-12) * -1);
 }

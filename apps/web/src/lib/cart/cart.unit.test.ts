@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
+  acceptPrices,
   addItem,
   changeQuantity,
   countArrangements,
@@ -159,5 +160,22 @@ describe('quantity', () => {
     ]);
 
     expect(subtotal).toBe(49700);
+  });
+});
+
+describe('prices', () => {
+  test('VITR-83 takes the current price as the seen one, only for what has one', () => {
+    const line = (productId: string) => ({
+      id: `line-${productId}`,
+      productId,
+      name: productId,
+      quantity: 1,
+      message: '',
+      seenPriceCents: 100,
+    });
+
+    const items = acceptPrices([line('a'), line('b')], new Map([['a', 150]]));
+
+    expect(items.map((item) => item.seenPriceCents)).toEqual([150, 100]);
   });
 });

@@ -3,12 +3,19 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import { expectFocusOn } from './accessibility';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
+import { PHOTO_URL, product } from './fake-products';
 import { SLUG } from './fake-storefront';
 
 const STORE = `/loja/${SLUG}`;
 const PATH = `${STORE}/carrinho`;
 const CART_KEY = 'florize:cart:store-casa-jacinta';
 const LIMIT = 'Cada pedido leva até 20 arranjos.';
+
+function gate() {
+  let release = () => {};
+  const promise = new Promise<void>((resolve) => (release = resolve));
+  return { promise, release: () => release() };
+}
 
 const line = (productId: string, name: string, changes: object = {}) => ({
   id: `line-${productId}`,
@@ -81,7 +88,7 @@ describe('the cart', () => {
   const readSubtotal = async (page: Page) =>
     (await page.getByText('Subtotal').locator('..').innerText()).replace(/\s+/g, ' ');
   const findContinue = (page: Page) =>
-    page.getByRole('link', { name: 'Escolher entrega e horário' });
+    page.getByRole('button', { name: 'Escolher entrega e horário' });
   const findAllArrangements = (page: Page) =>
     page.getByRole('link', { name: 'Ver todos os arranjos' });
   const findBack = (page: Page) => page.getByRole('link', { name: 'Voltar' });
@@ -253,7 +260,9 @@ describe('the cart', () => {
   it('VITR-37 takes to the choice of delivery and time', async () => {
     const page = await open();
 
-    expect(await findContinue(page).getAttribute('href')).toBe(`${STORE}/horario`);
+    await findContinue(page).click();
+
+    await page.waitForURL(`${browser.url}${STORE}/horario`);
   });
 
   it('VITR-87 says nothing about preparing together with 1 arrangement', async () => {
@@ -340,6 +349,7 @@ describe('the cart', () => {
   it('VITR-47 VITR-48 shows a long name and a long markup message without widening', async () => {
     const name = `Arranjo${'muitocomprido'.repeat(5)}`;
     const message = `<img src=x onerror="window.ran=1">${'a'.repeat(120)}`;
+    api.stores.get(SLUG)!.products.push(product('longo', name));
     const page = await open([line('longo', name, { message })], { width: 320 });
 
     expect(await readItem(page, 'Arranjo')).toContain(message);
@@ -353,5 +363,175 @@ describe('the cart', () => {
     const box = (await findMain(page).boundingBox())!;
 
     expect([box.x, box.width]).toEqual([360, 560]);
+  });
+
+  describe('checking the prices', () => {
+    const PRODUCTS = `/api/v1/stores/${SLUG}/products`;
+    const CHECK = `GET ${PRODUCTS}?ids=astromelias%2Czinias`;
+    const FAILED = 'Não foi possível confirmar os preços';
+    const asked = () =>
+      api.requests.map(({ route }) => route).filter((route) => route.includes('?ids='));
+    const sell = () => api.stores.get(SLUG)!.products;
+    const reprice = (id: string, priceCents: number) => {
+      sell().find((item) => item.id === id)!.priceCents = priceCents;
+    };
+    const stopSelling = (id: string) => {
+      sell().find((item) => item.id === id)!.isAvailable = false;
+    };
+    const waitForCheck = (page: Page) => expect.poll(() => findContinue(page).isEnabled());
+    const readSaved = (page: Page) =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).items, CART_KEY);
+
+    it('VITR-80 asks for each arrangement once, and never sends the message', async () => {
+      const page = await open([ASTROMELIAS, { ...ASTROMELIAS, id: 'two', message: '' }, ZINIAS]);
+
+      await waitForCheck(page).toBe(true);
+
+      expect(asked()).toEqual([CHECK]);
+      expect(await page.getByText(FAILED).count()).toBe(0);
+      expect(JSON.stringify(api.requests.map(({ route, body }) => route + body))).not.toContain(
+        'Parab',
+      );
+    });
+
+    it('VITR-80 asks for nothing with an empty cart, also after the last item leaves', async () => {
+      const empty = await open([]);
+      await empty.waitForLoadState('networkidle');
+      expect(asked()).toEqual([]);
+
+      const page = await open([ZINIAS]);
+      await waitForCheck(page).toBe(true);
+      await findRemove(page, 'Zínias do campo').click();
+      await page.waitForLoadState('networkidle');
+
+      expect(asked()).toEqual([`GET ${PRODUCTS}?ids=zinias`]);
+    });
+
+    it('VITR-80 shows the photo that the check brings', async () => {
+      const page = await open([ZINIAS]);
+
+      await findItem(page, 'Zínias').locator('img').waitFor();
+    });
+
+    it('VITR-81 shows the saved items and holds the button while it checks', async () => {
+      const { promise, release } = gate();
+      api.answer(CHECK, { status: 200, body: { items: [] }, after: promise });
+      const page = await open();
+
+      await page.getByText('Conferindo os preços').waitFor();
+      expect(await readItem(page, 'Buquê')).toContain('R$ 189,00');
+      expect(await findContinue(page).isDisabled()).toBe(true);
+      release();
+
+      await page.getByText('Conferindo os preços').waitFor({ state: 'detached' });
+    });
+
+    it('VITR-82 VITR-36 shows the old and the new price, and adds up the new one', async () => {
+      reprice('astromelias', 19900);
+      const page = await open();
+
+      await waitForCheck(page).toBe(true);
+
+      const item = await readItem(page, 'Buquê');
+      expect(item).toContain('O preço mudou: era R$ 189,00 e agora é R$ 199,00.');
+      expect(await readSubtotal(page)).toBe('Subtotal R$ 318,00');
+      expect(await readItem(page, 'Zínias')).not.toContain('O preço mudou');
+      expect((await readSaved(page))[0].seenPriceCents).toBe(18900);
+    });
+
+    it('VITR-83 takes the new price as seen only when the person goes on', async () => {
+      reprice('astromelias', 19900);
+      const page = await open();
+      await waitForCheck(page).toBe(true);
+      await page.reload();
+      await waitForCheck(page).toBe(true);
+      expect(await readItem(page, 'Buquê')).toContain('O preço mudou');
+
+      await findContinue(page).click();
+      await page.waitForURL(`${browser.url}${STORE}/horario`);
+
+      expect((await readSaved(page))[0].seenPriceCents).toBe(19900);
+    });
+
+    it('VITR-82 keeps a quantity changed while it was checking', async () => {
+      const { promise, release } = gate();
+      const items = [
+        { id: 'astromelias', name: 'Buquê', priceCents: 19900, photoUrl: PHOTO_URL },
+        { id: 'zinias', name: 'Zínias', priceCents: 11900, photoUrl: PHOTO_URL },
+      ];
+      api.answer(CHECK, { status: 200, body: { items }, after: promise });
+      const page = await open();
+
+      await findMore(page, 'Buquê de astromélias').click();
+      release();
+      await waitForCheck(page).toBe(true);
+
+      expect(await readSubtotal(page)).toBe('Subtotal R$ 517,00');
+    });
+
+    it('VITR-80 does not take the answer of an older question', async () => {
+      const { promise, release } = gate();
+      const old = [{ id: 'zinias', name: 'Zínias', priceCents: 100, photoUrl: PHOTO_URL }];
+      api.answer(CHECK, { status: 200, body: { items: old }, after: promise });
+      const page = await open();
+      await page.getByText('Conferindo os preços').waitFor();
+
+      // The cart changes, and another question goes out before the first one is answered.
+      await findRemove(page, 'Buquê de astromélias').click();
+      await waitForCheck(page).toBe(true);
+      release();
+      await page.waitForTimeout(300);
+
+      expect(await readSubtotal(page)).toBe('Subtotal R$ 119,00');
+    });
+
+    it('VITR-84 VITR-85 marks what is gone, and asks to remove it before going on', async () => {
+      stopSelling('zinias');
+      const page = await open();
+
+      await page.getByText('Remova o arranjo indisponível para continuar.').waitFor();
+      expect(await readItem(page, 'Zínias')).toContain(
+        'Indisponível. Este arranjo não está mais à venda.',
+      );
+      expect(await findItem(page, 'Zínias').getByRole('button').count()).toBe(1);
+      expect(await findItem(page, 'Zínias').getByRole('link').count()).toBe(0);
+      expect(await readSubtotal(page)).toBe('Subtotal R$ 189,00');
+      expect(await findContinue(page).isDisabled()).toBe(true);
+      await findRemove(page, 'Zínias do campo').focus();
+      await page.keyboard.press('Enter');
+
+      await waitForCheck(page).toBe(true);
+      await expectFocusOn(page, findTitle(page));
+    });
+
+    it.each([
+      ['the api answers 500', { status: 500 }],
+      ['the connection drops', { status: 200, drop: true }],
+    ])('VITR-86 keeps the saved prices and lets go on when %s', async (_failure, answer) => {
+      api.answer(CHECK, answer);
+      const page = await open();
+
+      await page.getByText(FAILED).waitFor();
+      expect(await readSubtotal(page)).toBe('Subtotal R$ 308,00');
+      expect(await findContinue(page).isEnabled()).toBe(true);
+      await findContinue(page).click();
+
+      await page.waitForURL(`${browser.url}${STORE}/horario`);
+    });
+
+    it('VITR-86 tries again, and keeps the focus on the page', async () => {
+      api.answer(CHECK, { status: 500 });
+      const page = await open();
+      await page.getByText(FAILED).waitFor();
+      api.followContractOn(CHECK);
+      reprice('zinias', 12900);
+
+      await page.getByRole('button', { name: 'Tentar de novo' }).focus();
+      await page.keyboard.press('Enter');
+
+      await page.getByText('O preço mudou').waitFor();
+      expect(await page.getByText(FAILED).count()).toBe(0);
+      await expectFocusOn(page, findTitle(page));
+    });
   });
 });

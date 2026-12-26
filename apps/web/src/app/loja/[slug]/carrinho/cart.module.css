@@ -59,6 +59,10 @@
   padding-inline: 0;
 }
 
+.failed {
+  margin-top: var(--espaco-16);
+}
+
 .items {
   margin: 0;
   padding: 0;
@@ -138,4 +142,9 @@
 
 .suggestions {
   padding: 0 var(--espaco-20) var(--espaco-24);
+}
+
+/* Kept on the page to be announced when it gets a text: empty, it takes no space. */
+.hold:empty {
+  margin-top: calc(var(--espaco-8) * -1);
 }
