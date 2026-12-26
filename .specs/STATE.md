@@ -362,4 +362,36 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
+### AD-046 (active)
+- **Decision**: Enquanto a página da loja carrega, o cabeçalho e a foto do topo já aparecem, e os blocos cinza ficam só no lugar da lista de arranjos.
+- **Reason**: É o caminho mais simples para a página abrir em até 2,5 segundos. Resposta do usuário: "aceito as seis recomendações, pode seguir".
+- **Trade-off**: A tela de carregamento fica diferente da captura aprovada antes.
+- **Scope**: vitrine-e-carrinho
+- **Date**: 2026-12-26
+- **Status**: active
+
+### AD-047 (active)
+- **Decision**: Na agenda: as operações de ocupar e devolver vagas nascem em `agenda-e-capacidade`; uma reserva sem pagamento devolve as vagas e mantém o registro próprio daquele horário na data; início e fim aceitam minutos; e, em dois salvamentos da semana ao mesmo tempo, vale o último.
+- **Reason**: A disputa por vagas é testada com o código real antes do checkout, e as outras três são as opções mais simples. Resposta do usuário: "aceito as seis recomendações, pode seguir".
+- **Trade-off**: Depois de uma compra abandonada, a loja ajusta aquele horário da data à mão. Quem salva a semana por último apaga a mudança do outro sem aviso.
+- **Scope**: agenda-e-capacidade, checkout-e-reserva
+- **Date**: 2026-12-26
+- **Status**: active
+
+### AD-048 (active)
+- **Decision**: Se a loja publicada liga a retirada sem ter endereço, o botão volta para desligado e aparece um link para Configurações.
+- **Reason**: A pessoa entende o que falta e decide quando ir. Resposta do usuário: "aceito as seis recomendações, pode seguir".
+- **Trade-off**: Um passo a mais para ligar a retirada.
+- **Scope**: areas-de-entrega
+- **Date**: 2026-12-26
+- **Status**: active
+
+### AD-049 (active)
+- **Decision**: Mudar o início ou o fim de um horário cria um horário novo: nas datas em que o antigo já tem registro, os dois são oferecidos se não se cruzam. Bloquear separa aquele horário da semana padrão mesmo depois de liberar, e a tela avisa antes. Fechar uma data com pedidos mostra quantos arranjos estão reservados e pede confirmação. O cartão "Retirada na loja" avisa que o endereço fica público.
+- **Reason**: As regras seguem a RN-09 e a RN-25 sem exceção, e os avisos evitam enganos. O usuário respondeu "sim" às quatro recomendações.
+- **Trade-off**: Em uma data com registro do horário antigo, a loja pode receber mais pedidos do que planejou; para evitar, ela bloqueia um dos dois.
+- **Scope**: agenda-e-capacidade, areas-de-entrega
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff

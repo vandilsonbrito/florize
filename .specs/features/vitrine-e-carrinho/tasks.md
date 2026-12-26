@@ -283,7 +283,7 @@ T20
 
 - [x] Loja não publicada responde com o código 404, e não 200
 - [x] As duas telas conferem com as capturas, com as diferenças aprovadas
-- [x] O carregamento confere com `estado-vitrine-carregando.png`
+- [x] O carregamento confere com `estado-vitrine-carregando.png`, com a diferença da AD-046
 - [x] Sem o interruptor de retirada, o endereço não está na página nem na resposta da api
 - [x] A verificação `full` passa
 
@@ -430,9 +430,9 @@ T20
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
-- [ ] A lista baixa a cópia pequena, e a página do arranjo, a grande
-- [ ] A verificação `full` passa
+- [x] A jornada passa três vezes seguidas
+- [x] A lista baixa a cópia pequena, e a página do arranjo, a grande
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -447,9 +447,9 @@ T20
 
 **Done when**:
 
-- [ ] Sem violações AA a 320, 390, 640 e 1.280 px
-- [ ] Da loja ao carrinho só com o teclado, e o foco nunca se perde
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 320, 390, 640 e 1.280 px
+- [x] Da loja ao carrinho só com o teclado, e o foco nunca se perde
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -464,9 +464,9 @@ T20
 
 **Done when**:
 
-- [ ] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto, no teste `VITR-56 opens the page of a store within 2.5 seconds`
-- [ ] O teste falha quando a foto do topo é trocada por uma de 3 MB
-- [ ] A verificação `full` passa
+- [x] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto, no teste `VITR-56 opens the page of a store within 2.5 seconds`
+- [x] O teste falha quando a foto do topo é trocada por uma de 3 MB
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -481,8 +481,8 @@ T20
 
 **Done when**:
 
-- [ ] A foto pequena abre pelo endereço público, e a loja despublicada responde 404
-- [ ] A verificação `stack` passa
+- [x] A foto pequena abre pelo endereço público, e a loja despublicada responde 404
+- [x] A verificação `stack` passa
 
 **Tests**: integration
 **Gate**: stack
@@ -493,6 +493,8 @@ T20
 ## Checks
 
 O título de cada teste começa pelo ID do critério. Quando um critério tem uma parte na api e outra na tela, os dois testes levam o ID.
+
+VITR-37, 63 e 64 são provadas só pelo endereço que abre. A tela de `escolha-de-horario` ainda é temporária e não mostra a quantidade: a spec dela prova que o total do carrinho chega.
 
 VITR-71, 90 e 91 são provadas com o que existe hoje, porque ainda não há pagamento nem acompanhamento. As specs donas repetem essas provas (ver Risks & Concerns em `design.md`).
 
@@ -523,7 +525,7 @@ Proof: run integration | ✓ VITR-08
 **C9** - WHEN o cliente toca no ícone do carrinho THEN o sistema SHALL abrir o carrinho desta loja. (VITR-09, AC 9)
 Proof: run integration | ✓ VITR-09
 
-**C10** - WHILE a página da loja carrega o sistema SHALL mostrar os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, anunciados a leitores de tela como "Carregando os arranjos". (VITR-10, AC 10)
+**C10** - WHILE os arranjos carregam o sistema SHALL mostrar o cabeçalho, o topo e o rodapé da loja já prontos e, no lugar da lista, os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, com as diferenças listadas nesta spec, anunciados a leitores de tela como "Carregando os arranjos". (VITR-10, AC 10)
 Proof: browser captures/estado-vitrine-carregando.running.png
 
 **C11** - WHEN a loja publicada não tem nenhum produto à venda THEN o sistema SHALL dizer que ainda não há arranjos à venda, no lugar da lista. (VITR-11, AC 11)
@@ -734,7 +736,7 @@ Proof: run integration | ✓ VITR-45
 Proof: run integration | ✓ VITR-46
 
 **C80** - The system SHALL manter o carrinho sem prazo de validade, até o cliente remover os itens ou `pagamento-asaas` esvaziá-lo ao mostrar o pedido confirmado. (VITR-90, AC 7)
-Proof: run integration | ✓ VITR-90
+Proof: run unit | ✓ VITR-90
 
 **C81** - WHEN `pagamento-asaas` esvazia o carrinho de uma loja THEN o sistema SHALL manter iguais os carrinhos das outras lojas no mesmo navegador. (VITR-91, AC 8)
 Proof: run unit | ✓ VITR-91

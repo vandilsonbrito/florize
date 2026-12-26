@@ -71,7 +71,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 7. The system SHALL mostrar o nome da loja em texto na página da loja, no celular e no computador, e usar a logo e a cor do Florize. (AD-002) `VITR-07`
 8. WHILE há itens no carrinho desta loja o sistema SHALL mostrar no ícone do carrinho a soma das quantidades. (RF-12) `VITR-08`
 9. WHEN o cliente toca no ícone do carrinho THEN o sistema SHALL abrir o carrinho desta loja. (RF-12) `VITR-09`
-10. WHILE a página da loja carrega o sistema SHALL mostrar os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, anunciados a leitores de tela como "Carregando os arranjos". (RF-10) `VITR-10`
+10. WHILE os arranjos carregam o sistema SHALL mostrar o cabeçalho, o topo e o rodapé da loja já prontos e, no lugar da lista, os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, com as diferenças listadas nesta spec, anunciados a leitores de tela como "Carregando os arranjos". (RF-10, AD-046) `VITR-10`
 11. WHEN a loja publicada não tem nenhum produto à venda THEN o sistema SHALL dizer que ainda não há arranjos à venda, no lugar da lista. (RF-10) `VITR-11`
 12. IF os arranjos não carregam THEN o sistema SHALL dizer que não foi possível carregar, informar que o carrinho está salvo e oferecer "Tentar de novo". (RF-10) `VITR-12`
 13. WHEN a loja tem mais de 24 produtos à venda THEN o sistema SHALL mostrar os 24 mais novos e o botão "Ver mais arranjos". (AD-024 item 37, RNF-03) `VITR-57`
@@ -248,100 +248,100 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| VITR-01 | P1: Conhecer os arranjos da loja | T10, T20 | Implementing |
-| VITR-02 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-03 | P1: Conhecer os arranjos da loja | T4, T10 | Implementing |
-| VITR-04 | P1: Conhecer os arranjos da loja | T1, T2, T4, T10, T20 | Implementing |
-| VITR-05 | P1: Conhecer os arranjos da loja | T4, T10, T17 | Implementing |
-| VITR-06 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-07 | P1: Conhecer os arranjos da loja | T3, T10 | Implementing |
-| VITR-08 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-09 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-10 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-11 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-12 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-13 | P1: Não revelar o que não é público | T3, T7, T10, T14, T20 | Implementing |
-| VITR-14 | P1: Não revelar o que não é público | T3, T7, T10 | Implementing |
-| VITR-15 | P1: Não revelar o que não é público | T6, T7, T12 | Implementing |
-| VITR-16 | P1: Não revelar o que não é público | T6, T12, T17 | Implementing |
-| VITR-17 | P1: Não revelar o que não é público | T7, T10 | Implementing |
-| VITR-18 | P1: Não revelar o que não é público | T4, T6, T7 | Implementing |
-| VITR-19 | P1: Ver um arranjo e colocá-lo no carrinho | T6, T12 | Implementing |
-| VITR-20 | P1: Ver um arranjo e colocá-lo no carrinho | T12 | Implementing |
-| VITR-21 | P1: Ver um arranjo e colocá-lo no carrinho | T12 | Implementing |
-| VITR-22 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-23 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Implementing |
-| VITR-24 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-25 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Implementing |
-| VITR-26 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-27 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Implementing |
-| VITR-28 | P1: Ver um arranjo e colocá-lo no carrinho | T13, T17 | Implementing |
-| VITR-29 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-30 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-31 | P1: Rever o carrinho | T8, T14 | Implementing |
-| VITR-32 | P1: Rever o carrinho | T8, T14 | Implementing |
-| VITR-33 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-34 | P1: Rever o carrinho | T8, T14 | Implementing |
-| VITR-35 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-36 | P1: Rever o carrinho | T8, T14, T15 | Implementing |
+| VITR-01 | P1: Conhecer os arranjos da loja | T10, T20 | Verified |
+| VITR-02 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-03 | P1: Conhecer os arranjos da loja | T4, T10 | Verified |
+| VITR-04 | P1: Conhecer os arranjos da loja | T1, T2, T4, T10, T20 | Verified |
+| VITR-05 | P1: Conhecer os arranjos da loja | T4, T10, T17 | Verified |
+| VITR-06 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-07 | P1: Conhecer os arranjos da loja | T3, T10 | Verified |
+| VITR-08 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-09 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-10 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-11 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-12 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-13 | P1: Não revelar o que não é público | T3, T7, T10, T14, T20 | Verified |
+| VITR-14 | P1: Não revelar o que não é público | T3, T7, T10 | Verified |
+| VITR-15 | P1: Não revelar o que não é público | T6, T7, T12 | Verified |
+| VITR-16 | P1: Não revelar o que não é público | T6, T12, T17 | Verified |
+| VITR-17 | P1: Não revelar o que não é público | T7, T10 | Verified |
+| VITR-18 | P1: Não revelar o que não é público | T4, T6, T7 | Verified |
+| VITR-19 | P1: Ver um arranjo e colocá-lo no carrinho | T6, T12 | Verified |
+| VITR-20 | P1: Ver um arranjo e colocá-lo no carrinho | T12 | Verified |
+| VITR-21 | P1: Ver um arranjo e colocá-lo no carrinho | T12 | Verified |
+| VITR-22 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-23 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Verified |
+| VITR-24 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-25 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Verified |
+| VITR-26 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-27 | P1: Ver um arranjo e colocá-lo no carrinho | T13 | Verified |
+| VITR-28 | P1: Ver um arranjo e colocá-lo no carrinho | T13, T17 | Verified |
+| VITR-29 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-30 | P1: Rever o carrinho | T14 | Verified |
+| VITR-31 | P1: Rever o carrinho | T8, T14 | Verified |
+| VITR-32 | P1: Rever o carrinho | T8, T14 | Verified |
+| VITR-33 | P1: Rever o carrinho | T14 | Verified |
+| VITR-34 | P1: Rever o carrinho | T8, T14 | Verified |
+| VITR-35 | P1: Rever o carrinho | T14 | Verified |
+| VITR-36 | P1: Rever o carrinho | T8, T14, T15 | Verified |
 | VITR-37 | P1: Rever o carrinho | T15, T16 | Implementing |
-| VITR-38 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-39 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-40 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-41 | P1: Manter o carrinho no navegador | T9, T14, T17 | Implementing |
-| VITR-42 | P1: Manter o carrinho no navegador | T9, T14 | Implementing |
-| VITR-43 | P1: Manter o carrinho no navegador | T9, T14 | Implementing |
-| VITR-44 | P1: Manter o carrinho no navegador | T9, T14 | Implementing |
-| VITR-45 | P1: Manter o carrinho no navegador | T9, T14 | Implementing |
-| VITR-46 | P1: Manter o carrinho no navegador | T5, T9 | Implementing |
-| VITR-47 | Edge Cases | T10, T12 | Implementing |
-| VITR-48 | Edge Cases | T10, T12 | Implementing |
-| VITR-49 | Edge Cases | T10, T12 | Implementing |
-| VITR-50 | Edge Cases | T3, T7, T10, T17 | Implementing |
-| VITR-51 | Edge Cases | T12, T14 | Implementing |
-| VITR-52 | Edge Cases | T4 | Implementing |
-| VITR-53 | Edge Cases | T10, T18 | Implementing |
-| VITR-54 | Edge Cases | T5, T7 | Implementing |
-| VITR-55 | Edge Cases | T18 | Pending |
-| VITR-56 | Edge Cases | T1, T2, T19 | Implementing |
-| VITR-57 | P1: Conhecer os arranjos da loja | T4, T11 | Implementing |
-| VITR-58 | P1: Conhecer os arranjos da loja | T4, T11 | Implementing |
-| VITR-59 | P1: Conhecer os arranjos da loja | T11 | Implementing |
-| VITR-60 | P1: Conhecer os arranjos da loja | T11 | Implementing |
-| VITR-61 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-62 | P1: Conhecer os arranjos da loja | T10 | Implementing |
+| VITR-38 | P1: Rever o carrinho | T14 | Verified |
+| VITR-39 | P1: Rever o carrinho | T14 | Verified |
+| VITR-40 | P1: Rever o carrinho | T14 | Verified |
+| VITR-41 | P1: Manter o carrinho no navegador | T9, T14, T17 | Verified |
+| VITR-42 | P1: Manter o carrinho no navegador | T9, T14 | Verified |
+| VITR-43 | P1: Manter o carrinho no navegador | T9, T14 | Verified |
+| VITR-44 | P1: Manter o carrinho no navegador | T9, T14 | Verified |
+| VITR-45 | P1: Manter o carrinho no navegador | T9, T14 | Verified |
+| VITR-46 | P1: Manter o carrinho no navegador | T5, T9 | Verified |
+| VITR-47 | Edge Cases | T10, T12 | Verified |
+| VITR-48 | Edge Cases | T10, T12 | Verified |
+| VITR-49 | Edge Cases | T10, T12 | Verified |
+| VITR-50 | Edge Cases | T3, T7, T10, T17 | Verified |
+| VITR-51 | Edge Cases | T12, T14 | Verified |
+| VITR-52 | Edge Cases | T4 | Verified |
+| VITR-53 | Edge Cases | T10, T18 | Verified |
+| VITR-54 | Edge Cases | T5, T7 | Verified |
+| VITR-55 | Edge Cases | T18 | Verified |
+| VITR-56 | Edge Cases | T1, T2, T19 | Verified |
+| VITR-57 | P1: Conhecer os arranjos da loja | T4, T11 | Verified |
+| VITR-58 | P1: Conhecer os arranjos da loja | T4, T11 | Verified |
+| VITR-59 | P1: Conhecer os arranjos da loja | T11 | Verified |
+| VITR-60 | P1: Conhecer os arranjos da loja | T11 | Verified |
+| VITR-61 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-62 | P1: Conhecer os arranjos da loja | T10 | Verified |
 | VITR-63 | P1: Conhecer os arranjos da loja | T10, T16 | Implementing |
 | VITR-64 | P1: Conhecer os arranjos da loja | T10, T16 | Implementing |
-| VITR-65 | P1: Conhecer os arranjos da loja | T3, T10 | Implementing |
-| VITR-66 | P1: Conhecer os arranjos da loja | T3, T10 | Implementing |
-| VITR-67 | P1: Conhecer os arranjos da loja | T3, T10 | Implementing |
-| VITR-68 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-69 | P1: Conhecer os arranjos da loja | T10 | Implementing |
-| VITR-94 | P1: Conhecer os arranjos da loja | T21 | Implementing |
-| VITR-70 | P1: Não revelar o que não é público | T3, T10 | Implementing |
-| VITR-71 | P1: Não revelar o que não é público | T3, T10 | Implementing |
-| VITR-72 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-73 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-74 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Implementing |
-| VITR-75 | P1: Rever o carrinho | T13, T14 | Implementing |
-| VITR-76 | P1: Rever o carrinho | T13, T14 | Implementing |
-| VITR-77 | P1: Rever o carrinho | T8, T13 | Implementing |
-| VITR-78 | P1: Rever o carrinho | T8, T13 | Implementing |
-| VITR-79 | P1: Rever o carrinho | T13 | Implementing |
-| VITR-80 | P1: Rever o carrinho | T5, T15 | Implementing |
-| VITR-81 | P1: Rever o carrinho | T15 | Implementing |
-| VITR-82 | P1: Rever o carrinho | T15, T17 | Implementing |
-| VITR-83 | P1: Rever o carrinho | T15 | Implementing |
-| VITR-84 | P1: Rever o carrinho | T5, T15, T17 | Implementing |
-| VITR-85 | P1: Rever o carrinho | T15 | Implementing |
-| VITR-86 | P1: Rever o carrinho | T15 | Implementing |
-| VITR-87 | P1: Rever o carrinho | T8, T14 | Implementing |
-| VITR-88 | P1: Rever o carrinho | T8, T14 | Implementing |
-| VITR-89 | P1: Rever o carrinho | T14 | Implementing |
-| VITR-90 | P1: Manter o carrinho no navegador | T9 | Implementing |
-| VITR-91 | P1: Manter o carrinho no navegador | T9 | Implementing |
-| VITR-92 | P1: Manter o carrinho no navegador | T3, T9 | Implementing |
-| VITR-93 | Edge Cases | T16 | Implementing |
+| VITR-65 | P1: Conhecer os arranjos da loja | T3, T10 | Verified |
+| VITR-66 | P1: Conhecer os arranjos da loja | T3, T10 | Verified |
+| VITR-67 | P1: Conhecer os arranjos da loja | T3, T10 | Verified |
+| VITR-68 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-69 | P1: Conhecer os arranjos da loja | T10 | Verified |
+| VITR-94 | P1: Conhecer os arranjos da loja | T21 | Verified |
+| VITR-70 | P1: Não revelar o que não é público | T3, T10 | Verified |
+| VITR-71 | P1: Não revelar o que não é público | T3, T10 | Verified |
+| VITR-72 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-73 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-74 | P1: Ver um arranjo e colocá-lo no carrinho | T8, T13 | Verified |
+| VITR-75 | P1: Rever o carrinho | T13, T14 | Verified |
+| VITR-76 | P1: Rever o carrinho | T13, T14 | Verified |
+| VITR-77 | P1: Rever o carrinho | T8, T13 | Verified |
+| VITR-78 | P1: Rever o carrinho | T8, T13 | Verified |
+| VITR-79 | P1: Rever o carrinho | T13 | Verified |
+| VITR-80 | P1: Rever o carrinho | T5, T15 | Verified |
+| VITR-81 | P1: Rever o carrinho | T15 | Verified |
+| VITR-82 | P1: Rever o carrinho | T15, T17 | Verified |
+| VITR-83 | P1: Rever o carrinho | T15 | Verified |
+| VITR-84 | P1: Rever o carrinho | T5, T15, T17 | Verified |
+| VITR-85 | P1: Rever o carrinho | T15 | Verified |
+| VITR-86 | P1: Rever o carrinho | T15 | Verified |
+| VITR-87 | P1: Rever o carrinho | T8, T14 | Verified |
+| VITR-88 | P1: Rever o carrinho | T8, T14 | Verified |
+| VITR-89 | P1: Rever o carrinho | T14 | Verified |
+| VITR-90 | P1: Manter o carrinho no navegador | T9 | Verified |
+| VITR-91 | P1: Manter o carrinho no navegador | T9 | Verified |
+| VITR-92 | P1: Manter o carrinho no navegador | T3, T9 | Verified |
+| VITR-93 | Edge Cases | T16 | Verified |
 
 **Coverage:** 94 total, 94 mapped to tasks, 0 unmapped
 
@@ -359,6 +359,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | `vitrine-01-loja-celular`: horário de funcionamento no rodapé | Nada | y - AD-024 (item 4) |
 | `vitrine-01-loja-celular` e `vitrine-01-loja-computador`: rodapé sem contato | Link "Falar com a loja" no rodapé | y - AD-045 |
 | `vitrine-01-loja-celular`: endereço da loja sempre no rodapé | Nada, até `areas-de-entrega`. Depois, só com a retirada ligada | y - AD-024 (item 5) e aprovação da spec |
+| `estado-vitrine-carregando`: blocos no lugar do topo e do título da seção | O cabeçalho, o topo, o título da seção e o rodapé já aparecem. Os blocos ficam só no lugar da lista | y - AD-046 |
 | `vitrine-03-carrinho`: item com mensagem sem opção de mudá-la | "Editar cartão" | y - AD-024 (item 8) |
 | `vitrine-03-carrinho`: só o preço atual do item | Preço antigo e novo quando o preço mudou, e marca de indisponível quando o item saiu de venda | y - AD-016 |
 

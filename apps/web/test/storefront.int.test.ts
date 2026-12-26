@@ -64,6 +64,8 @@ describe('the page of a store', () => {
     const page = await browser.openPage({ path: PATH, storageState, ...rest });
     pages.push(page);
     await waitForReact(page);
+    // The header comes before the list: the blocks arrive with it, and leave when the list does.
+    await page.getByText('Carregando os arranjos').waitFor({ state: 'detached' });
     return page;
   }
 
@@ -177,10 +179,14 @@ describe('the page of a store', () => {
       expect(await findSection(page).innerText()).not.toContain('Astromélias lilás');
     });
 
-    it('VITR-06 opens the arrangement from any part of its card', async () => {
+    it.each([
+      ['the photo', 'img'],
+      ['the name', 'strong'],
+      ['the price', 'text=R$'],
+    ])('VITR-06 opens the arrangement from any part of its card: %s', async (_part, selector) => {
       const page = await open();
 
-      await findCards(page).first().locator('img').click();
+      await findCards(page).first().locator(selector).click();
 
       await page.waitForURL(`${browser.url}${PATH}/produtos/astromelias`);
     });
@@ -194,21 +200,43 @@ describe('the page of a store', () => {
       expect(await findCards(page).count()).toBe(0);
     });
 
-    it('VITR-10 shows blocks while the arrangements load, announced as such', async () => {
+    /** The page while the arrangements are held back by the api. */
+    async function openLoading(options: PageOptions = {}) {
       const answer = gate();
       api.answer(GET_PRODUCTS, {
         status: 200,
         body: { items: [], page: 1, pageSize: 24, totalItems: 0 },
         after: answer.closed,
       });
-      const page = await browser.openPage({ path: PATH, stillArriving: true });
+      const page = await browser.openPage({ path: PATH, stillArriving: true, ...options });
       pages.push(page);
-
       const status = page.getByRole('status').filter({ hasText: 'Carregando os arranjos' });
       await status.waitFor({ state: 'attached' });
+      return { page, status, release: answer.release };
+    }
 
-      expect(await page.getByRole('heading').count()).toBe(0);
-      answer.release();
+    it('VITR-10 VITR-56 shows the top of the page at once, and blocks in place of the list', async () => {
+      const { page, status, release } = await openLoading();
+
+      await page.locator('#inicio picture img').waitFor();
+      await page.getByRole('heading', { level: 1 }).waitFor();
+      await page.getByRole('heading', { level: 2, name: 'Nossos arranjos' }).waitFor();
+      expect(await status.count()).toBe(1);
+      release();
+
+      await page.getByText('Ainda não há arranjos à venda.').waitFor();
+      expect(await status.count()).toBe(0);
+    });
+
+    it('VITR-55 keeps the focus where the person put it when the list arrives', async () => {
+      const { page, release } = await openLoading();
+      const buy = page.getByRole('link', { name: 'Comprar flores' });
+
+      await buy.focus();
+      release();
+      await page.getByText('Ainda não há arranjos à venda.').waitFor();
+
+      expect(await buy.evaluate((link) => link === document.activeElement)).toBe(true);
     });
 
     it('VITR-53 does not move the blocks for who asks for less movement', async () => {
@@ -474,6 +502,42 @@ describe('the page of a store', () => {
       await findMore(page).click();
       await waitForCards(page, 30);
       expect(await findSection(page).getByRole('alert').count()).toBe(0);
+    });
+  });
+
+  describe('the photos of the list', () => {
+    const PHOTOS = 'http://photos.test';
+    const PIXEL = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"/>';
+
+    /** A phone on a store with 24 arrangements, and which of their photos it asked for. */
+    async function openWithPhotos() {
+      api.stores.get(SLUG)!.products = Array.from({ length: 24 }, (_, index) =>
+        product(`p${index}`, `Rosa ${index}`, {
+          photos: [{ id: `photo-${index}`, url: `${PHOTOS}/${index}` }],
+        }),
+      );
+      const asked = new Set<number>();
+      const page = await open({ path: '/healthz' });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.route(`${PHOTOS}/**`, (route) => {
+        asked.add(Number(new URL(route.request().url()).pathname.slice(1)));
+        return route.fulfill({ contentType: 'image/svg+xml', body: PIXEL });
+      });
+      await page.goto(`${browser.url}${PATH}`);
+      await page.locator('#arranjos img').first().waitFor({ state: 'attached' });
+      await page.waitForLoadState('networkidle');
+      return { page, asked };
+    }
+
+    it('VITR-56 asks for the photos far from the screen only when the person gets near', async () => {
+      const { page, asked } = await openWithPhotos();
+
+      // Half of them at most: how far ahead the browser asks is its own choice.
+      expect(asked.size).toBeLessThanOrEqual(12);
+      expect(asked.has(23)).toBe(false);
+      await findCards(page).nth(23).scrollIntoViewIfNeeded();
+
+      await expect.poll(() => asked.has(23)).toBe(true);
     });
   });
 
