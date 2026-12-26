@@ -179,10 +179,14 @@ describe('the page of a store', () => {
       expect(await findSection(page).innerText()).not.toContain('Astromélias lilás');
     });
 
-    it('VITR-06 opens the arrangement from any part of its card', async () => {
+    it.each([
+      ['the photo', 'img'],
+      ['the name', 'strong'],
+      ['the price', 'text=R$'],
+    ])('VITR-06 opens the arrangement from any part of its card: %s', async (_part, selector) => {
       const page = await open();
 
-      await findCards(page).first().locator('img').click();
+      await findCards(page).first().locator(selector).click();
 
       await page.waitForURL(`${browser.url}${PATH}/produtos/astromelias`);
     });
