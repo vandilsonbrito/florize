@@ -230,6 +230,8 @@ describe('the photos of a product', () => {
     await page.getByRole('button', { name: 'Remover foto 6' }).click();
     await choose(page, jpg('d.jpg'));
     await expect.poll(() => readRefusals(page)).toEqual([]);
+    // Or it would count as a photo of the next test.
+    await expect.poll(() => readPhotos(page)).toContain('Foto d.jpg');
   });
 
   it.each([

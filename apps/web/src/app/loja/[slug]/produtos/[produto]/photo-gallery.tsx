@@ -1,12 +1,15 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { IconButton } from '../../../../../components/icon-button/icon-button';
 import { Photo } from '../../../../../components/photo/photo';
 import styles from './photo-gallery.module.css';
 
 const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
+
+const readPosition = ({ scrollLeft, clientWidth }: HTMLElement) =>
+  Math.round(scrollLeft / clientWidth);
 
 /** A strip that slides with a finger, with the arrows of the keyboard and with two over it. */
 export function PhotoGallery({
@@ -20,10 +23,12 @@ export function PhotoGallery({
   const strip = useRef<HTMLDivElement>(null);
   const many = photos.length > 1;
 
+  // A finger may have moved the photos before the JavaScript arrived.
+  useEffect(() => setPosition(readPosition(strip.current!)), []);
+
   function move(step: number) {
-    const { scrollLeft, clientWidth } = strip.current!;
-    const next = Math.round(scrollLeft / clientWidth) + step;
-    strip.current!.scrollTo({ left: next * clientWidth });
+    const next = readPosition(strip.current!) + step;
+    strip.current!.scrollTo({ left: next * strip.current!.clientWidth });
   }
 
   function onKeyDown(event: KeyboardEvent) {
@@ -42,9 +47,7 @@ export function PhotoGallery({
         aria-label={`Fotos de ${name}`}
         tabIndex={many ? 0 : undefined}
         onKeyDown={onKeyDown}
-        onScroll={({ currentTarget }) =>
-          setPosition(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))
-        }
+        onScroll={({ currentTarget }) => setPosition(readPosition(currentTarget))}
       >
         {photos.map((photo, index) => (
           <Photo

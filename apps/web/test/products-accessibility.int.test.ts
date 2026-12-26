@@ -265,7 +265,10 @@ describe('the product pages, from 320 to 960 px', () => {
     await chooser.setFiles(jpg('lirios.jpg'));
     await expectAnnounced(page, 'Aguarde o envio das fotos para salvar.');
     answer();
-    await page.getByRole('progressbar').waitFor({ state: 'detached' });
+    // Not the progress bar, which is also not there while the photo is being prepared.
+    await page
+      .getByText('Aguarde o envio das fotos para salvar.')
+      .waitFor({ state: 'detached', timeout: 10_000 });
 
     await press(page, findButton(page, 'Salvar produto'));
     await waitForList(page);

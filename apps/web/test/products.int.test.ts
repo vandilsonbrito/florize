@@ -420,6 +420,8 @@ describe('the products', () => {
     api.followContractOn(putAvailability('tulipas'));
     await findSwitch(page, 'Tulipas').click();
     await expect.poll(() => alert.count()).toBe(0);
+    // Or it would change the products of the next test.
+    await expect.poll(() => readSent('tulipas')).toHaveLength(2);
   });
 
   it('PROD-77 keeps a product without a photo off, and says why', async () => {
