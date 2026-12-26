@@ -75,7 +75,7 @@ A regra de publicação está em `tenants`, e as áreas, em `scheduling`, que j�
 - **Purpose**: cadastro, interruptor e consulta de CEP.
 - **Location**: `apps/api/src/scheduling/`: `presentation/delivery-areas.controller.ts`, `application/delivery-areas.service.ts`, `application/delivery-lookup.ts`, `infrastructure/delivery-area.repository.ts`
 - **Interfaces**:
-  - `list`, `create`, `update`, `setActive`
+  - `list`, `get`, `create`, `update`, `setActive`
   - `lookup(tx, cep): Promise<DeliveryAnswer>`
 - **Dependencies**: `StorePublicationService`, de `tenants`
 
@@ -97,6 +97,7 @@ Desligar uma área: trava a loja, desliga e confere. Se a loja publicada ficou s
 |---|---|---|---|
 | `GET /store/areas` | `owner` | 200, página | 422 |
 | `POST /store/areas` | `owner` | 200, área | 409 `AREA_OVERLAP`; 422 |
+| `GET /store/areas/{id}` | `owner` | 200, área | 404 |
 | `PUT /store/areas/{id}` | `owner` | 200, área | 404; 409 `AREA_OVERLAP`; 422 |
 | `PUT /store/areas/{id}/active` | `owner` | 204 | 404; 409 `AREA_OVERLAP` ou `STORE_INCOMPLETE` |
 | `GET /store/areas/lookup?cep=` | `owner` | 200, resultado | 422 |
@@ -120,7 +121,7 @@ Desligar uma área: trava a loja, desliga e confere. Se a loja publicada ficou s
 - CEP não atendido: `{ "isServed": false, "isPickupOffered": true }`.
 - `AREA_OVERLAP` leva `details` com nome e faixa da outra área.
 - `pickupAddress` é `null` com a retirada desligada ou sem endereço.
-- O registro das requisições guarda só o padrão da rota, então o CEP consultado não vai para o log.
+- A api registra só o padrão da rota. A web grava o endereço inteiro quando um encaminhamento falha, então as duas consultas de CEP entram na lista protegida de `apps/web/src/proxy.ts`, como convite e senha.
 
 ### Telas (web)
 
@@ -178,6 +179,7 @@ Dois pull requests para a `develop`: a api; depois as telas, com o fechamento. C
 | Lojas com endereço salvo e retirada ligada passam a mostrar o endereço | `apps/web/src/app/loja/[slug]/store-footer.tsx` | O endereço pode ser a casa da pessoa | Decidido na AD-024 e na AD-049. O cartão avisa, e nada foi publicado ainda |
 | O worker também carrega `tenants` | `apps/api/src/notifications/notifications.module.ts` | Sem a resposta das áreas, ele não inicia | O módulo global entra nos dois, com teste de início do worker |
 | O banco não diz qual área está em conflito | `apps/api/src/shared/database/database-errors.ts` | Falta o nome na mensagem | Uma busca depois da recusa. Se a outra área mudou nesse meio tempo, a mensagem sai sem o nome |
+| O proxy da frente, na AWS, também pode registrar o endereço | `publicacao-aws` | O CEP iria para o log | Aquela spec precisa tirar a busca do registro |
 | Consulta pública sem limite de leituras | `apps/api/src/scheduling/presentation/` | Alguém pode ler em excesso | A RNF-05 não pede limite. Definir na publicação, no proxy |
 | Mudar `price.ts` mexe em produtos | `apps/web/src/app/painel/produtos/price.ts` | Preço lido errado | Os testes de preço continuam iguais |
 

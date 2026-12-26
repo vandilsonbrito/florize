@@ -82,6 +82,7 @@ T14 → T15
 
 ```
 T17
+T19
 T18
 ```
 
@@ -146,7 +147,7 @@ T18
 
 #### T4: Cadastrar, editar e listar áreas
 
-**What**: `GET`, `POST` e `PUT /store/areas`
+**What**: `GET`, `POST` e `PUT /store/areas`, na lista e em uma área
 **Where**: `apps/api/src/scheduling/application/delivery-areas.service.ts`
 **Depends on**: T2, T3
 **Requirement**: AREA-01, AREA-02, AREA-04, AREA-08, AREA-09, AREA-10, AREA-11, AREA-54, AREA-56, AREA-61, AREA-62, AREA-63, AREA-64, AREA-65, AREA-75
@@ -391,6 +392,22 @@ T18
 **Tests**: integration
 **Gate**: full
 **Commit**: `test(web): cover the journey of the delivery areas`
+
+#### T19: Deixar o CEP fora do log da web
+
+**What**: As duas consultas na lista protegida do encaminhamento
+**Where**: `apps/web/src/proxy.ts`
+**Depends on**: None
+**Requirement**: AREA-57
+
+**Done when**:
+
+- [ ] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `fix(web): keep the CEP out of the log`
 
 #### T18: Conferir a acessibilidade
 

@@ -280,7 +280,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | AREA-54 | Edge Cases | T4, T12 | Pending |
 | AREA-55 | Edge Cases | T11, T18 | Pending |
 | AREA-56 | Edge Cases | T4, T11 | Pending |
-| AREA-57 | Edge Cases | T9 | Pending |
+| AREA-57 | Edge Cases | T9, T19 | Pending |
 | AREA-58 | Edge Cases | T18 | Pending |
 | AREA-59 | P1: Cadastrar as áreas e taxas | T5, T13, T17 | Pending |
 | AREA-60 | P1: Cadastrar as áreas e taxas | T1, T2, T12 | Pending |
