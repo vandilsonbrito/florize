@@ -283,7 +283,7 @@ T20
 
 - [x] Loja não publicada responde com o código 404, e não 200
 - [x] As duas telas conferem com as capturas, com as diferenças aprovadas
-- [x] O carregamento confere com `estado-vitrine-carregando.png`
+- [x] O carregamento confere com `estado-vitrine-carregando.png`, com a diferença da AD-046
 - [x] Sem o interruptor de retirada, o endereço não está na página nem na resposta da api
 - [x] A verificação `full` passa
 
@@ -494,6 +494,8 @@ T20
 
 O título de cada teste começa pelo ID do critério. Quando um critério tem uma parte na api e outra na tela, os dois testes levam o ID.
 
+VITR-37, 63 e 64 são provadas só pelo endereço que abre. A tela de `escolha-de-horario` ainda é temporária e não mostra a quantidade: a spec dela prova que o total do carrinho chega.
+
 VITR-71, 90 e 91 são provadas com o que existe hoje, porque ainda não há pagamento nem acompanhamento. As specs donas repetem essas provas (ver Risks & Concerns em `design.md`).
 
 **C1** - WHEN alguém abre `/loja/[slug]` de uma loja publicada em uma tela de 390 px THEN o sistema SHALL mostrar a página da loja como em `.specs/features/vitrine-e-carrinho/captures/vitrine-01-loja-celular.png`, com as diferenças listadas nesta spec. (VITR-01, AC 1)
@@ -523,7 +525,7 @@ Proof: run integration | ✓ VITR-08
 **C9** - WHEN o cliente toca no ícone do carrinho THEN o sistema SHALL abrir o carrinho desta loja. (VITR-09, AC 9)
 Proof: run integration | ✓ VITR-09
 
-**C10** - WHILE a página da loja carrega o sistema SHALL mostrar os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, anunciados a leitores de tela como "Carregando os arranjos". (VITR-10, AC 10)
+**C10** - WHILE os arranjos carregam o sistema SHALL mostrar o cabeçalho, o topo e o rodapé da loja já prontos e, no lugar da lista, os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, com as diferenças listadas nesta spec, anunciados a leitores de tela como "Carregando os arranjos". (VITR-10, AC 10)
 Proof: browser captures/estado-vitrine-carregando.running.png
 
 **C11** - WHEN a loja publicada não tem nenhum produto à venda THEN o sistema SHALL dizer que ainda não há arranjos à venda, no lugar da lista. (VITR-11, AC 11)

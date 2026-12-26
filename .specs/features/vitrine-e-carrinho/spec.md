@@ -71,7 +71,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 7. The system SHALL mostrar o nome da loja em texto na página da loja, no celular e no computador, e usar a logo e a cor do Florize. (AD-002) `VITR-07`
 8. WHILE há itens no carrinho desta loja o sistema SHALL mostrar no ícone do carrinho a soma das quantidades. (RF-12) `VITR-08`
 9. WHEN o cliente toca no ícone do carrinho THEN o sistema SHALL abrir o carrinho desta loja. (RF-12) `VITR-09`
-10. WHILE a página da loja carrega o sistema SHALL mostrar os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, anunciados a leitores de tela como "Carregando os arranjos". (RF-10) `VITR-10`
+10. WHILE os arranjos carregam o sistema SHALL mostrar o cabeçalho, o topo e o rodapé da loja já prontos e, no lugar da lista, os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, com as diferenças listadas nesta spec, anunciados a leitores de tela como "Carregando os arranjos". (RF-10, AD-046) `VITR-10`
 11. WHEN a loja publicada não tem nenhum produto à venda THEN o sistema SHALL dizer que ainda não há arranjos à venda, no lugar da lista. (RF-10) `VITR-11`
 12. IF os arranjos não carregam THEN o sistema SHALL dizer que não foi possível carregar, informar que o carrinho está salvo e oferecer "Tentar de novo". (RF-10) `VITR-12`
 13. WHEN a loja tem mais de 24 produtos à venda THEN o sistema SHALL mostrar os 24 mais novos e o botão "Ver mais arranjos". (AD-024 item 37, RNF-03) `VITR-57`
@@ -359,6 +359,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | `vitrine-01-loja-celular`: horário de funcionamento no rodapé | Nada | y - AD-024 (item 4) |
 | `vitrine-01-loja-celular` e `vitrine-01-loja-computador`: rodapé sem contato | Link "Falar com a loja" no rodapé | y - AD-045 |
 | `vitrine-01-loja-celular`: endereço da loja sempre no rodapé | Nada, até `areas-de-entrega`. Depois, só com a retirada ligada | y - AD-024 (item 5) e aprovação da spec |
+| `estado-vitrine-carregando`: blocos no lugar do topo e do título da seção | O cabeçalho, o topo, o título da seção e o rodapé já aparecem. Os blocos ficam só no lugar da lista | y - AD-046 |
 | `vitrine-03-carrinho`: item com mensagem sem opção de mudá-la | "Editar cartão" | y - AD-024 (item 8) |
 | `vitrine-03-carrinho`: só o preço atual do item | Preço antigo e novo quando o preço mudou, e marca de indisponível quando o item saiu de venda | y - AD-016 |
 
