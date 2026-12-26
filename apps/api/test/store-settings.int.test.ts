@@ -535,7 +535,13 @@ describe('store settings', () => {
       // The public profile: the address of the pickup, and nothing of who owns the store.
       expect(answer.status).toBe(200);
       const { name, phone, pickupAddress } = COMPLETE;
-      expect(answer.body).toEqual({ id: stores.a, name, phone, pickupAddress });
+      expect(answer.body).toEqual({
+        id: stores.a,
+        name,
+        phone,
+        pickupAddress,
+        isDeliveryOffered: false,
+      });
     });
 
     it('CONF-31 answers 404 right after unpublishing', async () => {

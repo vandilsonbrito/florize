@@ -2,10 +2,13 @@ import { Injectable, Logger } from '@nestjs/common';
 import { getViolatedConstraint } from '../shared/database/database-errors.js';
 import { DatabaseService, type Transaction } from '../shared/database/database.service.js';
 import { ConflictError } from '../shared/errors/app-errors.js';
+import { ActiveDeliveryAreas } from './active-delivery-areas.js';
 import { MembershipRepository } from './membership.repository.js';
 import { StoreRepository, type StoreProfile } from './store.repository.js';
 
 const SLUG_CHARACTERS = /^[a-z0-9-]+$/;
+
+export type PublicStore = StoreProfile & { isDeliveryOffered: boolean };
 
 export interface NewStore {
   name: string;
@@ -21,6 +24,7 @@ export class StoresService {
     private readonly database: DatabaseService,
     private readonly stores: StoreRepository,
     private readonly memberships: MembershipRepository,
+    private readonly areas: ActiveDeliveryAreas,
   ) {}
 
   /** Takes the transaction of the caller, who may be creating the account of the owner too. */
@@ -53,11 +57,18 @@ export class StoresService {
     return store && { tenantId: store.id };
   }
 
-  async findPublicProfile(tenantId: string): Promise<StoreProfile> {
+  async findPublicProfile(tenantId: string): Promise<PublicStore> {
     const found = await this.stores.findProfile(this.database, tenantId);
     const { isPickupEnabled, pickupAddress, ...profile } = found;
+    const isDeliveryOffered = await this.database.withTenant(tenantId, (tx) =>
+      this.areas.hasActive(tx),
+    );
     // The address may be the home of a person: it is shown only while the pickup is offered.
-    return { ...profile, pickupAddress: isPickupEnabled ? pickupAddress : null };
+    return {
+      ...profile,
+      pickupAddress: isPickupEnabled ? pickupAddress : null,
+      isDeliveryOffered,
+    };
   }
 
   private async refuseIfTaken({ slug, ownerId }: NewStore): Promise<void> {

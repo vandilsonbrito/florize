@@ -169,9 +169,9 @@ T17
 
 **Done when**:
 
-- [ ] Sem área ligada, é falso; com uma, verdadeiro
-- [ ] Área de outra loja não conta
-- [ ] A verificação `full` passa
+- [x] Sem área ligada, é falso; com uma, verdadeiro
+- [x] Área de outra loja não conta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
