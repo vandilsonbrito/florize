@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/vitrine-e-carrinho/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-25 - user: "aprovo o plano, pode seguir e mergear os três PRs"
 **Build**: `pnpm build`; `pnpm typecheck`; `pnpm lint`
 **Run unit**: `pnpm test:unit --reporter=verbose`
 **Run integration**: `pnpm test:integration --reporter=verbose`
@@ -19,7 +20,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 ## Before Execute
 
-1. O usuário aprova o design e as tarefas.
+1. Design e tarefas aprovados pelo usuário em 25/12/2026.
 2. Quem constrói lê `docs/architecture/ENGINEERING_GUIDE.md` e o `design.md` antes da primeira tarefa.
 3. As fases 1 e 2 rodam ao mesmo tempo. A fase 3 usa uma api falsa com o Contrato HTTP do design.
 4. São três pull requests: fases 1 e 2; fase 3; fase 4 com a verificação.

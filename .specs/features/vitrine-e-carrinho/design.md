@@ -1,7 +1,8 @@
 # Vitrine e carrinho Design
 
 **Spec**: `.specs/features/vitrine-e-carrinho/spec.md` (aprovada em 25/12/2026)
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-25 - user: "aprovo o plano, pode seguir e mergear os três PRs"
 
 Segue `docs/architecture/ENGINEERING_GUIDE.md` (AD-032), citado aqui como "guia".
 
@@ -293,6 +294,6 @@ Três pull requests para a `develop`, um por onda. Testes pesados rodam um por v
 | Mais de 24 arranjos | Página de 24 e botão | Decidido na spec |
 | Lista do painel | Continua com a foto grande | Fora do pedido. Pode usar a pequena depois |
 
-**A registrar no `STATE.md` se aprovado**, como AD-044:
+**Registrado no `STATE.md`** como AD-044:
 
 - Cada foto tem uma cópia JPG de até 800 px, criada no navegador ao enviar e usada nas listas da vitrine. *Alcance: produtos, vitrine-e-carrinho e publicacao-aws.*
