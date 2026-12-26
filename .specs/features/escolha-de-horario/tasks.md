@@ -344,9 +344,9 @@ T17
 
 **Done when**:
 
-- [ ] Uma consulta lenta não atrasa a foto nem os arranjos
-- [ ] O teste de velocidade continua abaixo de 2,5 segundos
-- [ ] A verificação `full` passa
+- [x] Uma consulta lenta não atrasa a foto nem os arranjos
+- [x] O teste de velocidade continua abaixo de 2,5 segundos
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

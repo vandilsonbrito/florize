@@ -4,11 +4,13 @@ import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { expectFocusOn } from './accessibility';
 import { product } from './fake-products';
+import { fakeWindow, answerAvailability } from './fake-availability';
 import { SLUG } from './fake-storefront';
 
 const PATH = `/loja/${SLUG}`;
 const GET_STORE = `GET /api/v1/stores/${SLUG}`;
 const GET_PRODUCTS = `GET /api/v1/stores/${SLUG}/products?page=1&pageSize=24`;
+const GET_NEXT_TIME = `GET /api/v1/stores/${SLUG}/availability?quantity=1`;
 const CART_KEY = 'florize:cart:store-casa-jacinta';
 
 /** A promise that the test settles when it wants. */
@@ -127,11 +129,14 @@ describe('the page of a store', () => {
     });
 
     it('VITR-17 asks only for the store of the address', async () => {
-      await open({ path: `${PATH}?tenantId=outra&slug=outra` });
+      const page = await open({ path: `${PATH}?tenantId=outra&slug=outra` });
+      // The last thing that the page asks.
+      await page.getByText('Próxima vaga').waitFor();
 
       expect([...new Set(api.requests.map((item) => item.route))]).toEqual([
         GET_STORE,
         GET_PRODUCTS,
+        GET_NEXT_TIME,
       ]);
     });
 
@@ -710,6 +715,87 @@ describe('the page of a store', () => {
       });
 
       expect(source).toContain(file);
+    });
+  });
+  describe('the next time', () => {
+    const days = () => api.stores.get(SLUG)!.days;
+    const findLine = (page: Page) => page.getByText('Próxima vaga');
+    const readLine = async (page: Page) => (await findLine(page).innerText()).replace(/\s+/g, ' ');
+
+    /** Opens the page and waits until the next time was answered and drawn. */
+    async function openAnswered(options: PageOptions & { cart?: string } = {}): Promise<Page> {
+      const page = await open(options);
+      await expect.poll(() => api.received(GET_NEXT_TIME).length).toBe(1);
+      await page.waitForLoadState('networkidle');
+      return page;
+    }
+
+    it('HORA-45 shows the closest possible time, of today', async () => {
+      days()[0]!.windows = [fakeWindow('16:00', '18:00', 1)];
+
+      const page = await open();
+      await findLine(page).waitFor();
+
+      expect(await readLine(page)).toBe('Próxima vaga: hoje, das 16h às 18h');
+    });
+
+    it('HORA-46 writes the short date when it is not today', async () => {
+      Object.assign(days()[0]!, { isClosed: true, windows: [] });
+
+      const page = await open();
+      await findLine(page).waitFor();
+
+      expect(await readLine(page)).toBe('Próxima vaga: sex., 7 de maio, das 10h às 12h');
+    });
+
+    it('HORA-69 asks for 1 arrangement, whatever is in the cart', async () => {
+      const page = await openAnswered({ cart: savedCart(3) });
+      await findLine(page).waitFor();
+
+      expect(api.requests.filter(({ route }) => route.includes('availability'))).toHaveLength(1);
+    });
+
+    it('HORA-45 does not hold the photo, the arrangements or what is below them', async () => {
+      Object.assign(days()[0]!, { isClosed: true, windows: [] });
+      const { closed, release } = gate();
+      api.answer(GET_NEXT_TIME, {
+        status: 200,
+        body: answerAvailability(days(), new URLSearchParams({ quantity: '1' })).body,
+        after: closed,
+      });
+      const page = await open({ width: 390 });
+      const readTop = async () => (await findSection(page).boundingBox())!.y;
+      await findSection(page).getByRole('listitem').first().waitFor();
+      expect(await findLine(page).count()).toBe(0);
+      const before = await readTop();
+
+      release();
+      await findLine(page).waitFor();
+
+      // The space of the line was already there.
+      expect(await readTop()).toBe(before);
+    });
+
+    it.each([
+      ['fails', { status: 500 }],
+      ['drops the connection', { status: 0, drop: true }],
+      ['is not found', { status: 404 }],
+    ])('HORA-48 shows the page without the line when the query %s', async (_case, answer) => {
+      api.answer(GET_NEXT_TIME, answer);
+
+      const page = await openAnswered();
+
+      expect(await findLine(page).count()).toBe(0);
+      expect(await findSection(page).getByRole('listitem').count()).toBeGreaterThan(0);
+      expect(await page.getByRole('heading', { level: 1 }).innerText()).toContain('Flores na hora');
+    });
+
+    it('HORA-70 has no line without a possible time up to the limit', async () => {
+      for (const day of days()) Object.assign(day, { isClosed: true, windows: [] });
+
+      const page = await openAnswered();
+
+      expect(await findLine(page).count()).toBe(0);
     });
   });
 });

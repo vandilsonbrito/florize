@@ -208,6 +208,9 @@ describe('the choice of the day and the time', () => {
 
   it('HORA-74 counts every arrangement of the cart after "Ver horários"', async () => {
     const page = await visit(STORE, 3);
+    // The page of the store asks for its own next time, of 1 arrangement.
+    await page.getByText('Próxima vaga').waitFor();
+    api.requests = [];
 
     await page.getByRole('link', { name: 'Ver horários' }).click();
     await findDays(page).first().waitFor();
