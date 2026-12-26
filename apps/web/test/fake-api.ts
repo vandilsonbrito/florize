@@ -194,6 +194,20 @@ export class FakeApi {
     this.server.close();
   }
 
+  /** Nothing listens at the address until `accept`, so every connection is refused. */
+  async refuse(): Promise<void> {
+    const closed = new Promise((resolve) => this.server.close(resolve));
+    this.server.closeAllConnections();
+    await closed;
+  }
+
+  /** Listens again at the same address. */
+  async accept(): Promise<void> {
+    if (this.server.listening) return;
+    const port = Number(new URL(this.url).port);
+    await new Promise<void>((resolve) => this.server.listen(port, resolve));
+  }
+
   /** Back to the start, for the next test. */
   reset(): void {
     this.requests = [];

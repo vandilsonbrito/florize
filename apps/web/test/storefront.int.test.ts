@@ -308,6 +308,37 @@ describe('the page of a store', () => {
     });
   });
 
+  describe('when the store does not load', () => {
+    const fails = () => api.answer(GET_STORE, { status: 500 });
+    const failures = [
+      ['the api answers 500', fails, () => api.followContractOn(GET_STORE)],
+      ['the connection is refused', () => api.refuse(), () => api.accept()],
+    ] as const;
+    const addresses = [PATH, `${PATH}/produtos/astromelias`];
+
+    // For a test that stops before bringing the api back.
+    afterEach(() => api.accept());
+
+    describe.each(failures)('%s', (_failure, breakApi, mendApi) => {
+      it.each(addresses)(
+        'VITR-12 says that the cart is safe, and tries again at %s',
+        async (path) => {
+          await breakApi();
+          const page = await open({ path });
+
+          expect(await findTitle(page).innerText()).toBe('Não foi possível carregar a loja');
+          expect(await page.locator('main').innerText()).toContain('Seu carrinho está salvo.');
+          await mendApi();
+          await page.getByRole('button', { name: 'Tentar de novo' }).click();
+
+          await page
+            .getByRole('heading', { level: 1, name: /Flores na hora|Buquê de astromélias/ })
+            .waitFor();
+        },
+      );
+    });
+  });
+
   describe('more arrangements', () => {
     const GET_SECOND = `GET /api/v1/stores/${SLUG}/products?page=2&pageSize=24`;
     const many = (count: number) =>
