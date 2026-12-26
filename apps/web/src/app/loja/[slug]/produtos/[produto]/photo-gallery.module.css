@@ -1,0 +1,71 @@
+.gallery {
+  position: relative;
+}
+
+.strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+/* Inside the strip, or it would be cut at the edge of the screen. */
+.strip:focus-visible {
+  outline-offset: -3px;
+}
+
+.photo {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 39 / 40;
+  object-fit: cover;
+  background-color: var(--cinza-claro);
+  scroll-snap-align: start;
+}
+
+/* Only a mouse cannot slide the photos. */
+.arrows {
+  display: none;
+}
+
+.arrows button {
+  position: absolute;
+  top: calc(50% - 22px);
+  background: var(--branco);
+}
+
+.arrows button:first-child {
+  left: 14px;
+}
+
+.arrows button:last-child {
+  right: 14px;
+}
+
+.arrows button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrows {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+}
+
+.position {
+  position: absolute;
+  right: var(--espaco-16);
+  bottom: var(--espaco-16);
+  padding: 3px var(--espaco-12);
+  border-radius: var(--raio-cartao);
+  background: var(--branco);
+  font-size: 14px;
+  font-weight: 600;
+}
