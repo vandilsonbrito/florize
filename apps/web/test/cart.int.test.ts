@@ -534,4 +534,14 @@ describe('the cart', () => {
       await expectFocusOn(page, findTitle(page));
     });
   });
+
+  describe('a card of more than one line', () => {
+    it('VITR-76 shows the lines as they were typed', async () => {
+      const page = await open([{ ...ASTROMELIAS, message: 'Para Ana\nCom amor,\nJoão' }]);
+
+      expect(await findItem(page, 'Buquê').innerText()).toContain(
+        'Cartão: “Para Ana\nCom amor,\nJoão”',
+      );
+    });
+  });
 });
