@@ -76,6 +76,18 @@ export class DeliveryAreaRepository implements ActiveDeliveryAreas {
     return client.deliveryZone.count({ where: { tenantId } });
   }
 
+  /** The area that is on and has the CEP. The database keeps at most one. */
+  findServing(
+    { client, tenantId }: TenantTransaction,
+    cep: string,
+  ): Promise<Pick<DeliveryArea, 'name' | 'feeCents'> | null> {
+    const value = Number(cep);
+    return client.deliveryZone.findFirst({
+      where: { tenantId, isActive: true, cepStart: { lte: value }, cepEnd: { gte: value } },
+      select: { name: true, feeCents: true },
+    });
+  }
+
   /** An area that is on and has a CEP of this range, other than the one being saved. */
   async findOverlapping(
     { client, tenantId }: TenantTransaction,

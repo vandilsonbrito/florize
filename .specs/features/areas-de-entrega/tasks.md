@@ -208,10 +208,10 @@ T18
 
 **Done when**:
 
-- [ ] O primeiro e o último CEP da faixa são atendidos; o anterior e o seguinte, não
-- [ ] O painel e a vitrine dão a mesma resposta para os mesmos 6 CEPs
-- [ ] A resposta pública não lista áreas, e loja não publicada responde o mesmo 404
-- [ ] A verificação `full` passa
+- [x] O primeiro e o último CEP da faixa são atendidos; o anterior e o seguinte, não
+- [x] O painel e a vitrine dão a mesma resposta para os mesmos 6 CEPs
+- [x] A resposta pública não lista áreas, e loja não publicada responde o mesmo 404
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

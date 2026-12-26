@@ -79,6 +79,17 @@ export class AreasApi {
     return this.api.send('GET', `/store/areas${query}`, { cookie: person?.cookie });
   }
 
+  /** The test of a CEP in the panel. */
+  lookup(cep: string, person: Person | null = this.owner) {
+    const path = `/store/areas/lookup?cep=${encodeURIComponent(cep)}`;
+    return this.api.send('GET', path, { cookie: person?.cookie });
+  }
+
+  /** The same question, asked by anyone at the storefront. */
+  ask(cep: string, slug = 'loja-a') {
+    return this.api.send('GET', `/stores/${slug}/delivery?cep=${encodeURIComponent(cep)}`);
+  }
+
   pickup(person: Person | null = this.owner) {
     return this.api.send('GET', '/store/pickup', { cookie: person?.cookie });
   }

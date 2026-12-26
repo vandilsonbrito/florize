@@ -57,6 +57,7 @@ import { TeamService } from './team.service.js';
     MembershipsService,
     StoreScheduleService,
     StorePublicationService,
+    PickupService,
   ],
 })
 export class TenantsModule {}
