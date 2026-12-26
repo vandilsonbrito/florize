@@ -259,8 +259,13 @@ describe('the choice of the day and the time', () => {
     api.answer(`${AVAILABILITY}?quantity=2`, { status: 200, body: {}, after });
     const page = await visit(PATH, 2);
 
-    await page.getByRole('status').filter({ hasText: 'Carregando horários' }).waitFor();
+    const loading = page.getByRole('status').filter({ hasText: 'Carregando horários' });
+    await loading.waitFor();
 
+    // A block is an empty box: it has no role nor text to be found by.
+    const blocks = loading.locator('div:empty');
+    expect(await blocks.count()).toBe(11);
+    for (const block of await blocks.all()) expect(await block.isVisible()).toBe(true);
     expect(await findDays(page).count()).toBe(0);
     expect(await page.getByRole('button', { name: 'Usar este horário' }).count()).toBe(0);
     api.followContractOn(`${AVAILABILITY}?quantity=2`);
@@ -493,6 +498,29 @@ describe('the choice of the day and the time', () => {
 
     expect(await readText(page)).toContain('Centro, Curitiba. Entrega por R$ 15,00.');
     expect(await readText(page)).not.toContain('18,00');
+  });
+
+  it('HORA-57 HORA-34 drops the fee of the CEP before while the next one is asked', async () => {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(`${DELIVERY}?cep=80010000`, {
+      status: 200,
+      body: { isServed: true, areaName: 'Centro', feeCents: 1500, isPickupOffered: false },
+      after,
+    });
+    const page = await open(2);
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Entrega, total\nR$ 396,00');
+
+    await findCep(page).fill('80010000');
+    await expect.poll(() => api.received(`${DELIVERY}?cep=80010000`).length).toBe(1);
+
+    await waitForText(page, 'Entrega, total\nR$ 378,00');
+    expect(await readText(page)).not.toContain('18,00');
+    expect(await findUse(page).count()).toBe(0);
+    release();
+    await waitForText(page, 'Entrega, total\nR$ 393,00');
+    await findUse(page).waitFor();
   });
 
   it.each([
