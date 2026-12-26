@@ -42,6 +42,14 @@
   overflow-wrap: anywhere;
 }
 
+.talk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--destaque-texto);
+  font-weight: 600;
+}
+
 @media (min-width: 900px) {
   .products {
     padding: 84px var(--espaco-96) var(--espaco-96);

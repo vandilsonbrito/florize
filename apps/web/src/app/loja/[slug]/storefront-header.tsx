@@ -3,6 +3,7 @@ import { Logo } from '../../../components/logo/logo';
 import { CartLink } from './cart-link';
 import type { Store } from './read-store';
 import styles from './storefront-header.module.css';
+import { whatsappAddress } from './whatsapp-address';
 
 export function StorefrontHeader({ slug, store }: { slug: string; store: Store }) {
   return (
@@ -17,7 +18,7 @@ export function StorefrontHeader({ slug, store }: { slug: string; store: Store }
         </a>
         <a href="#arranjos">Arranjos</a>
         <Link href={`/loja/${slug}/horario`}>Horários</Link>
-        {store.phone && <a href={`https://wa.me/55${store.phone}`}>Contato</a>}
+        {store.phone && <a href={whatsappAddress(store.phone)}>Contato</a>}
       </nav>
       <CartLink storeId={store.id} href={`/loja/${slug}/carrinho`} />
     </header>

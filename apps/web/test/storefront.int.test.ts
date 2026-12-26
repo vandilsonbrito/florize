@@ -550,8 +550,22 @@ describe('the page of a store', () => {
     it('VITR-68 shows only the name of the store in the footer, without opening hours', async () => {
       const page = await open({ width: 390 });
 
-      expect(await page.getByRole('contentinfo').innerText()).toBe('Casa Jacinta');
+      expect(await page.getByRole('contentinfo').innerText()).toMatch(
+        /^Casa Jacinta\s+Falar com a loja$/,
+      );
     });
+
+    it.each([390, 1280])(
+      'VITR-94 talks to the store from the footer, at %i px, with no message ready',
+      async (width) => {
+        const page = await open({ width });
+
+        const link = page.getByRole('contentinfo').getByRole('link', { name: 'Falar com a loja' });
+
+        expect(await link.getAttribute('href')).toBe('https://wa.me/5541999990000');
+        expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      },
+    );
 
     it('VITR-69 gives every store the same top', async () => {
       api.stores.set('outra', { ...api.stores.get(SLUG)!, id: 'outra', name: 'Outra' });

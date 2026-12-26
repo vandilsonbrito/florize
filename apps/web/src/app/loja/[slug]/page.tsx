@@ -42,7 +42,7 @@ async function Storefront({ slug, store }: { slug: string; store: Store }) {
           </div>
         </section>
       </main>
-      <StoreFooter name={store.name} />
+      <StoreFooter name={store.name} phone={store.phone} />
     </div>
   );
 }
