@@ -1,7 +1,8 @@
 # Escolha de horário Design
 
 **Spec**: `.specs/features/escolha-de-horario/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-26 - user: "Sim"
 
 Segue `docs/architecture/ENGINEERING_GUIDE.md` (AD-032). Verificado para este plano em 26/12/2026: o ViaCEP respondeu a três consultas em cerca de 0,4 s, e um CEP desconhecido volta com status 200 e `{ "erro": "true" }`. Nenhum código foi executado.
 

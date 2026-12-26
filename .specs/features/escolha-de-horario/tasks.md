@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/escolha-de-horario/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-26 - user: "Sim"
 **Build**: `pnpm build`; `pnpm typecheck`; `pnpm lint`
 **Run integration**: `pnpm test:integration --reporter=verbose`
 
