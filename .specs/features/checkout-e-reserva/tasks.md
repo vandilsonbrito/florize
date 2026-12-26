@@ -164,9 +164,9 @@ T27
 
 **Done when**:
 
-- [ ] Um preço que sobe e outro que desce, com o mesmo total, são mudança
-- [ ] Retirada tem taxa zero
-- [ ] A verificação `quick` passa
+- [x] Um preço que sobe e outro que desce, com o mesmo total, são mudança
+- [x] Retirada tem taxa zero
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
