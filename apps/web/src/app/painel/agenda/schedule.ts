@@ -7,3 +7,9 @@ export interface Week {
   minLeadHours: number;
   windows: WeekWindow[];
 }
+
+/** What `PUT /store/schedule` answers. */
+export interface SavedWeek extends Week {
+  /** From today on, the dates in which a change does not apply. */
+  unchangedDates: string[];
+}

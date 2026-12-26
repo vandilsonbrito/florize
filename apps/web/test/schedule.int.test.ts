@@ -406,4 +406,185 @@ describe('the week of the schedule', () => {
     // The focus stays where the person put it, and the arrows go on working.
     expect(await isFocused(findTab(page, 'Semana padrão'))).toBe(true);
   });
+
+  const PUT_WEEK = 'PUT /api/v1/store/schedule';
+  const save = (page: Page) => findButton(page, 'Salvar agenda').click();
+  const readSent = () =>
+    api
+      .received(PUT_WEEK)
+      .map(({ body }) => JSON.parse(body) as { minLeadHours: number; windows: unknown[] });
+  const findNotice = (page: Page) => page.getByRole('status').filter({ hasText: 'a agenda atual' });
+  const readDates = (page: Page) =>
+    findNotice(page)
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => [link.textContent, link.getAttribute('href')]));
+
+  async function addTime(page: Page, startsAt: string, endsAt: string, day: string) {
+    await findButton(page, 'Novo horário').click();
+    await fillTime(page, startsAt, endsAt, '3');
+    await findDay(page, day).check();
+    await findButton(page, 'Adicionar à grade').click();
+  }
+
+  it('AGEN-05 saves the new time on each chosen day, and it is there after reloading', async () => {
+    api.schedule.windows = [];
+    const page = await open();
+    await addTime(page, '08:00', '10:00', 'terça');
+
+    await save(page);
+
+    await page.getByText('Agenda salva.').waitFor();
+    expect(readSent()).toEqual([{ minLeadHours: 2, windows: windowOn([2], '08:00', '10:00', 3) }]);
+    await page.reload();
+    expect(await readRow(page, '8h às 10h')).toContain('3');
+  });
+
+  it('AGEN-06 saves the new number of vacancies of a day', async () => {
+    api.schedule.windows = windowOn([5, 6], '10:00', '12:00', 10);
+    const page = await open();
+    await findCapacity(page, 'sexta', '10h às 12h').fill('7');
+
+    await save(page);
+
+    await page.getByText('Agenda salva.').waitFor();
+    expect(readSent()[0]!.windows).toEqual([
+      ...windowOn([5], '10:00', '12:00', 7),
+      ...windowOn([6], '10:00', '12:00', 10),
+    ]);
+    expect(await findCapacity(page, 'sexta', '10h às 12h').inputValue()).toBe('7');
+  });
+
+  it('AGEN-50 saves the lead time that was chosen', async () => {
+    const page = await open();
+    await findLeadTime(page).selectOption('4');
+
+    await save(page);
+
+    await page.getByText('Agenda salva.').waitFor();
+    expect(readSent()[0]!.minLeadHours).toBe(4);
+  });
+
+  it('AGEN-09 says which day and which times cross, and keeps what is on the screen', async () => {
+    api.schedule.windows = windowOn([2], '08:00', '12:00', 6);
+    const page = await open();
+    await addTime(page, '10:00', '14:00', 'terça');
+
+    await save(page);
+
+    const alert = page.getByRole('alert').filter({ hasText: 'cruzam' });
+    await alert.getByText('Há horários que se cruzam').waitFor();
+    expect(await alert.innerText()).toContain('Terça: 8h às 12h e 10h às 14h se cruzam.');
+    expect(await readTimes(page)).toEqual(['8h às 12h', '10h às 14h']);
+    expect(api.schedule.windows).toEqual(windowOn([2], '08:00', '12:00', 6));
+    expect(await page.getByText('Agenda salva.').count()).toBe(0);
+  });
+
+  it.each(['0', '100', 'dez', ''])(
+    'AGEN-13 marks the field of the vacancies that are refused: "%s"',
+    async (typed) => {
+      const page = await open();
+      const capacity = findCapacity(page, 'sexta', '10h às 12h');
+      await capacity.fill(typed);
+
+      await save(page);
+
+      await page.getByRole('alert').getByText('Sexta, 10h às 12h').waitFor();
+      expect(await capacity.getAttribute('aria-invalid')).toBe('true');
+      expect(await capacity.inputValue()).toBe(typed);
+      expect(await isFocused(capacity)).toBe(true);
+      await capacity.fill('5');
+      expect(await capacity.getAttribute('aria-invalid')).toBeNull();
+    },
+  );
+
+  it.each([
+    ['an internal error', { status: 500, body: { code: 'INTERNAL_ERROR' } }],
+    ['no answer', { status: 0, drop: true }],
+  ])('AGEN-15 keeps what was typed and saves on the next try, after %s', async (_, answer) => {
+    const page = await open();
+    await findCapacity(page, 'sexta', '10h às 12h').fill('7');
+    api.answer(PUT_WEEK, answer);
+
+    await save(page);
+
+    await page.getByText('Não foi possível salvar a agenda agora. Tente de novo.').waitFor();
+    expect(await findCapacity(page, 'sexta', '10h às 12h').inputValue()).toBe('7');
+    api.followContractOn(PUT_WEEK);
+    await save(page);
+    await page.getByText('Agenda salva.').waitFor();
+    expect(await page.getByRole('alert').getByText('Não foi possível').count()).toBe(0);
+  });
+
+  it('AGEN-15 saves once when the button is used again while saving', async () => {
+    const page = await open();
+    let answer = () => {};
+    api.hold = new Promise<void>((resolve) => (answer = resolve));
+
+    await save(page);
+    await findButton(page, 'Salvando').click({ force: true });
+    answer();
+
+    await page.getByText('Agenda salva.').waitFor();
+    expect(api.received(PUT_WEEK)).toHaveLength(1);
+  });
+
+  it('AGEN-22 AGEN-74 says how many dates did not change, and lists each one', async () => {
+    api.schedule.unchangedDates = ['2027-01-02', '2027-01-09'];
+    const page = await open();
+
+    await save(page);
+
+    await findNotice(page).getByText('2 datas mantêm a agenda atual').waitFor();
+    expect(await readDates(page)).toEqual([
+      ['sáb., 2 de janeiro', '/painel/agenda?data=2027-01-02'],
+      ['sáb., 9 de janeiro', '/painel/agenda?data=2027-01-09'],
+    ]);
+  });
+
+  it('AGEN-22 says it in the singular for one date', async () => {
+    api.schedule.unchangedDates = ['2027-01-02'];
+    const page = await open();
+
+    await save(page);
+
+    await findNotice(page).getByText('1 data mantém a agenda atual').waitFor();
+  });
+
+  it('AGEN-23 confirms without the notice of dates when none stayed behind', async () => {
+    const page = await open();
+
+    await save(page);
+
+    await page.getByText('Agenda salva.').waitFor();
+    expect(await findNotice(page).count()).toBe(0);
+  });
+
+  it('AGEN-24 keeps the notice until it is dismissed', async () => {
+    api.schedule.unchangedDates = ['2027-01-02'];
+    const page = await browser.openPage({
+      ...SIGNED_IN,
+      path: PATH,
+      clockStoppedAt: '2026-12-26T12:00:00Z',
+    });
+    pages.push(page);
+    page.setDefaultTimeout(10_000);
+    await page.waitForLoadState('networkidle');
+    // The content that arrived by streaming is only shown when some time passes.
+    await page.clock.runFor(1_000);
+    await save(page);
+    await page.getByText('Agenda salva.').waitFor();
+    await findNotice(page).waitFor();
+
+    await page.clock.runFor(60_000);
+    // The toast left with the time, and the notice stays.
+    await page.getByText('Agenda salva.').waitFor({ state: 'detached' });
+    await findTab(page, 'Por data').click();
+    api.schedule.unchangedDates = [];
+    await save(page);
+    await page.getByText('Agenda salva.').waitFor();
+    expect(await readDates(page)).toHaveLength(1);
+
+    await findButton(page, 'Dispensar').click();
+    await findNotice(page).waitFor({ state: 'detached' });
+  });
 });

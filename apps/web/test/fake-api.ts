@@ -306,7 +306,7 @@ export class FakeApi {
           return authorizePhoto(body, `${this.url}${STORAGE_PATH}photo-${++this.photoCount}`);
         }
         if (route.includes('/products')) return this.followProductContract(route, body);
-        if (route.includes('/store/schedule')) return followSchedule(this.schedule, route);
+        if (route.includes('/store/schedule')) return followSchedule(this.schedule, route, body);
         return this.followTeamContract(route, body);
     }
   }

@@ -77,3 +77,20 @@
   flex-wrap: wrap;
   gap: var(--espaco-8);
 }
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-20);
+  margin: var(--espaco-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dateLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
