@@ -1,7 +1,7 @@
 import { Button } from '../../../components/button/button';
+import { formatPrice } from '../../../lib/format-price';
 import { Table, type TableProps } from '../../../components/table/table';
 import { AvailabilitySwitch } from './availability-switch';
-import { formatPrice } from './describe-products';
 import type { ProductItem } from './products';
 import styles from './products.module.css';
 
