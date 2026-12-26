@@ -243,10 +243,10 @@ T18
 
 **Done when**:
 
-- [ ] Nas três disputas, a loja publicada nunca fica sem forma de entrega, em 20 rodadas
-- [ ] Toda rota do painel responde 401, 403 para `staff` e vínculo revogado, e 404 para outra loja
-- [ ] O CEP consultado não aparece em nenhum log
-- [ ] A verificação `full` passa
+- [x] Nas três disputas, a loja publicada nunca fica sem forma de entrega, em 20 rodadas
+- [x] Toda rota do painel responde 401, 403 para `staff` e vínculo revogado, e 404 para outra loja
+- [x] O CEP consultado não aparece em nenhum log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
