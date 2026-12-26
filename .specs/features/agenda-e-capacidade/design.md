@@ -1,7 +1,8 @@
 # Agenda e capacidade Design
 
 **Spec**: `.specs/features/agenda-e-capacidade/spec.md` (aprovada em 26/12/2026)
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-26 - user: "aprovo os dois planos com as três escolhas, pode seguir"
 
 Segue `docs/architecture/ENGINEERING_GUIDE.md` (AD-032), citado aqui como "guia", e o ADR 0004.
 

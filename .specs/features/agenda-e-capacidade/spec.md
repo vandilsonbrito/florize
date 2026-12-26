@@ -1,6 +1,7 @@
 # Agenda e capacidade Specification
 
 **Approved**: 2026-12-26 - user: "aprovo as duas specs, pode seguir"
+**Changed**: 2026-12-26 - AGEN-95, junto com o plano - user: "aprovo os dois planos com as três escolhas, pode seguir"
 
 ## Problem Statement
 
@@ -92,7 +93,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 23. WHEN dois salvamentos da semana chegam ao mesmo tempo THEN the system SHALL aplicar um de cada vez, cada um inteiro, e manter o último **AGEN-92** (AD-047)
 24. IF a semana enviada é recusada THEN the system SHALL não gravar também a antecedência mínima enviada junto **AGEN-93** (AGEN-09)
 25. WHEN a pessoa `owner` usa "Salvar agenda" com vagas digitadas e não salvas na aba "Por data" THEN the system SHALL gravar só a semana e a antecedência, e manter na tela o que foi digitado na outra aba **AGEN-94** (AD-005)
-26. WHEN a semana enviada traz o ID de um horário que a loja não tem THEN the system SHALL tratá-lo como um horário novo dela, sem ler nem mudar nada de outra loja **AGEN-95** (RN-01)
+26. WHEN a semana enviada traz um horário com o mesmo dia, início e fim de um que a loja já teve THEN the system SHALL tratá-lo como o mesmo horário dela, sem ler nem mudar nada de outra loja **AGEN-95** (RN-01)
 
 **Independent Test**: com uma loja nova, criar terça a sábado das 8h às 10h com 6 vagas, salvar, recarregar a página e ver a mesma grade. Tentar incluir 9h às 11h na terça e ver a recusa.
 

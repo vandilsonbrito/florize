@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/agenda-e-capacidade/design.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-26 - user: "aprovo os dois planos com as três escolhas, pode seguir"
 **Build**: `pnpm build`; `pnpm typecheck`; `pnpm lint`
 **Run integration**: `pnpm test:integration --reporter=verbose`
 
@@ -539,7 +540,7 @@ Proof: run integration | ✓ AGEN-93
 **C25** - WHEN a pessoa `owner` usa "Salvar agenda" com vagas digitadas e não salvas na aba "Por data" THEN the system SHALL gravar só a semana e a antecedência, e manter na tela o que foi digitado na outra aba. (AGEN-94, AC 25)
 Proof: run integration | ✓ AGEN-94
 
-**C26** - WHEN a semana enviada traz o ID de um horário que a loja não tem THEN the system SHALL tratá-lo como um horário novo dela, sem ler nem mudar nada de outra loja. (AGEN-95, AC 26)
+**C26** - WHEN a semana enviada traz um horário com o mesmo dia, início e fim de um que a loja já teve THEN the system SHALL tratá-lo como o mesmo horário dela, sem ler nem mudar nada de outra loja. (AGEN-95, AC 26)
 Proof: run integration | ✓ AGEN-95
 
 **C27** - WHEN um horário recebe a primeira reserva, o primeiro ajuste de vagas ou o primeiro bloqueio em uma data THEN the system SHALL passar a manter, para aquele horário naquela data, um registro próprio com início, fim e vagas. (AGEN-16, AC 1)

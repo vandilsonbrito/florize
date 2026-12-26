@@ -1,7 +1,8 @@
 # Áreas de entrega Design
 
 **Spec**: `.specs/features/areas-de-entrega/spec.md` (aprovada em 26/12/2026)
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-26 - user: "aprovo os dois planos com as três escolhas, pode seguir"
 
 Segue `docs/architecture/ENGINEERING_GUIDE.md` (AD-032), citado aqui como "guia". Nada foi executado para este plano: ele usa peças que já existem no código e a restrição de faixas já escrita em `DATABASE_DESIGN.md`.
 
