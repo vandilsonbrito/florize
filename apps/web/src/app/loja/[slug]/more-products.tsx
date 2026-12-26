@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Alert } from '../../../components/alert/alert';
 import { Button } from '../../../components/button/button';
 import { appendNew } from './append-new';
@@ -28,8 +28,9 @@ export function MoreProducts({ slug, first }: { slug: string; first: ProductPage
   const focusAt = useRef<number>(undefined);
   const { page, pageSize, totalItems } = shown.last;
 
-  // The button may be gone by now: the focus goes to the first arrangement that came.
-  useEffect(() => {
+  // The button may be gone by now: the focus goes to the first arrangement that came, in the same
+  // step, or it would be nowhere for an instant.
+  useLayoutEffect(() => {
     if (focusAt.current === undefined) return;
     const links = list.current!.querySelectorAll('a');
     links[Math.min(focusAt.current, links.length - 1)]?.focus();
