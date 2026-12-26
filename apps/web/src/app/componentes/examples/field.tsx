@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '../../../components/button/button';
 import { Field } from '../../../components/field/field';
 import styles from './field.module.css';
 
@@ -36,6 +37,7 @@ export function ExtraExample() {
         onChange={(event) => setEmail(event.target.value)}
         error={isIncomplete ? EMAIL_ERROR : undefined}
       />
+      <Button type="button">Salvar e-mail</Button>
       <Field
         label="Celular com DDD"
         inputMode="tel"

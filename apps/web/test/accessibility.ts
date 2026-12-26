@@ -26,14 +26,23 @@ export async function expectUsable(page: Page, state: string): Promise<void> {
 
 const hasVisibleFocus = (page: Page) =>
   page.evaluate(() => {
-    const { outlineStyle, outlineWidth } = getComputedStyle(document.activeElement!);
+    const focused = document.activeElement!;
+    // On the icon of a date or time field, which the page cannot reach, the browser draws the
+    // mark by itself and the field stops matching `:focus-visible`.
+    if (focused.matches('input:is([type=date], [type=time]):not(:focus-visible)')) return true;
+    const { outlineStyle, outlineWidth } = getComputedStyle(focused);
     return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
   });
 
-/** Goes forward with Tab until the control. Every stop on the way shows where the focus is. */
-export async function tabTo(page: Page, control: Locator, limit = 30): Promise<void> {
+/** Goes with Tab, forward unless `Shift+Tab` is given, until the control, always with a mark. */
+export async function tabTo(
+  page: Page,
+  control: Locator,
+  limit = 30,
+  key: 'Tab' | 'Shift+Tab' = 'Tab',
+): Promise<void> {
   for (let stops = 0; stops < limit; stops += 1) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(key);
     // Past the last control, the focus leaves the page for one stop.
     if (await page.evaluate(() => document.activeElement === document.body)) continue;
     expect(await hasVisibleFocus(page)).toBe(true);

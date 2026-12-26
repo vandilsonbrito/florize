@@ -1,0 +1,140 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.subtitle {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-24);
+  padding-top: var(--espaco-20);
+}
+
+/* The cards below the grid, three in a row as in the design. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: var(--espaco-24);
+}
+
+/* A line, and not another card inside the card of the grid. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  margin-top: var(--espaco-16);
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 17px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: var(--espaco-16);
+}
+
+.days {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dayOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-20);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-20);
+  margin: var(--espaco-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dateLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+}
+
+.note {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12);
+  padding: var(--espaco-12) 0;
+  border-top: 1px solid var(--linha);
+}
+
+.line {
+  display: block;
+}
+
+.detail {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.listFailure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-8);
+}

@@ -3,6 +3,8 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: 15px;
+  /* Inside a card, which breaks long words anywhere, the columns would get one letter wide. */
+  overflow-wrap: normal;
 }
 
 .schedule th,
@@ -24,6 +26,16 @@
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+/* Holds the hidden texts, as of a column or a button, which would otherwise widen the page. */
+.schedule th,
+.schedule td {
+  position: relative;
 }
 
 .field {
