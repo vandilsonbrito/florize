@@ -263,10 +263,10 @@ T18
 
 **Done when**:
 
-- [ ] "18,00" vira 1800 e "0,00" vira 0
-- [ ] "18.00" pede vírgula nos centavos
-- [ ] Os testes de preço de produto passam sem mudança
-- [ ] A verificação `quick` passa
+- [x] "18,00" vira 1800 e "0,00" vira 0
+- [x] "18.00" pede vírgula nos centavos
+- [x] Os testes de preço de produto passam sem mudança
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
