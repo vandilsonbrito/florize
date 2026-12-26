@@ -108,6 +108,15 @@ export function followPickup(store: PickupStore, route: string, body: string): A
   return { status: 204 };
 }
 
+/** What the lookup answers for a CEP: the area that is on, and whether the pickup is offered. */
+export function lookupCep(areas: FakeArea[], pickup: FakePickup, route: string): Answer {
+  const cep = new URL(route.split(' ')[1]!, 'http://localhost').searchParams.get('cep')!;
+  const isPickupOffered = pickup.isEnabled && pickup.address !== null;
+  const found = areas.find((item) => item.isActive && item.cepStart <= cep && cep <= item.cepEnd);
+  const served = found && { areaName: found.name, feeCents: found.feeCents };
+  return { status: 200, body: { isServed: Boolean(found), ...served, isPickupOffered } };
+}
+
 const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
 
 function listPage(areas: FakeArea[], query: URLSearchParams): Answer {

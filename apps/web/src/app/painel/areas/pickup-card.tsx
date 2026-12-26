@@ -16,15 +16,17 @@ import { useSavedSwitch } from './use-saved-switch';
 
 const SETTINGS_PATH = '/painel/configuracoes';
 
-export function PickupCard() {
+export function PickupCard({ onSaved }: { onSaved(): void }) {
   return (
     <Card title="Retirada na loja">
-      <PickupContent {...usePickup()} />
+      <PickupContent {...usePickup()} onSaved={onSaved} />
     </Card>
   );
 }
 
-function PickupContent({ pickup, hasFailed, reload }: ReturnType<typeof usePickup>) {
+type PickupContentProps = ReturnType<typeof usePickup> & { onSaved(): void };
+
+function PickupContent({ pickup, hasFailed, reload, onSaved }: PickupContentProps) {
   if (hasFailed) {
     return (
       <Alert
@@ -47,7 +49,7 @@ function PickupContent({ pickup, hasFailed, reload }: ReturnType<typeof usePicku
       </Loading>
     );
   }
-  return <PickupSettings pickup={pickup} />;
+  return <PickupSettings pickup={pickup} onSaved={onSaved} />;
 }
 
 interface Refusal {
@@ -55,13 +57,14 @@ interface Refusal {
   wasTurningOn: boolean;
 }
 
-function PickupSettings({ pickup }: { pickup: Pickup }) {
+function PickupSettings({ pickup, onSaved }: { pickup: Pickup; onSaved(): void }) {
   const [refusal, setRefusal] = useState<Refusal>();
   const { isOn, change } = useSavedSwitch({
     isInitiallyOn: pickup.isEnabled,
     path: PICKUP_PATH,
     toBody: (isEnabled) => ({ isEnabled }),
     onChangeStart: () => setRefusal(undefined),
+    onSaved,
     onRefusal: (failure, wasTurningOn) => setRefusal({ failure, wasTurningOn }),
   });
 

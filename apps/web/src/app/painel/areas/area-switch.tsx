@@ -8,15 +8,17 @@ import { useSavedSwitch } from './use-saved-switch';
 interface AreaSwitchProps {
   area: Area;
   onChangeStart(): void;
+  onSaved(): void;
   onRefusal(failure: ApiFailure): void;
 }
 
-export function AreaSwitch({ area, onChangeStart, onRefusal }: AreaSwitchProps) {
+export function AreaSwitch({ area, onChangeStart, onSaved, onRefusal }: AreaSwitchProps) {
   const { isOn, change } = useSavedSwitch({
     isInitiallyOn: area.isActive,
     path: `${AREAS_PATH}/${area.id}/active`,
     toBody: (isActive) => ({ isActive }),
     onChangeStart,
+    onSaved,
     onRefusal,
   });
 

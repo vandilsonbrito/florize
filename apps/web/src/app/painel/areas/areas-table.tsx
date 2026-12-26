@@ -17,7 +17,7 @@ interface Refusal {
   failure: ApiFailure;
 }
 
-export function AreasTable({ areas }: { areas: Area[] }) {
+export function AreasTable({ areas, onSaved }: { areas: Area[]; onSaved(): void }) {
   const [refusal, setRefusal] = useState<Refusal>();
 
   const columns: TableProps<Area>['columns'] = [
@@ -39,6 +39,7 @@ export function AreasTable({ areas }: { areas: Area[] }) {
         <AreaSwitch
           area={area}
           onChangeStart={() => setRefusal(undefined)}
+          onSaved={onSaved}
           onRefusal={(failure) => setRefusal({ name: area.name, failure })}
         />
       ),

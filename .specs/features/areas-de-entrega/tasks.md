@@ -350,10 +350,10 @@ T18
 
 **Done when**:
 
-- [ ] Só o resultado do último CEP aparece, mesmo com respostas fora de ordem
-- [ ] Desligar uma área com o CEP dela na tela atualiza o resultado
-- [ ] Apagar um número durante a consulta não deixa resultado aparecer
-- [ ] A verificação `full` passa
+- [x] Só o resultado do último CEP aparece, mesmo com respostas fora de ordem
+- [x] Desligar uma área com o CEP dela na tela atualiza o resultado
+- [x] Apagar um número durante a consulta não deixa resultado aparecer
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

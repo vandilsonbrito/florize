@@ -1,6 +1,7 @@
 'use client';
 
 import { CloudOff, Map, Plus, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '../../../components/button/button';
 import { Loading, Skeleton } from '../../../components/loading/loading';
 import { ScreenState } from '../../../components/screen-state/screen-state';
@@ -8,6 +9,7 @@ import { useList } from '../../../lib/use-list';
 import { AREAS_PATH, type Area } from './areas';
 import { AreasTable } from './areas-table';
 import styles from './areas.module.css';
+import { CepTest } from './cep-test';
 import { PickupCard } from './pickup-card';
 
 // The head of the table and a few rows, with their heights.
@@ -15,6 +17,9 @@ const ROWS = ['40px', '64px', '64px', '64px', '64px'];
 
 export function AreasScreen() {
   const areas = useList<Area>(AREAS_PATH, true);
+  // Grows with each saved switch, so that the CEP test asks again.
+  const [revision, setRevision] = useState(0);
+  const countChange = () => setRevision((count) => count + 1);
 
   return (
     <div className={styles.page}>
@@ -27,15 +32,18 @@ export function AreasScreen() {
           Nova área
         </Button>
       </header>
-      <AreaList {...areas} />
+      <AreaList {...areas} onSaved={countChange} />
       <div className={styles.cards}>
-        <PickupCard />
+        <CepTest revision={revision} />
+        <PickupCard onSaved={countChange} />
       </div>
     </div>
   );
 }
 
-function AreaList({ items, hasFailed, reload }: ReturnType<typeof useList<Area>>) {
+type AreaListProps = ReturnType<typeof useList<Area>> & { onSaved(): void };
+
+function AreaList({ items, hasFailed, reload, onSaved }: AreaListProps) {
   if (hasFailed) {
     return (
       <ScreenState
@@ -68,5 +76,5 @@ function AreaList({ items, hasFailed, reload }: ReturnType<typeof useList<Area>>
       </ScreenState>
     );
   }
-  return <AreasTable areas={items} />;
+  return <AreasTable areas={items} onSaved={onSaved} />;
 }
