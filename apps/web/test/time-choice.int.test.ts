@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { expectUsable } from './accessibility';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { fakeWindow } from './fake-availability';
@@ -387,7 +388,7 @@ describe('the choice of the day and the time', () => {
   const findMethod = (page: Page, name: 'Entrega' | 'Retirada') =>
     page.getByRole('button', { name, exact: true });
   // The space that the price has is one that does not break.
-  const readText = async (page: Page) => (await readMain(page)).replaceAll('\u00a0', ' ');
+  const readText = async (page: Page) => (await readMain(page)).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n');
   const waitForText = (page: Page, text: string) =>
     expect.poll(() => readText(page)).toContain(text);
 
@@ -567,5 +568,198 @@ describe('the choice of the day and the time', () => {
 
     expect(await read(findSlots(page, 'Quinta, 6 de maio'))).toEqual(before);
     expect(asked()).toHaveLength(1);
+  });
+  const CHOICE_KEY = 'florize:time-choice:store-casa-jacinta';
+  const findUse = (page: Page) => page.getByRole('link', { name: 'Usar este horário' });
+  const readChoice = async (page: Page) =>
+    JSON.parse((await page.evaluate((key) => sessionStorage.getItem(key), CHOICE_KEY))!) as unknown;
+
+  /** Delivery to a served CEP, on friday at 14h. */
+  async function choose(page: Page): Promise<void> {
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Batel, Curitiba. Entrega por R$ 18,00.');
+    await findDay(page, 7).click();
+    await findSlot(page, '14h às 16h').click();
+  }
+
+  async function goOn(page: Page): Promise<void> {
+    await findUse(page).click();
+    await page.waitForURL(`${browser.url}${STORE}/dados`);
+  }
+
+  it('HORA-17 adds the fee of the area to the total', async () => {
+    const page = await open(2);
+    await waitForText(page, 'Entrega, total\nR$ 378,00');
+
+    await findCep(page).fill('80420000');
+
+    await waitForText(page, 'Entrega, total\nR$ 396,00');
+  });
+
+  it('HORA-21 takes the fee out of the total of a pickup', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open(2);
+    await choose(page);
+
+    await findMethod(page, 'Retirada').click();
+
+    await waitForText(page, 'Retirada na loja, total\nR$ 378,00');
+    expect(await findUse(page).count()).toBe(1);
+  });
+
+  it.each([
+    ['without a CEP', ''],
+    ['with a refused CEP', '01001000'],
+  ])('HORA-20 asks for a served CEP %s', async (_case, cep) => {
+    const page = await open();
+
+    await findCep(page).fill(cep);
+    if (cep) await waitForText(page, 'Não atendemos esta região.');
+
+    expect(await readText(page)).toContain('Informe um CEP atendido para continuar.');
+    expect(await findUse(page).count()).toBe(0);
+  });
+
+  it('HORA-34 writes in the summary what is chosen', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open();
+    await waitForText(page, 'Quinta, 6 de maio, 10h às 12h\nEntrega, total');
+
+    await choose(page);
+    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nEntrega, total\nR$ 396,00');
+    await findMethod(page, 'Retirada').click();
+
+    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nRetirada na loja, total');
+  });
+
+  it('HORA-35 opens the step of the data with what was chosen', async () => {
+    const page = await open();
+    await choose(page);
+
+    await goOn(page);
+
+    expect(await readChoice(page)).toEqual({
+      method: 'delivery',
+      cep: '80420000',
+      feeCents: 1800,
+      address: store().addresses.get('80420000'),
+      date: '2027-05-07',
+      windowId: 'window-1400',
+    });
+  });
+
+  it('HORA-36 takes no vacancy when a time is used', async () => {
+    const page = await open();
+    await choose(page);
+
+    await goOn(page);
+
+    expect(api.requests.filter(({ route }) => !route.startsWith('GET '))).toEqual([]);
+  });
+
+  it('HORA-37 does not go on without a chosen time', async () => {
+    for (const day of store().days) {
+      day.windows = day.windows.map((item) => ({ ...item, vacancies: 0 }));
+    }
+
+    const page = await open();
+
+    expect(await findUse(page).count()).toBe(0);
+    expect(await readText(page)).not.toContain('total');
+  });
+
+  it('HORA-68 offers the arrangements, and not to go on, with the cart empty', async () => {
+    const page = await open(0);
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Entrega por R$ 18,00.');
+
+    expect(await findUse(page).count()).toBe(0);
+    await page.getByRole('link', { name: 'Escolher arranjos' }).click();
+    await page.waitForURL(`${browser.url}${STORE}#arranjos`);
+  });
+
+  it.each([
+    ['without a street', { street: null, neighborhood: 'Batel', city: 'Curitiba', state: 'PR' }],
+    ['unknown', null],
+  ])('HORA-28 tells the step of the data that the address is %s', async (_case, address) => {
+    api.answer(`${ADDRESS}?cep=80420000`, { status: 200, body: { address } });
+    const page = await open();
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    await expect.poll(() => api.received(`${ADDRESS}?cep=80420000`).length).toBe(1);
+    if (address) await waitForText(page, 'Batel, Curitiba.');
+
+    await goOn(page);
+
+    expect(await readChoice(page)).toMatchObject({ address, feeCents: 1800 });
+  });
+
+  it('HORA-76 says that the step of the data is not there yet, and keeps everything', async () => {
+    const page = await open(2);
+    await choose(page);
+
+    await goOn(page);
+    await page
+      .getByRole('heading', { name: 'A etapa de dados ainda não está disponível' })
+      .waitFor();
+
+    expect(await page.evaluate((key) => localStorage.getItem(key), CART_KEY)).toContain(
+      '"quantity":2',
+    );
+    expect(await readChoice(page)).toMatchObject({ windowId: 'window-1400' });
+    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+    await page.waitForURL(`${browser.url}${PATH}`);
+  });
+
+  it('HORA-40 gives the choice back after the step of the data, and asks again', async () => {
+    const page = await open();
+    await choose(page);
+    await goOn(page);
+    const before = asked().length;
+
+    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nEntrega, total\nR$ 396,00');
+
+    expect(await findCep(page).inputValue()).toBe('80420-000');
+    expect(await isPressed(findDay(page, 7))).toBe('true');
+    expect(await isPressed(findSlot(page, '14h às 16h'))).toBe('true');
+    expect(asked().slice(before)).toEqual([`${AVAILABILITY}?quantity=2&date=2027-05-07`]);
+  });
+
+  it('HORA-40 gives back a pickup on a later week after a reload', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open();
+    await findMethod(page, 'Retirada').click();
+    await findOtherDate(page).click();
+    await findDay(page, 14).click();
+    await findSlot(page, '14h às 16h').click();
+
+    await page.reload();
+    await findDay(page, 14).waitFor();
+
+    expect(await findMethod(page, 'Retirada').getAttribute('aria-pressed')).toBe('true');
+    expect(await isPressed(findDay(page, 14))).toBe('true');
+    expect(await isPressed(findSlot(page, '14h às 16h'))).toBe('true');
+  });
+
+  it('HORA-40 marks the first possible time when the chosen one is gone', async () => {
+    const page = await open();
+    await choose(page);
+    await goOn(page);
+    store().days[1]!.windows = [fakeWindow('10:00', '12:00', 5), fakeWindow('14:00', '16:00', 0)];
+
+    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+
+    await waitForText(page, 'Sexta, 7 de maio, 10h às 12h\nEntrega, total');
+  });
+
+  it.each([320, 390, 1280])('HORA-59 has a usable step with a choice at %i px', async (width) => {
+    store().pickupAddress = PICKUP;
+    const page = await open(3, { width });
+    await choose(page);
+
+    await expectUsable(page, `the step with a choice at ${width} px`);
+    await goOn(page);
+    await expectUsable(page, `the step of the data at ${width} px`);
   });
 });

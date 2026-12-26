@@ -1,17 +1,16 @@
 'use client';
 
-import { useState } from 'react';
 import { CheckoutSteps } from '../../../../components/checkout-steps/checkout-steps';
-import { countArrangements } from '../../../../lib/cart/cart';
+import { countArrangements, subtotalCents, type CartItem } from '../../../../lib/cart/cart';
 import { useCart } from '../../../../lib/cart/use-cart';
 import { LoadError } from '../../load-error';
 import type { Store } from '../read-store';
 import { DayAndTime } from './day-and-time';
-import { ReceiveChoice, type Method } from './receive-choice';
+import { EmptyCartSummary, OrderSummary } from './order-summary';
+import { ReceiveChoice } from './receive-choice';
 import { ScheduleSkeleton } from './schedule-skeleton';
 import styles from './schedule.module.css';
-import { useAvailability } from './use-availability';
-import { useDelivery } from './use-delivery';
+import { useTimeChoice } from './use-time-choice';
 
 export function ScheduleView({ slug, store }: { slug: string; store: Store }) {
   const { items } = useCart(store.id);
@@ -24,48 +23,58 @@ export function ScheduleView({ slug, store }: { slug: string; store: Store }) {
       </main>
     );
   }
-  return <Schedule slug={slug} store={store} arrangements={countArrangements(items)} />;
+  return <Schedule slug={slug} store={store} items={items} />;
 }
 
-function Schedule({
-  slug,
-  store,
-  arrangements,
-}: {
-  slug: string;
-  store: Store;
-  arrangements: number;
-}) {
-  // What the person chose stays here, above the content that leaves when the times do not load.
-  const [method, setMethod] = useState<Method>(store.isDeliveryOffered ? 'delivery' : 'pickup');
-  const [cep, setCep] = useState('');
-  const delivery = useDelivery(slug, cep);
-  const [date, setDate] = useState<string | null>(null);
-  const availability = useAvailability(slug, arrangements || 1, date);
+function Schedule({ slug, store, items }: { slug: string; store: Store; items: CartItem[] }) {
+  const arrangements = countArrangements(items);
+  // An empty cart sees the times of one arrangement.
+  const quantity = arrangements || 1;
+  const choice = useTimeChoice(slug, store, quantity);
+  const { availability, days, selection } = choice;
 
   if (availability.hasFailed) {
     return <LoadError title="Não foi possível carregar os horários" retry={availability.retry} />;
   }
+
+  const subtotal = subtotalCents(
+    items.map((item) => ({ quantity: item.quantity, priceCents: item.seenPriceCents })),
+  );
+  const day = days?.find((item) => item.date === selection?.date);
+  const slot = day?.slots.find((item) => item.id === selection?.slotId);
 
   return (
     <main className={styles.content}>
       <CheckoutSteps current={1} />
       <ReceiveChoice
         store={store}
-        method={method}
-        onMethod={setMethod}
-        cep={cep}
-        onCep={setCep}
-        delivery={delivery}
+        method={choice.method}
+        onMethod={choice.setMethod}
+        cep={choice.cep}
+        onCep={choice.setCep}
+        delivery={choice.delivery}
       />
-      {availability.data ? (
+      {availability.data && days ? (
         <DayAndTime
           availability={availability.data}
+          days={days}
+          selection={selection}
           arrangements={arrangements}
-          onChangeWeek={setDate}
+          onSelect={choice.select}
+          onChangeWeek={choice.changeWeek}
         />
       ) : (
         <ScheduleSkeleton />
+      )}
+      {days && arrangements === 0 && <EmptyCartSummary slug={slug} />}
+      {day && slot && arrangements > 0 && (
+        <OrderSummary
+          slug={slug}
+          when={`${day.heading}, ${slot.label}`}
+          method={choice.method}
+          subtotalCents={subtotal}
+          feeCents={choice.feeCents}
+        />
       )}
     </main>
   );

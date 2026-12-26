@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import type { PickerDay } from '../../../../components/time-slot-picker/availability';
 import { DayGrid, SlotList } from '../../../../components/time-slot-picker/time-slot-picker';
-import { pickSelection, type Selection } from './pick-selection';
+import type { Selection } from './pick-selection';
 import styles from './schedule.module.css';
-import { toPickerDays } from './to-picker-days';
 import type { Availability } from './use-availability';
 import { WeekNavigation } from './week-navigation';
 
@@ -14,19 +14,22 @@ const describeNoTimes = (count: number) =>
 
 export function DayAndTime({
   availability,
+  days,
+  selection,
   arrangements,
+  onSelect,
   onChangeWeek,
 }: {
   availability: Availability;
+  days: PickerDay[];
+  selection: Selection | null;
   /** In the cart, which may be empty. */
   arrangements: number;
+  onSelect: (selection: Selection) => void;
   onChangeWeek: (date: string) => void;
 }) {
-  const [wanted, setWanted] = useState<Selection | null>(null);
   // An empty cart sees the times of one arrangement.
   const quantity = arrangements || 1;
-  const days = toPickerDays(availability.days);
-  const selection = pickSelection(days, quantity, wanted);
   const day = days.find((item) => item.date === selection?.date);
   const { previousDate, nextDate } = availability;
 
@@ -57,7 +60,7 @@ export function DayAndTime({
         days={days}
         quantity={quantity}
         selectedDate={selection?.date ?? ''}
-        onSelect={setWanted}
+        onSelect={onSelect}
         onRequestOtherDate={
           !isBrowsing && nextDate !== null ? () => changeWeek(nextDate) : undefined
         }
@@ -81,7 +84,7 @@ export function DayAndTime({
             day={day}
             quantity={quantity}
             selectedSlotId={selection?.slotId ?? null}
-            onSelect={setWanted}
+            onSelect={onSelect}
           />
         </>
       )}

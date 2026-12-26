@@ -309,10 +309,10 @@ T17
 
 **Done when**:
 
-- [ ] O total soma a taxa só na entrega
-- [ ] Voltar da etapa de dados recupera a escolha e consulta de novo
-- [ ] Sem rua, a escolha salva diz que o endereço falta
-- [ ] A verificação `full` passa
+- [x] O total soma a taxa só na entrega
+- [x] Voltar da etapa de dados recupera a escolha e consulta de novo
+- [x] Sem rua, a escolha salva diz que o endereço falta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
