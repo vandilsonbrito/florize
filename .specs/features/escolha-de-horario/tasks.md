@@ -186,9 +186,9 @@ T17
 
 **Done when**:
 
-- [ ] Resposta certa, sem rua, sem bairro, `erro`, 500, texto que não é JSON e silêncio são testados com um servidor falso
-- [ ] O log traz o tipo da falha e o ID de correlação, sem o CEP
-- [ ] A verificação `full` passa
+- [x] Resposta certa, sem rua, sem bairro, `erro`, 500, texto que não é JSON e silêncio são testados com um servidor falso
+- [x] O log traz o tipo da falha e o ID de correlação, sem o CEP
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
