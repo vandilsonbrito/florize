@@ -11,15 +11,25 @@ export const STORAGE_CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, x-amz-checksum-sha256',
 };
 
-/** `POST /product-photos`, as in `produtos/design.md`. The id is the end of the address. */
+const headersOf = (contentType: string, sha256: string) => ({
+  'Content-Type': contentType,
+  'x-amz-checksum-sha256': sha256,
+});
+
+/** `POST /product-photos`: two addresses for one photo. The id is the end of the first one. */
 export function authorizePhoto(body: string, url: string): Answer {
-  const { contentType, sha256 } = JSON.parse(body) as { contentType: string; sha256: string };
+  const { contentType, sha256, small } = JSON.parse(body) as {
+    contentType: string;
+    sha256: string;
+    small: { sha256: string };
+  };
   return {
     status: 201,
     body: {
       id: url.split('/').at(-1),
       url,
-      headers: { 'Content-Type': contentType, 'x-amz-checksum-sha256': sha256 },
+      headers: headersOf(contentType, sha256),
+      small: { url: `${url}-small`, headers: headersOf('image/jpeg', small.sha256) },
     },
   };
 }

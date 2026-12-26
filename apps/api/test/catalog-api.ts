@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Client } from 'pg';
 import { expect, vi } from 'vitest';
 import { startSeaweedfs, STORAGE_CREDENTIALS, type TestStorage } from './seaweedfs.js';
@@ -28,11 +29,23 @@ export const DATA = {
   photoIds: [] as string[],
 };
 
-export interface Authorization {
-  id: string;
+export interface UploadAddress {
   url: string;
   headers: Record<string, string>;
 }
+
+export interface Authorization extends UploadAddress {
+  id: string;
+  small: UploadAddress;
+}
+
+/** What the screen says of the two files of one photo. */
+export const photoFiles = (file: Buffer, small: Buffer = JPG) => ({
+  contentType: 'image/jpeg',
+  size: file.length,
+  sha256: sha256(file),
+  small: { size: small.length, sha256: sha256(small) },
+});
 
 /** The whole api with its database and its photo storage, and two stores. */
 export class CatalogApi {
@@ -142,12 +155,40 @@ export class CatalogApi {
     return this.api.send('POST', '/product-photos', { cookie: person?.cookie, body });
   }
 
-  /** Authorizes and sends a file, as the screen does, and returns the id of the photo. */
-  async uploadPhoto(file = JPG, person = this.owner): Promise<string> {
-    const body = { contentType: 'image/jpeg', size: file.length, sha256: sha256(file) };
-    const { id, url, headers } = (await this.authorizePhoto(body, person)).body as Authorization;
-    const answer = await fetch(url, { method: 'PUT', headers, body: new Uint8Array(file) });
-    expect(answer.status).toBe(200);
-    return id;
+  /**
+   * Authorizes and sends the two files of a photo, as the screen does, and returns its id. A file
+   * given as `null` is authorized and never sent.
+   */
+  async uploadPhoto(
+    file: Buffer | null = JPG,
+    person = this.owner,
+    small: Buffer | null = JPG,
+  ): Promise<string> {
+    const body = photoFiles(file ?? JPG, small ?? JPG);
+    const authorization = (await this.authorizePhoto(body, person)).body as Authorization;
+    if (small) await sendFile(authorization.small, small);
+    if (file) await sendFile(authorization, file);
+    return authorization.id;
   }
+
+  /** Straight in the storage, as if the file had never arrived. */
+  async deleteFile(key: string): Promise<void> {
+    const { S3_BUCKET, S3_REGION, S3_ENDPOINT } = this.storage.env;
+    const client = new S3Client({
+      region: S3_REGION,
+      endpoint: S3_ENDPOINT,
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: STORAGE_CREDENTIALS.AWS_ACCESS_KEY_ID,
+        secretAccessKey: STORAGE_CREDENTIALS.AWS_SECRET_ACCESS_KEY,
+      },
+    });
+    await client.send(new DeleteObjectCommand({ Bucket: S3_BUCKET, Key: key }));
+    client.destroy();
+  }
+}
+
+async function sendFile({ url, headers }: UploadAddress, file: Buffer): Promise<void> {
+  const answer = await fetch(url, { method: 'PUT', headers, body: new Uint8Array(file) });
+  expect(answer.status).toBe(200);
 }

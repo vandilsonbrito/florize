@@ -496,13 +496,19 @@ describe('local environment', () => {
       // The beginning of a JPG, followed by made-up bytes.
       const photo = [0xff, 0xd8, 0xff, 0xe0, ...Buffer.from('flores de teste')];
       const sha256 = createHash('sha256').update(new Uint8Array(photo)).digest('base64');
-      const file = { contentType: 'image/jpeg', size: photo.length, sha256 };
+      const file = {
+        contentType: 'image/jpeg',
+        size: photo.length,
+        sha256,
+        small: { size: photo.length, sha256 },
+      };
       const authorization = await send('POST', '/product-photos', file, cookie);
       expect(authorization.status).toBe(201);
-      const { id, url, headers } = (await authorization.json()) as {
+      const { id, url, headers, small } = (await authorization.json()) as {
         id: string;
         url: string;
         headers: Record<string, string>;
+        small: { url: string; headers: Record<string, string> };
       };
       expect(url.startsWith(`http://127.0.0.1:${stack.ports.S3_PORT}/`), url).toBe(true);
 
@@ -516,6 +522,8 @@ describe('local environment', () => {
         { url, headers, photo },
       );
       expect(sent).toBe(200);
+      const copy = { method: 'PUT', headers: small.headers, body: new Uint8Array(photo) };
+      expect((await fetch(small.url, copy)).status).toBe(200);
 
       const product = {
         id: randomUUID(),
