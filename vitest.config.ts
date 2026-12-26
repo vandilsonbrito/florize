@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vitest/config';
+import { configDefaults, defineConfig, type Plugin } from 'vitest/config';
 
 /** In Next.js, importing an image gives an object. In Vite, it would give only the address. */
 const nextImages: Plugin = {
@@ -9,6 +9,8 @@ const nextImages: Plugin = {
       ? `export default ${JSON.stringify({ src: path, width: 100, height: 100 })}`
       : null,
 };
+
+const SPEED_TEST = 'apps/web/test/storefront-speed.int.test.ts';
 
 export default defineConfig({
   test: {
@@ -32,6 +34,7 @@ export default defineConfig({
         test: {
           name: 'web',
           include: ['apps/web/**/*.int.test.ts'],
+          exclude: [...configDefaults.exclude, SPEED_TEST],
           globalSetup: ['apps/web/test/copy-static-files.ts'],
           testTimeout: 30_000,
           hookTimeout: 120_000,
@@ -39,6 +42,16 @@ export default defineConfig({
           // which measure time and fail when the machine is busy.
           sequence: { groupOrder: 1 },
           maxWorkers: '50%',
+        },
+      },
+      {
+        test: {
+          name: 'web-speed',
+          include: [SPEED_TEST],
+          globalSetup: ['apps/web/test/copy-static-files.ts'],
+          hookTimeout: 120_000,
+          // Alone, after every other test: a busy machine makes the page look slower than it is.
+          sequence: { groupOrder: 2 },
         },
       },
       {

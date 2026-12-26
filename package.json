@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit && pnpm -r --if-present run typecheck",
     "lint": "eslint . && prettier --check .",
     "test:unit": "vitest run --project unit",
-    "test:integration": "pnpm build && vitest run --project integration --project web",
+    "test:integration": "pnpm build && vitest run --project integration --project web --project web-speed",
     "test:stack": "vitest run --project stack --no-file-parallelism"
   },
   "devDependencies": {
@@ -27,6 +27,7 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "lighthouse": "13.9.1",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",

@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { Page, Request } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { expectFocusOn } from './accessibility';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
@@ -402,7 +402,9 @@ describe('the cart', () => {
       const page = await open([ZINIAS]);
       await waitForCheck(page).toBe(true);
       await findRemove(page, 'Zínias do campo').click();
-      await page.waitForLoadState('networkidle');
+      await expect.poll(() => readTitle(page)).toBe('Seu carrinho está vazio');
+      // Nothing to wait for: the test gives a wrong request the time to arrive.
+      await page.waitForTimeout(500);
 
       expect(asked()).toEqual([`GET ${PRODUCTS}?ids=zinias`]);
     });
@@ -473,14 +475,24 @@ describe('the cart', () => {
       const { promise, release } = gate();
       const old = [{ id: 'zinias', name: 'Zínias', priceCents: 100, photoUrl: PHOTO_URL }];
       api.answer(CHECK, { status: 200, body: { items: old }, after: promise });
+      const isOld = (request: Request) => request.url().includes('ids=astromelias%2Czinias');
       const page = await open();
       await page.getByText('Conferindo os preços').waitFor();
+      // The page may cancel the older question, or take its answer: either one ends it.
+      const ended = Promise.race([
+        page.waitForEvent('requestfailed', isOld),
+        page.waitForEvent('requestfinished', isOld),
+      ]);
 
       // The cart changes, and another question goes out before the first one is answered.
       await findRemove(page, 'Buquê de astromélias').click();
       await waitForCheck(page).toBe(true);
       release();
-      await page.waitForTimeout(300);
+      await ended;
+      // Two frames: an answer that was taken is on the screen by then.
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
 
       expect(await readSubtotal(page)).toBe('Subtotal R$ 119,00');
     });
@@ -532,6 +544,16 @@ describe('the cart', () => {
       await page.getByText('O preço mudou').waitFor();
       expect(await page.getByText(FAILED).count()).toBe(0);
       await expectFocusOn(page, findTitle(page));
+    });
+  });
+
+  describe('a card of more than one line', () => {
+    it('VITR-76 shows the lines as they were typed', async () => {
+      const page = await open([{ ...ASTROMELIAS, message: 'Para Ana\nCom amor,\nJoão' }]);
+
+      expect(await findItem(page, 'Buquê').innerText()).toContain(
+        'Cartão: “Para Ana\nCom amor,\nJoão”',
+      );
     });
   });
 });

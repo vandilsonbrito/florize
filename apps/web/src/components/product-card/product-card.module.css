@@ -8,6 +8,13 @@
   text-decoration: none;
 }
 
+/* A photo far from the screen is not asked for, so it does not compete with the one on top. */
+.frame {
+  display: block;
+  aspect-ratio: 4 / 5;
+  content-visibility: auto;
+}
+
 .photo {
   display: block;
   width: 100%;
@@ -35,6 +42,10 @@
 
 /* A wide card has the name and the price side by side, under a wider photo. */
 @container (min-width: 320px) {
+  .frame {
+    aspect-ratio: 9 / 7;
+  }
+
   .photo {
     aspect-ratio: 9 / 7;
     /* Flowers are usually at the top of the photo. */

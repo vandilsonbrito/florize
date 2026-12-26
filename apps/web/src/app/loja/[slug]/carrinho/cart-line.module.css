@@ -60,6 +60,8 @@ span.photo {
 
 .card p {
   margin: 0;
+  /* The lines of the card as the person typed them. */
+  white-space: pre-wrap;
 }
 
 .card .notice {

@@ -34,6 +34,8 @@ describe('the store settings', () => {
   async function open(path = PATH): Promise<Page> {
     const page = await browser.openPage({ ...SIGNED_IN, path });
     pages.push(page);
+    // Shorter than the limit of a test, so the error tells which step stopped.
+    page.setDefaultTimeout(10_000);
     await page.waitForLoadState('networkidle');
     return page;
   }

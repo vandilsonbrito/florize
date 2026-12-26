@@ -118,6 +118,18 @@ test('VITR-43 tells the screen about a change of this tab', async () => {
   expect(listener).toHaveBeenCalledTimes(1);
 });
 
+test('VITR-90 keeps the cart, however long the customer takes to come back', async () => {
+  vi.useFakeTimers({ now: new Date('2027-01-01T12:00:00Z') });
+  const storage = fakeStorage();
+  (await openPage(storage)).changeCart('store-a', add(line));
+  vi.setSystemTime(new Date('2037-01-01T12:00:00Z'));
+
+  const next = await openPage(storage);
+
+  expect(next.readCart('store-a')).toEqual([line]);
+  vi.useRealTimers();
+});
+
 test('VITR-41 gives the same list while nothing changed', async () => {
   const page = await openPage(fakeStorage());
   page.changeCart('store-a', add(line));

@@ -85,7 +85,7 @@ describe('continuous integration', () => {
     };
 
     expect(scripts['test:integration']).toBe(
-      'pnpm build && vitest run --project integration --project web',
+      'pnpm build && vitest run --project integration --project web --project web-speed',
     );
   });
 

@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Hero } from './hero';
 import { MoreProducts } from './more-products';
 import { readProducts } from './read-products';
-import { readStore, type Store } from './read-store';
+import { readStore } from './read-store';
 import { StoreFooter } from './store-footer';
 import { StorefrontHeader } from './storefront-header';
 import { StorefrontSkeleton } from './storefront-skeleton';
@@ -13,17 +13,8 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
   const store = await readStore(slug);
 
   return (
-    <Suspense fallback={<StorefrontSkeleton />}>
-      <Storefront slug={slug} store={store} />
-    </Suspense>
-  );
-}
-
-async function Storefront({ slug, store }: { slug: string; store: Store }) {
-  const first = await readProducts(slug);
-
-  return (
     <div className={styles.page}>
+      {/* Outside the wait, so that the photo of the top is painted before the list asks for its own. */}
       <div id="inicio">
         <StorefrontHeader slug={slug} store={store} />
         <Hero slug={slug} />
@@ -34,15 +25,23 @@ async function Storefront({ slug, store }: { slug: string; store: Store }) {
             <h2 id="products-title" className={styles.sectionTitle}>
               Nossos arranjos
             </h2>
-            {first.items.length === 0 ? (
-              <p className={styles.empty}>Ainda não há arranjos à venda.</p>
-            ) : (
-              <MoreProducts slug={slug} first={first} />
-            )}
+            <Suspense fallback={<StorefrontSkeleton />}>
+              <Arrangements slug={slug} />
+            </Suspense>
           </div>
         </section>
       </main>
       <StoreFooter name={store.name} phone={store.phone} />
     </div>
+  );
+}
+
+async function Arrangements({ slug }: { slug: string }) {
+  const first = await readProducts(slug);
+
+  return first.items.length === 0 ? (
+    <p className={styles.empty}>Ainda não há arranjos à venda.</p>
+  ) : (
+    <MoreProducts slug={slug} first={first} />
   );
 }
