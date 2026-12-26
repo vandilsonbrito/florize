@@ -83,6 +83,7 @@ T12 → T13
 T13 → T14
 T14 → T15
 T15 → T16
+T10 → T21
 ```
 
 ### Phase 4: Fechamento
@@ -400,6 +401,23 @@ T20
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): say that the schedule is not ready`
+
+#### T21: Falar com a loja pelo rodapé
+
+**What**: Link "Falar com a loja" no rodapé da página da loja
+**Where**: `apps/web/src/app/loja/[slug]/store-footer.tsx`
+**Depends on**: T10
+**Requirement**: VITR-94
+
+**Done when**:
+
+- [ ] O link abre `https://wa.me/55{telefone}`, sem mensagem pronta, a 390 e a 1.280 px
+- [ ] As duas fotos da página da loja são refeitas
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): talk to the store from the footer`
 
 ### Phase 4 tasks: Fechamento
 
@@ -756,6 +774,9 @@ Proof: run integration | ✓ VITR-55
 
 **C93** - The system SHALL ter LCP de até 2,5 s na página da loja, medido com o Lighthouse em perfil móvel. (VITR-56, Edge Cases)
 Proof: run integration | ✓ VITR-56 opens the page of a store within 2.5 seconds
+
+**C94** - The system SHALL mostrar no rodapé da página da loja, no celular e no computador, o link "Falar com a loja", que abre uma conversa no WhatsApp com o telefone da loja, sem número de pedido. (VITR-94, AC 26)
+Proof: run integration | ✓ VITR-94
 
 ---
 

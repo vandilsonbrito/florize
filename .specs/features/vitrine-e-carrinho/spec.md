@@ -46,6 +46,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | Destinos dos botões, sugestões, aviso rosa e prazo do carrinho | "Comprar flores" e "Arranjos" levam a "Nossos arranjos"; "Início", ao topo. O carrinho vazio sugere os 2 mais novos. O aviso some com 1 arranjo. O carrinho não vence | Comportamentos pequenos, fechados juntos | y - AD-024, item 39 |
 | Tela de entrega e horário, até `escolha-de-horario` existir | Uma página simples diz que a etapa ainda não está disponível | A vitrine fica pronta antes da agenda, e a primeira publicação só vem depois das duas | y - usuário, 25/12/2026: "aprovo a spec da vitrine-e-carrinho, pode seguir" |
 | Endereço no rodapé, até `areas-de-entrega` existir | Não aparece, com a retirada ligada ou não | Hoje a loja não consegue desligar a retirada, e o endereço pode ser a casa da pessoa | y - usuário, 25/12/2026: "aprovo a spec da vitrine-e-carrinho, pode seguir" |
+| Contato com a loja no celular, que não tem o menu do computador | Link "Falar com a loja" no rodapé, nos dois tamanhos | Sem ele, quem está no celular só acharia o WhatsApp nas telas do pedido | y - usuário, 25/12/2026: "pode incluir o link Falar com a loja, pode seguir" |
 
 **Open questions:** none - all resolved or logged above
 
@@ -86,6 +87,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 23. WHILE a retirada está desligada o sistema SHALL não mostrar o endereço da loja no rodapé nem devolvê-lo na consulta pública da página. (AD-024 item 5) `VITR-67`
 24. The system SHALL não mostrar horário de funcionamento no rodapé. (AD-024 item 4) `VITR-68`
 25. The system SHALL usar a mesma foto grande, o título "Flores na hora que você marcar." e o mesmo texto de apoio em todas as lojas. (AD-024 item 7) `VITR-69`
+26. The system SHALL mostrar no rodapé da página da loja, no celular e no computador, o link "Falar com a loja", que abre uma conversa no WhatsApp com o telefone da loja, sem número de pedido. (AD-003) `VITR-94`
 
 **Independent Test**: Publicar uma loja com 3 produtos à venda, 1 indisponível e 1 arquivado: a página mostra 3, na ordem do mais novo ao mais antigo.
 
@@ -315,6 +317,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | VITR-67 | P1: Conhecer os arranjos da loja | Specify | Pending |
 | VITR-68 | P1: Conhecer os arranjos da loja | Specify | Pending |
 | VITR-69 | P1: Conhecer os arranjos da loja | Specify | Pending |
+| VITR-94 | P1: Conhecer os arranjos da loja | Specify | Pending |
 | VITR-70 | P1: Não revelar o que não é público | Specify | Pending |
 | VITR-71 | P1: Não revelar o que não é público | Specify | Pending |
 | VITR-72 | P1: Ver um arranjo e colocá-lo no carrinho | Specify | Pending |
@@ -340,7 +343,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | VITR-92 | P1: Manter o carrinho no navegador | Specify | Pending |
 | VITR-93 | Edge Cases | Specify | Pending |
 
-**Coverage:** 93 total, 0 mapped to tasks, 93 unmapped ⚠️ (as tarefas ainda não existem)
+**Coverage:** 94 total, 0 mapped to tasks, 94 unmapped ⚠️ (as tarefas ainda não existem)
 
 ---
 
@@ -354,6 +357,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 | `vitrine-01-loja-computador`: sem o nome da loja | O nome da loja aparece em texto | y - AD-002 |
 | `vitrine-01-loja-celular` e `vitrine-01-loja-computador`: sem botão para ver outros arranjos | "Ver mais arranjos" quando há mais de 24 à venda | y - AD-024 (item 37) |
 | `vitrine-01-loja-celular`: horário de funcionamento no rodapé | Nada | y - AD-024 (item 4) |
+| `vitrine-01-loja-celular` e `vitrine-01-loja-computador`: rodapé sem contato | Link "Falar com a loja" no rodapé | y - usuário, 25/12/2026: "pode incluir o link Falar com a loja, pode seguir" |
 | `vitrine-01-loja-celular`: endereço da loja sempre no rodapé | Nada, até `areas-de-entrega`. Depois, só com a retirada ligada | y - AD-024 (item 5) e aprovação da spec |
 | `vitrine-03-carrinho`: item com mensagem sem opção de mudá-la | "Editar cartão" | y - AD-024 (item 8) |
 | `vitrine-03-carrinho`: só o preço atual do item | Preço antigo e novo quando o preço mudou, e marca de indisponível quando o item saiu de venda | y - AD-016 |
