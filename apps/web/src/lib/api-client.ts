@@ -5,6 +5,8 @@ export interface ApiFailure {
   fields: { path: string; code: string }[];
   /** Seconds to wait before the next attempt, when there is a limit. */
   retryAfter: number;
+  /** What the screen shows about the refusal, as how many are reserved. */
+  details?: Record<string, unknown>;
 }
 
 // More than the api takes to give up on a database that does not answer.
@@ -23,7 +25,7 @@ const PAGE_AFTER_LOST_ACCESS = new Map([
  * body of the answer gets it in `onBody`.
  */
 export async function sendToApi(
-  method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   path: string,
   values?: object,
   onBody?: (body: unknown) => void,
@@ -62,6 +64,7 @@ async function readFailure(response: Response): Promise<ApiFailure> {
   return {
     code: body.code,
     fields: body.fields ?? [],
+    ...(body.details && { details: body.details }),
     retryAfter: Number(response.headers.get('Retry-After') ?? 0),
   };
 }

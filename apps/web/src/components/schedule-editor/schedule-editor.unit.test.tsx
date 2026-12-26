@@ -54,4 +54,28 @@ describe('ScheduleEditor', () => {
 
     expect(cells.map(({ isInvalid }) => isInvalid)).toEqual([true, true]);
   });
+
+  const renderTable = (rowActions?: (row: { label: string }) => string) =>
+    renderToStaticMarkup(
+      <ScheduleEditor
+        label="Vagas"
+        columns={COLUMNS}
+        rows={[{ id: '10-12', label: '10h às 12h', cells: { friday: null, saturday: null } }]}
+        rowActions={rowActions}
+      />,
+    );
+
+  it('AGEN-07 shows the actions of each row in a column of their own', () => {
+    const html = renderTable(({ label }) => `Remover ${label}`);
+
+    expect(html).toContain('<span class="visually-hidden">Ações</span>');
+    expect(html).toMatch(/<td[^>]*>Remover 10h às 12h<\/td><\/tr>/);
+  });
+
+  it('AGEN-07 has no column of actions when the screen gives none', () => {
+    const html = renderTable();
+
+    expect(html).not.toContain('Ações');
+    expect(html.match(/<td/g)).toHaveLength(COLUMNS.length);
+  });
 });

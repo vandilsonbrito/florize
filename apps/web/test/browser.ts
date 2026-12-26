@@ -53,6 +53,8 @@ export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestB
     } = {}) {
       const context = await browser.newContext({ ...options, viewport: { width, height: 720 } });
       const page = await context.newPage();
+      // Shorter than the limit of a test, so the error tells which step stopped.
+      page.setDefaultTimeout(10_000);
       if (block !== undefined) await page.route(block, (route) => route.abort());
       if (clockStoppedAt !== undefined) {
         // The clock runs until it is stopped, and it cannot stop at a moment that already passed.

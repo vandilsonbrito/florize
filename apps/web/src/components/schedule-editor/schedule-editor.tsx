@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ScrollRegion } from '../table/scroll-region';
 import {
   findCapacityConflicts,
@@ -20,6 +20,8 @@ export interface ScheduleEditorProps {
   onCapacityChange?(rowId: string, columnId: string, capacity: string): void;
   /** Every time someone leaves a cell, with an empty list when there is no conflict. */
   onConflictsChange?(conflicts: CapacityConflict[]): void;
+  /** Buttons about a whole row, as to edit or remove its time. */
+  rowActions?(row: ScheduleRow): ReactNode;
 }
 
 export function ScheduleEditor({
@@ -29,6 +31,7 @@ export function ScheduleEditor({
   readOnly = false,
   onCapacityChange,
   onConflictsChange,
+  rowActions,
 }: ScheduleEditorProps) {
   const conflicts = findCapacityConflicts(rows);
 
@@ -43,6 +46,11 @@ export function ScheduleEditor({
                 {column.label}
               </th>
             ))}
+            {rowActions && (
+              <th scope="col">
+                <span className="visually-hidden">Ações</span>
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -63,6 +71,7 @@ export function ScheduleEditor({
                   />
                 </td>
               ))}
+              {rowActions && <td className={styles.actions}>{rowActions(row)}</td>}
             </tr>
           ))}
         </tbody>

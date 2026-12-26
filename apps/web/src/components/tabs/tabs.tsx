@@ -9,20 +9,36 @@ export interface TabsProps {
   label: string;
   /** The first one starts open. What someone types in a tab is lost when they leave it. */
   tabs: { id: string; label: string; content: ReactNode }[];
+  /** Give it, with `onOpen`, when the screen also opens a tab, as from a link inside one. */
+  openId?: string;
+  onOpen?(id: string): void;
 }
 
 /** Parts of the same screen. Not for the steps of a purchase. */
-export function Tabs({ label, tabs }: TabsProps) {
+export function Tabs({ label, tabs, openId, onOpen }: TabsProps) {
   const baseId = useId();
-  const [openIndex, setOpenIndex] = useState(0);
+  const [ownIndex, setOwnIndex] = useState(0);
+  const openIndex =
+    openId === undefined
+      ? ownIndex
+      : Math.max(
+          0,
+          tabs.findIndex(({ id }) => id === openId),
+        );
   const openTab = tabs[openIndex];
   const panelId = `${baseId}-panel`;
   const getTabId = (id: string) => `${baseId}-${id}`;
 
+  function open(index: number) {
+    setOwnIndex(index);
+    const id = tabs[index]?.id;
+    if (id !== undefined) onOpen?.(id);
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const neighbor = getNeighborIndex(openIndex, tabs.length, event.key);
     if (neighbor === null) return;
-    setOpenIndex(neighbor);
+    open(neighbor);
     event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[neighbor]?.focus();
   }
 
@@ -41,7 +57,7 @@ export function Tabs({ label, tabs }: TabsProps) {
               aria-controls={isOpen ? panelId : undefined}
               tabIndex={isOpen ? 0 : -1}
               className={styles.tab}
-              onClick={() => setOpenIndex(index)}
+              onClick={() => open(index)}
             >
               {tab.label}
             </button>
