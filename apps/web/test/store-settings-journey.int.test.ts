@@ -174,7 +174,8 @@ describe('the store settings, with the real api and database', () => {
     await save(page);
     await publish(page);
 
-    expect(await readStorefront(owner.slug)).toEqual({ status: 200, body: { name: owner.store } });
+    const profile = { id: expect.any(String), name: owner.store, phone: '41900000210' };
+    expect(await readStorefront(owner.slug)).toEqual({ status: 200, body: profile });
   });
 
   it('CONF-03 keeps the saved values after the page is loaded again', async () => {
