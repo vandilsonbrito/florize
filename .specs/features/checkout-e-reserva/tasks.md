@@ -398,8 +398,8 @@ T27
 
 **Done when**:
 
-- [ ] Dado antigo ou alterado à mão é ignorado
-- [ ] A verificação `quick` passa
+- [x] Dado antigo ou alterado à mão é ignorado
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
