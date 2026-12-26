@@ -118,10 +118,10 @@ T20
 
 **Done when**:
 
-- [ ] 8h às 10h e 10h às 12h não se cruzam; 8h às 12h e 11h59 às 13h se cruzam
-- [ ] Às 2h UTC de 7 de maio, hoje em São Paulo é 6 de maio
-- [ ] Fim às 00:00 e fim igual ao início são recusados; 8h30 às 10h15 é aceito
-- [ ] A verificação `quick` passa
+- [x] 8h às 10h e 10h às 12h não se cruzam; 8h às 12h e 11h59 às 13h se cruzam
+- [x] Às 2h UTC de 7 de maio, hoje em São Paulo é 6 de maio
+- [x] Fim às 00:00 e fim igual ao início são recusados; 8h30 às 10h15 é aceito
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
