@@ -387,7 +387,7 @@ T18
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
+- [x] A jornada passa três vezes seguidas
 - [ ] A verificação `full` passa
 
 **Tests**: integration
