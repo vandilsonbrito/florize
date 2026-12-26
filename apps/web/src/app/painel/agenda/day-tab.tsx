@@ -8,7 +8,7 @@ import { ScreenState } from '../../../components/screen-state/screen-state';
 import { BlocksCard } from './blocks-card';
 import { ClosuresCard } from './closures-card';
 import { DayWindows } from './day-windows';
-import { formatDate } from './format-date';
+import { formatDate } from '../../../lib/date-texts';
 import styles from './schedule.module.css';
 import type { Day } from './schedule';
 import type { BlocksControl } from './use-blocks';

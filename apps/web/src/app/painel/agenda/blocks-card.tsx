@@ -8,10 +8,10 @@ import { Button } from '../../../components/button/button';
 import { Card } from '../../../components/card/card';
 import { Field } from '../../../components/field/field';
 import { CardList } from './card-list';
-import { formatDate } from './format-date';
+import { formatDate } from '../../../lib/date-texts';
 import styles from './schedule.module.css';
 import type { BlocksControl } from './use-blocks';
-import { formatWindow } from './week-rows';
+import { formatWindow } from '../../../lib/date-texts';
 
 interface BlocksCardProps {
   canEdit: boolean;

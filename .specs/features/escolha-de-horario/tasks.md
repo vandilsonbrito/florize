@@ -222,9 +222,9 @@ T17
 
 **Done when**:
 
-- [ ] Os textos não mudam com o fuso do aparelho
-- [ ] As telas da agenda continuam iguais
-- [ ] A verificação `quick` passa
+- [x] Os textos não mudam com o fuso do aparelho
+- [x] As telas da agenda continuam iguais
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

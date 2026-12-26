@@ -5,7 +5,8 @@ import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import { getWeekday } from './format-date';
 import { getDayPath, type Day, type DayWindow } from './schedule';
-import { formatWindow, isCapacity, WEEKDAYS } from './week-rows';
+import { formatWindow } from '../../../lib/date-texts';
+import { isCapacity, WEEKDAYS } from './week-rows';
 
 export interface DayRefusal {
   date: string;

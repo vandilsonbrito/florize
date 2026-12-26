@@ -4,7 +4,7 @@ import { findFreePort } from '../../api/test/free-port';
 import { migrate } from '../../api/test/migrate';
 import { startPostgres, type TestDatabase } from '../../api/test/postgres';
 import { startProcess } from '../../api/test/processes';
-import { formatDate } from '../src/app/painel/agenda/format-date';
+import { formatDate } from '../src/lib/date-texts';
 import { startBrowser, type TestBrowser } from './browser';
 import { waitForForm } from './forms';
 

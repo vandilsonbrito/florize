@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Alert } from '../../../components/alert/alert';
 import { Button } from '../../../components/button/button';
-import { formatDate } from './format-date';
+import { formatDate } from '../../../lib/date-texts';
 import styles from './schedule.module.css';
 
 interface UnchangedDatesProps {
