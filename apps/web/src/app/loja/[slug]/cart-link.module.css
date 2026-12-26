@@ -1,0 +1,21 @@
+.cart {
+  position: relative;
+  display: flex;
+}
+
+/* Over the link, so that a touch on the number opens the cart too. */
+.count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--rosa-antigo);
+  color: var(--branco);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  pointer-events: none;
+}

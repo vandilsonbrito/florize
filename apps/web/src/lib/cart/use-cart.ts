@@ -1,5 +1,12 @@
 import { useSyncExternalStore } from 'react';
-import { addItem, changeQuantity, removeItem, updateItem, type CartItem } from './cart';
+import {
+  acceptPrices,
+  addItem,
+  changeQuantity,
+  removeItem,
+  updateItem,
+  type CartItem,
+} from './cart';
 import { changeCart, keepsData, readCart, subscribeCart } from './cart-storage';
 
 /** Not `randomUUID`, which only exists on HTTPS: the id only tells the lines of one cart apart. */
@@ -27,5 +34,6 @@ export function useCart(storeId: string) {
     setQuantity: (id: string, quantity: number) =>
       change((saved) => changeQuantity(saved, id, quantity)),
     remove: (id: string) => change((saved) => removeItem(saved, id)),
+    accept: (prices: Map<string, number>) => change((saved) => acceptPrices(saved, prices)),
   };
 }

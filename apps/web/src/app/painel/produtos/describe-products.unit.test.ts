@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { describeSummary, formatPrice, describeFound } from './describe-products';
+import { formatPrice } from '../../../lib/format-price';
+import { describeSummary, describeFound } from './describe-products';
 
 describe('describeSummary', () => {
   it.each([
