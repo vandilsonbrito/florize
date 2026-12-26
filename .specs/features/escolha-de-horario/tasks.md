@@ -619,3 +619,11 @@ Proof: run integration | ✓ HORA-59
 
 **C75** - WHEN a consulta ao ViaCEP falha THEN o sistema SHALL registrar um log estruturado com ID de correlação e tipo da falha, sem o CEP. (HORA-60, Edge Cases)
 Proof: run integration | ✓ HORA-60
+
+---
+
+## Handoff
+
+**Dispatched:** none
+**Settled mid-build:** none
+**Walked:** em um Chromium automatizado, com a web compilada. Página da loja (`/loja/casa-jacinta`): mostra a próxima vaga. Etapa: na loja, abrir um arranjo, pôr 2 no carrinho e usar "Escolher entrega e horário"; com o CEP 80420000 aparecem bairro, cidade, taxa e total; "Usar este horário" abre a etapa temporária de dados. Só retirada: desligar a única área de entrega. Falha: responder 500 à consulta de horários e abrir `/loja/casa-jacinta/horario`. A jornada (`apps/web/test/time-choice-journey.int.test.ts`) usa api, PostgreSQL, armazenamento de fotos e um ViaCEP falso de verdade. As capturas `.running.png` usam a api falsa (`apps/web/test/fake-api.ts`, hoje em 6 de maio de 2027), em janelas de 390 x 1105 e 390 x 844, escala 2, carrinho com 2 arranjos de R$ 154,00, retirada ligada, CEP 80420000 e o dia 7 escolhido.
