@@ -447,7 +447,7 @@ Compras simultâneas fazem fila na linha do horário, e cada uma confere as vaga
 
 Num clique duplo pela última vaga, a segunda requisição também recebe zero linhas, embora o pedido exista. Por isso, antes de responder 409, a aplicação procura a `idempotency_key`. Se encontrar, trata a requisição como repetição (RN-15).
 
-**Pagamento atrasado (RN-14):** o worker trava o pedido e repete os passos 0 e 2 com `$6 = 0`. A opção de reservar sem antecedência ainda não existe no código: nasce em `pagamento-asaas`. Isso recusa um horário que já começou, foi fechado, bloqueado ou está cheio, sem exigir de novo a antecedência mínima.
+**Pagamento atrasado (RN-14):** o worker trava o pedido e repete os passos 0 e 2 com `$6 = 0`. Isso recusa um horário que já começou, foi fechado, bloqueado ou está cheio, sem exigir de novo a antecedência mínima. A opção de reservar sem antecedência ainda não existe no código: nasce em `pagamento-asaas`.
 
 **Disponibilidade:** parte das janelas ativas e usa `capacity_slots` quando há registro. Precisa incluir também registros de janelas desativadas, que continuam valendo (RN-09), e esconder janelas que cruzam com eles na mesma data (RN-25). O dia da semana de uma janela não será editável: a loja desativa a antiga e cria outra.
 
