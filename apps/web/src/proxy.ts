@@ -3,9 +3,7 @@ import { getApiUrl } from './lib/api-url';
 
 export const config = { matcher: '/api/:path*' };
 
-// Their address has a token, or the CEP of a customer.
-const PRIVATE_PATHS =
-  /^\/api\/v1\/((invitation|password-reset)-links\/|store\/areas\/lookup$|stores\/[^/]+\/delivery$)/;
+const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset)-links\//;
 
 // They are about one connection, and not about what is sent on. `fetch` refuses the last two.
 const HOP_HEADERS = [
@@ -29,10 +27,12 @@ const TIMEOUT_MS = 10_000;
  * reverse proxy does this before the request gets here.
  */
 export function proxy(request: NextRequest): NextResponse | Promise<Response> {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
   const url = new URL(`${pathname}${search}`, getApiUrl());
-  // A rewrite that fails writes the whole address in the log.
-  return PRIVATE_PATHS.test(pathname) ? forward(request, url) : NextResponse.rewrite(url);
+  // A rewrite that fails writes the whole address in the log, with the token or the CEP in it.
+  // The CEP is looked for by its name, because a path can be written in more than one way.
+  const isPrivate = PATHS_WITH_TOKEN.test(pathname) || searchParams.has('cep');
+  return isPrivate ? forward(request, url) : NextResponse.rewrite(url);
 }
 
 async function forward(request: NextRequest, url: URL): Promise<Response> {

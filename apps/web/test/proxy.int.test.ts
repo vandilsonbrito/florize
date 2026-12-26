@@ -91,6 +91,9 @@ describe('forwarding to the api', () => {
   it.each([
     ['of the panel', '/api/v1/store/areas/lookup'],
     ['of the store page', '/api/v1/stores/flor-de-lis/delivery'],
+    // The api answers these too.
+    ['in capital letters', '/api/v1/STORE/areas/LOOKUP'],
+    ['with an encoded letter', '/api/v1/store/areas/%6Cookup'],
   ])('AREA-57 keeps the CEP %s out of the log with the api down', async (_, path) => {
     let web!: TestProcess;
     const url = await startWeb(
