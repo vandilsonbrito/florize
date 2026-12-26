@@ -293,112 +293,112 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| AGEN-01 | P1: Montar a semana padrão | T13, T19 | Pending |
-| AGEN-02 | P1: Montar a semana padrão | T11, T16, T20 | Pending |
-| AGEN-03 | P1: Montar a semana padrão | T12, T13 | Pending |
-| AGEN-04 | P1: Montar a semana padrão | T13 | Pending |
-| AGEN-05 | P1: Montar a semana padrão | T3, T12, T14 | Pending |
-| AGEN-06 | P1: Montar a semana padrão | T3, T15 | Pending |
-| AGEN-07 | P1: Montar a semana padrão | T3, T12, T14 | Pending |
-| AGEN-08 | P1: Montar a semana padrão | T7, T16 | Pending |
-| AGEN-09 | P1: Montar a semana padrão | T1, T2, T3, T15 | Pending |
-| AGEN-10 | P1: Montar a semana padrão | T2, T3 | Pending |
-| AGEN-11 | P1: Montar a semana padrão | T2, T3 | Pending |
-| AGEN-12 | P1: Montar a semana padrão | T1, T2, T3 | Pending |
-| AGEN-13 | P1: Montar a semana padrão | T1, T2, T3, T15 | Pending |
-| AGEN-14 | P1: Montar a semana padrão | T13 | Pending |
-| AGEN-15 | P1: Montar a semana padrão | T3, T15 | Pending |
-| AGEN-16 | P1: Trocar a semana sem mexer no que já foi reservado | T3, T4 | Pending |
-| AGEN-17 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
-| AGEN-18 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T19 | Pending |
-| AGEN-19 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T19 | Pending |
-| AGEN-20 | P1: Trocar a semana sem mexer no que já foi reservado | T1, T4, T7 | Pending |
-| AGEN-21 | P1: Trocar a semana sem mexer no que já foi reservado | T3 | Pending |
-| AGEN-22 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15, T19 | Pending |
-| AGEN-23 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15 | Pending |
-| AGEN-24 | P1: Trocar a semana sem mexer no que já foi reservado | T15 | Pending |
-| AGEN-25 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
-| AGEN-26 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-27 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-28 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-29 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-30 | P1: Ajustar as vagas de um dia | T1, T7 | Pending |
-| AGEN-31 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-32 | P1: Ajustar as vagas de um dia | T8, T16, T19 | Pending |
-| AGEN-33 | P1: Ajustar as vagas de um dia | T4, T7 | Pending |
-| AGEN-34 | P1: Ajustar as vagas de um dia | T7 | Pending |
-| AGEN-35 | P1: Bloquear e liberar um horário | T8, T17 | Pending |
-| AGEN-36 | P1: Bloquear e liberar um horário | T4, T8 | Pending |
-| AGEN-37 | P1: Bloquear e liberar um horário | T8 | Pending |
-| AGEN-38 | P1: Bloquear e liberar um horário | T8, T17 | Pending |
-| AGEN-39 | P1: Bloquear e liberar um horário | T8, T17 | Pending |
-| AGEN-40 | P1: Bloquear e liberar um horário | T8, T10 | Pending |
-| AGEN-41 | P1: Fechar e reabrir uma data | T9, T17 | Pending |
-| AGEN-42 | P1: Fechar e reabrir uma data | T4, T9 | Pending |
-| AGEN-43 | P1: Fechar e reabrir uma data | T9, T16, T19 | Pending |
-| AGEN-44 | P1: Fechar e reabrir uma data | T9, T17 | Pending |
-| AGEN-45 | P1: Fechar e reabrir uma data | T9, T17, T19 | Pending |
-| AGEN-46 | P1: Fechar e reabrir uma data | T2, T9, T17 | Pending |
-| AGEN-47 | P1: Fechar e reabrir uma data | T9 | Pending |
-| AGEN-48 | P1: Definir a antecedência mínima | T13 | Pending |
-| AGEN-49 | P1: Definir a antecedência mínima | T3, T13 | Pending |
-| AGEN-50 | P1: Definir a antecedência mínima | T3, T4, T15 | Pending |
-| AGEN-51 | P1: Definir a antecedência mínima | T10 | Pending |
-| AGEN-52 | P1: Definir a antecedência mínima | T1, T3 | Pending |
-| AGEN-53 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T18 | Pending |
-| AGEN-54 | P1: Funcionário vê a agenda, e só a da própria loja | T18 | Pending |
-| AGEN-55 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T8, T9, T10 | Pending |
-| AGEN-56 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T10 | Pending |
-| AGEN-57 | P1: Funcionário vê a agenda, e só a da própria loja | T1, T3, T7, T8, T9, T10 | Pending |
-| AGEN-58 | Edge Cases | T2 | Pending |
-| AGEN-59 | Edge Cases | T3 | Pending |
-| AGEN-60 | Edge Cases | T7, T12, T16 | Pending |
-| AGEN-61 | Edge Cases | T13 | Pending |
-| AGEN-62 | Edge Cases | T13 | Pending |
-| AGEN-63 | Edge Cases | T13, T20 | Pending |
-| AGEN-64 | Edge Cases | T3, T8, T9 | Pending |
-| AGEN-65 | Edge Cases | T7, T8, T16 | Pending |
-| AGEN-66 | Edge Cases | T10 | Pending |
-| AGEN-67 | P1: Montar a semana padrão | T14 | Pending |
-| AGEN-68 | P1: Montar a semana padrão | T14 | Pending |
-| AGEN-69 | P1: Montar a semana padrão | T3, T14 | Pending |
-| AGEN-70 | P1: Montar a semana padrão | T14 | Pending |
-| AGEN-71 | P1: Montar a semana padrão | T13 | Pending |
-| AGEN-72 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
-| AGEN-73 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
-| AGEN-74 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15 | Pending |
-| AGEN-75 | P1: Trocar a semana sem mexer no que já foi reservado | T16, T19 | Pending |
-| AGEN-76 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-77 | P1: Ajustar as vagas de um dia | T7, T16 | Pending |
-| AGEN-78 | P1: Ajustar as vagas de um dia | T7, T8, T9 | Pending |
-| AGEN-79 | P1: Fechar e reabrir uma data | T9, T17 | Pending |
-| AGEN-80 | P1: Fechar e reabrir uma data | T1, T9, T17 | Pending |
+| AGEN-01 | P1: Montar a semana padrão | T13, T19 | Verified |
+| AGEN-02 | P1: Montar a semana padrão | T11, T16, T20 | Verified |
+| AGEN-03 | P1: Montar a semana padrão | T12, T13 | Verified |
+| AGEN-04 | P1: Montar a semana padrão | T13 | Verified |
+| AGEN-05 | P1: Montar a semana padrão | T3, T12, T14 | Verified |
+| AGEN-06 | P1: Montar a semana padrão | T3, T15 | Verified |
+| AGEN-07 | P1: Montar a semana padrão | T3, T12, T14 | Verified |
+| AGEN-08 | P1: Montar a semana padrão | T7, T16 | Verified |
+| AGEN-09 | P1: Montar a semana padrão | T1, T2, T3, T15 | Verified |
+| AGEN-10 | P1: Montar a semana padrão | T2, T3 | Verified |
+| AGEN-11 | P1: Montar a semana padrão | T2, T3 | Verified |
+| AGEN-12 | P1: Montar a semana padrão | T1, T2, T3 | Verified |
+| AGEN-13 | P1: Montar a semana padrão | T1, T2, T3, T15 | Verified |
+| AGEN-14 | P1: Montar a semana padrão | T13 | Verified |
+| AGEN-15 | P1: Montar a semana padrão | T3, T15 | Verified |
+| AGEN-16 | P1: Trocar a semana sem mexer no que já foi reservado | T3, T4 | Verified |
+| AGEN-17 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Verified |
+| AGEN-18 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T19 | Verified |
+| AGEN-19 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T19 | Verified |
+| AGEN-20 | P1: Trocar a semana sem mexer no que já foi reservado | T1, T4, T7 | Verified |
+| AGEN-21 | P1: Trocar a semana sem mexer no que já foi reservado | T3 | Verified |
+| AGEN-22 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15, T19 | Verified |
+| AGEN-23 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15 | Verified |
+| AGEN-24 | P1: Trocar a semana sem mexer no que já foi reservado | T15 | Verified |
+| AGEN-25 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Verified |
+| AGEN-26 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-27 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-28 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-29 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-30 | P1: Ajustar as vagas de um dia | T1, T7 | Verified |
+| AGEN-31 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-32 | P1: Ajustar as vagas de um dia | T8, T16, T19 | Verified |
+| AGEN-33 | P1: Ajustar as vagas de um dia | T4, T7 | Verified |
+| AGEN-34 | P1: Ajustar as vagas de um dia | T7 | Verified |
+| AGEN-35 | P1: Bloquear e liberar um horário | T8, T17 | Verified |
+| AGEN-36 | P1: Bloquear e liberar um horário | T4, T8 | Verified |
+| AGEN-37 | P1: Bloquear e liberar um horário | T8 | Verified |
+| AGEN-38 | P1: Bloquear e liberar um horário | T8, T17 | Verified |
+| AGEN-39 | P1: Bloquear e liberar um horário | T8, T17 | Verified |
+| AGEN-40 | P1: Bloquear e liberar um horário | T8, T10 | Verified |
+| AGEN-41 | P1: Fechar e reabrir uma data | T9, T17 | Verified |
+| AGEN-42 | P1: Fechar e reabrir uma data | T4, T9 | Verified |
+| AGEN-43 | P1: Fechar e reabrir uma data | T9, T16, T19 | Verified |
+| AGEN-44 | P1: Fechar e reabrir uma data | T9, T17 | Verified |
+| AGEN-45 | P1: Fechar e reabrir uma data | T9, T17, T19 | Verified |
+| AGEN-46 | P1: Fechar e reabrir uma data | T2, T9, T17 | Verified |
+| AGEN-47 | P1: Fechar e reabrir uma data | T9 | Verified |
+| AGEN-48 | P1: Definir a antecedência mínima | T13 | Verified |
+| AGEN-49 | P1: Definir a antecedência mínima | T3, T13 | Verified |
+| AGEN-50 | P1: Definir a antecedência mínima | T3, T4, T15 | Verified |
+| AGEN-51 | P1: Definir a antecedência mínima | T10 | Verified |
+| AGEN-52 | P1: Definir a antecedência mínima | T1, T3 | Verified |
+| AGEN-53 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T18 | Verified |
+| AGEN-54 | P1: Funcionário vê a agenda, e só a da própria loja | T18 | Verified |
+| AGEN-55 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T8, T9, T10 | Verified |
+| AGEN-56 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T10 | Verified |
+| AGEN-57 | P1: Funcionário vê a agenda, e só a da própria loja | T1, T3, T7, T8, T9, T10 | Verified |
+| AGEN-58 | Edge Cases | T2 | Verified |
+| AGEN-59 | Edge Cases | T3 | Verified |
+| AGEN-60 | Edge Cases | T7, T12, T16 | Verified |
+| AGEN-61 | Edge Cases | T13 | Verified |
+| AGEN-62 | Edge Cases | T13 | Verified |
+| AGEN-63 | Edge Cases | T13, T20 | Verified |
+| AGEN-64 | Edge Cases | T3, T8, T9 | Verified |
+| AGEN-65 | Edge Cases | T7, T8, T16 | Verified |
+| AGEN-66 | Edge Cases | T10 | Verified |
+| AGEN-67 | P1: Montar a semana padrão | T14 | Verified |
+| AGEN-68 | P1: Montar a semana padrão | T14 | Verified |
+| AGEN-69 | P1: Montar a semana padrão | T3, T14 | Verified |
+| AGEN-70 | P1: Montar a semana padrão | T14 | Verified |
+| AGEN-71 | P1: Montar a semana padrão | T13 | Verified |
+| AGEN-72 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Verified |
+| AGEN-73 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Verified |
+| AGEN-74 | P1: Trocar a semana sem mexer no que já foi reservado | T6, T15 | Verified |
+| AGEN-75 | P1: Trocar a semana sem mexer no que já foi reservado | T16, T19 | Verified |
+| AGEN-76 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-77 | P1: Ajustar as vagas de um dia | T7, T16 | Verified |
+| AGEN-78 | P1: Ajustar as vagas de um dia | T7, T8, T9 | Verified |
+| AGEN-79 | P1: Fechar e reabrir uma data | T9, T17 | Verified |
+| AGEN-80 | P1: Fechar e reabrir uma data | T1, T9, T17 | Verified |
 | AGEN-81 | P1: Fechar e reabrir uma data | T9 | Pending |
-| AGEN-82 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T10 | Pending |
-| AGEN-83 | P1: Ajustar as vagas de um dia | T16 | Pending |
-| AGEN-84 | P1: Ajustar as vagas de um dia | T16 | Pending |
-| AGEN-85 | P1: Fechar e reabrir uma data | T9 | Pending |
-| AGEN-86 | P1: Trocar a semana sem mexer no que já foi reservado | T10 | Pending |
-| AGEN-87 | P1: Ocupar e devolver vagas | T4 | Pending |
-| AGEN-88 | P1: Ocupar e devolver vagas | T4 | Pending |
-| AGEN-89 | P1: Montar a semana padrão | T2, T3, T14 | Pending |
-| AGEN-90 | P1: Ocupar e devolver vagas | T5 | Pending |
-| AGEN-91 | P1: Montar a semana padrão | T2, T3, T14 | Pending |
-| AGEN-92 | P1: Montar a semana padrão | T3 | Pending |
-| AGEN-93 | P1: Montar a semana padrão | T3 | Pending |
-| AGEN-94 | P1: Montar a semana padrão | T16 | Pending |
-| AGEN-95 | P1: Montar a semana padrão | T3 | Pending |
-| AGEN-96 | P1: Definir a antecedência mínima | T4 | Pending |
-| AGEN-97 | P1: Ocupar e devolver vagas | T4 | Pending |
-| AGEN-98 | P1: Ocupar e devolver vagas | T4 | Pending |
-| AGEN-99 | P1: Ocupar e devolver vagas | T4 | Pending |
-| AGEN-100 | P1: Ocupar e devolver vagas | T4, T10 | Pending |
-| AGEN-101 | P1: Ocupar e devolver vagas | T5 | Pending |
-| AGEN-102 | P1: Ocupar e devolver vagas | T5 | Pending |
-| AGEN-103 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Pending |
-| AGEN-104 | P1: Bloquear e liberar um horário | T17 | Pending |
-| AGEN-105 | P1: Bloquear e liberar um horário | T8 | Pending |
-| AGEN-106 | P1: Fechar e reabrir uma data | T9, T17 | Pending |
+| AGEN-82 | P1: Funcionário vê a agenda, e só a da própria loja | T3, T7, T10 | Verified |
+| AGEN-83 | P1: Ajustar as vagas de um dia | T16 | Verified |
+| AGEN-84 | P1: Ajustar as vagas de um dia | T16 | Verified |
+| AGEN-85 | P1: Fechar e reabrir uma data | T9 | Verified |
+| AGEN-86 | P1: Trocar a semana sem mexer no que já foi reservado | T10 | Verified |
+| AGEN-87 | P1: Ocupar e devolver vagas | T4 | Verified |
+| AGEN-88 | P1: Ocupar e devolver vagas | T4 | Verified |
+| AGEN-89 | P1: Montar a semana padrão | T2, T3, T14 | Verified |
+| AGEN-90 | P1: Ocupar e devolver vagas | T5 | Verified |
+| AGEN-91 | P1: Montar a semana padrão | T2, T3, T14 | Verified |
+| AGEN-92 | P1: Montar a semana padrão | T3 | Verified |
+| AGEN-93 | P1: Montar a semana padrão | T3 | Verified |
+| AGEN-94 | P1: Montar a semana padrão | T16 | Verified |
+| AGEN-95 | P1: Montar a semana padrão | T3 | Verified |
+| AGEN-96 | P1: Definir a antecedência mínima | T4 | Verified |
+| AGEN-97 | P1: Ocupar e devolver vagas | T4 | Verified |
+| AGEN-98 | P1: Ocupar e devolver vagas | T4 | Verified |
+| AGEN-99 | P1: Ocupar e devolver vagas | T4 | Verified |
+| AGEN-100 | P1: Ocupar e devolver vagas | T4, T10 | Verified |
+| AGEN-101 | P1: Ocupar e devolver vagas | T5 | Verified |
+| AGEN-102 | P1: Ocupar e devolver vagas | T5 | Verified |
+| AGEN-103 | P1: Trocar a semana sem mexer no que já foi reservado | T6 | Verified |
+| AGEN-104 | P1: Bloquear e liberar um horário | T17 | Verified |
+| AGEN-105 | P1: Bloquear e liberar um horário | T8 | Verified |
+| AGEN-106 | P1: Fechar e reabrir uma data | T9, T17 | Verified |
 
 **Coverage:** 106 total, 106 mapped to tasks, 0 unmapped.
 
