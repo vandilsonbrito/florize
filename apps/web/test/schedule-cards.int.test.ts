@@ -244,6 +244,15 @@ describe('the closed dates and the blocked times of the schedule', () => {
     expect(api.received(closureRoute('PUT', FRIDAY))).toHaveLength(0);
   });
 
+  it('AGEN-80 counts an emoji of the reason as one character, as the api does', async () => {
+    const page = await open();
+
+    await fillClosure(page, FRIDAY, '🌷'.repeat(100));
+
+    await page.getByText('Data fechada.', { exact: true }).waitFor();
+    expect(api.schedule.closures).toEqual({ [FRIDAY]: '🌷'.repeat(100) });
+  });
+
   it('AGEN-47 keeps one entry after a double click', async () => {
     const page = await open();
     await findButton(page, 'Fechar uma data').click();

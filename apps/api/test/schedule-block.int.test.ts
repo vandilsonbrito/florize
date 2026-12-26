@@ -71,6 +71,21 @@ describe('blocking a time of a date', () => {
     await expect(reserve(afternoon!, SECOND)).resolves.toBeDefined();
   });
 
+  it('AGEN-58 keeps in the list a date that is still today where the store is', async () => {
+    const [id] = await saveWeek(window());
+    await schedule.block(TODAY, id!);
+
+    // Already the 3rd in UTC, and still the 2nd in São Paulo.
+    vi.setSystemTime(new Date('2027-01-03T02:00:00Z'));
+    expect((await schedule.listBlocks()).body).toMatchObject({
+      items: [{ date: TODAY }],
+      totalItems: 1,
+    });
+
+    vi.setSystemTime(new Date('2027-01-03T03:00:00Z'));
+    expect((await schedule.listBlocks()).body).toMatchObject({ items: [], totalItems: 0 });
+  });
+
   it('AGEN-36 AGEN-37 refuses a new reservation and keeps what is reserved', async () => {
     const [id] = await saveWeek(window());
     await reserve(id!, SECOND, 9);

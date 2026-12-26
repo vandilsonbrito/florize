@@ -434,7 +434,7 @@ T20
 **Done when**:
 
 - [x] A jornada passa três vezes seguidas
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

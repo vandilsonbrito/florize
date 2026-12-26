@@ -5,7 +5,7 @@ import { sendToApi, type ApiFailure } from '../../../lib/api-client';
 import { getFailureMessage } from '../../../lib/error-messages';
 import { getWeekday } from './format-date';
 import { getDayPath, type Day, type DayWindow } from './schedule';
-import { formatWindow, WEEKDAYS } from './week-rows';
+import { formatWindow, isCapacity, WEEKDAYS } from './week-rows';
 
 export interface DayRefusal {
   date: string;
@@ -75,7 +75,7 @@ export function useDayChanges({ replace, reload, notify }: DayChangesOptions) {
   function save(date: string, window: DayWindow): void {
     if (isSending) return;
     const capacity = getTyped(date, window);
-    if (!/^[1-9]\d?$/.test(capacity)) {
+    if (!isCapacity(capacity)) {
       const refused = { date, windowId: window.id, title: INVALID_NUMBER, isInvalid: true };
       return setRefusal(refused);
     }

@@ -146,15 +146,19 @@ describe('a date of the schedule', () => {
     expect(await findDate(page).inputValue()).toBe('2027-01-02');
   });
 
-  it('AGEN-60 shows the date and the times of the store on a device of another zone', async () => {
-    api.schedule.windows = windowOn([6], '23:00', '23:59', 2);
+  // One zone on each side of UTC: a date that moves does it in only one of them.
+  it.each(['Pacific/Kiritimati', 'America/Sao_Paulo'])(
+    'AGEN-60 shows the date and the times of the store on a device in %s',
+    async (timezoneId) => {
+      api.schedule.windows = windowOn([6], '23:00', '23:59', 2);
 
-    const page = await open('2026-12-26', { timezoneId: 'Pacific/Kiritimati' });
+      const page = await open('2026-12-26', { timezoneId });
 
-    await findDay(page).locator('tbody tr').waitFor();
-    expect(await readDay(page)).toEqual([['23h às 23h59', '2', '0 reserv.']]);
-    expect(await page.getByRole('heading', { name: 'sáb., 26 de dezembro' }).count()).toBe(1);
-  });
+      await findDay(page).locator('tbody tr').waitFor();
+      expect(await readDay(page)).toEqual([['23h às 23h59', '2', '0 reserv.']]);
+      expect(await page.getByRole('heading', { name: 'sáb., 26 de dezembro' }).count()).toBe(1);
+    },
+  );
 
   it('AGEN-29 saves the vacancies of one time on that date only', async () => {
     reserveFriday();
