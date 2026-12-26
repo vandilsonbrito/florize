@@ -43,7 +43,7 @@ export function StoreFields({ settings, getFieldError }: FieldsProps) {
         <Field
           label="Endereço para retirada"
           name="pickupAddress"
-          help={PUBLIC_DATA}
+          help={`${PUBLIC_DATA} Só faz entrega? Desligue a retirada em Áreas de entrega.`}
           defaultValue={values.pickupAddress}
           error={getFieldError('pickupAddress')}
         />

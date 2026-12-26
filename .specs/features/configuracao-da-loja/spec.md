@@ -262,6 +262,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 | Menu com o papel "dona" | "dona ou dono" | y - AD-024 (item 1) |
 | Menu sem controle para sair | Botão "Sair" junto do nome da loja e da pessoa | y - AD-024 (item 2) |
 | Só os quatro campos do cartão "Loja" | Também fuso horário, limite de dias futuros e publicação da loja | y - AD-010 |
+| Sem ajuda sobre a retirada abaixo do campo "Endereço para retirada" | "Só faz entrega? Desligue a retirada em Áreas de entrega." | y - AD-050 |
 
 ## Sources
 

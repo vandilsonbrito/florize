@@ -8,6 +8,8 @@ const PATH = '/painel/configuracoes';
 const GET_SETTINGS = 'GET /api/v1/store/settings';
 const PUT_SETTINGS = 'PUT /api/v1/store/settings';
 const PUT_PUBLICATION = 'PUT /api/v1/store/publication';
+const PUBLIC_DATA = 'Fica público na vitrine.';
+const DELIVERY_ONLY = 'Só faz entrega? Desligue a retirada em Áreas de entrega.';
 
 describe('the store settings', () => {
   const api = new FakeApi();
@@ -96,14 +98,34 @@ describe('the store settings', () => {
     expect(await readField(page, 'Limite de dias futuros')).toBe('30');
   });
 
-  it.each(['Telefone', 'Endereço para retirada'])(
-    'CONF-09 says which data is public: %s',
-    async (label) => {
-      const page = await open();
+  it.each([
+    ['Telefone', PUBLIC_DATA],
+    ['Endereço para retirada', `${PUBLIC_DATA} ${DELIVERY_ONLY}`],
+  ])('CONF-09 says which data is public: %s', async (label, description) => {
+    const page = await open();
 
-      expect(await readDescription(findField(page, label))).toBe('Fica público na vitrine.');
-    },
-  );
+    expect(await readDescription(findField(page, label))).toBe(description);
+  });
+
+  it('AREA-80 tells who only delivers how to publish, also next to an error', async () => {
+    const page = await open();
+    await page.setViewportSize({ width: 320, height: 700 });
+    const field = findField(page, 'Endereço para retirada');
+    const readPageWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
+
+    expect(await page.getByText(DELIVERY_ONLY).isVisible()).toBe(true);
+    expect(await readDescription(field)).toContain(DELIVERY_ONLY);
+    expect(await readPageWidth()).toBeLessThanOrEqual(320);
+
+    refuse(422, 'VALIDATION_FAILED', { pickupAddress: 'TOO_LONG' });
+    await save(page);
+    await page.getByText('Use até 200 caracteres.').waitFor();
+
+    expect(await page.getByText(DELIVERY_ONLY).isVisible()).toBe(true);
+    expect(await readDescription(field)).toContain(DELIVERY_ONLY);
+    expect(await readDescription(field)).toContain('Use até 200 caracteres.');
+    expect(await readPageWidth()).toBeLessThanOrEqual(320);
+  });
 
   it('CONF-13 shows placeholders while loading', async () => {
     const page = await open('/painel/pedidos');
