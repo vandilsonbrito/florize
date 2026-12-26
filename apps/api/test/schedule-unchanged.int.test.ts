@@ -77,7 +77,7 @@ describe('dates that keep the old schedule', () => {
     await save(window());
     const [id] = await ids();
     await reserve(id!, SECOND, 3);
-    await schedule.api.database.queryAsSuperuser('UPDATE capacity_slots SET is_blocked = true');
+    expect((await schedule.block(SECOND, id!)).status).toBe(200);
     const before = await records();
 
     expect(await save()).toEqual([SECOND]);

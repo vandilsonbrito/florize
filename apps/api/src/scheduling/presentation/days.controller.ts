@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Put } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../../shared/http/access.js';
 import { idPipe } from '../../shared/http/id-param.js';
 import { AdjustCapacity } from '../application/adjust-capacity.js';
+import { BlockWindow } from '../application/block-window.js';
 import { ReadDay, type Day } from '../application/read-day.js';
 import { adjustCapacitySchema, dayParamsSchema } from './day.schema.js';
 
@@ -11,6 +12,7 @@ export class DaysController {
   constructor(
     private readonly readDay: ReadDay,
     private readonly adjustCapacity: AdjustCapacity,
+    private readonly blockWindow: BlockWindow,
   ) {}
 
   @Get()
@@ -30,5 +32,25 @@ export class DaysController {
     @Body({ schema: adjustCapacitySchema }) { capacity }: { capacity: number },
   ): Promise<Day> {
     return this.adjustCapacity.execute(store!.tenantId, { date, windowId, capacity });
+  }
+
+  @Put('windows/:id/block')
+  @Access('owner')
+  block(
+    @Current() { store }: CurrentAccess,
+    @Param({ schema: dayParamsSchema }) { date }: { date: string },
+    @Param('id', idPipe) windowId: string,
+  ): Promise<Day> {
+    return this.blockWindow.block(store!.tenantId, { date, windowId });
+  }
+
+  @Delete('windows/:id/block')
+  @Access('owner')
+  unblock(
+    @Current() { store }: CurrentAccess,
+    @Param({ schema: dayParamsSchema }) { date }: { date: string },
+    @Param('id', idPipe) windowId: string,
+  ): Promise<Day> {
+    return this.blockWindow.unblock(store!.tenantId, { date, windowId });
   }
 }

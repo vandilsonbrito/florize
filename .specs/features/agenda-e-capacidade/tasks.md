@@ -229,12 +229,12 @@ T20
 
 **Done when**:
 
-- [ ] Bloquear mantém os reservados e recusa reserva nova; liberar volta a aceitar
-- [ ] Bloquear duas vezes responde sucesso e não muda nada
-- [ ] Liberar mantém o registro e as vagas
-- [ ] Liberar um horário sem registro não cria um; um horário escondido responde 404 ao bloquear e ao liberar
-- [ ] A lista vem em páginas
-- [ ] A verificação `full` passa
+- [x] Bloquear mantém os reservados e recusa reserva nova; liberar volta a aceitar
+- [x] Bloquear duas vezes responde sucesso e não muda nada
+- [x] Liberar mantém o registro e as vagas
+- [x] Liberar um horário sem registro não cria um; um horário escondido responde 404 ao bloquear e ao liberar
+- [x] A lista vem em páginas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

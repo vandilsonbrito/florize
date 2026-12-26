@@ -1,3 +1,6 @@
+import { setTimeout as sleep } from 'node:timers/promises';
+import { expect } from 'vitest';
+import type { TenantTransaction } from '../src/shared/database/database.service.js';
 import { StoreApi, type Person } from './store-api.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
 
@@ -65,6 +68,49 @@ export class ScheduleApi {
   adjust(date: string, windowId: string, body: object, person: Person | null = this.owner) {
     const path = `/store/schedule/days/${date}/windows/${windowId}`;
     return this.api.send('PUT', path, { cookie: person?.cookie, body });
+  }
+
+  block(date: string, windowId: string, person: Person | null = this.owner) {
+    const path = `/store/schedule/days/${date}/windows/${windowId}/block`;
+    return this.api.send('PUT', path, { cookie: person?.cookie });
+  }
+
+  unblock(date: string, windowId: string, person: Person | null = this.owner) {
+    const path = `/store/schedule/days/${date}/windows/${windowId}/block`;
+    return this.api.send('DELETE', path, { cookie: person?.cookie });
+  }
+
+  listBlocks(query = '', person: Person | null = this.owner) {
+    return this.api.send('GET', `/store/schedule/blocks${query}`, { cookie: person?.cookie });
+  }
+
+  /**
+   * Holds a reservation that was made and not yet confirmed, sends the change, checks that it
+   * waits, and confirms the reservation.
+   */
+  async whileReserving<Answer>(
+    reserve: (tx: TenantTransaction) => Promise<unknown>,
+    change: () => Promise<Answer>,
+  ): Promise<{ answer: Answer }> {
+    let confirm!: () => void;
+    const confirmation = new Promise<void>((resolve) => (confirm = resolve));
+    let reserved!: () => void;
+    const taken = new Promise<void>((resolve) => (reserved = resolve));
+    const reservation = this.api.service.withTenant(this.stores.a, async (tx) => {
+      await reserve(tx);
+      reserved();
+      await confirmation;
+    });
+    await Promise.race([taken, reservation]);
+
+    let isAnswered = false;
+    const answer = change().finally(() => (isAnswered = true));
+    await sleep(300);
+    const answeredEarly = isAnswered;
+    confirm();
+    await reservation;
+    expect(answeredEarly, 'the change did not wait for the reservation').toBe(false);
+    return { answer: await answer };
   }
 
   /** The times of the week of a store, as the database keeps them, turned off ones included. */

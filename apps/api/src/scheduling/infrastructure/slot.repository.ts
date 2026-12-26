@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction } from '../../shared/database/database.service.js';
 import type { WeekChanges } from '../domain/week.js';
+import { toClock } from './clock.js';
 
 /** What a reservation asks for, and the rules of the store that it must respect. */
 export interface ReservationRequest {
@@ -18,6 +19,13 @@ export interface SlotKey {
   windowId: string;
   /** As "2027-05-06", in the calendar of the store. */
   date: string;
+}
+
+/** A time of a date that does not sell. */
+export interface Block extends SlotKey {
+  startsAt: string;
+  endsAt: string;
+  reserved: number;
 }
 
 /** A time as a date offers it. `id` is the one of the time of the week. */
@@ -169,6 +177,45 @@ export class SlotRepository {
         AND slot_date = ${date}::date
         AND reserved_units <= ${capacity}::int`;
     return changed === 1;
+  }
+
+  /** It does nothing when the time has no record in the date. */
+  async setBlocked(
+    { client, tenantId }: TenantTransaction,
+    { windowId, date }: SlotKey,
+    isBlocked: boolean,
+  ): Promise<void> {
+    await client.capacitySlot.updateMany({
+      where: { tenantId, windowId, slotDate: new Date(date) },
+      data: { isBlocked },
+    });
+  }
+
+  /** By date and start, which no two records share: they cannot cross in a date. */
+  async listBlocked(
+    { client, tenantId }: TenantTransaction,
+    from: string,
+    page: { skip: number; take: number },
+  ): Promise<Block[]> {
+    const records = await client.capacitySlot.findMany({
+      where: { tenantId, isBlocked: true, slotDate: { gte: new Date(from) } },
+      select: { windowId: true, slotDate: true, startsAt: true, endsAt: true, reservedUnits: true },
+      orderBy: [{ slotDate: 'asc' }, { startsAt: 'asc' }],
+      ...page,
+    });
+    return records.map((record) => ({
+      date: record.slotDate.toISOString().slice(0, 10),
+      windowId: record.windowId,
+      startsAt: toClock(record.startsAt),
+      endsAt: toClock(record.endsAt),
+      reserved: record.reservedUnits,
+    }));
+  }
+
+  countBlocked({ client, tenantId }: TenantTransaction, from: string): Promise<number> {
+    return client.capacitySlot.count({
+      where: { tenantId, isBlocked: true, slotDate: { gte: new Date(from) } },
+    });
   }
 
   /** What the record of a time in a date keeps reserved, or nothing when there is no record. */

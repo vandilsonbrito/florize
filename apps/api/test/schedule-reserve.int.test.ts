@@ -75,8 +75,8 @@ describe('reservation of the capacity', () => {
     expect(await records()).toEqual(before);
   }
 
-  const block = (date = NEXT_SATURDAY) =>
-    sql('UPDATE capacity_slots SET is_blocked = true WHERE slot_date = $1', [date]);
+  const block = async (windowId: string) =>
+    expect((await schedule.block(NEXT_SATURDAY, windowId)).status).toBe(200);
 
   const closeDate = (date: string, tenantId = schedule.stores.a) =>
     sql('INSERT INTO schedule_closures (tenant_id, closed_date) VALUES ($1, $2)', [tenantId, date]);
@@ -158,7 +158,7 @@ describe('reservation of the capacity', () => {
   it('AGEN-36 refuses a blocked time', async () => {
     const [id] = await saveWeek(window());
     await reserve(id!);
-    await block();
+    await block(id!);
 
     await expectRefused(() => reserve(id!));
   });
@@ -236,7 +236,7 @@ describe('reservation of the capacity', () => {
     const [old] = await saveWeek(window());
     await reserve(old!);
     const [first, second] = await saveWeek(window('08:00', '10:00'), window('10:00', '12:00'));
-    await block();
+    await block(old!);
 
     await expectRefused(() => reserve(first!));
     await expectRefused(() => reserve(second!));

@@ -113,7 +113,7 @@ describe('a date of the schedule', () => {
   it('AGEN-27 shows the records of the date, with what is reserved and blocked, in order', async () => {
     const [morning, afternoon] = await saveWeek(window(), window('14:00', '18:00'));
     await reserve(afternoon!, SECOND, 7);
-    await sql('UPDATE capacity_slots SET is_blocked = true');
+    await schedule.block(SECOND, afternoon!);
     await saveWeek(window('08:00', '12:00', { capacity: 3 }));
 
     expect((await day(SECOND)).windows).toMatchObject([

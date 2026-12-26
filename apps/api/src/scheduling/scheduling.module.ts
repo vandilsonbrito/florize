@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TenantsModule } from '../tenants/index.js';
 import { AdjustCapacity } from './application/adjust-capacity.js';
+import { BlockWindow } from './application/block-window.js';
+import { ListBlocks } from './application/list-blocks.js';
 import { ReadDay } from './application/read-day.js';
 import { Reservations } from './application/reservations.js';
 import { ReadWeek } from './application/read-week.js';
@@ -20,6 +22,8 @@ import { ScheduleController } from './presentation/schedule.controller.js';
     SaveWeek,
     ReadDay,
     AdjustCapacity,
+    BlockWindow,
+    ListBlocks,
     Reservations,
     WeekRepository,
     SlotRepository,
