@@ -137,10 +137,10 @@ T18
 
 **Done when**:
 
-- [ ] Uma loja só com entrega consegue ser publicada
-- [ ] A api e o worker iniciam com o módulo novo
-- [ ] Os testes de `configuracao-da-loja` continuam passando
-- [ ] A verificação `full` passa
+- [x] Uma loja só com entrega consegue ser publicada
+- [x] A api e o worker iniciam com o módulo novo
+- [x] Os testes de `configuracao-da-loja` continuam passando
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

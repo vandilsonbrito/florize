@@ -11,6 +11,7 @@ import { MembershipRepository } from './membership.repository.js';
 import { MembershipsService } from './memberships.service.js';
 import { SignupController } from './signup.controller.js';
 import { SignupService } from './signup.service.js';
+import { StorePublicationService } from './store-publication.service.js';
 import { StoreScheduleService } from './store-schedule.service.js';
 import { StoreSettingsController } from './store-settings.controller.js';
 import { StoreSettingsService } from './store-settings.service.js';
@@ -36,6 +37,7 @@ import { TeamService } from './team.service.js';
     StoresService,
     StoreSettingsService,
     StoreScheduleService,
+    StorePublicationService,
     MembershipsService,
     SignupService,
     TeamService,
@@ -45,6 +47,12 @@ import { TeamService } from './team.service.js';
     StoreRepository,
     MembershipRepository,
   ],
-  exports: [InvitationsService, StoresService, MembershipsService, StoreScheduleService],
+  exports: [
+    InvitationsService,
+    StoresService,
+    MembershipsService,
+    StoreScheduleService,
+    StorePublicationService,
+  ],
 })
 export class TenantsModule {}
