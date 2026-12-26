@@ -6,7 +6,7 @@ O limite de uma floricultura em dia de pico é o trabalho de montagem. A loja pr
 
 ## Goals
 
-- [ ] A pessoa `owner` monta a semana, com horários e vagas, e a vitrine passa a usar esses números sem outra configuração.
+- [ ] A pessoa `owner` monta a semana, com horários e vagas, e as reservas passam a usar esses números sem outra configuração.
 - [ ] Nenhuma mudança na agenda deixa um horário com mais arranjos reservados do que vagas.
 - [ ] Mudar a semana padrão nunca altera um horário que já tem registro próprio em uma data, e a loja fica sabendo quantas datas não mudaram.
 
@@ -15,7 +15,7 @@ O limite de uma floricultura em dia de pico é o trabalho de montagem. A loja pr
 | Feature | Reason |
 | --- | --- |
 | Calcular e mostrar disponibilidade ao cliente | É de `escolha-de-horario` |
-| Ocupar e devolver vagas de um pedido | É de `checkout-e-reserva`. Aqui só se define e se protege o limite |
+| Criar, pagar e expirar pedidos | É de `checkout-e-reserva`. Aqui nascem as operações de ocupar e devolver vagas, que ele usa. Devolver uma única vez por pedido também é dele, que sabe se o pedido ainda segura vagas |
 | Fuso, limite de dias futuros e publicação da loja | São de `configuracao-da-loja` |
 | Ligar ou desligar a retirada | É de `areas-de-entrega` |
 | Criar um horário extra em uma única data | O RF-08 prevê fechar datas, bloquear horários e ajustar a capacidade de um dia, e nada além disso |
@@ -43,6 +43,13 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Opções de antecedência mínima | 2 horas, 4 horas e 1 dia (24 horas) | São as três opções da tela aprovada | y |
 | Frase sob a antecedência mínima | "Depois disso, o horário aparece como encerrado na vitrine." | A frase desenhada, "Depois disso, o horário some da vitrine.", deixou de ser verdadeira com o item 18 da AD-024 | y |
 | Códigos de resposta da API | 401 sem sessão; 403 para papel insuficiente ou vínculo revogado, conferido antes de procurar o recurso; 404 para inexistente ou de outra loja | AD-024 e contrato comum com `cadastro-e-login` | y |
+| Onde nasce a operação de ocupar e devolver vagas | Nesta feature, para testar a disputa por vagas com o código real | AD-047 | y |
+| Reserva que não foi paga | As vagas voltam, e aquele horário naquela data continua com registro próprio, sem voltar a seguir a semana | AD-047 e RN-09 | y |
+| Início e fim com minutos | Aceitos, como 8h30 | AD-047 | y |
+| Duas pessoas salvam a semana ao mesmo tempo | Um salvamento de cada vez, cada um inteiro, e vale o último | AD-047 | y |
+| Mudar o início ou o fim de um horário que já tem registro em uma data | O resultado é um horário novo. Nessa data o antigo continua, e o novo também é oferecido se não cruzar com ele | AD-049 e RN-25 | y |
+| Bloquear e depois liberar | O registro próprio fica, e a tela avisa antes de bloquear | AD-049 e RN-09 | y |
+| Fechar uma data que já tem pedidos | A tela diz quantos arranjos estão reservados e pede confirmação | AD-049 | y |
 
 **Open questions:** none - all resolved or logged above
 
@@ -65,7 +72,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 5. WHEN a pessoa `owner` preenche "Novo horário" com início, fim, um ou mais dias da semana e vagas, e usa "Salvar agenda", THEN the system SHALL gravar o horário em cada dia escolhido e mostrá-lo na grade **AGEN-05** (RF-07, AD-020)
 6. WHEN a pessoa `owner` muda as vagas de um horário na grade e usa "Salvar agenda" THEN the system SHALL usar o número novo em todas as datas daquele dia da semana em que aquele horário não tem registro próprio **AGEN-06** (RF-07, RN-09, AD-021)
 7. WHEN a pessoa `owner` usa a ação de remover na grade, tira um horário de um dia da semana e usa "Salvar agenda" THEN the system SHALL mostrar "Fechado" naquele dia e deixar de oferecer o horário nas datas em que ele não tem registro próprio **AGEN-07** (RF-07, RN-09, AD-020)
-8. WHEN há um horário de sábado das 8h às 12h com 10 vagas e nenhuma reserva em um sábado THEN the system SHALL informar 10 vagas livres para aquele sábado **AGEN-08** (US-04)
+8. WHEN há um horário de sábado das 8h às 12h com 10 vagas e nenhuma reserva em um sábado, e a pessoa abre esse sábado na aba "Por data", THEN the system SHALL mostrar 10 vagas e 0 arranjos reservados **AGEN-08** (US-04)
 9. IF a semana enviada tem dois horários que se cruzam no mesmo dia, como 8h às 12h e 10h às 14h, THEN the system SHALL recusar o salvamento inteiro, manter a agenda anterior e dizer qual dia e quais horários se cruzam **AGEN-09** (RN-24, US-04)
 10. WHEN dois horários do mesmo dia são encostados, como 8h às 10h e 10h às 12h, THEN the system SHALL aceitar os dois **AGEN-10** (RN-24)
 11. WHEN horários de dias da semana diferentes têm intervalos que se cruzam THEN the system SHALL aceitar os dois **AGEN-11** (RN-24)
@@ -78,6 +85,12 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 18. WHEN a pessoa `owner` usa a ação de editar um horário na grade THEN the system SHALL permitir mudar início, fim, dias e vagas dele, com os valores atuais já preenchidos **AGEN-69** (RF-07, AD-020)
 19. IF "Novo horário" ou uma edição não tem nenhum dia da semana escolhido THEN the system SHALL recusar e mostrar o erro no campo dos dias **AGEN-70** (AD-020)
 20. The system SHALL mostrar sob a antecedência mínima a frase "Depois disso, o horário aparece como encerrado na vitrine." **AGEN-71** (AD-024)
+21. IF o fim informado é 00:00 THEN the system SHALL recusar o salvamento e mostrar o erro no campo do fim **AGEN-89** (RF-07)
+22. The system SHALL aceitar início e fim em qualquer hora e minuto, como 8h30 às 10h15 **AGEN-91** (RF-07, AD-047)
+23. WHEN dois salvamentos da semana chegam ao mesmo tempo THEN the system SHALL aplicar um de cada vez, cada um inteiro, e manter o último **AGEN-92** (AD-047)
+24. IF a semana enviada é recusada THEN the system SHALL não gravar também a antecedência mínima enviada junto **AGEN-93** (AGEN-09)
+25. WHEN a pessoa `owner` usa "Salvar agenda" com vagas digitadas e não salvas na aba "Por data" THEN the system SHALL gravar só a semana e a antecedência, e manter na tela o que foi digitado na outra aba **AGEN-94** (AD-005)
+26. WHEN a semana enviada traz o ID de um horário que a loja não tem THEN the system SHALL tratá-lo como um horário novo dela, sem ler nem mudar nada de outra loja **AGEN-95** (RN-01)
 
 **Independent Test**: com uma loja nova, criar terça a sábado das 8h às 10h com 6 vagas, salvar, recarregar a página e ver a mesma grade. Tentar incluir 9h às 11h na terça e ver a recusa.
 
@@ -91,11 +104,11 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 **Acceptance Criteria**:
 
-1. WHEN um horário recebe a primeira reserva ou o primeiro ajuste manual em uma data THEN the system SHALL passar a manter, para aquele horário naquela data, um registro próprio com início, fim e vagas **AGEN-16** (RN-09)
+1. WHEN um horário recebe a primeira reserva, o primeiro ajuste de vagas ou o primeiro bloqueio em uma data THEN the system SHALL passar a manter, para aquele horário naquela data, um registro próprio com início, fim e vagas **AGEN-16** (RN-09)
 2. WHEN a pessoa `owner` muda ou remove na semana padrão um horário que tem registro próprio em uma data THEN the system SHALL conservar, naquela data, o início, o fim, as vagas, o bloqueio e as reservas do registro **AGEN-17** (RN-09)
 3. WHEN um sábado tem reservas das 8h às 12h e a pessoa `owner` troca esse horário por 8h às 10h e 10h às 12h THEN the system SHALL manter naquele sábado só o horário das 8h às 12h, ainda aberto a novas reservas até o limite de vagas dele **AGEN-18** (RN-25, US-04)
 4. WHEN a mesma troca é salva e outro sábado não tem registro próprio THEN the system SHALL usar nesse outro sábado os horários 8h às 10h e 10h às 12h **AGEN-19** (RN-09, RN-25)
-5. WHILE um horário novo cruza, em uma data, com um horário antigo que tem registro próprio the system SHALL deixar o novo fora daquela data na aba "Por data" e na consulta de disponibilidade, mesmo que o antigo esteja bloqueado ou sem reservas **AGEN-20** (RN-25, AD-004)
+5. WHILE um horário novo cruza, em uma data, com um horário antigo que tem registro próprio the system SHALL deixar o novo fora daquela data na aba "Por data" e recusar reservas nele, mesmo que o antigo esteja bloqueado ou sem reservas **AGEN-20** (RN-25, AD-004)
 6. WHEN um salvamento troca 8h às 12h por 8h às 10h e 10h às 12h de uma só vez THEN the system SHALL conferir o cruzamento só entre os horários que ficam ativos no fim, e aceitar a troca **AGEN-21** (RN-24)
 7. WHEN a semana padrão é salva e, de hoje em diante, há datas em que uma mudança não valeu, porque o horário mudado ou removido tem registro próprio ou porque um horário novo cruza com um registro, THEN the system SHALL avisar quantas são essas datas, contando cada uma uma vez **AGEN-22** (RN-09, RN-25, AD-005, AD-021)
 8. WHEN a semana padrão é salva e nenhuma data está nessa situação THEN the system SHALL confirmar o salvamento sem o aviso de datas **AGEN-23** (RN-09)
@@ -105,6 +118,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHEN a única mudança salva vale para todos os horários que ela atinge THEN the system SHALL não contar no aviso datas que só têm registro em outros horários **AGEN-73** (AD-021)
 13. WHEN o aviso de datas aparece THEN the system SHALL listar cada uma das datas contadas **AGEN-74** (AD-024)
 14. WHEN a pessoa usa uma data da lista do aviso THEN the system SHALL abrir a aba "Por data" naquela data **AGEN-75** (AD-024)
+15. IF o salvamento que remove ou muda um horário e a primeira reserva dele em uma data disputam no mesmo instante THEN the system SHALL ou criar antes o registro com os dados anteriores, ou usar a semana nova, e nunca criar o registro de um horário já removido **AGEN-86** (RN-03, RN-09)
+16. WHEN a pessoa `owner` muda o início ou o fim de um horário THEN the system SHALL tratar o resultado como um horário novo e, nas datas em que o antigo tem registro próprio, oferecer também o novo só se os dois não se cruzarem **AGEN-103** (RN-09, RN-25, AD-049)
 
 **Independent Test**: criar sábado das 8h às 12h, reservar em um sábado, trocar por dois horários de duas horas e comparar esse sábado com o seguinte na aba "Por data". O aviso deve dizer 1 data, e o link dela deve abrir a aba "Por data" nesse sábado.
 
@@ -137,6 +152,28 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 ---
 
+### P1: Ocupar e devolver vagas ⭐ MVP
+
+**User Story**: As a `owner`, I want que cada reserva ocupe as vagas certas, mesmo com muita gente comprando junto so that eu nunca venda mais do que consigo montar.
+
+**Why P1**: É a regra que protege a loja no dia de pico. A operação nasce aqui, e `checkout-e-reserva` a usa ao criar e expirar pedidos. Atende RN-02 a RN-07 e AD-047.
+
+**Acceptance Criteria**:
+
+1. WHEN uma reserva de N arranjos é pedida para um horário em uma data THEN the system SHALL ocupar as N vagas de uma vez, ou nenhuma **AGEN-87** (RN-02)
+2. WHEN 50 reservas de 1 arranjo chegam ao mesmo tempo para um horário com 10 vagas e sem registro na data THEN the system SHALL aceitar exatamente 10 e criar um só registro **AGEN-97** (RN-03)
+3. IF o horário está bloqueado, em data fechada, sem N vagas livres, dentro da antecedência mínima ou além do limite de dias futuros THEN the system SHALL recusar a reserva sem criar nem mudar registro **AGEN-88** (RN-03 a RN-06)
+4. IF o horário não é oferecido na data, porque não existe naquele dia da semana, foi removido e não tem registro nela ou cruza com o registro de outro horário, THEN the system SHALL recusar a reserva sem criar nem mudar registro **AGEN-98** (RN-09, RN-25)
+5. IF a data é anterior a hoje no fuso da loja ou o horário já começou THEN the system SHALL recusar a reserva sem criar nem mudar registro **AGEN-99** (RN-04)
+6. IF o horário é de outra loja THEN the system SHALL recusar a reserva como a de um horário inexistente e não alterar nada **AGEN-100** (RN-01)
+7. WHEN N vagas reservadas são devolvidas THEN the system SHALL diminuir os reservados em N e voltar a aceitar reservas nessas vagas **AGEN-101** (RN-03)
+8. IF a devolução é maior do que o total reservado no registro THEN the system SHALL recusá-la e não alterar nada **AGEN-102** (RN-03)
+9. WHEN todas as vagas reservadas de um registro são devolvidas THEN the system SHALL manter o registro, e aquele horário naquela data não volta a seguir a semana padrão **AGEN-90** (RN-09, AD-047)
+
+**Independent Test**: com 10 vagas em um sábado, pedir 50 reservas de 1 arranjo ao mesmo tempo e conferir no banco 10 reservados e um registro. Devolver 3 e ver que só mais 3 são aceitas.
+
+---
+
 ### P1: Bloquear e liberar um horário ⭐ MVP
 
 **User Story**: As a `owner`, I want parar de vender um horário de uma data so that a equipe dê conta do que já entrou.
@@ -146,13 +183,15 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 **Acceptance Criteria**:
 
 1. WHEN a pessoa `owner` usa "Bloquear um horário" na aba "Por data" e escolhe a data e o horário THEN the system SHALL bloquear só aquele horário naquela data **AGEN-35** (RF-08)
-2. WHILE um horário está bloqueado the system SHALL recusar reservas novas nele e deixá-lo fora do que o cliente vê **AGEN-36** (RN-06, US-04)
+2. WHILE um horário está bloqueado the system SHALL recusar reservas novas nele **AGEN-36** (RN-06, US-04)
 3. WHEN um horário com pedidos é bloqueado THEN the system SHALL manter os pedidos, a situação deles e a contagem de reservados sem mudança **AGEN-37** (RN-06, US-04)
 4. The system SHALL listar em "Horários bloqueados" os bloqueios de hoje em diante, em ordem de data, cada um com data, horário e quantos arranjos estão reservados **AGEN-38** (RF-08)
 5. WHEN a pessoa `owner` usa "Liberar" em um horário bloqueado THEN the system SHALL retirá-lo da lista e voltar a aceitar reservas até o limite de vagas dele **AGEN-39** (RF-08)
 6. IF um bloqueio e uma reserva disputam o mesmo horário no mesmo instante THEN the system SHALL aceitar a reserva só se ela for gravada antes do bloqueio, e nunca depois **AGEN-40** (RN-06)
+7. WHEN a pessoa `owner` escolhe bloquear um horário que ainda não tem registro próprio na data THEN the system SHALL dizer, antes da confirmação, que aquele horário naquela data deixa de seguir a semana padrão **AGEN-104** (RN-09, AD-049)
+8. WHEN um horário é liberado THEN the system SHALL manter o registro próprio dele naquela data, com as mesmas vagas **AGEN-105** (RN-09, AD-049)
 
-**Independent Test**: bloquear um horário com 9 arranjos reservados, ver que ele some da vitrine, que os pedidos continuam e que "Liberar" o traz de volta.
+**Independent Test**: bloquear um horário com 9 arranjos reservados, ver que uma reserva nova é recusada, que os 9 continuam e que "Liberar" volta a aceitar reservas.
 
 ---
 
@@ -174,6 +213,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 8. WHEN a pessoa `owner` fecha uma data sem informar motivo THEN the system SHALL aceitar e mostrar só a data na lista **AGEN-79** (AD-024)
 9. IF o motivo tem mais de 100 caracteres THEN the system SHALL recusar e mostrar o erro no campo do motivo **AGEN-80** (AD-024)
 10. The system SHALL deixar o motivo da data fechada fora de toda resposta pública da vitrine **AGEN-81** (AD-024)
+11. IF o fechamento de uma data e uma reserva nela disputam no mesmo instante THEN the system SHALL aceitar a reserva só se ela for gravada antes do fechamento, e nunca depois **AGEN-85** (RN-06)
+12. WHEN a data a fechar tem arranjos reservados THEN the system SHALL dizer quantos são e fechar a data só depois da confirmação **AGEN-106** (RN-06, AD-049)
 
 **Independent Test**: fechar uma terça futura com um pedido, ver que ela fica indisponível para comprar e que o pedido continua; reabrir e ver os horários de volta.
 
@@ -189,9 +230,10 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 1. WHEN a pessoa `owner` abre "O cliente pode comprar até" THEN the system SHALL oferecer "2 horas antes do horário", "4 horas antes do horário" e "1 dia antes" **AGEN-48** (RF-05, RN-04)
 2. WHILE a loja nunca mudou esse valor the system SHALL mostrar "2 horas antes do horário" **AGEN-49** (AD-010)
-3. WHEN a pessoa `owner` escolhe outra opção e usa "Salvar agenda" THEN the system SHALL usar o novo valor em toda consulta de horário e toda reserva feitas depois disso **AGEN-50** (RN-04)
+3. WHEN a pessoa `owner` escolhe outra opção e usa "Salvar agenda" THEN the system SHALL usar o novo valor em toda reserva feita depois disso **AGEN-50** (RN-04)
 4. WHEN a antecedência aumenta e já existem pedidos dentro do novo prazo THEN the system SHALL manter esses pedidos sem mudança **AGEN-51** (RN-04)
 5. IF a API recebe um valor diferente de 2, 4 ou 24 horas THEN the system SHALL recusar e manter o valor anterior **AGEN-52**
+6. WHEN faltam para o início do horário exatamente as horas da antecedência THEN the system SHALL aceitar a reserva, e recusá-la com qualquer tempo a menos **AGEN-96** (RN-04, HORA-07)
 
 **Independent Test**: mudar para 4 horas, salvar e conferir que um horário que começa em 3 horas deixa de aceitar reserva.
 
@@ -221,7 +263,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 - WHEN o relógio marca 2h UTC de 7 de maio e a loja está em `America/Sao_Paulo` THEN the system SHALL tratar 6 de maio como hoje na aba "Por data" e nas duas listas **AGEN-58** (RNF-10)
 - WHEN a loja muda de fuso em Configurações THEN the system SHALL manter os horários com a mesma hora local, como 8h às 10h **AGEN-59**
 - WHEN a pessoa que usa o painel está em outro fuso THEN the system SHALL mostrar datas e horários no fuso da loja **AGEN-60**
-- WHILE os dados da agenda carregam the system SHALL mostrar blocos no formato do conteúdo **AGEN-61**
+- WHILE os dados da agenda carregam the system SHALL mostrar o componente de carregamento do design system, sem mostrar uma semana vazia **AGEN-61**
 - IF a agenda não carrega THEN the system SHALL dizer que não foi possível carregar e permitir tentar de novo, sem mostrar uma semana vazia **AGEN-62**
 - WHEN a janela é mais estreita que a grade THEN the system SHALL permitir rolar a grade na horizontal sem rolar a página inteira **AGEN-63**
 - WHEN bloquear, liberar, fechar ou reabrir é repetido sobre algo que já está naquele estado THEN the system SHALL responder com sucesso e não mudar nada **AGEN-64**
@@ -232,15 +274,15 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Dimension | Coverage |
 | --- | --- |
-| Input validation & bounds | AGEN-12, AGEN-13, AGEN-70, AGEN-76, AGEN-80, AGEN-78, AGEN-46, AGEN-52, AGEN-65 |
-| Failure / partial-failure states | AGEN-15, AGEN-09, AGEN-62 |
+| Input validation & bounds | AGEN-12, AGEN-13, AGEN-70, AGEN-76, AGEN-80, AGEN-78, AGEN-46, AGEN-52, AGEN-65, AGEN-88, AGEN-89, AGEN-98, AGEN-99, AGEN-102 |
+| Failure / partial-failure states | AGEN-15, AGEN-09, AGEN-62, AGEN-87, AGEN-93 |
 | Idempotency / retry / duplicate handling | AGEN-47, AGEN-64 |
-| Auth boundaries & rate limits | AGEN-55, AGEN-56, AGEN-82, AGEN-57. Limite de tentativas: N/A because a RNF-05 só o exige em login, recuperação de senha e checkout |
-| Concurrency / ordering | AGEN-34, AGEN-40 |
-| Data lifecycle / expiry | AGEN-16, AGEN-17, AGEN-72. Exclusão: N/A because pedidos apontam para os registros, que não são apagados |
+| Auth boundaries & rate limits | AGEN-55, AGEN-56, AGEN-82, AGEN-57, AGEN-95, AGEN-100. Limite de tentativas: N/A because a RNF-05 só o exige em login, recuperação de senha e checkout |
+| Concurrency / ordering | AGEN-34, AGEN-40, AGEN-85, AGEN-86, AGEN-92, AGEN-97 |
+| Data lifecycle / expiry | AGEN-16, AGEN-17, AGEN-72, AGEN-90, AGEN-101, AGEN-105. Exclusão: N/A because pedidos apontam para os registros, que não são apagados |
 | Observability | AGEN-66 |
 | External-dependency failure | N/A because a agenda não usa serviço externo |
-| State-transition integrity | AGEN-36, AGEN-39, AGEN-42, AGEN-45 |
+| State-transition integrity | AGEN-36, AGEN-39, AGEN-42, AGEN-45, AGEN-103, AGEN-106 |
 
 ---
 
@@ -332,8 +374,30 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | AGEN-82 | P1: Funcionário vê a agenda, e só a da própria loja | - | Pending |
 | AGEN-83 | P1: Ajustar as vagas de um dia | - | Pending |
 | AGEN-84 | P1: Ajustar as vagas de um dia | - | Pending |
+| AGEN-85 | P1: Fechar e reabrir uma data | - | Pending |
+| AGEN-86 | P1: Trocar a semana sem mexer no que já foi reservado | - | Pending |
+| AGEN-87 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-88 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-89 | P1: Montar a semana padrão | - | Pending |
+| AGEN-90 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-91 | P1: Montar a semana padrão | - | Pending |
+| AGEN-92 | P1: Montar a semana padrão | - | Pending |
+| AGEN-93 | P1: Montar a semana padrão | - | Pending |
+| AGEN-94 | P1: Montar a semana padrão | - | Pending |
+| AGEN-95 | P1: Montar a semana padrão | - | Pending |
+| AGEN-96 | P1: Definir a antecedência mínima | - | Pending |
+| AGEN-97 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-98 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-99 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-100 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-101 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-102 | P1: Ocupar e devolver vagas | - | Pending |
+| AGEN-103 | P1: Trocar a semana sem mexer no que já foi reservado | - | Pending |
+| AGEN-104 | P1: Bloquear e liberar um horário | - | Pending |
+| AGEN-105 | P1: Bloquear e liberar um horário | - | Pending |
+| AGEN-106 | P1: Fechar e reabrir uma data | - | Pending |
 
-**Coverage:** 84 total, 0 mapped to tasks, 84 unmapped (as tarefas ainda não existem).
+**Coverage:** 106 total, 0 mapped to tasks, 106 unmapped (as tarefas ainda não existem).
 
 ---
 
@@ -341,6 +405,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Source shows | Product shows | Confirmed |
 | --- | --- | --- |
+| Nenhum aviso ao bloquear nem confirmação ao fechar uma data com pedidos | Aviso de que o horário deixa de seguir a semana, e confirmação com a quantidade reservada | y - AD-049 |
 | Uma tela só, com grade, datas fechadas, bloqueios e antecedência (`painel-05-agenda`) | Duas abas: "Semana padrão", com a grade e a antecedência, e "Por data", com datas fechadas e bloqueios | y - AD-005 |
 | Quantidade de reservados sob cada vaga da semana ("3 reserv.") nas duas capturas | Nenhum número de reservas na semana. As reservas aparecem na aba "Por data" | y - AD-005 |
 | Nenhum aviso ao salvar | Aviso com quantas datas mantêm a agenda atual | y - AD-005 |
@@ -355,7 +420,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 - `docs/product/REQUIREMENTS.md` - RF-05 (antecedência), RF-07, RF-08, RN-01 a RN-09, RN-24, RN-25, permissões e valores iniciais
 - `docs/product/USER_STORIES.md` - US-04
 - `docs/architecture/DATABASE_DESIGN.md`, seções 4, 5 e 7, e ADR 0004 - registro por data, restrições e ordem das travas
-- `.specs/STATE.md` - AD-004, AD-005, AD-010, AD-020, AD-021, AD-024
+- `.specs/STATE.md` - AD-004, AD-005, AD-010, AD-020, AD-021, AD-024, AD-047, AD-049
 - `docs/design/telas/painel-05-agenda.html` - as opções da antecedência mínima e a rolagem da grade
 - ![painel-05-agenda](captures/painel-05-agenda.png) - binding - tela Agenda em 1280 px de largura, com grade, datas fechadas, bloqueios e antecedência
 - ![estado-painel-capacidade-menor](captures/estado-painel-capacidade-menor.png) - binding - campo em erro e alerta quando as vagas ficam abaixo do reservado
@@ -364,7 +429,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 ## Success Criteria
 
-- [ ] A pessoa `owner` monta uma semana de 5 dias com 4 horários e vê os números na vitrine sem outra configuração.
+- [ ] A pessoa `owner` monta uma semana de 5 dias com 4 horários e vê os números na aba "Por data" sem outra configuração.
 - [ ] Em testes com reduções de vagas, bloqueios e reservas simultâneos, nenhum horário termina com mais arranjos reservados do que vagas.
 - [ ] Os cinco critérios da US-04 têm teste automatizado passando.
 - [ ] Todo recurso da agenda tem teste de acesso cruzado que recebe 404.
