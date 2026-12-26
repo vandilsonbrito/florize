@@ -430,9 +430,9 @@ T20
 
 **Done when**:
 
-- [ ] A jornada passa três vezes seguidas
-- [ ] A lista baixa a cópia pequena, e a página do arranjo, a grande
-- [ ] A verificação `full` passa
+- [x] A jornada passa três vezes seguidas
+- [x] A lista baixa a cópia pequena, e a página do arranjo, a grande
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -447,9 +447,9 @@ T20
 
 **Done when**:
 
-- [ ] Sem violações AA a 320, 390, 640 e 1.280 px
-- [ ] Da loja ao carrinho só com o teclado, e o foco nunca se perde
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 320, 390, 640 e 1.280 px
+- [x] Da loja ao carrinho só com o teclado, e o foco nunca se perde
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -464,9 +464,9 @@ T20
 
 **Done when**:
 
-- [ ] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto, no teste `VITR-56 opens the page of a store within 2.5 seconds`
-- [ ] O teste falha quando a foto do topo é trocada por uma de 3 MB
-- [ ] A verificação `full` passa
+- [x] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto, no teste `VITR-56 opens the page of a store within 2.5 seconds`
+- [x] O teste falha quando a foto do topo é trocada por uma de 3 MB
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -481,8 +481,8 @@ T20
 
 **Done when**:
 
-- [ ] A foto pequena abre pelo endereço público, e a loja despublicada responde 404
-- [ ] A verificação `stack` passa
+- [x] A foto pequena abre pelo endereço público, e a loja despublicada responde 404
+- [x] A verificação `stack` passa
 
 **Tests**: integration
 **Gate**: stack
