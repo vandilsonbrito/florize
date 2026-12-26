@@ -97,10 +97,10 @@ T17
 
 **Done when**:
 
-- [ ] Às 10h00, com antecedência de 4 horas, o horário das 14h00 é possível; às 10h01, não
-- [ ] Com registro próprio e semana mudada, cada horário usa o número certo
-- [ ] Às 2h UTC de 7 de maio, hoje é 6 de maio em São Paulo
-- [ ] A verificação `full` passa
+- [x] Às 10h00, com antecedência de 4 horas, o horário das 14h00 é possível; às 10h01, não
+- [x] Com registro próprio e semana mudada, cada horário usa o número certo
+- [x] Às 2h UTC de 7 de maio, hoje é 6 de maio em São Paulo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -115,10 +115,10 @@ T17
 
 **Done when**:
 
-- [ ] Data antes de hoje ou depois do limite cai na ponta mais próxima
-- [ ] O último grupo termina no limite
-- [ ] Horário com menos vagas que a quantidade não é o primeiro possível
-- [ ] A verificação `quick` passa
+- [x] Data antes de hoje ou depois do limite cai na ponta mais próxima
+- [x] O último grupo termina no limite
+- [x] Horário com menos vagas que a quantidade não é o primeiro possível
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -133,11 +133,11 @@ T17
 
 **Done when**:
 
-- [ ] Quantidade 0, 21, 1,5 e texto respondem 422
-- [ ] O motivo da data fechada não aparece em nenhuma parte da resposta
-- [ ] Consultar não cria nem muda registro
-- [ ] Com 365 dias de limite, a resposta traz 7 dias
-- [ ] A verificação `full` passa
+- [x] Quantidade 0, 21, 1,5 e texto respondem 422
+- [x] O motivo da data fechada não aparece em nenhuma parte da resposta
+- [x] Consultar não cria nem muda registro
+- [x] Com 365 dias de limite, a resposta traz 7 dias
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -152,9 +152,9 @@ T17
 
 **Done when**:
 
-- [ ] Todo horário mostrado como possível é reservado, e nenhum dos outros
-- [ ] Vaga tomada depois da consulta: a reserva responde 409
-- [ ] A verificação `full` passa
+- [x] Todo horário mostrado como possível é reservado, e nenhum dos outros
+- [x] Vaga tomada depois da consulta: a reserva responde 409
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -169,9 +169,9 @@ T17
 
 **Done when**:
 
-- [ ] Sem área ligada, é falso; com uma, verdadeiro
-- [ ] Área de outra loja não conta
-- [ ] A verificação `full` passa
+- [x] Sem área ligada, é falso; com uma, verdadeiro
+- [x] Área de outra loja não conta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -186,9 +186,9 @@ T17
 
 **Done when**:
 
-- [ ] Resposta certa, sem rua, sem bairro, `erro`, 500, texto que não é JSON e silêncio são testados com um servidor falso
-- [ ] O log traz o tipo da falha e o ID de correlação, sem o CEP
-- [ ] A verificação `full` passa
+- [x] Resposta certa, sem rua, sem bairro, `erro`, 500, texto que não é JSON e silêncio são testados com um servidor falso
+- [x] O log traz o tipo da falha e o ID de correlação, sem o CEP
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -203,9 +203,9 @@ T17
 
 **Done when**:
 
-- [ ] CEP não atendido ou inválido não chega ao ViaCEP
-- [ ] A consulta externa acontece fora da transação do banco
-- [ ] A verificação `full` passa
+- [x] CEP não atendido ou inválido não chega ao ViaCEP
+- [x] A consulta externa acontece fora da transação do banco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

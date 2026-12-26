@@ -41,7 +41,7 @@ export function createLoggerOptions(processName: ProcessName): LoggerOptions {
 }
 
 function pickAllowedFields(fields: Record<string, unknown>): Record<string, unknown> {
-  const { context, method, route, statusCode, durationMs } = fields;
+  const { context, method, route, statusCode, durationMs, failure } = fields;
   return {
     ...(typeof context === 'string' && IDENTIFIER.test(context) && { context }),
     ...('err' in fields && { err: describeError(fields.err) }),
@@ -50,6 +50,8 @@ function pickAllowedFields(fields: Record<string, unknown>): Record<string, unkn
     ...(typeof route === 'string' && { route }),
     ...(typeof statusCode === 'number' && { statusCode }),
     ...(typeof durationMs === 'number' && { durationMs }),
+    // The kind of a failure, a single word of the code.
+    ...(typeof failure === 'string' && IDENTIFIER.test(failure) && { failure }),
     ...pickIds(fields),
   };
 }

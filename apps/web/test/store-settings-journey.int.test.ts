@@ -179,6 +179,7 @@ describe('the store settings, with the real api and database', () => {
       name: owner.store,
       phone: '41900000210',
       pickupAddress: ADDRESS,
+      isDeliveryOffered: false,
     };
     expect(await readStorefront(owner.slug)).toEqual({ status: 200, body: profile });
   });
