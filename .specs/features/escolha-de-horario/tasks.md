@@ -203,9 +203,9 @@ T17
 
 **Done when**:
 
-- [ ] CEP não atendido ou inválido não chega ao ViaCEP
-- [ ] A consulta externa acontece fora da transação do banco
-- [ ] A verificação `full` passa
+- [x] CEP não atendido ou inválido não chega ao ViaCEP
+- [x] A consulta externa acontece fora da transação do banco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
