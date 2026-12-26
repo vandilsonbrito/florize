@@ -10,6 +10,11 @@ const STORE = `/loja/${SLUG}`;
 const PATH = `${STORE}/produtos/astromelias`;
 const TOUCH = { width: 390, hasTouch: true, isMobile: true };
 
+interface Point {
+  x: number;
+  y: number;
+}
+
 describe('the page of an arrangement', () => {
   const api = new FakeApi();
   let browser: TestBrowser;
@@ -78,21 +83,17 @@ describe('the page of an arrangement', () => {
   it('VITR-20 counts the photo that a finger brought', async () => {
     const page = await open(TOUCH);
     await waitForPosition(page, '1 de 3');
-    const box = (await findPhotos(page).boundingBox())!;
+    const { x, y, width } = (await findPhotos(page).boundingBox())!;
     const session = await page.context().newCDPSession(page);
+    // Not `synthesizeScrollGesture`, which moves nothing in Linux.
+    const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...touchPoints: Point[]) =>
+      session.send('Input.dispatchTouchEvent', { type, touchPoints });
 
-    const slide = async () => {
-      await session.send('Input.synthesizeScrollGesture', {
-        x: box.x + box.width - 40,
-        y: box.y + box.height / 2,
-        xDistance: -250,
-        gestureSourceType: 'touch',
-      });
-      return findPhotos(page).evaluate((strip) => strip.scrollLeft);
-    };
-
-    // Again only if the simulated finger did not move the photos: the test is about the counter.
-    await expect.poll(slide, { timeout: 10_000 }).toBeGreaterThan(0);
+    await touch('touchStart', { x: x + width - 60, y: y + 200 });
+    for (let moved = 20; moved <= 260; moved += 20) {
+      await touch('touchMove', { x: x + width - 60 - moved, y: y + 200 });
+    }
+    await touch('touchEnd');
 
     await waitForPosition(page, '2 de 3');
     // A finger slides the photos: the arrows are for who has a mouse.
