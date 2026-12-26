@@ -147,9 +147,9 @@ T27
 
 **Done when**:
 
-- [ ] Produto de outra loja ou inexistente dá 404
-- [ ] Indisponível e arquivado voltam como fora de venda
-- [ ] A verificação `full` passa
+- [x] Produto de outra loja ou inexistente dá 404
+- [x] Indisponível e arquivado voltam como fora de venda
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
