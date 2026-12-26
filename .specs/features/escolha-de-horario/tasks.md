@@ -363,9 +363,9 @@ T17
 
 **Done when**:
 
-- [ ] Com o ViaCEP certo e fora do ar, a taxa e o total são iguais
-- [ ] Nenhuma vaga é ocupada
-- [ ] A jornada passa três vezes seguidas
+- [x] Com o ViaCEP certo e fora do ar, a taxa e o total são iguais
+- [x] Nenhuma vaga é ocupada
+- [x] A jornada passa três vezes seguidas
 - [ ] A verificação `full` passa
 
 **Tests**: integration
