@@ -1,0 +1,141 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  min-height: 60px;
+  padding: var(--espaco-8) var(--espaco-16) var(--espaco-8) 6px;
+}
+
+.header img {
+  flex: none;
+}
+
+.heading {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.loading {
+  padding: var(--espaco-20);
+}
+
+.content {
+  padding: var(--espaco-12) var(--espaco-20) var(--espaco-20);
+}
+
+.title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.notKept,
+.limit {
+  margin: 0;
+  padding: var(--espaco-12) var(--espaco-20);
+}
+
+.limit {
+  padding-inline: 0;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slots {
+  display: flex;
+  gap: var(--espaco-12);
+  margin: var(--espaco-16) 0 0;
+  padding: var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--rosa-claro);
+}
+
+.slots svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--rosa-antigo);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+  margin-top: auto;
+  padding: var(--espaco-16) var(--espaco-20) var(--espaco-24);
+  border-top: 1px solid var(--linha);
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-12);
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.note {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco-16);
+  padding: var(--espaco-32) var(--espaco-20) var(--espaco-24);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 280px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--rosa-claro);
+  color: var(--rosa-antigo);
+}
+
+.emptyIcon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.suggestions {
+  padding: 0 var(--espaco-20) var(--espaco-24);
+}

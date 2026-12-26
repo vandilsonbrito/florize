@@ -314,7 +314,7 @@ describe('the page of a store', () => {
       ['the api answers 500', fails, () => api.followContractOn(GET_STORE)],
       ['the connection is refused', () => api.refuse(), () => api.accept()],
     ] as const;
-    const addresses = [PATH, `${PATH}/produtos/astromelias`];
+    const addresses = [PATH, `${PATH}/produtos/astromelias`, `${PATH}/carrinho`];
 
     // For a test that stops before bringing the api back.
     afterEach(() => api.accept());
@@ -332,7 +332,10 @@ describe('the page of a store', () => {
           await page.getByRole('button', { name: 'Tentar de novo' }).click();
 
           await page
-            .getByRole('heading', { level: 1, name: /Flores na hora|Buquê de astromélias/ })
+            .getByRole('heading', {
+              level: 1,
+              name: /Flores na hora|Buquê de astromélias|carrinho/,
+            })
             .waitFor();
         },
       );
