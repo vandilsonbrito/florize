@@ -381,8 +381,8 @@ T17
 
 **Done when**:
 
-- [ ] Sem violações AA a 390 e a 1.280 px
-- [ ] A escolha inteira funciona só com o teclado
+- [x] Sem violações AA a 390 e a 1.280 px
+- [x] A escolha inteira funciona só com o teclado
 - [ ] A verificação `full` passa
 
 **Tests**: integration
