@@ -51,13 +51,18 @@ export function toRows(windows: WeekWindow[]): ScheduleRow[] {
   });
 }
 
-/** What was typed that is not a number goes as it is, for the api to refuse. */
+/** Digits only: `Number` would also read "1e1" as 10. */
+export const isCapacity = (text: string): boolean => /^[1-9]\d?$/.test(text);
+
+/** What was typed wrong becomes `NaN`, which goes as `null` for the api to refuse. */
+const readCapacity = (text: string): number => (isCapacity(text) ? Number(text) : NaN);
+
 export function toWindows(rows: ScheduleRow[]): WeekWindow[] {
   return rows.flatMap((row) =>
     WEEKDAYS.flatMap(({ id }) => {
       const cell = row.cells[id];
       if (!cell) return [];
-      return [{ weekday: Number(id), ...getRowTimes(row), capacity: Number(cell.capacity) }];
+      return [{ weekday: Number(id), ...getRowTimes(row), capacity: readCapacity(cell.capacity) }];
     }),
   );
 }

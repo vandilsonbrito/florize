@@ -1,5 +1,5 @@
 import type { ScheduleRow } from '../../../components/schedule-editor/find-capacity-conflicts';
-import { formatWindow, getRowId, WEEKDAYS } from './week-rows';
+import { formatWindow, getRowId, isCapacity, WEEKDAYS } from './week-rows';
 
 /** What is typed about a time, before it goes into the grid. */
 export interface WindowDraft {
@@ -47,7 +47,7 @@ function checkEnd({ startsAt, endsAt }: WindowDraft): string | undefined {
 
 function isCapacityMissing({ capacity, days }: WindowDraft, edited?: ScheduleRow): boolean {
   if (capacity === '') return !edited || days.some((day) => !edited.cells[day]);
-  return !/^[1-9]\d?$/.test(capacity);
+  return !isCapacity(capacity);
 }
 
 /** Puts the time of the draft in the grid, in the place of the edited one when there is one. */

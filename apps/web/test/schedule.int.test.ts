@@ -480,7 +480,7 @@ describe('the week of the schedule', () => {
     expect(await page.getByText('Agenda salva.').count()).toBe(0);
   });
 
-  it.each(['0', '100', 'dez', ''])(
+  it.each(['0', '100', 'dez', '', '1e1', '0x0A'])(
     'AGEN-13 marks the field of the vacancies that are refused: "%s"',
     async (typed) => {
       const page = await open();
