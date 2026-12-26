@@ -12,6 +12,7 @@ import { useCart } from '../../../../../lib/cart/use-cart';
 import { formatPrice } from '../../../../../lib/format-price';
 import { useIsReady } from '../../../../../lib/use-is-ready';
 import { QuantityStepper } from '../../quantity-stepper';
+import { askTitleFocus } from '../../carrinho/title-focus';
 import styles from './product-options.module.css';
 
 export interface ProductOptionsProps {
@@ -54,6 +55,8 @@ function Options({ slug, product, cart, line }: OptionsProps) {
     const isSaved = line ? cart.update({ ...chosen, id: line.id }) : cart.add(chosen);
     setIsRefused(!isSaved);
     if (!isSaved) return;
+    // The button leaves with this page: the title of the cart takes the focus.
+    askTitleFocus();
     // Never the message: the address stays in the history and in the records.
     if (line) router.replace(`/loja/${slug}/carrinho`);
     else router.push(`/loja/${slug}/carrinho?de=${product.id}`);

@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { expectFocusOn } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { SLUG } from './fake-storefront';
@@ -255,5 +256,22 @@ describe('adding an arrangement to the cart', () => {
       expect(await findMessage(page).inputValue()).toBe('');
       expect(await readButton(page)).toMatch(/^Adicionar ao carrinho/);
     });
+
+    it.each([
+      ['adding an arrangement', PATH, []],
+      ['saving the card of an item', EDIT, [written]],
+    ])(
+      'VITR-55 takes the focus to the title of the cart after %s, with the keyboard',
+      async (_after, path, saved) => {
+        const page = await open(path, saved);
+        const submit = page.getByRole('button', { name: /R\$/, disabled: false });
+
+        await submit.focus();
+        await page.keyboard.press('Enter');
+        await page.getByRole('list', { name: 'Itens do carrinho' }).waitFor();
+
+        await expectFocusOn(page, page.getByRole('heading', { level: 1 }));
+      },
+    );
   });
 });

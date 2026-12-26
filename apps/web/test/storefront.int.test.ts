@@ -342,6 +342,37 @@ describe('the page of a store', () => {
     });
   });
 
+  describe('the title of the tab', () => {
+    const readTitle = async (path: string) => {
+      const page = await open({ path });
+      await page.getByRole('heading', { level: 1 }).waitFor();
+      await page.waitForLoadState('networkidle');
+      return page.title();
+    };
+
+    it.each([PATH, `${PATH}/carrinho`])(
+      'VITR-55 names the tab when the store does not load, at %s',
+      async (path) => {
+        api.answer(GET_STORE, { status: 500 });
+
+        expect(await readTitle(path)).toBe('Não foi possível carregar a loja');
+      },
+    );
+
+    it.each([PATH, `${PATH}/carrinho`, `${PATH}/horario`])(
+      'VITR-55 names the tab of a store that is not published, at %s',
+      async (path) => {
+        api.stores.delete(SLUG);
+
+        expect(await readTitle(path)).toBe('Página não encontrada');
+      },
+    );
+
+    it('VITR-55 names the tab of an address that does not exist', async () => {
+      expect(await readTitle('/nada')).toBe('Página não encontrada');
+    });
+  });
+
   describe('more arrangements', () => {
     const GET_SECOND = `GET /api/v1/stores/${SLUG}/products?page=2&pageSize=24`;
     const many = (count: number) =>
