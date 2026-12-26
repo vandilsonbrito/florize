@@ -418,4 +418,20 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-053 (active)
+- **Decision**: O pagamento simulado pode rodar em um ambiente publicado de demonstração, só quando a configuração o liga, e a página avisa "Pagamento simulado. Nada será cobrado.". Sem a configuração, a api e o worker não iniciam.
+- **Reason**: A primeira publicação vem antes do Asaas (AD-031), e a CHEC-47 original impediria a api de iniciar. Resposta do usuário às opções A e B: "A, pode ir".
+- **Trade-off**: Alguém pode ligar a simulação em uma loja real; por isso ela não tem valor padrão. Até o Asaas, todo pedido da demonstração expira.
+- **Scope**: checkout-e-reserva, pagamento-asaas, publicacao-aws
+- **Date**: 2026-12-26
+- **Status**: active
+
+### AD-054 (active)
+- **Decision**: O link secreto abre o pedido só pelo token, qualquer que seja o endereço de loja no link. O teste de mutação da reserva usa defeitos plantados à mão, sem ferramenta.
+- **Reason**: O link continua valendo se a loja trocar de endereço, e o token já protege o pedido. A regra da reserva está em SQL, que as ferramentas comuns de mutação não alteram bem. Resposta do usuário ao plano com as duas mudanças: "Sim, continue".
+- **Trade-off**: O alcance dos defeitos plantados é menor que o de uma ferramenta.
+- **Scope**: checkout-e-reserva, pagamento-asaas, acompanhamento
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff

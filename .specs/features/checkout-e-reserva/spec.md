@@ -1,5 +1,7 @@
 # Checkout e reserva Specification
 
+**Approved**: 2026-12-26 - user: "Sim, continue"
+
 ## Problem Statement
 
 Duas pessoas podem disputar a última vaga no mesmo instante, e quem está pagando precisa de alguns minutos com o horário garantido. Se o sistema errar aqui, a loja vende mais do que consegue montar. Esta feature recebe os dados da compra, cria o pedido junto com a reserva das vagas e devolve as vagas quando o pagamento não acontece a tempo. O pagamento usa um provedor falso, para provar a concorrência sem depender de um serviço externo.
@@ -203,8 +205,9 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 9. WHEN o cliente recomeça depois de um pedido expirado por falta de página de pagamento THEN the system SHALL usar uma chave nova **CHEC-43** (RN-15)
 10. IF duas requisições criam páginas de pagamento para o mesmo pedido THEN the system SHALL guardar só uma e cancelar a outra no provedor **CHEC-44** (RN-15)
 11. IF o pedido não está mais em `pending_payment` quando a página fica pronta THEN the system SHALL cancelar a página e não a entregar ao cliente **CHEC-45** (RN-10)
-12. WHERE o ambiente é local ou de teste the system SHALL permitir o provedor falso, capaz de simular página criada, falha, falta de resposta, pagamento aprovado e pagamento ausente **CHEC-46** (Roadmap, etapa 5)
-13. IF a configuração pede o provedor falso em um ambiente publicado THEN the system SHALL recusar a inicialização da API e do worker **CHEC-47**
+12. WHERE o pagamento simulado está ligado na configuração the system SHALL usar o provedor falso, que nos testes é capaz de simular página criada, falha, falta de resposta, pagamento aprovado e pagamento ausente **CHEC-46** (Roadmap, etapa 5)
+13. IF a configuração não diz qual provedor de pagamento usar THEN the system SHALL recusar a inicialização da API e do worker, sem ligar o simulado por conta própria **CHEC-47** (AD-053)
+14. WHILE o pagamento simulado está ligado the system SHALL dizer na página de pagamento "Pagamento simulado. Nada será cobrado." **CHEC-118** (AD-053)
 
 **Independent Test**: com o provedor falso em falha, criar o pedido, religar o provedor aos 4 minutos e obter o link com 11 minutos de prazo; repetir a experiência aos 6 minutos e receber 409 com as vagas de volta.
 
@@ -271,7 +274,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 4. WHEN uma requisição repete a chave e os dados de um pedido que já existe THEN the system SHALL não contá-la como tentativa **CHEC-113** (AD-024)
 5. WHEN uma criação é recusada, por qualquer motivo, THEN the system SHALL contá-la como tentativa **CHEC-114** (AD-024)
 6. IF a compra cita um produto ou um horário de outra loja THEN the system SHALL responder 404 e não criar pedido **CHEC-69** (RN-01)
-7. IF o link secreto de um pedido é aberto pelo endereço de outra loja ou está alterado THEN the system SHALL responder 404 **CHEC-70** (RN-01)
+7. IF o link secreto de um pedido está alterado ou não existe THEN the system SHALL responder 404, qualquer que seja o endereço de loja usado **CHEC-70** (RN-01, PAGA-117)
 8. IF a loja não existe ou não está publicada THEN the system SHALL responder 404 à criação de pedido novo **CHEC-71** (US-06, RN-27)
 9. WHEN a loja é despublicada com um pedido em `pending_payment` THEN the system SHALL manter o pedido, a reserva, o prazo e a repetição da mesma chave funcionando **CHEC-115** (RN-27, AD-015)
 10. The system SHALL descobrir a loja da compra pelo endereço acessado e ignorar qualquer loja enviada no corpo da requisição **CHEC-72** (RN-01)
@@ -432,6 +435,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | CHEC-115 | P1: Impedir abuso e mistura entre lojas | - | Pending |
 | CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
 | CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
+| CHEC-118 | P1: Abrir o pagamento dentro do prazo | - | Pending |
 
 **Coverage:** 117 total, 0 mapped to tasks, 117 unmapped (as tarefas ainda não existem).
 
