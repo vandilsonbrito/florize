@@ -446,7 +446,7 @@ T20
 
 **Done when**:
 
-- [ ] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto
+- [ ] A mediana da LCP é de até 2,5 s, com 24 arranjos com foto, no teste `VITR-56 opens the page of a store within 2.5 seconds`
 - [ ] O teste falha quando a foto do topo é trocada por uma de 3 MB
 - [ ] A verificação `full` passa
 
@@ -755,7 +755,7 @@ Proof: run integration | ✓ VITR-54
 Proof: run integration | ✓ VITR-55
 
 **C93** - The system SHALL ter LCP de até 2,5 s na página da loja, medido com o Lighthouse em perfil móvel. (VITR-56, Edge Cases)
-Proof: run integration | ✓ VITR-56
+Proof: run integration | ✓ VITR-56 opens the page of a store within 2.5 seconds
 
 ---
 

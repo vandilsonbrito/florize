@@ -130,7 +130,14 @@ Medido com as fotos do projeto, em JPG com qualidade 0,85:
   - `getSmallUrl(key): Promise<string>`
 - **Reuses**: `PhotoStorage`, sem mudança
 
-O arquivo fica em `{loja}/{foto}-small`. É sempre JPG, com fundo branco, até 1 MB. A tela envia a pequena e depois a grande, e a porcentagem mostrada é a da grande. Se qualquer uma falha, a foto falha, com "Tentar de novo". Ao salvar o produto, a api confere as duas.
+O arquivo fica em `{loja}/{foto}-small`. É sempre JPG, com fundo branco, até 1 MB. A tela envia a pequena e depois a grande, e a porcentagem mostrada é a da grande. Se qualquer uma falha, a foto falha, com "Tentar de novo". Ao salvar o produto, a api confere as duas das fotos novas.
+
+`POST /product-photos` passa a receber `small` e a devolver os dois endereços. Uma cópia maior que 1 MB responde 422, com `PHOTO_TOO_LARGE` em `small.size`.
+
+```json
+{ "id": "0b6f...", "url": "http://127.0.0.1:8333/...", "headers": { "Content-Type": "image/png" },
+  "small": { "url": "http://127.0.0.1:8333/...-small", "headers": { "Content-Type": "image/jpeg" } } }
+```
 
 ### Rotas públicas (api)
 
