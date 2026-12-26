@@ -126,9 +126,10 @@ describe('the page of an arrangement', () => {
 
     const page = await open();
 
+    // Not any "1 de 1": the counter of the card also reads "200 de 200".
     expect(
       await findMain(page)
-        .getByText(/\d de \d/)
+        .getByText(/Foto \d+ de/)
         .count(),
     ).toBe(0);
     expect(await page.getByRole('button', { name: /foto/i }).count()).toBe(0);
