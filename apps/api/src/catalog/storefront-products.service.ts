@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../shared/database/database.service.js';
+import { NotFoundError } from '../shared/errors/app-errors.js';
 import { toSkipTake, type Page } from '../shared/http/pagination.js';
 import { PhotosService } from './photos.service.js';
 import { ProductRepository, type OnSaleProduct } from './product.repository.js';
@@ -11,6 +12,15 @@ export interface StorefrontProduct {
   name: string;
   priceCents: number;
   photoUrl: string;
+}
+
+/** What anyone reads on the page of a product. */
+export interface StorefrontProductDetails {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  photos: { id: string; url: string }[];
 }
 
 @Injectable()
@@ -31,6 +41,21 @@ export class StorefrontProductsService {
     }));
     const items = await Promise.all(found.rows.map((row) => this.toListed(row)));
     return { items, ...page, totalItems: found.totalItems };
+  }
+
+  async get(tenantId: string, id: string): Promise<StorefrontProductDetails> {
+    const found = await this.database.withTenant(tenantId, (tx) =>
+      this.products.findOnSale(tx, id),
+    );
+    if (!found) throw new NotFoundError();
+    const { images, ...product } = found;
+    const photos = await Promise.all(
+      images.map(async (photo) => ({
+        id: photo.id,
+        url: await this.photos.getUrl(photo.s3Key),
+      })),
+    );
+    return { ...product, photos };
   }
 
   private async toListed({ photoKey, ...product }: OnSaleProduct): Promise<StorefrontProduct> {

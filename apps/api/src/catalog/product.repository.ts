@@ -46,6 +46,14 @@ export interface OnSaleProduct {
   photoKey: string;
 }
 
+export interface OnSaleProductDetails {
+  id: string;
+  name: string;
+  description: string | null;
+  priceCents: number;
+  images: StoredPhoto[];
+}
+
 const NEWEST_FIRST: Prisma.ProductOrderByWithRelationInput[] = [
   { createdAt: 'desc' },
   { id: 'desc' },
@@ -138,6 +146,23 @@ export class ProductRepository {
       ...page,
     });
     return rows.map(({ images, ...product }) => ({ ...product, photoKey: images[0]!.s3Key }));
+  }
+
+  /** `null` for a product that this store does not sell now. */
+  findOnSale(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+  ): Promise<OnSaleProductDetails | null> {
+    return client.product.findFirst({
+      where: onSale(tenantId, [id]),
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        priceCents: true,
+        images: PRODUCT.images,
+      },
+    });
   }
 
   find({ client, tenantId }: TenantTransaction, id: string): Promise<StoredProduct | null> {
