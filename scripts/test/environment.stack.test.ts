@@ -481,27 +481,31 @@ describe('local environment', () => {
       }
     });
 
-    it('PROD-14 uploads a photo through the containers, and opens it from the list', async () => {
-      const send = (method: string, path: string, body?: object, cookie = '') =>
-        fetch(`${web()}/api/v1${path}`, {
-          method,
-          headers: { 'Content-Type': 'application/json', Origin: web(), Cookie: cookie },
-          body: body && JSON.stringify(body),
-        });
-      // Already there after AUTH-03: this only makes the test work by itself too.
+    const send = (method: string, path: string, body?: object, cookie = '') =>
+      fetch(`${web()}/api/v1${path}`, {
+        method,
+        headers: { 'Content-Type': 'application/json', Origin: web(), Cookie: cookie },
+        body: body && JSON.stringify(body),
+      });
+
+    async function signInByApi(): Promise<string> {
+      // Already there after AUTH-03: this only makes each test work by itself too.
       expect([201, 409]).toContain((await send('POST', '/signup', person)).status);
       const signedIn = await send('POST', '/session', person);
       const [cookie = ''] = (signedIn.headers.get('set-cookie') ?? '').split(';');
+      return cookie;
+    }
 
-      // The beginning of a JPG, followed by made-up bytes.
-      const photo = [0xff, 0xd8, 0xff, 0xe0, ...Buffer.from('flores de teste')];
-      const sha256 = createHash('sha256').update(new Uint8Array(photo)).digest('base64');
-      const file = {
-        contentType: 'image/jpeg',
-        size: photo.length,
-        sha256,
-        small: { size: photo.length, sha256 },
-      };
+    // The beginning of a JPG, followed by made-up bytes.
+    const jpg = (text: string) => [0xff, 0xd8, 0xff, 0xe0, ...Buffer.from(text)];
+    const describeFile = (bytes: number[]) => ({
+      size: bytes.length,
+      sha256: createHash('sha256').update(new Uint8Array(bytes)).digest('base64'),
+    });
+
+    /** Sends both copies of the photo as the screen does, and saves a product that has it. */
+    async function createProduct(cookie: string, name: string, photo: number[], copy: number[]) {
+      const file = { contentType: 'image/jpeg', ...describeFile(photo), small: describeFile(copy) };
       const authorization = await send('POST', '/product-photos', file, cookie);
       expect(authorization.status).toBe(201);
       const { id, url, headers, small } = (await authorization.json()) as {
@@ -512,7 +516,7 @@ describe('local environment', () => {
       };
       expect(url.startsWith(`http://127.0.0.1:${stack.ports.S3_PORT}/`), url).toBe(true);
 
-      // Sent by the browser, from the page of the web to the other address, as the screen does.
+      // Sent by the browser, from the page of the web to the other address.
       const page = await open('/entrar');
       const sent = await page.evaluate(
         async ({ url, headers, photo }) => {
@@ -522,25 +526,72 @@ describe('local environment', () => {
         { url, headers, photo },
       );
       expect(sent).toBe(200);
-      const copy = { method: 'PUT', headers: small.headers, body: new Uint8Array(photo) };
-      expect((await fetch(small.url, copy)).status).toBe(200);
+      const body = new Uint8Array(copy);
+      expect((await fetch(small.url, { method: 'PUT', headers: small.headers, body })).status).toBe(
+        200,
+      );
 
       const product = {
         id: randomUUID(),
-        name: 'Buquê de teste',
+        name,
         description: '',
         priceCents: 18900,
         photoIds: [id],
       };
       expect((await send('POST', '/products', product, cookie)).status).toBe(201);
+      return product.id;
+    }
+
+    async function expectFile(url: string, bytes: number[]): Promise<void> {
+      const opened = await fetch(url);
+      expect(opened.status).toBe(200);
+      expect([...new Uint8Array(await opened.arrayBuffer())]).toEqual(bytes);
+    }
+
+    it('PROD-14 uploads a photo through the containers, and opens it from the list', async () => {
+      const cookie = await signInByApi();
+      const photo = jpg('flores de teste');
+      const id = await createProduct(cookie, 'Buquê de teste', photo, photo);
+
       const list = await send('GET', '/products', undefined, cookie);
       const { items } = (await list.json()) as { items: { id: string; photoUrl: string }[] };
-      const { photoUrl } = items.find((item) => item.id === product.id)!;
+      const { photoUrl } = items.find((item) => item.id === id)!;
 
-      const opened = await fetch(photoUrl);
-      expect(opened.status).toBe(200);
-      expect([...new Uint8Array(await opened.arrayBuffer())]).toEqual(photo);
+      await expectFile(photoUrl, photo);
       expect((await fetch(photoUrl.slice(0, photoUrl.indexOf('?')))).status).toBe(403);
+    });
+
+    it('VITR-13 VITR-04 VITR-01 opens the storefront through the containers, until it closes', async () => {
+      const cookie = await signInByApi();
+      const settings = {
+        name: person.storeName,
+        slug: person.slug,
+        phone: '41900000210',
+        pickupAddress: 'Rua das Camélias, 210',
+        timezone: 'America/Sao_Paulo',
+        maxAdvanceDays: 30,
+      };
+      expect((await send('PUT', '/store/settings', settings, cookie)).ok).toBe(true);
+      const publish = async (isPublished: boolean) =>
+        expect((await send('PUT', '/store/publication', { isPublished }, cookie)).ok).toBe(true);
+      await publish(true);
+      const copy = jpg('copia pequena');
+      const id = await createProduct(cookie, 'Buquê da vitrine', jpg('foto grande'), copy);
+
+      // Without a session, as a customer.
+      const list = await send('GET', `/stores/${person.slug}/products`);
+      const { items } = (await list.json()) as { items: { id: string; photoUrl: string }[] };
+      await expectFile(items.find((item) => item.id === id)!.photoUrl, copy);
+      const store = `/loja/${person.slug}`;
+      const pages = [store, `${store}/produtos/${id}`, `${store}/carrinho`];
+      const statusOf = async (path: string) => (await fetch(`${web()}${path}`)).status;
+      expect(await (await fetch(`${web()}${store}`)).text()).toContain('Buquê da vitrine');
+      for (const path of pages) expect(await statusOf(path), path).toBe(200);
+
+      await publish(false);
+
+      for (const path of pages) expect(await statusOf(path), path).toBe(404);
+      expect((await send('GET', `/stores/${person.slug}/products`)).status).toBe(404);
     });
   });
 
