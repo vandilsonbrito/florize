@@ -449,9 +449,9 @@ T20
 
 **Done when**:
 
-- [ ] Sem violações AA a 390, 640 e 1.280 px
-- [ ] Da criação do horário ao salvamento só com o teclado, sem perder o foco
-- [ ] A verificação `full` passa
+- [x] Sem violações AA a 390, 640 e 1.280 px
+- [x] Da criação do horário ao salvamento só com o teclado, sem perder o foco
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
