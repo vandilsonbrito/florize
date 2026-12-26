@@ -88,11 +88,15 @@ function Closed({ day: { closure, windows } }: { day: Day }) {
   return (
     <Alert tone="info" title="Data fechada">
       {closure?.reason && <div>{closure.reason}</div>}
-      {reserved === 1
-        ? '1 arranjo continua reservado.'
-        : `${reserved} arranjos continuam reservados.`}
+      {describeReserved(reserved)}
     </Alert>
   );
+}
+
+function describeReserved(reserved: number): string {
+  if (reserved === 0) return 'Não há arranjos reservados.';
+  if (reserved === 1) return '1 arranjo continua reservado.';
+  return `${reserved} arranjos continuam reservados.`;
 }
 
 function Refusal({ date, changes }: { date: string; changes: DayTabProps['changes'] }) {

@@ -93,13 +93,13 @@ function describe(date: string, window: DayWindow, failure: ApiFailure): DayRefu
   const refused = { date, windowId: window.id };
   if (failure.code === 'CAPACITY_BELOW_RESERVED') {
     const reserved = Number(failure.details?.reservedUnits);
+    const taken = reserved === 1 ? '1 arranjo reservado' : `${reserved} arranjos reservados`;
     return {
       ...refused,
       title: 'A capacidade ficou menor que o já reservado',
       text:
-        `${nameDay(date)}, ${formatWindow(window.startsAt, window.endsAt)}, já tem ${reserved} ` +
-        'arranjos reservados. Mantenha pelo menos esse número. Para não receber novos pedidos, ' +
-        'bloqueie o horário.',
+        `${nameDay(date)}, ${formatWindow(window.startsAt, window.endsAt)}, já tem ${taken}. ` +
+        'Mantenha pelo menos esse número. Para não receber novos pedidos, bloqueie o horário.',
       isInvalid: true,
       blockable: window,
     };

@@ -121,7 +121,7 @@ function changeWindow(schedule: FakeSchedule, change: Change): Answer {
   } else {
     const wanted = (JSON.parse(body) as { capacity: number }).capacity;
     if (!Number.isInteger(wanted) || wanted < 1 || wanted > 99) {
-      return refuse('capacity', 'OUT_OF_RANGE');
+      return refuse('capacity', 'INVALID_CAPACITY');
     }
     if (wanted < reserved) {
       const details = { reservedUnits: reserved };
@@ -155,7 +155,7 @@ const checkCapacities = (windows: FakeWindow[]) =>
   windows.flatMap(({ capacity }, index) =>
     Number.isInteger(capacity) && capacity >= 1 && capacity <= 99
       ? []
-      : [{ path: `windows.${index}.capacity`, code: 'OUT_OF_RANGE' }],
+      : [{ path: `windows.${index}.capacity`, code: 'INVALID_CAPACITY' }],
   );
 
 /** The first two times of the same day that cross, at their positions. */

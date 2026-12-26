@@ -193,6 +193,24 @@ describe('a date of the schedule', () => {
     await expectUsable(page, 'below the reserved');
   });
 
+  it('AGEN-31 tells one reserved one in the singular', async () => {
+    reserveFriday();
+    api.schedule.records[getRecordKey(FRIDAY, '10:00')]!.capacity = 10;
+    api.schedule.records[getRecordKey(FRIDAY, '10:00')]!.reserved = 2;
+    api.answer(putRoute(FRIDAY, '10:00'), {
+      status: 409,
+      body: { code: 'CAPACITY_BELOW_RESERVED', details: { reservedUnits: 1 } },
+    });
+    const page = await open(FRIDAY);
+    await findCapacity(page, 'sexta', '10h às 12h').fill('5');
+
+    await findSave(page, '10h às 12h').click();
+
+    const alert = findAlert(page, 'A capacidade ficou menor que o já reservado');
+    await alert.waitFor();
+    expect(await alert.innerText()).toContain('já tem 1 arranjo reservado. Mantenha');
+  });
+
   it('AGEN-32 blocks the time from the alert, with the vacancies that it had', async () => {
     reserveFriday();
     const page = await open(FRIDAY);
@@ -266,6 +284,17 @@ describe('a date of the schedule', () => {
     await closed.waitFor();
     expect(await closed.innerText()).toContain('Feriado');
     expect(await closed.innerText()).toContain('7 arranjos continuam reservados.');
+  });
+
+  it('AGEN-43 says that a closed date has no reserved one', async () => {
+    api.schedule.windows = windowOn([5], '10:00', '12:00', 10);
+    api.schedule.closures[FRIDAY] = null;
+
+    const page = await open(FRIDAY);
+
+    const closed = page.getByRole('status').filter({ hasText: 'Data fechada' });
+    await closed.waitFor();
+    expect(await closed.innerText()).toContain('Não há arranjos reservados.');
   });
 
   it('AGEN-77 shows a past date without any control to change it', async () => {
