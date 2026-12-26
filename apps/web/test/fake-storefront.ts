@@ -22,10 +22,9 @@ export const publishedStores = () =>
 
 const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
 
-// As the api does with `?ids=`: no empty list, no repeated id, no more than one order takes.
+// As the api does with `?ids=`: no empty list, and no more than one order takes.
 const UNUSABLE = { status: 422, body: { code: 'VALIDATION_ERROR', message: 'Invalid ids' } };
-const areUsable = (ids: string[]) =>
-  ids.every(Boolean) && new Set(ids).size === ids.length && ids.length <= 20;
+const areUsable = (ids: string[]) => ids.every(Boolean) && ids.length <= 20;
 
 const listed = ({ id, name, priceCents, photos }: Product) => ({
   id,

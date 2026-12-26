@@ -21,7 +21,7 @@ async function fetchOffers(slug: string, ids: string[], signal: AbortSignal): Pr
 export function usePriceCheck(slug: string, items: CartItem[]) {
   const [offers, setOffers] = useState<Offers>(new Map());
   const [hasFailed, setFailed] = useState(false);
-  // Each arrangement once: two lines may have the same one, and the api refuses it twice.
+  // Each arrangement once: two lines may have the same one.
   const wanted = [...new Set(items.map((item) => item.productId))].sort();
   const isDone = wanted.every((id) => offers.has(id));
   const ask = isDone || hasFailed ? '' : wanted.join(',');
