@@ -81,16 +81,36 @@ describe('the page of an arrangement', () => {
     const box = (await findPhotos(page).boundingBox())!;
     const session = await page.context().newCDPSession(page);
 
-    await session.send('Input.synthesizeScrollGesture', {
-      x: box.x + box.width - 40,
-      y: box.y + box.height / 2,
-      xDistance: -250,
-      gestureSourceType: 'touch',
-    });
+    const slide = async () => {
+      await session.send('Input.synthesizeScrollGesture', {
+        x: box.x + box.width - 40,
+        y: box.y + box.height / 2,
+        xDistance: -250,
+        gestureSourceType: 'touch',
+      });
+      return findPhotos(page).evaluate((strip) => strip.scrollLeft);
+    };
+
+    // Again only if the simulated finger did not move the photos: the test is about the counter.
+    await expect.poll(slide, { timeout: 10_000 }).toBeGreaterThan(0);
 
     await waitForPosition(page, '2 de 3');
     // A finger slides the photos: the arrows are for who has a mouse.
     expect(await findNext(page).isVisible()).toBe(false);
+  });
+
+  it('VITR-20 counts the photo that came before the JavaScript', async () => {
+    let release = () => {};
+    const scriptsAfter = new Promise<void>((resolve) => (release = resolve));
+    const page = await browser.openPage({ ...TOUCH, path: PATH, scriptsAfter });
+    pages.push(page);
+    await findPhotos(page).evaluate((strip) =>
+      strip.scrollTo({ left: strip.clientWidth, behavior: 'instant' }),
+    );
+
+    release();
+
+    await waitForPosition(page, '2 de 3');
   });
 
   it('VITR-20 changes the photo with the arrows of the keyboard', async () => {
