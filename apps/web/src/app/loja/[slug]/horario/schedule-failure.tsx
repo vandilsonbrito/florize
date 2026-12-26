@@ -19,7 +19,7 @@ export function ScheduleFailure({ phone, retry }: { phone: string | null; retry:
         {phone && (
           <Button
             href={whatsappAddress(phone)}
-            variant="outline"
+            variant="secondary"
             size="large"
             fullWidth
             icon={<MessageCircle />}
