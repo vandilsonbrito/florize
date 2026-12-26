@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Button } from '../../../components/button/button';
 import { Loading, Skeleton } from '../../../components/loading/loading';
 import styles from './schedule.module.css';
-import type { useList } from './use-list';
+import type { useList } from '../../../lib/use-list';
 
 interface CardListProps<Item> {
   list: ReturnType<typeof useList<Item>>;

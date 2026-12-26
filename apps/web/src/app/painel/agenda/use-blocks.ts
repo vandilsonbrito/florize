@@ -7,7 +7,7 @@ import { getFailureMessage } from '../../../lib/error-messages';
 import { isDate } from './format-date';
 import { getDayPath, type Block, type Day } from './schedule';
 import { useDay } from './use-day';
-import { useList } from './use-list';
+import { useList } from '../../../lib/use-list';
 
 export interface BlockDraft {
   date: string;

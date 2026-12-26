@@ -281,10 +281,10 @@ T18
 
 **Done when**:
 
-- [ ] A tela confere com a captura, com as diferenças aprovadas
-- [ ] Com 101 áreas, todas aparecem
-- [ ] `staff` vê o acesso negado, sem dados
-- [ ] A verificação `full` passa
+- [x] A tela confere com a captura, com as diferenças aprovadas
+- [x] Com 101 áreas, todas aparecem
+- [x] `staff` vê o acesso negado, sem dados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

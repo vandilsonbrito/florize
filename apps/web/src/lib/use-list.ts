@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { sendToApi } from '../../../lib/api-client';
+import { sendToApi } from './api-client';
 
 // The most that the api gives in one answer.
 const PAGE_SIZE = 100;
