@@ -79,6 +79,35 @@ function findOverlap(areas: FakeArea[], wanted: FakeArea): Answer | undefined {
   return { status: 409, body: { code: 'AREA_OVERLAP', details: { name, cepStart, cepEnd } } };
 }
 
+export interface FakePickup {
+  isEnabled: boolean;
+  address: string | null;
+}
+
+/** The pickup of the design. */
+export const createPickup = (): FakePickup => ({
+  isEnabled: true,
+  address: 'Rua das Camélias, 210, Batel',
+});
+
+interface PickupStore {
+  pickup: FakePickup;
+  areas: FakeArea[];
+  isPublished: boolean;
+}
+
+export function followPickup(store: PickupStore, route: string, body: string): Answer {
+  if (route.startsWith('GET ')) return { status: 200, body: store.pickup };
+  const { isEnabled } = JSON.parse(body) as FakePickup;
+  // A published store keeps at least one way to receive.
+  const lacksWay = isEnabled ? !store.pickup.address : !store.areas.some((item) => item.isActive);
+  if (store.isPublished && lacksWay) {
+    return { status: 409, body: { code: 'STORE_INCOMPLETE' } };
+  }
+  store.pickup.isEnabled = isEnabled;
+  return { status: 204 };
+}
+
 const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
 
 function listPage(areas: FakeArea[], query: URLSearchParams): Answer {

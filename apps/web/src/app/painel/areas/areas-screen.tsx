@@ -8,6 +8,7 @@ import { useList } from '../../../lib/use-list';
 import { AREAS_PATH, type Area } from './areas';
 import { AreasTable } from './areas-table';
 import styles from './areas.module.css';
+import { PickupCard } from './pickup-card';
 
 // The head of the table and a few rows, with their heights.
 const ROWS = ['40px', '64px', '64px', '64px', '64px'];
@@ -27,6 +28,9 @@ export function AreasScreen() {
         </Button>
       </header>
       <AreaList {...areas} />
+      <div className={styles.cards}>
+        <PickupCard />
+      </div>
     </div>
   );
 }

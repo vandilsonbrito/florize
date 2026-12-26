@@ -333,9 +333,9 @@ T18
 
 **Done when**:
 
-- [ ] O cartão avisa que o endereço aparece na página da loja
-- [ ] Sem endereço em loja publicada, o interruptor volta e aparece o link para Configurações
-- [ ] A verificação `full` passa
+- [x] O cartão avisa que o endereço aparece na página da loja
+- [x] Sem endereço em loja publicada, o interruptor volta e aparece o link para Configurações
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
