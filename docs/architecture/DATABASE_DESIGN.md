@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products` e `product_images`; as outras tabelas são proposta |
-| **Atualizado em** | 25/12/2026 |
+| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products`, `product_images`, `schedule_windows`, `capacity_slots` e `schedule_closures`; as outras tabelas são proposta |
+| **Atualizado em** | 26/12/2026 |
 
 Os fluxos completos estão no [System Design](SYSTEM_DESIGN.md) e os motivos das escolhas, nos [ADRs](ADR/README.md). Os códigos RN, RF e RNF vêm dos [requisitos](../product/REQUIREMENTS.md).
 
@@ -111,17 +111,20 @@ erDiagram
         time starts_at
         time ends_at
         int capacity_units
+        boolean is_active
     }
     schedule_closures {
         uuid tenant_id PK
-        uuid id PK
-        date closed_date
+        date closed_date PK
+        text reason
     }
     capacity_slots {
         uuid tenant_id PK
         uuid id PK
         uuid window_id FK
         date slot_date
+        time starts_at
+        time ends_at
         int capacity_units
         int reserved_units
         boolean is_blocked
@@ -264,7 +267,9 @@ O banco é a segunda barreira. A aplicação valida antes, para dar uma mensagem
 | RN-15 | `UNIQUE (tenant_id, idempotency_key)` em `orders` |
 | RN-17, RN-19 | `status` limitado a valores conhecidos e coerente com `holds_capacity` |
 
-Em `tenants`, o banco também limita o telefone a 10 ou 11 números, o endereço de retirada (`pickup_address`) a 200 caracteres e os dias futuros a um valor de 1 a 365. A aplicação só pode alterar as colunas editadas em Configurações e a publicação; `min_lead_hours` e `is_pickup_enabled` esperam a tela que os edita.
+Em `tenants`, o banco também limita o telefone a 10 ou 11 números, o endereço de retirada (`pickup_address`) a 200 caracteres e os dias futuros a um valor de 1 a 365. A aplicação só pode alterar as colunas editadas em Configurações, a publicação e `min_lead_hours`, que a tela Agenda edita e o banco limita a 2, 4 ou 24 horas; `is_pickup_enabled` espera a tela que o edita.
+
+Na agenda, `schedule_windows` aceita um só horário por dia da semana, início e fim; `capacity_slots`, um só registro por horário e data. As vagas vão de 1 a 99, o fim vem depois do início e o motivo de uma data fechada tem até 100 caracteres. A aplicação não apaga horários nem registros, e não muda o dia ou as horas deles: um horário que sai da semana é desligado (`is_active`).
 
 O banco **não** garante sozinho que `units` seja a soma dos itens nem que a passagem entre dois status seja permitida. Isso fica no domínio, com testes.
 

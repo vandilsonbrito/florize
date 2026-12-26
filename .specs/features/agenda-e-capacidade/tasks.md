@@ -100,10 +100,10 @@ T20
 
 **Done when**:
 
-- [ ] O banco recusa horários cruzados, vagas fora de 1 a 99, reservado acima das vagas e antecedência diferente de 2, 4 e 24
-- [ ] As três tabelas têm RLS forçado, e a loja A não lê nem grava linha da loja B
-- [ ] A migração roda em um banco com lojas e produtos já gravados
-- [ ] A verificação `full` passa
+- [x] O banco recusa horários cruzados, vagas fora de 1 a 99, reservado acima das vagas e antecedência diferente de 2, 4 e 24
+- [x] As três tabelas têm RLS forçado, e a loja A não lê nem grava linha da loja B
+- [x] A migração roda em um banco com lojas e produtos já gravados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
