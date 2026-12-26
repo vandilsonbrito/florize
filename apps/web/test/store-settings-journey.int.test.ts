@@ -174,7 +174,12 @@ describe('the store settings, with the real api and database', () => {
     await save(page);
     await publish(page);
 
-    const profile = { id: expect.any(String), name: owner.store, phone: '41900000210' };
+    const profile = {
+      id: expect.any(String),
+      name: owner.store,
+      phone: '41900000210',
+      pickupAddress: ADDRESS,
+    };
     expect(await readStorefront(owner.slug)).toEqual({ status: 200, body: profile });
   });
 

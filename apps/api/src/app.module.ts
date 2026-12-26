@@ -3,7 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { CatalogModule } from './catalog/index.js';
 import { HealthController } from './health/health.controller.js';
 import { IdentityModule } from './identity/index.js';
-import { SchedulingModule } from './scheduling/index.js';
+import { ActiveDeliveryAreasModule, SchedulingModule } from './scheduling/index.js';
 import type { Env } from './shared/config/env.js';
 import { DatabaseModule } from './shared/database/database.module.js';
 import { OriginGuard } from './shared/http/origin.guard.js';
@@ -17,6 +17,7 @@ export class AppModule {
       module: AppModule,
       imports: [
         DatabaseModule.forRoot(env),
+        ActiveDeliveryAreasModule,
         IdentityModule,
         TenantsModule,
         CatalogModule,

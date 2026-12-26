@@ -81,6 +81,7 @@ describe('continuous integration', () => {
       // The browser of the version in the lockfile, and no other one.
       'pnpm exec playwright install --with-deps --only-shell chromium',
       'pnpm build',
+      'sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1',
       'pnpm exec vitest run --project web --project web-speed --reporter=verbose',
     ]);
   });

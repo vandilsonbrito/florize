@@ -2,6 +2,7 @@ import { Module, type INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { getViolatedConstraint } from '../src/shared/database/database-errors.js';
+import { ActiveDeliveryAreasModule } from '../src/scheduling/index.js';
 import { DatabaseModule } from '../src/shared/database/database.module.js';
 import { DatabaseService } from '../src/shared/database/database.service.js';
 import { MembershipsService, StoresService, TenantsModule } from '../src/tenants/index.js';
@@ -22,7 +23,7 @@ describe('memberships', () => {
     await migrate(database.url('florize_migrator'));
 
     const env = loadTestEnv({ DATABASE_URL: database.url('florize_app') });
-    @Module({ imports: [DatabaseModule.forRoot(env), TenantsModule] })
+    @Module({ imports: [DatabaseModule.forRoot(env), ActiveDeliveryAreasModule, TenantsModule] })
     class TestModule {}
 
     app = await NestFactory.createApplicationContext(TestModule, { logger: false });

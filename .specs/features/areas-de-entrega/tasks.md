@@ -102,9 +102,9 @@ T18
 
 **Done when**:
 
-- [ ] O banco recusa faixas ligadas que se cruzam na mesma loja e aceita em lojas diferentes ou com uma desligada
-- [ ] RLS forçado: a loja A não lê nem grava linha da loja B
-- [ ] A verificação `full` passa
+- [x] O banco recusa faixas ligadas que se cruzam na mesma loja e aceita em lojas diferentes ou com uma desligada
+- [x] RLS forçado: a loja A não lê nem grava linha da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -119,10 +119,10 @@ T18
 
 **Done when**:
 
-- [ ] `80420000`, `80420-000` e com espaços nas pontas são aceitos; `8-0420000` não
-- [ ] Taxa de 0 a 99999 centavos; 100000 e -1 são recusadas
-- [ ] 60 caracteres no nome são aceitos, e 61 não
-- [ ] A verificação `quick` passa
+- [x] `80420000`, `80420-000` e com espaços nas pontas são aceitos; `8-0420000` não
+- [x] Taxa de 0 a 99999 centavos; 100000 e -1 são recusadas
+- [x] 60 caracteres no nome são aceitos, e 61 não
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -137,10 +137,10 @@ T18
 
 **Done when**:
 
-- [ ] Uma loja só com entrega consegue ser publicada
-- [ ] A api e o worker iniciam com o módulo novo
-- [ ] Os testes de `configuracao-da-loja` continuam passando
-- [ ] A verificação `full` passa
+- [x] Uma loja só com entrega consegue ser publicada
+- [x] A api e o worker iniciam com o módulo novo
+- [x] Os testes de `configuracao-da-loja` continuam passando
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -155,11 +155,11 @@ T18
 
 **Done when**:
 
-- [ ] Repetir a criação com a taxa corrigida deixa uma área, com a taxa nova
-- [ ] De dois cadastros simultâneos que se cruzam, exatamente um passa, em 20 rodadas
-- [ ] A recusa traz o nome e a faixa da outra área
-- [ ] Editar não muda a posição nem a situação
-- [ ] A verificação `full` passa
+- [x] Repetir a criação com a taxa corrigida deixa uma área, com a taxa nova
+- [x] De dois cadastros simultâneos que se cruzam, exatamente um passa, em 20 rodadas
+- [x] A recusa traz o nome e a faixa da outra área
+- [x] Editar não muda a posição nem a situação
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -174,9 +174,9 @@ T18
 
 **Done when**:
 
-- [ ] Desligar a última forma de entrega de loja publicada responde 409 e não muda nada
-- [ ] Religar uma faixa que agora cruza com outra é recusado
-- [ ] A verificação `full` passa
+- [x] Desligar a última forma de entrega de loja publicada responde 409 e não muda nada
+- [x] Religar uma faixa que agora cruza com outra é recusado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -191,9 +191,9 @@ T18
 
 **Done when**:
 
-- [ ] Loja publicada sem endereço não liga a retirada; não publicada liga
-- [ ] Loja nova começa com a retirada ligada
-- [ ] A verificação `full` passa
+- [x] Loja publicada sem endereço não liga a retirada; não publicada liga
+- [x] Loja nova começa com a retirada ligada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -208,10 +208,10 @@ T18
 
 **Done when**:
 
-- [ ] O primeiro e o último CEP da faixa são atendidos; o anterior e o seguinte, não
-- [ ] O painel e a vitrine dão a mesma resposta para os mesmos 6 CEPs
-- [ ] A resposta pública não lista áreas, e loja não publicada responde o mesmo 404
-- [ ] A verificação `full` passa
+- [x] O primeiro e o último CEP da faixa são atendidos; o anterior e o seguinte, não
+- [x] O painel e a vitrine dão a mesma resposta para os mesmos 6 CEPs
+- [x] A resposta pública não lista áreas, e loja não publicada responde o mesmo 404
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -226,9 +226,9 @@ T18
 
 **Done when**:
 
-- [ ] Com a retirada desligada ou sem endereço, vem `null`
-- [ ] Os testes da VITR-66 passam a seguir a AREA-73 e a AREA-74, e os da VITR-67 continuam
-- [ ] A verificação `full` passa
+- [x] Com a retirada desligada ou sem endereço, vem `null`
+- [x] Os testes da VITR-66 passam a seguir a AREA-73 e a AREA-74, e os da VITR-67 continuam
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -243,10 +243,10 @@ T18
 
 **Done when**:
 
-- [ ] Nas três disputas, a loja publicada nunca fica sem forma de entrega, em 20 rodadas
-- [ ] Toda rota do painel responde 401, 403 para `staff` e vínculo revogado, e 404 para outra loja
-- [ ] O CEP consultado não aparece em nenhum log
-- [ ] A verificação `full` passa
+- [x] Nas três disputas, a loja publicada nunca fica sem forma de entrega, em 20 rodadas
+- [x] Toda rota do painel responde 401, 403 para `staff` e vínculo revogado, e 404 para outra loja
+- [x] O CEP consultado não aparece em nenhum log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

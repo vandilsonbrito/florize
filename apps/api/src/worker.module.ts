@@ -3,6 +3,7 @@ import type { PinoLogger } from 'nestjs-pino';
 import { InvitationEmailTask } from './notifications/invitation-email.task.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PasswordResetEmailTask } from './notifications/password-reset-email.task.js';
+import { ActiveDeliveryAreasModule } from './scheduling/index.js';
 import type { WorkerEnv } from './shared/config/env.js';
 import { DatabaseModule } from './shared/database/database.module.js';
 import { DatabaseService } from './shared/database/database.service.js';
@@ -39,7 +40,12 @@ export class WorkerModule {
     };
     return {
       module: WorkerModule,
-      imports: [DatabaseModule.forRoot(env), OutboxModule, NotificationsModule.forRoot(env)],
+      imports: [
+        DatabaseModule.forRoot(env),
+        OutboxModule,
+        ActiveDeliveryAreasModule,
+        NotificationsModule.forRoot(env),
+      ],
       providers: [runner],
     };
   }

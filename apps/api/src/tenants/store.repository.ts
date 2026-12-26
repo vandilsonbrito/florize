@@ -25,6 +25,8 @@ export interface StoreProfile {
   id: string;
   name: string;
   phone: string | null;
+  /** `null` unless the store offers the pickup and has saved where it is. */
+  pickupAddress: string | null;
 }
 
 /** What the schedule of the store depends on. */
@@ -93,6 +95,25 @@ export class StoreRepository {
     });
   }
 
+  findPickup({
+    client,
+    tenantId,
+  }: TenantTransaction): Promise<Pick<LockedStore, 'isPickupEnabled' | 'pickupAddress'>> {
+    const select = { isPickupEnabled: true, pickupAddress: true };
+    return client.tenant.findUniqueOrThrow({ where: { id: tenantId }, select });
+  }
+
+  async updatePickup(
+    { client, tenantId }: TenantTransaction,
+    isPickupEnabled: boolean,
+  ): Promise<void> {
+    await client.tenant.update({
+      where: { id: tenantId },
+      data: { isPickupEnabled },
+      select: { id: true },
+    });
+  }
+
   findSchedule({ client, tenantId }: TenantTransaction): Promise<StoreSchedule> {
     const select = { timezone: true, minLeadHours: true, maxAdvanceDays: true };
     return client.tenant.findUniqueOrThrow({ where: { id: tenantId }, select });
@@ -109,8 +130,17 @@ export class StoreRepository {
     });
   }
 
-  findProfile({ client }: Transaction, id: string): Promise<StoreProfile> {
-    const select = { id: true, name: true, phone: true };
+  findProfile(
+    { client }: Transaction,
+    id: string,
+  ): Promise<StoreProfile & { isPickupEnabled: boolean }> {
+    const select = {
+      id: true,
+      name: true,
+      phone: true,
+      pickupAddress: true,
+      isPickupEnabled: true,
+    };
     return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 }

@@ -120,7 +120,9 @@ Desligar uma área: trava a loja, desliga e confere. Se a loja publicada ficou s
 ```
 
 - CEP não atendido: `{ "isServed": false, "isPickupOffered": true }`.
-- `AREA_OVERLAP` leva `details` com nome e faixa da outra área.
+- `POST /store/areas` recebe `{ "id": "018f...", "name": "Batel", "cepStart": "80420000", "cepEnd": "80440999", "feeCents": 1800 }`. O `id` é criado pela web, como em produtos, para o clique duplo não criar duas. O `PUT` recebe o mesmo, sem `id`.
+- `PUT .../active` recebe `{ "isActive": true }`, e `PUT /store/pickup` recebe `{ "isEnabled": true }`.
+- `AREA_OVERLAP` leva `details` com a outra área: `{ "name": "Batel", "cepStart": "80420000", "cepEnd": "80440999" }`. Sem `details` se ela mudou nesse instante.
 - `pickupAddress` é `null` com a retirada desligada ou sem endereço.
 - A api registra só o padrão da rota. A web grava o endereço inteiro quando um encaminhamento falha, então as duas consultas de CEP entram na lista protegida de `apps/web/src/proxy.ts`, como convite e senha.
 
