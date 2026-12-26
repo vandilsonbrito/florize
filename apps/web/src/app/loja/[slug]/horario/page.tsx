@@ -19,7 +19,7 @@ export default async function SchedulePage({ params }: { params: Promise<{ slug:
         <span className={styles.heading}>Entrega e horário</span>
         <Logo variant="simbolo" height={32} />
       </header>
-      <ScheduleView slug={slug} storeId={store.id} />
+      <ScheduleView slug={slug} store={store} />
     </div>
   );
 }

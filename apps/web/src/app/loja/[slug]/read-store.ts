@@ -9,6 +9,8 @@ export interface Store {
   phone: string | null;
   /** `null` with the pickup off or without an address. */
   pickupAddress: string | null;
+  /** With at least one active delivery area. */
+  isDeliveryOffered: boolean;
 }
 
 // The rule of the api. Anything else could change the path of the request.
@@ -25,6 +27,6 @@ export const readStore = cache(async (slug: string): Promise<Store> => {
   if (response.status === 404) notFound();
   if (!response.ok) throw new Error(`The api answered ${response.status} for a store`);
   // Only what the pages use goes on to the browser.
-  const { id, name, phone, pickupAddress } = (await response.json()) as Store;
-  return { id, name, phone, pickupAddress };
+  const { id, name, phone, pickupAddress, isDeliveryOffered } = (await response.json()) as Store;
+  return { id, name, phone, pickupAddress, isDeliveryOffered };
 });

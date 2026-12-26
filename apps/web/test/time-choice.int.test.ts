@@ -379,4 +379,193 @@ describe('the choice of the day and the time', () => {
 
     expect(sizes[0]).toBe(sizes[1]);
   });
+  const store = () => api.stores.get(SLUG)!;
+  const PICKUP = 'Rua das Camélias, 210';
+  const DELIVERY = `GET /api/v1/stores/${SLUG}/delivery`;
+  const ADDRESS = `GET /api/v1/stores/${SLUG}/address`;
+  const findCep = (page: Page) => page.getByLabel('CEP de quem vai receber');
+  const findMethod = (page: Page, name: 'Entrega' | 'Retirada') =>
+    page.getByRole('button', { name, exact: true });
+  // The space that the price has is one that does not break.
+  const readText = async (page: Page) => (await readMain(page)).replaceAll('\u00a0', ' ');
+  const waitForText = (page: Page, text: string) =>
+    expect.poll(() => readText(page)).toContain(text);
+
+  it('HORA-16 looks the CEP up at its eighth number, with nothing else to touch', async () => {
+    const page = await open();
+    expect(await readMain(page)).toContain('Como quer receber?');
+
+    await findCep(page).pressSequentially('8042000');
+    expect(api.received(`${DELIVERY}?cep=8042000`)).toEqual([]);
+    await findCep(page).press('0');
+
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    expect(api.received(`${DELIVERY}?cep=80420000`)).toHaveLength(1);
+    expect(page.url()).toBe(`${browser.url}${PATH}`);
+  });
+
+  it('HORA-16 says that the CEP was not looked up, and tries again', async () => {
+    api.answer(`${DELIVERY}?cep=80420000`, { status: 500 });
+    const page = await open();
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Não foi possível consultar o CEP.');
+    api.followContractOn(`${DELIVERY}?cep=80420000`);
+
+    await page.getByRole('button', { name: 'Tentar de novo' }).click();
+
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    expect(await readText(page)).not.toContain('Não foi possível consultar o CEP.');
+  });
+
+  it('HORA-25 shows the neighborhood and the city before the fee', async () => {
+    const page = await open();
+
+    await findCep(page).fill('80420000');
+
+    await waitForText(page, 'Batel, Curitiba. Entrega por R$ 18,00.');
+  });
+
+  it('HORA-26 shows only the city before the fee without a neighborhood', async () => {
+    store().addresses.get('80420000')!.neighborhood = null;
+    const page = await open();
+
+    await findCep(page).fill('80420000');
+
+    await waitForText(page, 'Curitiba. Entrega por R$ 18,00.');
+    expect(await readText(page)).not.toContain('Batel');
+  });
+
+  it.each([
+    ['fails', { status: 500 }],
+    ['drops the connection', { status: 0, drop: true }],
+    ['does not know the CEP', { status: 200, body: { address: null } }],
+  ])('HORA-27 shows only the fee when the address %s', async (_case, answer) => {
+    api.answer(`${ADDRESS}?cep=80420000`, answer);
+    const page = await open();
+
+    await findCep(page).fill('80420000');
+
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    expect(await readText(page)).not.toContain('Curitiba');
+    expect(await readText(page)).not.toContain('Não foi possível');
+  });
+
+  it('HORA-31 shows the fee and the times without waiting for the address', async () => {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(`${ADDRESS}?cep=80420000`, {
+      status: 200,
+      body: { address: store().addresses.get('80420000') },
+      after,
+    });
+    const page = await open();
+
+    await findCep(page).fill('80420000');
+
+    await waitForText(page, 'Entrega por R$ 18,00.');
+    expect(await findDays(page).count()).toBe(8);
+    expect(await readText(page)).not.toContain('Curitiba');
+    release();
+    await waitForText(page, 'Batel, Curitiba. Entrega por R$ 18,00.');
+  });
+
+  it('HORA-57 shows only the result of the last CEP', async () => {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(`${DELIVERY}?cep=80420000`, {
+      status: 200,
+      body: { isServed: true, areaName: 'Batel', feeCents: 1800, isPickupOffered: false },
+      after,
+    });
+    const page = await open();
+    await findCep(page).fill('80420000');
+    await expect.poll(() => api.received(`${DELIVERY}?cep=80420000`).length).toBe(1);
+
+    await findCep(page).fill('80010000');
+    await waitForText(page, 'Centro, Curitiba. Entrega por R$ 15,00.');
+    release();
+    await findSlot(page, '14h às 16h').click();
+
+    expect(await readText(page)).toContain('Centro, Curitiba. Entrega por R$ 15,00.');
+    expect(await readText(page)).not.toContain('18,00');
+  });
+
+  it.each([
+    ['HORA-18', PICKUP, 'Não atendemos esta região. Confira o CEP ou escolha retirar na loja.'],
+    ['HORA-19', null, 'Não atendemos esta região. Confira o CEP.'],
+  ])('%s refuses a CEP out of the areas', async (_id, pickupAddress, message) => {
+    store().pickupAddress = pickupAddress;
+    const page = await open();
+
+    await findCep(page).fill('01001000');
+
+    await waitForText(page, message);
+    expect(await findCep(page).getAttribute('aria-invalid')).toBe('true');
+  });
+
+  it('HORA-65 never suggests the pickup of a store without one', async () => {
+    const page = await open();
+
+    await findCep(page).fill('01001000');
+    await waitForText(page, 'Não atendemos esta região.');
+
+    expect(await readText(page)).not.toMatch(/retir/i);
+  });
+
+  it('HORA-21 shows where to fetch the order, without fee and without CEP', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open();
+    await findCep(page).fill('80420000');
+    await waitForText(page, 'Entrega por R$ 18,00.');
+
+    await findMethod(page, 'Retirada').click();
+
+    expect(await findMethod(page, 'Retirada').getAttribute('aria-pressed')).toBe('true');
+    expect(await findMethod(page, 'Entrega').getAttribute('aria-pressed')).toBe('false');
+    expect(await readText(page)).toContain(`${PICKUP}. Sem taxa.`);
+    expect(await findCep(page).count()).toBe(0);
+    expect(await readText(page)).not.toContain('18,00');
+  });
+
+  it('HORA-22 offers only delivery with the pickup off', async () => {
+    const page = await open();
+
+    expect(await findMethod(page, 'Entrega').getAttribute('aria-pressed')).toBe('true');
+    expect(await findMethod(page, 'Retirada').count()).toBe(0);
+  });
+
+  it('HORA-23 offers only pickup without an active area', async () => {
+    Object.assign(store(), { pickupAddress: PICKUP, isDeliveryOffered: false, areas: [] });
+
+    const page = await open();
+
+    expect(await findMethod(page, 'Retirada').getAttribute('aria-pressed')).toBe('true');
+    expect(await findMethod(page, 'Entrega').count()).toBe(0);
+    expect(await findCep(page).count()).toBe(0);
+    expect(await readText(page)).toContain(`${PICKUP}. Sem taxa.`);
+  });
+
+  it('HORA-24 gives the CEP back after the pickup', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open();
+    await findCep(page).fill('80420000');
+
+    await findMethod(page, 'Retirada').click();
+    await findMethod(page, 'Entrega').click();
+
+    expect(await findCep(page).inputValue()).toBe('80420-000');
+    await waitForText(page, 'Entrega por R$ 18,00.');
+  });
+
+  it('HORA-13 keeps the same times and vacancies in both ways to receive', async () => {
+    store().pickupAddress = PICKUP;
+    const page = await open();
+    await findSlot(page, '14h às 16h').click();
+    const before = await read(findSlots(page, 'Quinta, 6 de maio'));
+
+    await findMethod(page, 'Retirada').click();
+
+    expect(await read(findSlots(page, 'Quinta, 6 de maio'))).toEqual(before);
+    expect(asked()).toHaveLength(1);
+  });
 });

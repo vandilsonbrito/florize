@@ -291,10 +291,10 @@ T17
 
 **Done when**:
 
-- [ ] A taxa aparece antes do endereço
-- [ ] Só o resultado do último CEP aparece, com respostas fora de ordem
-- [ ] Sem retirada, nenhum texto a sugere
-- [ ] A verificação `full` passa
+- [x] A taxa aparece antes do endereço
+- [x] Só o resultado do último CEP aparece, com respostas fora de ordem
+- [x] Sem retirada, nenhum texto a sugere
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
