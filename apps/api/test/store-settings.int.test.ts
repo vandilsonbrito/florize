@@ -240,14 +240,14 @@ describe('store settings', () => {
       // Other screens change them while this one is open.
       await api.database.query(
         'florize_migrator',
-        'UPDATE tenants SET min_lead_hours = 48, is_pickup_enabled = false WHERE id = $1',
+        'UPDATE tenants SET min_lead_hours = 24, is_pickup_enabled = false WHERE id = $1',
         [stores.a],
       );
 
       const answer = await save(owner, { minLeadHours: 0, isPickupEnabled: true });
 
       expect(answer.status).toBe(200);
-      expect(await readRow(stores.a)).toMatchObject({ minLeadHours: 48, isPickupEnabled: false });
+      expect(await readRow(stores.a)).toMatchObject({ minLeadHours: 24, isPickupEnabled: false });
     });
 
     it('CONF-16 answers 403 to staff and changes nothing', async () => {

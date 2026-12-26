@@ -101,19 +101,18 @@ describe('columns of the store settings', () => {
       `timezone = 'America/Manaus'`,
       'max_advance_days = 10',
       'is_published = true',
+      'min_lead_hours = 4',
     ]) {
       expect(await update(id, assignment), assignment).toHaveLength(1);
     }
   });
 
-  it.each([
-    'id = uuidv7()',
-    'created_at = now()',
-    'min_lead_hours = 0',
-    'is_pickup_enabled = false',
-  ])('CONF-10 the application may not change: %s', async (assignment) => {
-    const id = await createStore();
+  it.each(['id = uuidv7()', 'created_at = now()', 'is_pickup_enabled = false'])(
+    'CONF-10 the application may not change: %s',
+    async (assignment) => {
+      const id = await createStore();
 
-    await expect(update(id, assignment)).rejects.toMatchObject({ code: INSUFFICIENT_PRIVILEGE });
-  });
+      await expect(update(id, assignment)).rejects.toMatchObject({ code: INSUFFICIENT_PRIVILEGE });
+    },
+  );
 });

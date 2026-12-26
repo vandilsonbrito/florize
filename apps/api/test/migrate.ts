@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
@@ -39,7 +39,24 @@ export async function withExtraMigration(
   await cp(join(API_DIR, 'prisma/migrations'), migrations, { recursive: true });
   await mkdir(join(migrations, name));
   await writeFile(join(migrations, name, 'migration.sql'), sql);
+  return toProject(directory);
+}
 
+/** The project's migrations as they were before the one of this name and the later ones. */
+export async function withMigrationsBefore(
+  name: string,
+): Promise<{ configPath: string; remove(): Promise<void> }> {
+  const directory = await mkdtemp(join(tmpdir(), 'florize-migrations-'));
+  await cp(join(API_DIR, 'prisma/migrations'), join(directory, 'migrations'), {
+    recursive: true,
+    filter: (source) => !/\/\d{14}_[^/]*$/.test(source) || basename(source) < name,
+  });
+  return toProject(directory);
+}
+
+/** Writes the configuration that applies the migrations of the directory. */
+async function toProject(directory: string) {
+  const migrations = join(directory, 'migrations');
   const configPath = join(directory, 'prisma.config.mjs');
   await writeFile(
     configPath,
