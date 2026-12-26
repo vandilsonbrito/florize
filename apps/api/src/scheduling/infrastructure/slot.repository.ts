@@ -14,6 +14,24 @@ export interface ReservationRequest {
   maxAdvanceDays: number;
 }
 
+export interface SlotKey {
+  windowId: string;
+  /** As "2027-05-06", in the calendar of the store. */
+  date: string;
+}
+
+/** A time as a date offers it. `id` is the one of the time of the week. */
+export interface DayWindow {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  capacity: number;
+  reserved: number;
+  isBlocked: boolean;
+  /** False when the date keeps a record of its own. */
+  followsWeek: boolean;
+}
+
 /** The records of a time in a date. */
 @Injectable()
 export class SlotRepository {
@@ -24,7 +42,7 @@ export class SlotRepository {
    */
   async createFromWeek(
     { client, tenantId }: TenantTransaction,
-    { windowId, date }: { windowId: string; date: string },
+    { windowId, date }: SlotKey,
   ): Promise<void> {
     await client.$executeRaw`
       INSERT INTO capacity_slots
@@ -109,5 +127,59 @@ export class SlotRepository {
               AND kept.starts_at < other."endsAt"))
       ORDER BY date`;
     return rows.map(({ date }) => date);
+  }
+
+  /**
+   * The times of a date, in the order of their start: its records, and the times of the week that
+   * no record crosses. It is one command, so that both halves see the same moment.
+   */
+  listDay({ client, tenantId }: TenantTransaction, date: string): Promise<DayWindow[]> {
+    return client.$queryRaw<DayWindow[]>`
+      SELECT window_id AS id, to_char(starts_at, 'HH24:MI') AS "startsAt",
+             to_char(ends_at, 'HH24:MI') AS "endsAt", capacity_units AS capacity,
+             reserved_units AS reserved, is_blocked AS "isBlocked", false AS "followsWeek"
+      FROM capacity_slots
+      WHERE tenant_id = ${tenantId}::uuid AND slot_date = ${date}::date
+      UNION ALL
+      SELECT w.id, to_char(w.starts_at, 'HH24:MI'), to_char(w.ends_at, 'HH24:MI'),
+             w.capacity_units, 0, false, true
+      FROM schedule_windows w
+      WHERE w.tenant_id = ${tenantId}::uuid
+        AND w.is_active
+        AND w.weekday = EXTRACT(DOW FROM ${date}::date)
+        AND NOT EXISTS (
+          SELECT 1 FROM capacity_slots kept
+          WHERE kept.tenant_id = w.tenant_id
+            AND kept.slot_date = ${date}::date
+            AND kept.starts_at < w.ends_at
+            AND w.starts_at < kept.ends_at)
+      ORDER BY "startsAt"`;
+  }
+
+  /** Tells if the record took the new places. It does not when they are below what is reserved. */
+  async setCapacity(
+    { client, tenantId }: TenantTransaction,
+    { windowId, date, capacity }: SlotKey & { capacity: number },
+  ): Promise<boolean> {
+    const changed = await client.$executeRaw`
+      UPDATE capacity_slots
+      SET capacity_units = ${capacity}::int
+      WHERE tenant_id = ${tenantId}::uuid
+        AND window_id = ${windowId}::uuid
+        AND slot_date = ${date}::date
+        AND reserved_units <= ${capacity}::int`;
+    return changed === 1;
+  }
+
+  /** What the record of a time in a date keeps reserved, or nothing when there is no record. */
+  async findReserved(
+    { client, tenantId }: TenantTransaction,
+    { windowId, date }: SlotKey,
+  ): Promise<number | undefined> {
+    const record = await client.capacitySlot.findUnique({
+      where: { tenantId_windowId_slotDate: { tenantId, windowId, slotDate: new Date(date) } },
+      select: { reservedUnits: true },
+    });
+    return record?.reservedUnits;
   }
 }

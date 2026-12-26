@@ -58,6 +58,15 @@ export class ScheduleApi {
     return this.api.send('PUT', '/store/schedule', { cookie: person?.cookie, body });
   }
 
+  readDay(date: string, person: Person | null = this.owner) {
+    return this.api.send('GET', `/store/schedule/days/${date}`, { cookie: person?.cookie });
+  }
+
+  adjust(date: string, windowId: string, body: object, person: Person | null = this.owner) {
+    const path = `/store/schedule/days/${date}/windows/${windowId}`;
+    return this.api.send('PUT', path, { cookie: person?.cookie, body });
+  }
+
   /** The times of the week of a store, as the database keeps them, turned off ones included. */
   rows(tenantId = this.stores.a) {
     return this.api.database.queryAsSuperuser<{ id: string; time: string; is_active: boolean }>(

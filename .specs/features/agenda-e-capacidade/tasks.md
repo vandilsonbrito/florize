@@ -210,11 +210,11 @@ T20
 
 **Done when**:
 
-- [ ] 7 reservados aceitam 7 vagas e recusam 6, com `reservedUnits` na resposta
-- [ ] Uma redução e uma reserva simultâneas nunca deixam mais reservas do que vagas, em 20 rodadas
-- [ ] Ajustar uma data não muda a semana nem outra data
-- [ ] Um horário novo escondido por um registro antigo responde 404, sem criar registro
-- [ ] A verificação `full` passa
+- [x] 7 reservados aceitam 7 vagas e recusam 6, com `reservedUnits` na resposta
+- [x] Uma redução e uma reserva simultâneas nunca deixam mais reservas do que vagas, em 20 rodadas
+- [x] Ajustar uma data não muda a semana nem outra data
+- [x] Um horário novo escondido por um registro antigo responde 404, sem criar registro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

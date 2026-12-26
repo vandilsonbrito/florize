@@ -5,7 +5,7 @@ const time = z
   .string({ error: 'INVALID_TIME' })
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: 'INVALID_TIME', abort: true });
 
-const capacity = z
+export const capacity = z
   .int({ error: 'INVALID_CAPACITY' })
   .min(1, 'INVALID_CAPACITY')
   .max(99, 'INVALID_CAPACITY');
