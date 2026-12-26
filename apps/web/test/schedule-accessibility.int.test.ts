@@ -119,8 +119,6 @@ describe('the schedule, from 320 to 1,280 px', () => {
     await blocking.getByLabel('Horário', { exact: true }).selectOption({ label: '14h às 16h' });
     await page.getByText('deixa de seguir a semana padrão').waitFor();
     await findDate(closing).fill(FRIDAY);
-    // The error leaves with the focus, and the button goes up: leave the field before the click.
-    await findDate(closing).blur();
     await findButton(page, 'Fechar data').click();
     await page.getByRole('alertdialog').waitFor();
     await expectUsable(page, 'confirmation of the closing');
