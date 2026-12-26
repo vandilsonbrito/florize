@@ -4,6 +4,8 @@ import { readAmount } from '../../../lib/read-amount';
 const MAX_NAME = 60;
 const MAX_FEE_CENTS = 99_999;
 const CEP_NUMBERS = 8;
+// As the api does: a zero width space, for example, is not a name.
+const ONLY_INVISIBLE = /^[\p{White_Space}\p{Default_Ignorable_Code_Point}]*$/u;
 
 const FEE_EXAMPLE = 'Exemplo: 18,00.';
 
@@ -40,7 +42,7 @@ export function readAreaForm(typed: TypedArea): { values: AreaValues } | { error
 }
 
 function checkName(name: string): AreaErrors {
-  if (!name) return { name: 'Informe o nome da área.' };
+  if (ONLY_INVISIBLE.test(name)) return { name: 'Informe o nome da área.' };
   // As the api does: an emoji is one, and not the two of `length`.
   if ([...name].length > MAX_NAME) return { name: 'Use até 60 caracteres.' };
   return {};

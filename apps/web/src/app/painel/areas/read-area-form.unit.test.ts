@@ -23,6 +23,7 @@ describe('readAreaForm', () => {
 
   it.each([
     ['AREA-14', { name: '  ' }, { name: 'Informe o nome da área.' }],
+    ['AREA-14', { name: '\u200B \u2060' }, { name: 'Informe o nome da área.' }],
     ['AREA-60', { name: 'a'.repeat(61) }, { name: 'Use até 60 caracteres.' }],
     ['AREA-12', { cepStart: '8042000', cepEnd: '' }, { cepStart: SHORT_CEP, cepEnd: SHORT_CEP }],
     [
