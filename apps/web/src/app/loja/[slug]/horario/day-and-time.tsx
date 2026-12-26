@@ -9,8 +9,8 @@ import { WeekNavigation } from './week-navigation';
 const describePlaces = (count: number) =>
   count === 1 ? 'Seu arranjo ocupa 1 vaga.' : `Seus ${count} arranjos ocupam ${count} vagas.`;
 
-const describeNoTimes = (count: number) =>
-  `Não há horários para ${count === 1 ? '1 arranjo' : `${count} arranjos`} nas datas que a loja atende.`;
+const describeNoTimes = (count: number, where: string) =>
+  `Não há horários para ${count === 1 ? '1 arranjo' : `${count} arranjos`} ${where}.`;
 
 export function DayAndTime({
   availability,
@@ -70,8 +70,13 @@ export function DayAndTime({
       )}
       {!availability.firstAvailable && (
         <p className={styles.none}>
-          {describeNoTimes(quantity)}
+          {describeNoTimes(quantity, 'nas datas que a loja atende')}
           {arrangements > 0 && ' Seu carrinho está salvo.'}
+        </p>
+      )}
+      {!selection && availability.firstAvailable && (
+        <p className={styles.none}>
+          {describeNoTimes(quantity, 'nesta semana')} Veja outra semana.
         </p>
       )}
       {day && (

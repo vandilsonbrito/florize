@@ -399,8 +399,8 @@ T18
 
 **Done when**:
 
-- [ ] A frase aparece só quando os dias mostrados não têm horário possível e outra data tem
-- [ ] A frase de HORA-38 continua igual quando nenhuma data serve
+- [x] A frase aparece só quando os dias mostrados não têm horário possível e outra data tem
+- [x] A frase de HORA-38 continua igual quando nenhuma data serve
 - [ ] A verificação `full` passa
 
 **Tests**: integration

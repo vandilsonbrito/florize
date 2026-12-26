@@ -861,4 +861,50 @@ describe('the choice of the day and the time', () => {
     await page.getByRole('heading', { name: 'Página não encontrada' }).waitFor();
     expect(await findFailure(page).count()).toBe(0);
   });
+
+  const FULL_WEEK = 'nesta semana. Veja outra semana.';
+  /** The second week has one vacancy less than what the cart needs; the others serve it. */
+  function fillSecondWeek(quantity: number): void {
+    for (const day of store().days.slice(7, 14)) {
+      day.windows = day.windows.map((item) => ({ ...item, vacancies: quantity - 1 }));
+    }
+  }
+
+  it.each([
+    [0, '1 arranjo'],
+    [1, '1 arranjo'],
+    [2, '2 arranjos'],
+  ])('HORA-77 says that the week shown is full with %i in the cart', async (quantity, words) => {
+    fillSecondWeek(quantity || 1);
+    const page = await open(quantity);
+    expect(await readText(page)).not.toContain(FULL_WEEK);
+
+    await findOtherDate(page).click();
+    await findDay(page, 13).waitFor();
+
+    expect(await readText(page)).toContain(`Não há horários para ${words} ${FULL_WEEK}`);
+    expect(await readText(page)).not.toContain('nas datas que a loja atende');
+
+    await findPrevious(page).click();
+    await findDay(page, 6).waitFor();
+
+    expect(await readText(page)).not.toContain(FULL_WEEK);
+  });
+
+  it('HORA-77 offers no time to use in a full week, and the buttons leave it', async () => {
+    fillSecondWeek(2);
+    const page = await open(2, { width: 320 });
+    await findCep(page).fill('80420000');
+    await findUse(page).waitFor();
+
+    await findOtherDate(page).click();
+    await findDay(page, 13).waitFor();
+
+    expect(await findUse(page).count()).toBe(0);
+    await expectUsable(page, 'a full week at 320 px');
+    await findNext(page).click();
+    await findDay(page, 20).waitFor();
+    expect(await readText(page)).not.toContain(FULL_WEEK);
+    await findUse(page).waitFor();
+  });
 });
