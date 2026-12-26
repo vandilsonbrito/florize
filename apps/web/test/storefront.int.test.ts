@@ -505,6 +505,41 @@ describe('the page of a store', () => {
     });
   });
 
+  describe('the photos of the list', () => {
+    const PHOTOS = 'http://photos.test';
+    const PIXEL = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"/>';
+
+    /** A phone on a store with 24 arrangements, and which of their photos it asked for. */
+    async function openWithPhotos() {
+      api.stores.get(SLUG)!.products = Array.from({ length: 24 }, (_, index) =>
+        product(`p${index}`, `Rosa ${index}`, {
+          photos: [{ id: `photo-${index}`, url: `${PHOTOS}/${index}` }],
+        }),
+      );
+      const asked = new Set<number>();
+      const page = await open({ path: '/healthz' });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.route(`${PHOTOS}/**`, (route) => {
+        asked.add(Number(new URL(route.request().url()).pathname.slice(1)));
+        return route.fulfill({ contentType: 'image/svg+xml', body: PIXEL });
+      });
+      await page.goto(`${browser.url}${PATH}`);
+      await page.locator('#arranjos img').first().waitFor({ state: 'attached' });
+      await page.waitForLoadState('networkidle');
+      return { page, asked };
+    }
+
+    it('VITR-56 asks for the photos far from the screen only when the person gets near', async () => {
+      const { page, asked } = await openWithPhotos();
+
+      // Half of them at most: how far ahead the browser asks is its own choice. expect(asked.size).toBeLessThanOrEqual(12);
+      expect(asked.has(23)).toBe(false);
+      await findCards(page).nth(23).scrollIntoViewIfNeeded();
+
+      await expect.poll(() => asked.has(23)).toBe(true);
+    });
+  });
+
   describe('the header, the top and the footer', () => {
     it.each([390, 1280])(
       'VITR-07 shows the name of the store and the logo of Florize (%i px)',
