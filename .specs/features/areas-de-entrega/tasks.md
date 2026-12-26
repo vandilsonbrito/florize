@@ -403,7 +403,7 @@ T18
 
 **Done when**:
 
-- [ ] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
+- [x] Com a api fora do ar, a consulta responde 503 e o CEP não aparece na saída da web
 - [ ] A verificação `full` passa
 
 **Tests**: integration

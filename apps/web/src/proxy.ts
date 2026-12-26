@@ -3,7 +3,9 @@ import { getApiUrl } from './lib/api-url';
 
 export const config = { matcher: '/api/:path*' };
 
-const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset)-links\//;
+// Their address has a token, or the CEP of a customer.
+const PRIVATE_PATHS =
+  /^\/api\/v1\/((invitation|password-reset)-links\/|store\/areas\/lookup$|stores\/[^/]+\/delivery$)/;
 
 // They are about one connection, and not about what is sent on. `fetch` refuses the last two.
 const HOP_HEADERS = [
@@ -29,8 +31,8 @@ const TIMEOUT_MS = 10_000;
 export function proxy(request: NextRequest): NextResponse | Promise<Response> {
   const { pathname, search } = request.nextUrl;
   const url = new URL(`${pathname}${search}`, getApiUrl());
-  // A rewrite that fails writes the whole address in the log, and the token in it is a secret.
-  return PATHS_WITH_TOKEN.test(pathname) ? forward(request, url) : NextResponse.rewrite(url);
+  // A rewrite that fails writes the whole address in the log.
+  return PRIVATE_PATHS.test(pathname) ? forward(request, url) : NextResponse.rewrite(url);
 }
 
 async function forward(request: NextRequest, url: URL): Promise<Response> {
@@ -47,7 +49,7 @@ async function forward(request: NextRequest, url: URL): Promise<Response> {
     });
     return new Response(answer.body, { status: answer.status, headers: answer.headers });
   } catch (error) {
-    // Only the name: the message and the request can carry the address, which has the token.
+    // Only the name: the message and the request can carry the address.
     console.error(`proxy: the api did not answer (${(error as Error).name})`);
     return Response.json({ code: 'SERVICE_UNAVAILABLE' }, { status: 503 });
   }
