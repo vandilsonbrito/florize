@@ -100,10 +100,10 @@ T20
 
 **Done when**:
 
-- [ ] O banco recusa horários cruzados, vagas fora de 1 a 99, reservado acima das vagas e antecedência diferente de 2, 4 e 24
-- [ ] As três tabelas têm RLS forçado, e a loja A não lê nem grava linha da loja B
-- [ ] A migração roda em um banco com lojas e produtos já gravados
-- [ ] A verificação `full` passa
+- [x] O banco recusa horários cruzados, vagas fora de 1 a 99, reservado acima das vagas e antecedência diferente de 2, 4 e 24
+- [x] As três tabelas têm RLS forçado, e a loja A não lê nem grava linha da loja B
+- [x] A migração roda em um banco com lojas e produtos já gravados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -118,10 +118,10 @@ T20
 
 **Done when**:
 
-- [ ] 8h às 10h e 10h às 12h não se cruzam; 8h às 12h e 11h59 às 13h se cruzam
-- [ ] Às 2h UTC de 7 de maio, hoje em São Paulo é 6 de maio
-- [ ] Fim às 00:00 e fim igual ao início são recusados; 8h30 às 10h15 é aceito
-- [ ] A verificação `quick` passa
+- [x] 8h às 10h e 10h às 12h não se cruzam; 8h às 12h e 11h59 às 13h se cruzam
+- [x] Às 2h UTC de 7 de maio, hoje em São Paulo é 6 de maio
+- [x] Fim às 00:00 e fim igual ao início são recusados; 8h30 às 10h15 é aceito
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -136,11 +136,11 @@ T20
 
 **Done when**:
 
-- [ ] Uma semana recusada não grava horário nem antecedência
-- [ ] Dois salvamentos ao mesmo tempo terminam com uma das duas semanas inteira
-- [ ] Trocar 8h às 12h por dois horários de 2 horas é aceito em um salvamento
-- [ ] Enviar a mesma semana duas vezes não cria nada a mais
-- [ ] A verificação `full` passa
+- [x] Uma semana recusada não grava horário nem antecedência
+- [x] Dois salvamentos ao mesmo tempo terminam com uma das duas semanas inteira
+- [x] Trocar 8h às 12h por dois horários de 2 horas é aceito em um salvamento
+- [x] Enviar a mesma semana duas vezes não cria nada a mais
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -155,11 +155,11 @@ T20
 
 **Done when**:
 
-- [ ] 50 reservas simultâneas para 10 vagas: 10 aceitas e um registro, em três rodadas
-- [ ] Toda recusa deixa o banco igual, sem registro novo
-- [ ] Às 12h00:00 com 2 horas de antecedência, 14h é aceito; um segundo depois, não
-- [ ] Cada condição do comando, retirada de propósito, faz ao menos um teste falhar; o roteiro e o resultado ficam em `validation.md`
-- [ ] A verificação `full` passa
+- [x] 50 reservas simultâneas para 10 vagas: 10 aceitas e um registro, em três rodadas
+- [x] Toda recusa deixa o banco igual, sem registro novo
+- [x] Às 12h00:00 com 2 horas de antecedência, 14h é aceito; um segundo depois, não
+- [x] Cada condição do comando, retirada de propósito, faz ao menos um teste falhar; o roteiro e o resultado ficam em `validation.md`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -174,10 +174,10 @@ T20
 
 **Done when**:
 
-- [ ] Devolver 3 de 10 permite só mais 3
-- [ ] Devolver mais do que o reservado é recusado e não muda nada
-- [ ] Com 0 reservados, o registro continua, e mudar a semana não muda aquela data
-- [ ] A verificação `full` passa
+- [x] Devolver 3 de 10 permite só mais 3
+- [x] Devolver mais do que o reservado é recusado e não muda nada
+- [x] Com 0 reservados, o registro continua, e mudar a semana não muda aquela data
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -192,10 +192,10 @@ T20
 
 **Done when**:
 
-- [ ] Cada data aparece uma vez, de hoje em diante e em ordem
-- [ ] Uma data com registro só de outro horário não entra na lista
-- [ ] Mudar 8h às 12h para 14h às 18h oferece os dois na data com registro; para 10h às 14h, só o antigo
-- [ ] A verificação `full` passa
+- [x] Cada data aparece uma vez, de hoje em diante e em ordem
+- [x] Uma data com registro só de outro horário não entra na lista
+- [x] Mudar 8h às 12h para 14h às 18h oferece os dois na data com registro; para 10h às 14h, só o antigo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -210,11 +210,11 @@ T20
 
 **Done when**:
 
-- [ ] 7 reservados aceitam 7 vagas e recusam 6, com `reservedUnits` na resposta
-- [ ] Uma redução e uma reserva simultâneas nunca deixam mais reservas do que vagas, em 20 rodadas
-- [ ] Ajustar uma data não muda a semana nem outra data
-- [ ] Um horário novo escondido por um registro antigo responde 404, sem criar registro
-- [ ] A verificação `full` passa
+- [x] 7 reservados aceitam 7 vagas e recusam 6, com `reservedUnits` na resposta
+- [x] Uma redução e uma reserva simultâneas nunca deixam mais reservas do que vagas, em 20 rodadas
+- [x] Ajustar uma data não muda a semana nem outra data
+- [x] Um horário novo escondido por um registro antigo responde 404, sem criar registro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -229,12 +229,12 @@ T20
 
 **Done when**:
 
-- [ ] Bloquear mantém os reservados e recusa reserva nova; liberar volta a aceitar
-- [ ] Bloquear duas vezes responde sucesso e não muda nada
-- [ ] Liberar mantém o registro e as vagas
-- [ ] Liberar um horário sem registro não cria um; um horário escondido responde 404 ao bloquear e ao liberar
-- [ ] A lista vem em páginas
-- [ ] A verificação `full` passa
+- [x] Bloquear mantém os reservados e recusa reserva nova; liberar volta a aceitar
+- [x] Bloquear duas vezes responde sucesso e não muda nada
+- [x] Liberar mantém o registro e as vagas
+- [x] Liberar um horário sem registro não cria um; um horário escondido responde 404 ao bloquear e ao liberar
+- [x] A lista vem em páginas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -249,12 +249,12 @@ T20
 
 **Done when**:
 
-- [ ] Reabrir devolve os horários, menos os bloqueados
-- [ ] O fechamento espera uma reserva em andamento, e nenhuma é aceita depois dele
-- [ ] Com reservas emendadas de 20 conexões, o fechamento termina em menos de 2 s
-- [ ] Se o total reservado mudou desde a leitura, responde 409 com o número novo e não fecha
-- [ ] 100 caracteres de motivo são aceitos, e 101 não
-- [ ] A verificação `full` passa
+- [x] Reabrir devolve os horários, menos os bloqueados
+- [x] O fechamento espera uma reserva em andamento, e nenhuma é aceita depois dele
+- [x] Com reservas emendadas de 20 conexões, o fechamento termina em menos de 2 s
+- [x] Se o total reservado mudou desde a leitura, responde 409 com o número novo e não fecha
+- [x] 100 caracteres de motivo são aceitos, e 101 não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -269,10 +269,10 @@ T20
 
 **Done when**:
 
-- [ ] Nas duas ordens da AGEN-86, nunca nasce registro de um horário removido
-- [ ] Toda rota responde 401 sem sessão, 403 para `staff` na escrita e para vínculo revogado, e 404 para outra loja
-- [ ] O motivo da data fechada não aparece em nenhum log
-- [ ] A verificação `full` passa
+- [x] Nas duas ordens da AGEN-86, nunca nasce registro de um horário removido
+- [x] Toda rota responde 401 sem sessão, 403 para `staff` na escrita e para vínculo revogado, e 404 para outra loja
+- [x] O motivo da data fechada não aparece em nenhum log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

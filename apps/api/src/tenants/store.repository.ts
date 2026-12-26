@@ -27,6 +27,13 @@ export interface StoreProfile {
   phone: string | null;
 }
 
+/** What the schedule of the store depends on. */
+export interface StoreSchedule {
+  timezone: string;
+  minLeadHours: number;
+  maxAdvanceDays: number;
+}
+
 const SETTINGS = {
   name: true,
   slug: true,
@@ -82,6 +89,22 @@ export class StoreRepository {
     await client.tenant.update({
       where: { id: tenantId },
       data: { isPublished },
+      select: { id: true },
+    });
+  }
+
+  findSchedule({ client, tenantId }: TenantTransaction): Promise<StoreSchedule> {
+    const select = { timezone: true, minLeadHours: true, maxAdvanceDays: true };
+    return client.tenant.findUniqueOrThrow({ where: { id: tenantId }, select });
+  }
+
+  async updateMinLeadHours(
+    { client, tenantId }: TenantTransaction,
+    minLeadHours: number,
+  ): Promise<void> {
+    await client.tenant.update({
+      where: { id: tenantId },
+      data: { minLeadHours },
       select: { id: true },
     });
   }

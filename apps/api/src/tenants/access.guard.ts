@@ -13,6 +13,7 @@ import {
   type AccessRequest,
   type CurrentAccess,
 } from '../shared/http/access.js';
+import { LoggedChange } from '../shared/http/change-log.js';
 import { MembershipsService } from './memberships.service.js';
 import { StoresService } from './stores.service.js';
 
@@ -43,7 +44,7 @@ export class AccessGuard implements CanActivate {
     request.access =
       level === 'storefront'
         ? await this.findStorefront(request)
-        : await this.findPerson(request, level);
+        : await this.findPerson(request, level, this.reflector.get(LoggedChange, places[0]!));
     return true;
   }
 
@@ -53,7 +54,11 @@ export class AccessGuard implements CanActivate {
     return { store };
   }
 
-  private async findPerson(request: Request, level: AccessLevel): Promise<CurrentAccess> {
+  private async findPerson(
+    request: Request,
+    level: AccessLevel,
+    change?: string,
+  ): Promise<CurrentAccess> {
     const token = readSessionCookie(request);
     const session = token ? await this.sessions.resolve(token) : null;
     if (!session) throw new UnauthenticatedError();
@@ -66,7 +71,7 @@ export class AccessGuard implements CanActivate {
     if (level === 'owner' && store.role !== 'owner') {
       this.log.warn(
         { tenantId: store.tenantId, userId: user.id },
-        'access refused: insufficient role',
+        change ? `${change} refused` : 'access refused: insufficient role',
       );
       throw new ForbiddenError();
     }
