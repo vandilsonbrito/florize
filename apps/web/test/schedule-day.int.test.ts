@@ -193,6 +193,18 @@ describe('a date of the schedule', () => {
     await expectUsable(page, 'below the reserved');
   });
 
+  it('AGEN-63 keeps the page from scrolling to the side with a number to save', async () => {
+    // A blocked time has a long name, so the grid is wider than the window and scrolls.
+    reserveFriday();
+    api.schedule.records[getRecordKey(FRIDAY, '10:00')]!.isBlocked = true;
+    const page = await open(FRIDAY, { width: 320 });
+
+    await findCapacity(page, 'sexta', '10h às 12h, bloqueado').fill('9');
+    await findSave(page, '10h às 12h, bloqueado').waitFor();
+
+    await expectUsable(page, 'a number to save');
+  });
+
   it('AGEN-31 tells one reserved one in the singular', async () => {
     reserveFriday();
     api.schedule.records[getRecordKey(FRIDAY, '10:00')]!.capacity = 10;

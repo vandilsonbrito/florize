@@ -32,8 +32,9 @@
   white-space: nowrap;
 }
 
-/* Holds the hidden name of the column, which would otherwise escape and widen the page. */
-.schedule th {
+/* Holds the hidden texts, as of a column or a button, which would otherwise widen the page. */
+.schedule th,
+.schedule td {
   position: relative;
 }
 
