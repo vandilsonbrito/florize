@@ -169,7 +169,9 @@ describe('the storefront, from 320 to 1,280 px', () => {
   });
 
   it.each(WIDTHS)(`${TITLE}: what stands around the cart at %i px`, async (width) => {
-    await expectUsable(await open(`${STORE}/horario`, width, [ZINIAS]), 'time not ready');
+    const schedule = await open(`${STORE}/horario`, width, [ZINIAS]);
+    await schedule.getByRole('group', { name: 'Dia' }).waitFor();
+    await expectUsable(schedule, 'choice of the time');
 
     const page = await open(PRODUCT, width);
     await page.evaluate(() => {
@@ -226,7 +228,9 @@ describe('the storefront, from 320 to 1,280 px', () => {
     const cart = await open(CART, 640, [ZINIAS]);
     await press(cart, findContinue(cart));
     await cart.waitForURL(`${browser.url}${STORE}/horario`);
-    await press(cart, findLink(cart, 'Voltar à loja'));
+    await press(cart, findLink(cart, 'Voltar'));
+    await cart.waitForURL(`${browser.url}${CART}`);
+    await press(cart, findLink(cart, 'Voltar'));
     await cart.waitForURL(`${browser.url}${STORE}`);
   });
 });

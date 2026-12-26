@@ -1,4 +1,6 @@
 /** The public routes of the fake api, as in `vitrine-e-carrinho/design.md`. */
+import type { AvailableDay } from '../src/app/loja/[slug]/horario/to-picker-days';
+import { answerAvailability, fakeDays } from './fake-availability';
 import { catalog, type Product } from './fake-products';
 
 export interface FakeStore {
@@ -9,6 +11,8 @@ export interface FakeStore {
   pickupAddress: string | null;
   /** From the newest to the oldest. */
   products: Product[];
+  /** Every date from today to the limit of the store. */
+  days: AvailableDay[];
 }
 
 export const SLUG = 'casa-jacinta';
@@ -24,6 +28,7 @@ export const publishedStores = () =>
         phone: '41999990000',
         pickupAddress: null,
         products: catalog(),
+        days: fakeDays(),
       },
     ],
   ]);
@@ -51,11 +56,13 @@ const shown = ({ id, name, description, priceCents, photos }: Product) => ({
 
 export function answerStorefront(stores: Map<string, FakeStore>, route: string) {
   const url = new URL(route.replace('GET ', ''), 'http://localhost');
-  const [, slug = '', products, id] =
-    /^\/api\/v1\/stores\/([^/]+)(\/products)?(?:\/([^/]+))?$/.exec(url.pathname) ?? [];
+  const [, slug = '', resource, id] =
+    /^\/api\/v1\/stores\/([^/]+)(\/products|\/availability)?(?:\/([^/]+))?$/.exec(url.pathname) ??
+    [];
   const store = stores.get(slug);
   if (!store) return NOT_FOUND;
-  if (!products) {
+  if (resource === '/availability') return answerAvailability(store.days, url.searchParams);
+  if (!resource) {
     const { id, name, phone, pickupAddress } = store;
     return { status: 200, body: { id, name, phone, pickupAddress } };
   }

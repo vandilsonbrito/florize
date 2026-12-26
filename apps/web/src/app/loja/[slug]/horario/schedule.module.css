@@ -1,0 +1,47 @@
+.page {
+  composes: page from '../carrinho/cart.module.css';
+}
+
+.header {
+  composes: header from '../carrinho/cart.module.css';
+}
+
+.heading {
+  composes: heading from '../carrinho/cart.module.css';
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-32);
+  padding: var(--espaco-4) var(--espaco-20) var(--espaco-24);
+}
+
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+/* The day and its times stand apart from the grid. */
+.schedule > div:not(:first-child, [role='group']) {
+  margin-top: var(--espaco-16);
+}
+
+.places,
+.none {
+  margin: 0;
+}
+
+.dayBlocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espaco-8);
+}

@@ -1,0 +1,292 @@
+import type { Page } from 'playwright';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { startBrowser, type PageOptions, type TestBrowser } from './browser';
+import { FakeApi } from './fake-api';
+import { fakeWindow } from './fake-availability';
+import { SLUG } from './fake-storefront';
+
+const STORE = `/loja/${SLUG}`;
+const PATH = `${STORE}/horario`;
+const CART_KEY = 'florize:cart:store-casa-jacinta';
+const AVAILABILITY = `GET /api/v1/stores/${SLUG}/availability`;
+
+const line = (productId: string, name: string, quantity: number) => ({
+  id: `line-${productId}`,
+  productId,
+  name,
+  quantity,
+  message: '',
+  seenPriceCents: 18900,
+});
+const cartOf = (quantity: number) =>
+  quantity === 0 ? [] : [line('astromelias', 'Buquê de astromélias', quantity)];
+
+describe('the choice of the day and the time', () => {
+  const api = new FakeApi();
+  let browser: TestBrowser;
+  let pages: Page[] = [];
+
+  beforeAll(async () => {
+    await api.start();
+    browser = await startBrowser(api.url);
+  });
+
+  beforeEach(() => api.reset());
+
+  afterEach(async () => {
+    await Promise.all(pages.map((page) => page.context().close()));
+    pages = [];
+  });
+
+  afterAll(async () => {
+    await browser?.stop();
+    api.stop();
+  });
+
+  async function visit(path: string, quantity: number, options: PageOptions = {}): Promise<Page> {
+    const value = JSON.stringify({ version: 1, items: cartOf(quantity) });
+    const page = await browser.openPage({
+      path,
+      width: 390,
+      storageState: {
+        cookies: [],
+        origins: [{ origin: browser.url, localStorage: [{ name: CART_KEY, value }] }],
+      },
+      ...options,
+    });
+    pages.push(page);
+    return page;
+  }
+
+  async function open(quantity = 2, options: PageOptions = {}): Promise<Page> {
+    const page = await visit(PATH, quantity, options);
+    await findDays(page).first().waitFor();
+    return page;
+  }
+
+  const findDays = (page: Page) => page.getByRole('group', { name: 'Dia' }).getByRole('button');
+  const findDay = (page: Page, day: number) => findDays(page).filter({ hasText: ` ${day} de ` });
+  const findSlots = (page: Page, date: string) =>
+    page.getByRole('group', { name: date }).getByRole('button');
+  const findSlot = (page: Page, hours: string) =>
+    page.getByRole('button', { name: new RegExp(`^${hours}`) });
+  const read = async (locator: ReturnType<typeof findDays>) =>
+    (await locator.allTextContents()).map((text) => text.trim());
+  const readMain = (page: Page) => page.getByRole('main').innerText();
+  const isPressed = (locator: ReturnType<typeof findDays>) => locator.getAttribute('aria-pressed');
+  const asked = () =>
+    api.requests.map((request) => request.route).filter((route) => route.startsWith(AVAILABILITY));
+  const today = () => api.stores.get(SLUG)!.days[0]!;
+
+  it('HORA-01 opens the step from the cart, for the arrangements in it', async () => {
+    const page = await visit(`${STORE}/carrinho`, 2);
+
+    await page.getByRole('button', { name: 'Escolher entrega e horário' }).click();
+    await findDays(page).first().waitFor();
+
+    expect(await page.title()).toBe('Entrega e horário');
+    expect(await page.getByRole('img', { name: 'Etapa 1 de 3' }).count()).toBe(1);
+    expect(await readMain(page)).toContain('Que dia?');
+    expect(await readMain(page)).toContain('Seus 2 arranjos ocupam 2 vagas.');
+    expect(asked()).toEqual([`${AVAILABILITY}?quantity=2`]);
+  });
+
+  it('HORA-14 shows 7 days from today of the store, on a device in another time zone', async () => {
+    const page = await open(2, { timezoneId: 'Pacific/Kiritimati' });
+
+    expect(await read(findDays(page))).toEqual([
+      'qui. 6 de maio, Com vaga',
+      'sex. 7 de maio, Com vaga',
+      'sáb. 8 de maio, Com vaga',
+      'dom. 9 de maio, Esgotado',
+      'seg. 10 de maio, Fechado',
+      'ter. 11 de maio, Com vaga',
+      'qua. 12 de maio, Com vaga',
+    ]);
+  });
+
+  it('HORA-66 opens with the first possible day and time chosen', async () => {
+    today().windows = [fakeWindow('10:00', '12:00', 0)];
+
+    const page = await open();
+
+    expect(await isPressed(findDay(page, 7))).toBe('true');
+    expect(await isPressed(findSlot(page, '10h às 12h'))).toBe('true');
+  });
+
+  it('HORA-04 offers a time with room for the whole cart, with its vacancies', async () => {
+    const page = await open();
+
+    const slot = findSlot(page, '14h às 16h');
+
+    expect(await slot.isEnabled()).toBe(true);
+    expect(await slot.innerText()).toContain('5 vagas');
+  });
+
+  it.each([
+    ['HORA-05', '16h às 18h', 3, 2, 'Só 2 vagas, você precisa de 3'],
+    ['HORA-06', '8h às 10h', 2, 0, 'Esgotado'],
+  ])('%s does not offer %s with %i arrangements', async (_id, hours, quantity, vacancies, note) => {
+    const [from, to] = hours
+      .split(' às ')
+      .map((hour) => `${hour.slice(0, -1).padStart(2, '0')}:00`);
+    today().windows = [fakeWindow(from!, to!, vacancies), fakeWindow('20:00', '22:00', 9)];
+
+    const page = await open(quantity);
+    const slot = findSlot(page, hours);
+
+    expect(await slot.isDisabled()).toBe(true);
+    expect(await slot.innerText()).toContain(note);
+  });
+
+  it('HORA-61 crosses out a time whose lead time is over', async () => {
+    today().windows = [
+      { ...fakeWindow('10:00', '12:00', 5), isPastLeadTime: true },
+      fakeWindow('14:00', '16:00', 5),
+    ];
+
+    const page = await open();
+    const slot = findSlot(page, '10h às 12h');
+
+    expect(await slot.isDisabled()).toBe(true);
+    expect(await slot.innerText()).toContain('Prazo encerrado');
+    expect(
+      await slot.locator('b').evaluate((element) => getComputedStyle(element).textDecorationLine),
+    ).toBe('line-through');
+  });
+
+  it.each([
+    ['HORA-10', 'a closed date', 10, 'Fechado'],
+    ['HORA-62', 'a date with only blocked times', 6, 'Fechado'],
+    ['HORA-63', 'a date with no possible time', 9, 'Esgotado'],
+  ])('%s does not offer %s', async (id, _case, date, note) => {
+    // The api answers a date with only blocked times as closed, without them.
+    if (id === 'HORA-62') Object.assign(today(), { isClosed: true, windows: [] });
+
+    const page = await open();
+    const day = findDay(page, date);
+
+    expect(await day.isDisabled()).toBe(true);
+    expect(await day.textContent()).toContain(note);
+  });
+
+  it('HORA-32 shows the times of the day touched, with the first possible one chosen', async () => {
+    const page = await open();
+    await findSlot(page, '14h às 16h').click();
+
+    await findDay(page, 7).click();
+
+    expect(await read(findSlots(page, 'Sexta, 7 de maio'))).toEqual([
+      '8h às 10h Esgotado',
+      '10h às 12h 5 vagas, selecionado',
+      '14h às 16h 5 vagas',
+      '16h às 18h Só 1 vaga, você precisa de 2',
+    ]);
+  });
+
+  it('HORA-33 marks the time touched and clears the one before', async () => {
+    const page = await open();
+
+    await findSlot(page, '14h às 16h').click();
+
+    expect(await isPressed(findSlot(page, '14h às 16h'))).toBe('true');
+    expect(await findSlot(page, '14h às 16h').innerText()).toContain('5 vagas, selecionado');
+    expect(await isPressed(findSlot(page, '10h às 12h'))).toBe('false');
+    expect(await findSlot(page, '10h às 12h').innerText()).not.toContain('selecionado');
+  });
+
+  it('HORA-50 speaks of one arrangement in the singular', async () => {
+    const page = await open(1);
+
+    expect(await readMain(page)).toContain('Seu arranjo ocupa 1 vaga.');
+    expect(await findSlot(page, '16h às 18h').innerText()).toContain('1 vaga');
+  });
+
+  it('HORA-74 counts every arrangement of the cart after "Ver horários"', async () => {
+    const page = await visit(STORE, 3);
+
+    await page.getByRole('link', { name: 'Ver horários' }).click();
+    await findDays(page).first().waitFor();
+
+    expect(asked()).toEqual([`${AVAILABILITY}?quantity=3`]);
+  });
+
+  it('HORA-67 shows the times for 1 arrangement with the cart empty', async () => {
+    const page = await open(0);
+
+    expect(asked()).toEqual([`${AVAILABILITY}?quantity=1`]);
+    expect(await findSlot(page, '16h às 18h').isEnabled()).toBe(true);
+    expect(await readMain(page)).not.toContain('Seu arranjo');
+  });
+
+  it.each([
+    [1, '1 arranjo'],
+    [6, '6 arranjos'],
+  ])('HORA-38 says that no date serves %i and keeps the cart', async (quantity, words) => {
+    for (const day of api.stores.get(SLUG)!.days) {
+      day.windows = day.windows.map((item) => ({ ...item, vacancies: quantity - 1 }));
+    }
+
+    const page = await open(quantity);
+
+    expect(await readMain(page)).toContain(
+      `Não há horários para ${words} nas datas que a loja atende. Seu carrinho está salvo.`,
+    );
+    expect(await page.evaluate((key) => localStorage.getItem(key), CART_KEY)).toContain(
+      `"quantity":${quantity}`,
+    );
+  });
+
+  it('HORA-39 goes back to the cart with the same items', async () => {
+    const page = await open(2);
+
+    await page.getByRole('link', { name: 'Voltar' }).click();
+
+    await page.waitForURL(`${browser.url}${STORE}/carrinho`);
+    await page.getByRole('heading', { name: '2 arranjos no carrinho' }).waitFor();
+  });
+
+  it('HORA-44 shows blocks while it asks, with nothing to choose', async () => {
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(`${AVAILABILITY}?quantity=2`, { status: 200, body: {}, after });
+    const page = await visit(PATH, 2);
+
+    await page.getByRole('status').filter({ hasText: 'Carregando horários' }).waitFor();
+
+    expect(await findDays(page).count()).toBe(0);
+    expect(await page.getByRole('button', { name: 'Usar este horário' }).count()).toBe(0);
+    api.followContractOn(`${AVAILABILITY}?quantity=2`);
+    release();
+  });
+
+  it('HORA-44 sends nothing about the days before the cart is read', async () => {
+    const html = await (await fetch(`${browser.url}${PATH}`)).text();
+
+    expect(html).toContain('Carregando horários');
+    expect(html).not.toContain('Que dia?');
+    expect(asked()).toEqual([]);
+  });
+
+  it('HORA-44 does not stay loading when the times do not come', async () => {
+    api.answer(`${AVAILABILITY}?quantity=2`, { status: 500 });
+    const page = await visit(PATH, 2);
+    await page.getByRole('heading', { name: 'Não foi possível carregar os horários' }).waitFor();
+    api.followContractOn(`${AVAILABILITY}?quantity=2`);
+
+    await page.getByRole('button', { name: 'Tentar de novo' }).click();
+
+    await findDays(page).first().waitFor();
+  });
+
+  it.each([320, 390, 1280])('HORA-59 has no horizontal scroll at %i px', async (width) => {
+    const page = await open(3, { width });
+
+    const sizes = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      window.innerWidth,
+    ]);
+
+    expect(sizes[0]).toBe(sizes[1]);
+  });
+});

@@ -43,7 +43,10 @@ export function TimeSlotPicker({ selectedSlotId, ...gridProps }: TimeSlotPickerP
   );
 }
 
-type DayGridProps = Omit<TimeSlotPickerProps, 'selectedSlotId'>;
+type DayGridProps = Omit<TimeSlotPickerProps, 'selectedSlotId' | 'onRequestOtherDate'> & {
+  /** Without it, the grid has only the days. */
+  onRequestOtherDate?: () => void;
+};
 
 /** The days alone, for a screen that shows something between them and the slots. */
 export function DayGrid({
@@ -66,10 +69,12 @@ export function DayGrid({
           }
         />
       ))}
-      <button type="button" className={styles.otherDate} onClick={onRequestOtherDate}>
-        <Calendar size={22} />
-        Outra data
-      </button>
+      {onRequestOtherDate && (
+        <button type="button" className={styles.otherDate} onClick={onRequestOtherDate}>
+          <Calendar size={22} />
+          Outra data
+        </button>
+      )}
     </div>
   );
 }

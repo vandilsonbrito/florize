@@ -1,26 +1,25 @@
-import { CalendarClock } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import { Button } from '../../../../components/button/button';
-import { ScreenState } from '../../../../components/screen-state/screen-state';
+import { IconButton } from '../../../../components/icon-button/icon-button';
+import { Logo } from '../../../../components/logo/logo';
 import { readStore } from '../read-store';
-import styles from '../../../error.module.css';
+import { ScheduleView } from './schedule-view';
+import styles from './schedule.module.css';
 
 export const metadata: Metadata = { title: 'Entrega e horário' };
 
-/** Stands in until the choice of delivery and time is built. */
 export default async function SchedulePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  await readStore(slug);
+  const store = await readStore(slug);
 
   return (
-    <main className={styles.page}>
-      <ScreenState
-        icon={<CalendarClock />}
-        title="A escolha de horário ainda não está disponível"
-        action={<Button href={`/loja/${slug}`}>Voltar à loja</Button>}
-      >
-        Seu carrinho está salvo.
-      </ScreenState>
-    </main>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <IconButton href={`/loja/${slug}/carrinho`} label="Voltar" icon={<ArrowLeft />} />
+        <span className={styles.heading}>Entrega e horário</span>
+        <Logo variant="simbolo" height={32} />
+      </header>
+      <ScheduleView slug={slug} storeId={store.id} />
+    </div>
   );
 }

@@ -256,10 +256,10 @@ T17
 
 **Done when**:
 
-- [ ] Com o carrinho vazio, usa 1 arranjo
-- [ ] O primeiro dia e o primeiro horário possíveis abrem marcados
-- [ ] Nada aparece antes de o carrinho ser lido
-- [ ] A verificação `full` passa
+- [x] Com o carrinho vazio, usa 1 arranjo
+- [x] O primeiro dia e o primeiro horário possíveis abrem marcados
+- [x] Nada aparece antes de o carrinho ser lido
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
