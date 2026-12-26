@@ -15,6 +15,8 @@ export interface PageOptions extends Omit<BrowserContextOptions, 'viewport'> {
   block?: string;
   /** Keeps the JavaScript from arriving until then. The page opens without waiting for it. */
   scriptsAfter?: Promise<void>;
+  /** Gives the page as soon as it starts to arrive, as while it shows its loading blocks. */
+  stillArriving?: boolean;
   /**
    * Stops the clock of the page at this moment, as in `2027-05-07T13:00:00Z`. From then on, time
    * only passes with `page.clock.runFor(milliseconds)`.
@@ -45,6 +47,7 @@ export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestB
       width = 1280,
       block,
       scriptsAfter,
+      stillArriving,
       clockStoppedAt,
       ...options
     } = {}) {
@@ -62,9 +65,8 @@ export async function startBrowser(apiUrl = 'http://localhost:1'): Promise<TestB
           await route.continue();
         });
       }
-      await page.goto(`${url}${path}`, {
-        waitUntil: scriptsAfter === undefined ? 'load' : 'domcontentloaded',
-      });
+      const loaded = scriptsAfter === undefined ? 'load' : 'domcontentloaded';
+      await page.goto(`${url}${path}`, { waitUntil: stillArriving ? 'commit' : loaded });
       if (path === COMPONENTS_PAGE) {
         await page.locator('[data-hydrated]').waitFor({ state: 'attached' });
       }

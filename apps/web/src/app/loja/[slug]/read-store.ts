@@ -1,0 +1,28 @@
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { apiFetch } from '../../../lib/api-fetch';
+
+export interface Store {
+  id: string;
+  name: string;
+  /** Only digits, with the area code. */
+  phone: string | null;
+}
+
+// The rule of the api. Anything else could change the path of the request.
+const SLUG = /^[a-z0-9-]+$/;
+
+/**
+ * The published store of the address, asked once for each visit. Every page calls it, and not only
+ * the layout: going from one page to another does not run the layout again.
+ */
+export const readStore = cache(async (slug: string): Promise<Store> => {
+  if (!SLUG.test(slug)) notFound();
+
+  const response = await apiFetch(`/api/v1/stores/${slug}`);
+  if (response.status === 404) notFound();
+  if (!response.ok) throw new Error(`The api answered ${response.status} for a store`);
+  // Only what the pages use goes on to the browser.
+  const { id, name, phone } = (await response.json()) as Store;
+  return { id, name, phone };
+});

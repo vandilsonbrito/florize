@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Photo } from '../photo/photo';
 import styles from './product-card.module.css';
 
 export interface ProductCardProps {
@@ -11,9 +12,9 @@ export interface ProductCardProps {
 
 export function ProductCard({ href, name, price, photo }: ProductCardProps) {
   return (
-    <Link href={href} className={styles.card}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- the photos come from another server, in their final size */}
-      <img className={styles.photo} src={photo.src} alt="" />
+    // The page is built on each visit: asking for every one before a click would only cost.
+    <Link href={href} className={styles.card} prefetch={false}>
+      <Photo className={styles.photo!} src={photo.src} name={name} lazy />
       <span className={styles.text}>
         <strong className={styles.name}>{name} </strong>
         <span className={styles.price}>{price}</span>
