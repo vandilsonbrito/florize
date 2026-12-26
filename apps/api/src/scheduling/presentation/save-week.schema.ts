@@ -1,6 +1,5 @@
 import { z } from 'zod';
-import { endsAfterStart } from '../domain/week.js';
-import { MAX_WINDOWS } from '../infrastructure/week.repository.js';
+import { endsAfterStart, MAX_WINDOWS } from '../domain/week.js';
 
 const time = z
   .string({ error: 'INVALID_TIME' })

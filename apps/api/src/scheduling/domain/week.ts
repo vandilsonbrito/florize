@@ -7,6 +7,9 @@ export interface WeekWindow {
   capacity: number;
 }
 
+// 24 times in each of the 7 weekdays, the most that the api accepts.
+export const MAX_WINDOWS = 168;
+
 /** "HH:MM" sorts as text. An end at midnight is before every start, so it is refused too. */
 export const endsAfterStart = ({ startsAt, endsAt }: { startsAt: string; endsAt: string }) =>
   endsAt > startsAt;

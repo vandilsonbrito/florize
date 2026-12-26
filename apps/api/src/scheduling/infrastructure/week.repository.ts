@@ -1,10 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction } from '../../shared/database/database.service.js';
-import type { WeekWindow } from '../domain/week.js';
+import { MAX_WINDOWS, type WeekWindow } from '../domain/week.js';
 import { toClock } from './clock.js';
-
-// 24 times in each of the 7 weekdays, the most that the api accepts.
-export const MAX_WINDOWS = 168;
 
 @Injectable()
 export class WeekRepository {
