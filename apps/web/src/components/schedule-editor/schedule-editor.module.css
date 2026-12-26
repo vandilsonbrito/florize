@@ -3,6 +3,8 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: 15px;
+  /* Inside a card, which breaks long words anywhere, the columns would get one letter wide. */
+  overflow-wrap: normal;
 }
 
 .schedule th,

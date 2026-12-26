@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
+import { createSchedule, followSchedule } from './fake-schedule';
 import { answerStorefront, publishedStores } from './fake-storefront';
 
 const SESSION_COOKIE = '__Host-florize_session';
@@ -155,6 +156,9 @@ export class FakeApi {
   /** The products that are not archived, from the newest to the oldest. */
   products: Product[] = [];
 
+  /** The agenda of the store of the signed in person. */
+  schedule = createSchedule();
+
   /** What the public pages show. */
   stores = publishedStores();
 
@@ -218,6 +222,7 @@ export class FakeApi {
     this.resetTeam();
     this.products = catalog();
     this.stores = publishedStores();
+    this.schedule = createSchedule();
     this.photoCount = 0;
     this.resetTokens = new Set([RESET_TOKEN]);
     this.invitationLinks = new Map([[INVITATION_TOKEN, ANDRE_LINK]]);
@@ -301,6 +306,7 @@ export class FakeApi {
           return authorizePhoto(body, `${this.url}${STORAGE_PATH}photo-${++this.photoCount}`);
         }
         if (route.includes('/products')) return this.followProductContract(route, body);
+        if (route.includes('/store/schedule')) return followSchedule(this.schedule, route);
         return this.followTeamContract(route, body);
     }
   }
