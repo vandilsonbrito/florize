@@ -91,6 +91,104 @@ describe('Field', () => {
     expect(await email.getAttribute('aria-describedby')).toBeNull();
   });
 
+  /** The button below the field, which notes the click that reaches it. */
+  async function watchButton(page: Page) {
+    const button = findExample(page, 'field').getByRole('button', { name: 'Salvar e-mail' });
+    await button.evaluate((element) =>
+      element.addEventListener('click', () => (element.dataset.clicked = 'true')),
+    );
+    return button;
+  }
+
+  /** Holds the mouse down on the button until the field has lost the focus. */
+  async function pressButton(page: Page, button: Locator) {
+    await button.scrollIntoViewIfNeeded();
+    const box = await button.boundingBox();
+    if (!box) throw new Error('The button is not visible.');
+    // Near the lower edge: a button that goes up leaves this point.
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4);
+    await page.mouse.down();
+    await button.and(page.locator(':focus')).waitFor();
+  }
+
+  const wasClicked = (button: Locator) => button.getAttribute('data-clicked');
+
+  it('DSYS-64 keeps the button in place while it is clicked, then removes the error', async () => {
+    const { page, email, message } = await openEmail();
+    const button = await watchButton(page);
+    await leaveWithError(page, email, message);
+    await email.press('End');
+    await email.pressSequentially('.com');
+
+    await pressButton(page, button);
+    await page.mouse.up();
+
+    await message.waitFor({ state: 'detached' });
+    expect(await wasClicked(button)).toBe('true');
+  });
+
+  it('DSYS-62 shows the new error only after the click that left the field', async () => {
+    const { page, email, message } = await openEmail();
+    const button = await watchButton(page);
+    await email.pressSequentially('rafael@exemplo');
+
+    await pressButton(page, button);
+    expect(await message.count()).toBe(0);
+    await page.mouse.up();
+
+    await message.waitFor();
+    expect(await wasClicked(button)).toBe('true');
+  });
+
+  it('DSYS-62 has the new error in place when the click acts, as a form needs', async () => {
+    const { page, email } = await openEmail();
+    const button = await watchButton(page);
+    await button.evaluate(
+      (element, input) =>
+        element.addEventListener('click', () => {
+          element.dataset.sawError = String(input?.getAttribute('aria-invalid') === 'true');
+        }),
+      await email.elementHandle(),
+    );
+    await email.pressSequentially('rafael@exemplo');
+
+    await pressButton(page, button);
+    await page.mouse.up();
+
+    expect(await button.getAttribute('data-saw-error')).toBe('true');
+  });
+
+  it('DSYS-64 removes the error when the mouse is released outside the window', async () => {
+    const { page, email, message } = await openEmail();
+    const button = await watchButton(page);
+    await leaveWithError(page, email, message);
+    await email.press('End');
+    await email.pressSequentially('.com');
+
+    await pressButton(page, button);
+    await page.mouse.move(-20, -20);
+    await page.mouse.up();
+
+    await message.waitFor({ state: 'detached' });
+    expect(await wasClicked(button)).toBeNull();
+  });
+
+  it('DSYS-64 keeps the button in place while it is touched', async () => {
+    const page = await browser.openPage({ hasTouch: true });
+    const example = findExample(page, 'field');
+    const email = example.getByLabel('E-mail');
+    const message = example.getByText(MESSAGE);
+    const button = await watchButton(page);
+    await leaveWithError(page, email, message);
+    await email.press('End');
+    await email.pressSequentially('.com');
+
+    await button.tap({ position: { x: 20, y: 40 } });
+
+    await message.waitFor({ state: 'detached' });
+    expect(await wasClicked(button)).toBe('true');
+  });
+
   it.each([
     ['E-mail', 48],
     ['Nome de quem recebe', 52],

@@ -8,30 +8,33 @@ datasource db {
 }
 
 model Tenant {
-  id              String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
-  name            String
-  slug            String       @unique
-  timezone        String       @default("America/Sao_Paulo")
-  phone           String?
-  pickupAddress   String?      @map("pickup_address")
-  isPickupEnabled Boolean      @default(true) @map("is_pickup_enabled")
-  minLeadHours    Int          @default(2) @map("min_lead_hours")
-  maxAdvanceDays  Int          @default(30) @map("max_advance_days")
-  isPublished     Boolean      @default(false) @map("is_published")
-  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  memberships     Membership[]
-  invitations     Invitation[]
-  products        Product[]
+  id               String            @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name             String
+  slug             String            @unique
+  timezone         String            @default("America/Sao_Paulo")
+  phone            String?
+  pickupAddress    String?           @map("pickup_address")
+  isPickupEnabled  Boolean           @default(true) @map("is_pickup_enabled")
+  minLeadHours     Int               @default(2) @map("min_lead_hours")
+  maxAdvanceDays   Int               @default(30) @map("max_advance_days")
+  isPublished      Boolean           @default(false) @map("is_published")
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  memberships      Membership[]
+  invitations      Invitation[]
+  products         Product[]
+  scheduleWindows  ScheduleWindow[]
+  capacitySlots    CapacitySlot[]
+  scheduleClosures ScheduleClosure[]
 
   @@map("tenants")
 }
 
 model User {
-  id           String       @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  id           String              @id @default(dbgenerated("uuidv7()")) @db.Uuid
   name         String
-  email        String       @unique
-  passwordHash String       @map("password_hash")
-  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  email        String              @unique
+  passwordHash String              @map("password_hash")
+  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
   memberships  Membership[]
   sessions     Session[]
   invitations  Invitation[]
@@ -138,4 +141,49 @@ model ProductImage {
   @@id([tenantId, id])
   @@unique([tenantId, productId, position], map: "product_images_product_idx")
   @@map("product_images")
+}
+
+model ScheduleWindow {
+  tenantId      String         @map("tenant_id") @db.Uuid
+  id            String         @default(dbgenerated("uuidv7()")) @db.Uuid
+  weekday       Int            @db.SmallInt
+  startsAt      DateTime       @map("starts_at") @db.Time(0)
+  endsAt        DateTime       @map("ends_at") @db.Time(0)
+  capacityUnits Int            @map("capacity_units")
+  isActive      Boolean        @default(true) @map("is_active")
+  tenant        Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  slots         CapacitySlot[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, weekday, startsAt, endsAt], map: "schedule_windows_time_key")
+  @@map("schedule_windows")
+}
+
+model CapacitySlot {
+  tenantId      String         @map("tenant_id") @db.Uuid
+  id            String         @default(dbgenerated("uuidv7()")) @db.Uuid
+  windowId      String         @map("window_id") @db.Uuid
+  slotDate      DateTime       @map("slot_date") @db.Date
+  startsAt      DateTime       @map("starts_at") @db.Time(0)
+  endsAt        DateTime       @map("ends_at") @db.Time(0)
+  capacityUnits Int            @map("capacity_units")
+  reservedUnits Int            @default(0) @map("reserved_units")
+  isBlocked     Boolean        @default(false) @map("is_blocked")
+  tenant        Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  window        ScheduleWindow @relation(fields: [tenantId, windowId], references: [tenantId, id], onDelete: Restrict)
+
+  @@id([tenantId, id])
+  @@unique([tenantId, windowId, slotDate], map: "capacity_slots_window_date_key")
+  @@index([tenantId, slotDate], map: "capacity_slots_date_idx")
+  @@map("capacity_slots")
+}
+
+model ScheduleClosure {
+  tenantId   String   @map("tenant_id") @db.Uuid
+  closedDate DateTime @map("closed_date") @db.Date
+  reason     String?
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, closedDate])
+  @@map("schedule_closures")
 }

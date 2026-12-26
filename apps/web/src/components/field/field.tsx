@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { joinClasses } from '../../lib/join-classes';
+import { runAfterPress } from './after-press';
 import styles from './field.module.css';
 import { getVisibleError } from './visible-error';
 
@@ -64,7 +65,7 @@ export function Field({
     <div
       className={joinClasses(styles.field, size === 'large' && styles.large)}
       onChange={startEditing}
-      onBlur={() => setIsEditing(false)}
+      onBlur={() => runAfterPress(() => setIsEditing(false))}
       onKeyDown={stopEditingOnEnter}
     >
       <label htmlFor={id} className={styles.label}>
