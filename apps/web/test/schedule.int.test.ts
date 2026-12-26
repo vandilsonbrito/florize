@@ -436,6 +436,7 @@ describe('the week of the schedule', () => {
     await page.getByText('Agenda salva.').waitFor();
     expect(readSent()).toEqual([{ minLeadHours: 2, windows: windowOn([2], '08:00', '10:00', 3) }]);
     await page.reload();
+    await page.getByRole('rowheader', { name: '8h às 10h' }).waitFor();
     expect(await readRow(page, '8h às 10h')).toContain('3');
   });
 
