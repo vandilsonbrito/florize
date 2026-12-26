@@ -115,10 +115,10 @@ T17
 
 **Done when**:
 
-- [ ] Data antes de hoje ou depois do limite cai na ponta mais próxima
-- [ ] O último grupo termina no limite
-- [ ] Horário com menos vagas que a quantidade não é o primeiro possível
-- [ ] A verificação `quick` passa
+- [x] Data antes de hoje ou depois do limite cai na ponta mais próxima
+- [x] O último grupo termina no limite
+- [x] Horário com menos vagas que a quantidade não é o primeiro possível
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
