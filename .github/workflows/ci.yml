@@ -85,6 +85,10 @@ jobs:
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: Build
         run: pnpm build
+      # Docker creates a network card for each container. With an IPv6 address on it, Chromium sees
+      # another network and drops the files that a page is loading (ERR_NETWORK_CHANGED).
+      - name: Keep IPv6 out of new network cards
+        run: sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
       - name: Run the tests of the pages
         run: pnpm exec vitest run --project web --project web-speed --reporter=verbose
 
