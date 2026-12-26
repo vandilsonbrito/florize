@@ -73,9 +73,15 @@ describe('continuous integration', () => {
     ]);
     expect(commandsOf('integration')).toEqual([
       'pnpm install --frozen-lockfile',
+      'pnpm build',
+      'pnpm exec vitest run --project integration --reporter=verbose',
+    ]);
+    expect(commandsOf('web')).toEqual([
+      'pnpm install --frozen-lockfile',
       // The browser of the version in the lockfile, and no other one.
       'pnpm exec playwright install --with-deps --only-shell chromium',
-      'pnpm test:integration --reporter=verbose',
+      'pnpm build',
+      'pnpm exec vitest run --project web --project web-speed --reporter=verbose',
     ]);
   });
 
@@ -87,6 +93,17 @@ describe('continuous integration', () => {
     expect(scripts['test:integration']).toBe(
       'pnpm build && vitest run --project integration --project web --project web-speed',
     );
+  });
+
+  it('FUND-12 leaves out none of the projects of `pnpm test:integration`', async () => {
+    const { scripts } = JSON.parse(await readText('package.json')) as {
+      scripts: Record<string, string>;
+    };
+    const projectsOf = (command: string) =>
+      [...command.matchAll(/--project (\S+)/g)].map(([, project]) => project).sort();
+
+    const commands = [...commandsOf('integration'), ...commandsOf('web')].join('\n');
+    expect(projectsOf(commands)).toEqual(projectsOf(scripts['test:integration']!));
   });
 
   it('FUND-12 skips no job in a pull request and forgives no failure', () => {
