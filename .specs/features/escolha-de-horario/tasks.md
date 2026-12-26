@@ -133,11 +133,11 @@ T17
 
 **Done when**:
 
-- [ ] Quantidade 0, 21, 1,5 e texto respondem 422
-- [ ] O motivo da data fechada não aparece em nenhuma parte da resposta
-- [ ] Consultar não cria nem muda registro
-- [ ] Com 365 dias de limite, a resposta traz 7 dias
-- [ ] A verificação `full` passa
+- [x] Quantidade 0, 21, 1,5 e texto respondem 422
+- [x] O motivo da data fechada não aparece em nenhuma parte da resposta
+- [x] Consultar não cria nem muda registro
+- [x] Com 365 dias de limite, a resposta traz 7 dias
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -20,6 +20,7 @@ import { ClosuresController } from './presentation/closures.controller.js';
 import { DaysController } from './presentation/days.controller.js';
 import { DeliveryAreasController } from './presentation/delivery-areas.controller.js';
 import { ScheduleController } from './presentation/schedule.controller.js';
+import { StorefrontAvailabilityController } from './presentation/storefront-availability.controller.js';
 import { StorefrontDeliveryController } from './presentation/storefront-delivery.controller.js';
 
 /** When each store prepares its arrangements, how many fit and where they are delivered. */
@@ -31,6 +32,7 @@ import { StorefrontDeliveryController } from './presentation/storefront-delivery
     ClosuresController,
     DeliveryAreasController,
     StorefrontDeliveryController,
+    StorefrontAvailabilityController,
   ],
   providers: [
     ReadAvailability,
