@@ -239,6 +239,7 @@ describe('the choice of the day and the time', () => {
     expect(await readMain(page)).toContain(
       `Não há horários para ${words} nas datas que a loja atende. Seu carrinho está salvo.`,
     );
+    expect(await readMain(page)).not.toContain('nesta semana');
     expect(await page.evaluate((key) => localStorage.getItem(key), CART_KEY)).toContain(
       `"quantity":${quantity}`,
     );
