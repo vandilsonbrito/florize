@@ -8,6 +8,7 @@ import type { ListedProduct } from '../storefront-products';
 import { CartItems } from './cart-items';
 import { EmptyCart } from './empty-cart';
 import styles from './cart.module.css';
+import { takeTitleFocus } from './title-focus';
 import { usePriceCheck } from './use-price-check';
 
 export function CartView({
@@ -30,6 +31,11 @@ export function CartView({
     if (!isRemoving.current) return;
     isRemoving.current = false;
     title.current?.focus();
+  }, [cart.items]);
+
+  // Also when the person came with a button that is not on this page.
+  useLayoutEffect(() => {
+    if (cart.items && takeTitleFocus()) title.current?.focus();
   }, [cart.items]);
 
   function remove(id: string) {
