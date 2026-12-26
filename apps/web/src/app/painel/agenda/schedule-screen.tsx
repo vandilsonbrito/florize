@@ -24,12 +24,14 @@ import { WeekTab } from './week-tab';
 
 interface ScheduleScreenProps {
   week: Week;
+  /** Only the owner changes the schedule. The staff reads it. */
+  canEdit: boolean;
   /** The date of the address of the page, as it came. */
   linkedDate?: string | string[];
 }
 
 /** Holds what was typed in both tabs, which is lost when it lives inside one of them. */
-export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
+export function ScheduleScreen({ week, canEdit, linkedDate }: ScheduleScreenProps) {
   const [rows, setRows] = useState(() => toRows(week.windows));
   const [minLeadHours, setMinLeadHours] = useState(week.minLeadHours);
   const [openTab, setOpenTab] = useState(linkedDate === undefined ? 'week' : 'day');
@@ -76,13 +78,15 @@ export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
   return (
     <div className={styles.page}>
       <ScheduleHeader>
-        <Button
-          disabled={!isReady}
-          saving={saving.isSaving}
-          onClick={() => void saving.save().then(read.reload)}
-        >
-          Salvar agenda
-        </Button>
+        {canEdit && (
+          <Button
+            disabled={!isReady}
+            saving={saving.isSaving}
+            onClick={() => void saving.save().then(read.reload)}
+          >
+            Salvar agenda
+          </Button>
+        )}
       </ScheduleHeader>
       {refusal && (
         <Alert tone="error" title={refusal.title}>
@@ -106,6 +110,7 @@ export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
             label: 'Semana padrão',
             content: (
               <WeekTab
+                canEdit={canEdit}
                 rows={rows}
                 onRowsChange={setRows}
                 windowPanel={windowPanel}
@@ -119,6 +124,7 @@ export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
             label: 'Por data',
             content: (
               <DayTab
+                canEdit={canEdit}
                 date={date}
                 typedDate={typedDate}
                 onDateChange={changeDate}

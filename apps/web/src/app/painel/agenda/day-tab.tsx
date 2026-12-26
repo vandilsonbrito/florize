@@ -17,6 +17,7 @@ import type { useDay } from './use-day';
 import type { useDayChanges } from './use-day-changes';
 
 interface DayTabProps {
+  canEdit: boolean;
   date: string;
   /** What the field shows, which may not be a whole date yet. */
   typedDate: string;
@@ -28,7 +29,7 @@ interface DayTabProps {
 }
 
 export function DayTab(props: DayTabProps) {
-  const { date, typedDate, onDateChange, read, changes, closing, blocking } = props;
+  const { canEdit, date, typedDate, onDateChange, read, changes, closing, blocking } = props;
   return (
     <div className={styles.panel}>
       <Card title={`Horários de ${formatDate(date)}`}>
@@ -41,19 +42,19 @@ export function DayTab(props: DayTabProps) {
               onChange={(event) => onDateChange(event.target.value)}
             />
           </div>
-          <DayContent read={read} changes={changes} />
+          <DayContent canEdit={canEdit} read={read} changes={changes} />
           <Refusal date={date} changes={changes} />
         </div>
       </Card>
       <div className={styles.cards}>
-        <ClosuresCard closing={closing} date={date} />
-        <BlocksCard blocking={blocking} date={date} />
+        <ClosuresCard canEdit={canEdit} closing={closing} date={date} />
+        <BlocksCard canEdit={canEdit} blocking={blocking} date={date} />
       </div>
     </div>
   );
 }
 
-function DayContent({ read, changes }: Pick<DayTabProps, 'read' | 'changes'>) {
+function DayContent({ canEdit, read, changes }: Pick<DayTabProps, 'canEdit' | 'read' | 'changes'>) {
   const { day, hasFailed, reload } = read;
   if (hasFailed) return <DayFailure onRetry={reload} />;
   if (!day) {
@@ -71,7 +72,7 @@ function DayContent({ read, changes }: Pick<DayTabProps, 'read' | 'changes'>) {
       {day.windows.length === 0 ? (
         <p className={styles.note}>Não há horários neste dia.</p>
       ) : (
-        <DayWindows day={day} readOnly={day.isPast} changes={changes} />
+        <DayWindows day={day} readOnly={!canEdit || day.isPast} changes={changes} />
       )}
     </>
   );

@@ -12,6 +12,7 @@ import { WEEKDAYS } from './week-rows';
 import { WindowForm } from './window-form';
 
 interface WeekTabProps {
+  canEdit: boolean;
   rows: ScheduleRow[];
   onRowsChange(rows: ScheduleRow[]): void;
   minLeadHours: number;
@@ -20,7 +21,7 @@ interface WeekTabProps {
 }
 
 export function WeekTab(props: WeekTabProps) {
-  const { rows, onRowsChange, minLeadHours, onMinLeadHoursChange, windowPanel } = props;
+  const { canEdit, rows, onRowsChange, minLeadHours, onMinLeadHoursChange, windowPanel } = props;
   const { panel, open, addButton } = windowPanel;
 
   return (
@@ -28,14 +29,16 @@ export function WeekTab(props: WeekTabProps) {
       <Card
         title="Vagas por semana"
         actions={
-          <Button
-            ref={addButton}
-            variant="outline"
-            icon={<Plus />}
-            onClick={(event) => open('add', event)}
-          >
-            Novo horário
-          </Button>
+          canEdit && (
+            <Button
+              ref={addButton}
+              variant="outline"
+              icon={<Plus />}
+              onClick={(event) => open('add', event)}
+            >
+              Novo horário
+            </Button>
+          )
         }
       >
         {rows.length === 0 ? (
@@ -45,23 +48,28 @@ export function WeekTab(props: WeekTabProps) {
             label="Vagas por semana"
             columns={WEEKDAYS}
             rows={rows}
+            readOnly={!canEdit}
             onCapacityChange={(rowId, day, capacity) =>
               onRowsChange(changeCapacity(rows, rowId, day, capacity))
             }
-            rowActions={(row) => (
-              <>
-                <IconButton
-                  label={`Editar ${row.label}`}
-                  icon={<Pencil />}
-                  onClick={(event) => open('edit', event, row)}
-                />
-                <IconButton
-                  label={`Remover ${row.label}`}
-                  icon={<Trash2 />}
-                  onClick={(event) => open('remove', event, row)}
-                />
-              </>
-            )}
+            rowActions={
+              canEdit
+                ? (row) => (
+                    <>
+                      <IconButton
+                        label={`Editar ${row.label}`}
+                        icon={<Pencil />}
+                        onClick={(event) => open('edit', event, row)}
+                      />
+                      <IconButton
+                        label={`Remover ${row.label}`}
+                        icon={<Trash2 />}
+                        onClick={(event) => open('remove', event, row)}
+                      />
+                    </>
+                  )
+                : undefined
+            }
           />
         )}
         {panel && (
@@ -73,7 +81,7 @@ export function WeekTab(props: WeekTabProps) {
         )}
       </Card>
       <div className={styles.cards}>
-        <LeadTime hours={minLeadHours} onChange={onMinLeadHoursChange} />
+        <LeadTime hours={minLeadHours} onChange={canEdit ? onMinLeadHoursChange : undefined} />
       </div>
     </div>
   );

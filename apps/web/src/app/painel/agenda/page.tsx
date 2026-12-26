@@ -17,21 +17,26 @@ interface PageProps {
 }
 
 export default async function Page({ searchParams }: PageProps) {
-  await requireStore();
+  const { store } = await requireStore();
   const { data } = await searchParams;
 
   return (
     <DashboardShell>
       <Suspense fallback={<ScheduleSkeleton />}>
-        <Schedule linkedDate={data} />
+        <Schedule canEdit={store.role === 'owner'} linkedDate={data} />
       </Suspense>
     </DashboardShell>
   );
 }
 
-async function Schedule({ linkedDate }: { linkedDate?: string | string[] }) {
+interface ScheduleProps {
+  canEdit: boolean;
+  linkedDate?: string | string[];
+}
+
+async function Schedule(props: ScheduleProps) {
   const response = await apiFetch('/api/v1/store/schedule', { headers: await getSessionHeaders() });
   if (!response.ok) throw new Error(`GET /store/schedule answered ${response.status}`);
   const week = (await response.json()) as Week;
-  return <ScheduleScreen week={week} linkedDate={linkedDate} />;
+  return <ScheduleScreen week={week} {...props} />;
 }

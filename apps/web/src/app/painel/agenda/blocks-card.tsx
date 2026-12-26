@@ -14,12 +14,13 @@ import type { BlocksControl } from './use-blocks';
 import { formatWindow } from './week-rows';
 
 interface BlocksCardProps {
+  canEdit: boolean;
   blocking: BlocksControl;
   /** The date that the form starts with. */
   date: string;
 }
 
-export function BlocksCard({ blocking, date }: BlocksCardProps) {
+export function BlocksCard({ canEdit, blocking, date }: BlocksCardProps) {
   const { list, draft, refusal } = blocking;
   const form = useRef<HTMLFormElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -52,24 +53,29 @@ export function BlocksCard({ blocking, date }: BlocksCardProps) {
                   <strong className={styles.line}>{name}</strong>
                   <span className={styles.detail}>{describeBlocked(block.reserved)}</span>
                 </div>
-                <Button
-                  variant="secondary"
-                  onClick={() => void blocking.free(block).then((isDone) => isDone && follow(true))}
-                >
-                  Liberar<span className="visually-hidden"> {name}</span>
-                </Button>
+                {canEdit && (
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      void blocking.free(block).then((isDone) => isDone && follow(true))
+                    }
+                  >
+                    Liberar<span className="visually-hidden"> {name}</span>
+                  </Button>
+                )}
               </li>
             );
           }}
         </CardList>
         {refusal && <Alert tone="error" title={refusal} />}
-        {draft ? (
-          <BlockForm ref={form} blocking={blocking} onGiveUp={giveUp} onDone={follow} />
-        ) : (
-          <Button ref={opener} variant="outline" icon={<Ban />} onClick={open}>
-            Bloquear um horário
-          </Button>
-        )}
+        {canEdit &&
+          (draft ? (
+            <BlockForm ref={form} blocking={blocking} onGiveUp={giveUp} onDone={follow} />
+          ) : (
+            <Button ref={opener} variant="outline" icon={<Ban />} onClick={open}>
+              Bloquear um horário
+            </Button>
+          ))}
       </div>
     </Card>
   );

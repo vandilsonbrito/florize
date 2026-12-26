@@ -9,25 +9,38 @@ const OPTIONS = [
 
 interface LeadTimeProps {
   hours: number;
-  onChange(hours: number): void;
+  /** Without it, the value is only read. */
+  onChange?(hours: number): void;
 }
+
+const HELP = 'Depois disso, o horário aparece como encerrado na vitrine.';
 
 export function LeadTime({ hours, onChange }: LeadTimeProps) {
   return (
     <Card title="Antecedência mínima">
-      <Field
-        as="select"
-        label="O cliente pode comprar até"
-        help="Depois disso, o horário aparece como encerrado na vitrine."
-        value={hours}
-        onChange={(event) => onChange(Number(event.target.value))}
-      >
-        {OPTIONS.map((option) => (
-          <option key={option.hours} value={option.hours}>
-            {option.label}
-          </option>
-        ))}
-      </Field>
+      {onChange ? (
+        <Field
+          as="select"
+          label="O cliente pode comprar até"
+          help={HELP}
+          value={hours}
+          onChange={(event) => onChange(Number(event.target.value))}
+        >
+          {OPTIONS.map((option) => (
+            <option key={option.hours} value={option.hours}>
+              {option.label}
+            </option>
+          ))}
+        </Field>
+      ) : (
+        <>
+          <p>
+            O cliente pode comprar até{' '}
+            <strong>{OPTIONS.find((option) => option.hours === hours)?.label}</strong>.
+          </p>
+          <p>{HELP}</p>
+        </>
+      )}
     </Card>
   );
 }

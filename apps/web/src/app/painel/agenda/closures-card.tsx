@@ -14,12 +14,13 @@ import styles from './schedule.module.css';
 import type { ClosuresControl } from './use-closures';
 
 interface ClosuresCardProps {
+  canEdit: boolean;
   closing: ClosuresControl;
   /** The date that the form starts with. */
   date: string;
 }
 
-export function ClosuresCard({ closing, date }: ClosuresCardProps) {
+export function ClosuresCard({ canEdit, closing, date }: ClosuresCardProps) {
   const { list, draft, refusal } = closing;
   const titleId = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -56,57 +57,60 @@ export function ClosuresCard({ closing, date }: ClosuresCardProps) {
                 <strong className={styles.line}>{formatDate(closure.date)}</strong>
                 {closure.reason && <span className={styles.detail}>{closure.reason}</span>}
               </div>
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  void closing.reopen(closure.date).then((isDone) => isDone && follow(true))
-                }
-              >
-                Reabrir<span className="visually-hidden"> {formatDate(closure.date)}</span>
-              </Button>
+              {canEdit && (
+                <Button
+                  variant="secondary"
+                  onClick={() =>
+                    void closing.reopen(closure.date).then((isDone) => isDone && follow(true))
+                  }
+                >
+                  Reabrir<span className="visually-hidden"> {formatDate(closure.date)}</span>
+                </Button>
+              )}
             </li>
           )}
         </CardList>
         {refusal && <Alert tone="error" title={refusal} />}
-        {draft ? (
-          <form
-            ref={form}
-            noValidate
-            aria-labelledby={titleId}
-            className={styles.form}
-            onSubmit={submit}
-          >
-            <h3 id={titleId} className={styles.formTitle}>
+        {canEdit &&
+          (draft ? (
+            <form
+              ref={form}
+              noValidate
+              aria-labelledby={titleId}
+              className={styles.form}
+              onSubmit={submit}
+            >
+              <h3 id={titleId} className={styles.formTitle}>
+                Fechar uma data
+              </h3>
+              <Field
+                label="Data"
+                type="date"
+                value={draft.date}
+                error={closing.errors.date}
+                onChange={(event) => closing.change({ date: event.target.value })}
+              />
+              <Field
+                label="Motivo"
+                optional
+                value={draft.reason}
+                error={closing.errors.reason}
+                onChange={(event) => closing.change({ reason: event.target.value })}
+              />
+              <div className={styles.formActions}>
+                <Button type="submit" variant="secondary" saving={closing.isSending}>
+                  Fechar data
+                </Button>
+                <Button variant="quiet" onClick={giveUp}>
+                  Desistir
+                </Button>
+              </div>
+            </form>
+          ) : (
+            <Button ref={opener} variant="outline" icon={<CalendarOff />} onClick={open}>
               Fechar uma data
-            </h3>
-            <Field
-              label="Data"
-              type="date"
-              value={draft.date}
-              error={closing.errors.date}
-              onChange={(event) => closing.change({ date: event.target.value })}
-            />
-            <Field
-              label="Motivo"
-              optional
-              value={draft.reason}
-              error={closing.errors.reason}
-              onChange={(event) => closing.change({ reason: event.target.value })}
-            />
-            <div className={styles.formActions}>
-              <Button type="submit" variant="secondary" saving={closing.isSending}>
-                Fechar data
-              </Button>
-              <Button variant="quiet" onClick={giveUp}>
-                Desistir
-              </Button>
-            </div>
-          </form>
-        ) : (
-          <Button ref={opener} variant="outline" icon={<CalendarOff />} onClick={open}>
-            Fechar uma data
-          </Button>
-        )}
+            </Button>
+          ))}
       </div>
       <Confirmation closing={closing} onClosed={follow} />
     </Card>
