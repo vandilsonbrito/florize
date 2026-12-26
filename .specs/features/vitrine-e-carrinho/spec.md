@@ -205,7 +205,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 ## Edge Cases
 
 - WHEN o nome do arranjo ocupa mais de uma linha THEN o sistema SHALL mostrá-lo inteiro, sem cobrir o preço. `VITR-47`
-- WHILE a tela de `escolha-de-horario` não existe, WHEN o cliente abre o endereço dela THEN o sistema SHALL dizer que a etapa ainda não está disponível, manter o carrinho e oferecer a volta à loja. `VITR-93`
+- WHILE a tela de `escolha-de-horario` não existe, WHEN o cliente abre o endereço dela THEN o sistema SHALL dizer que a etapa ainda não está disponível, manter o carrinho e oferecer a volta à loja. `VITR-93` Substituído por `HORA-01`, de `escolha-de-horario`, quando a etapa passou a existir.
 - IF nome, descrição ou mensagem contém marcação HTML THEN o sistema SHALL mostrá-la como texto, sem executá-la. `VITR-48`
 - WHEN uma foto não carrega THEN o sistema SHALL manter o espaço dela e mostrar o nome do arranjo. `VITR-49`
 - WHEN a loja é despublicada com um cliente navegando THEN o sistema SHALL responder 404 na próxima página de loja, produto ou carrinho e não apagar o carrinho do navegador. (RN-27) `VITR-50`
