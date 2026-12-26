@@ -368,9 +368,9 @@ T18
 
 **Done when**:
 
-- [ ] A 390 e a 1.280 px, o endereço aparece com a retirada ligada e some com ela desligada
-- [ ] As fotos da página da loja são refeitas
-- [ ] A verificação `full` passa
+- [x] A 390 e a 1.280 px, o endereço aparece com a retirada ligada e some com ela desligada
+- [x] As fotos da página da loja são refeitas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

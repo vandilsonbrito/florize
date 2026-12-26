@@ -5,6 +5,8 @@ export interface FakeStore {
   id: string;
   name: string;
   phone: string;
+  /** `null` with the pickup off or without an address, as the api sends it. */
+  pickupAddress: string | null;
   /** From the newest to the oldest. */
   products: Product[];
 }
@@ -16,7 +18,13 @@ export const publishedStores = () =>
   new Map<string, FakeStore>([
     [
       SLUG,
-      { id: 'store-casa-jacinta', name: 'Casa Jacinta', phone: '41999990000', products: catalog() },
+      {
+        id: 'store-casa-jacinta',
+        name: 'Casa Jacinta',
+        phone: '41999990000',
+        pickupAddress: null,
+        products: catalog(),
+      },
     ],
   ]);
 
@@ -48,7 +56,8 @@ export function answerStorefront(stores: Map<string, FakeStore>, route: string) 
   const store = stores.get(slug);
   if (!store) return NOT_FOUND;
   if (!products) {
-    return { status: 200, body: { id: store.id, name: store.name, phone: store.phone } };
+    const { id, name, phone, pickupAddress } = store;
+    return { status: 200, body: { id, name, phone, pickupAddress } };
   }
 
   const onSale = store.products.filter((product) => product.isAvailable);

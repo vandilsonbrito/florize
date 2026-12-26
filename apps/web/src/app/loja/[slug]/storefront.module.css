@@ -42,6 +42,19 @@
   overflow-wrap: anywhere;
 }
 
+.address {
+  display: flex;
+  gap: var(--espaco-12);
+  margin: var(--espaco-12) 0 var(--espaco-4);
+  overflow-wrap: anywhere;
+}
+
+.address svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
 .talk {
   display: inline-flex;
   align-items: center;
