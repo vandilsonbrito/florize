@@ -1,0 +1,37 @@
+import { Injectable } from '@nestjs/common';
+import type { TenantTransaction } from '../../shared/database/database.service.js';
+import { ConflictError } from '../../shared/errors/app-errors.js';
+import { StoreScheduleService } from '../../tenants/index.js';
+import { SlotRepository } from '../infrastructure/slot.repository.js';
+import { WeekRepository } from '../infrastructure/week.repository.js';
+
+export interface Reservation {
+  windowId: string;
+  /** As "2027-05-06", in the calendar of the store. */
+  date: string;
+  units: number;
+}
+
+/**
+ * The places of the times. It works in the transaction of who calls, so that a refusal undoes
+ * everything, the record that was just created included.
+ */
+@Injectable()
+export class Reservations {
+  constructor(
+    private readonly stores: StoreScheduleService,
+    private readonly weeks: WeekRepository,
+    private readonly slots: SlotRepository,
+  ) {}
+
+  /** Takes all the places asked for, or none. Gives the id of the record that keeps them. */
+  async reserve(tx: TenantTransaction, reservation: Reservation): Promise<string> {
+    // The week must not change between creating the record and taking the places.
+    await this.weeks.shareSchedule(tx);
+    const store = await this.stores.read(tx);
+    await this.slots.createFromWeek(tx, reservation);
+    const slotId = await this.slots.takePlaces(tx, { ...reservation, ...store, now: new Date() });
+    if (!slotId) throw new ConflictError('SLOT_UNAVAILABLE');
+    return slotId;
+  }
+}

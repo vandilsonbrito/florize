@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TenantsModule } from '../tenants/index.js';
+import { Reservations } from './application/reservations.js';
 import { ReadWeek } from './application/read-week.js';
 import { SaveWeek } from './application/save-week.js';
+import { SlotRepository } from './infrastructure/slot.repository.js';
 import { WeekRepository } from './infrastructure/week.repository.js';
 import { ScheduleController } from './presentation/schedule.controller.js';
 
@@ -9,6 +11,7 @@ import { ScheduleController } from './presentation/schedule.controller.js';
 @Module({
   imports: [TenantsModule],
   controllers: [ScheduleController],
-  providers: [ReadWeek, SaveWeek, WeekRepository],
+  providers: [ReadWeek, SaveWeek, Reservations, WeekRepository, SlotRepository],
+  exports: [Reservations],
 })
 export class SchedulingModule {}

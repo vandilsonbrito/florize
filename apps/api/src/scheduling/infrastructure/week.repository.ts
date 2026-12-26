@@ -16,6 +16,11 @@ export class WeekRepository {
     await client.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${tenantId}, 0))`;
   }
 
+  /** Reservations go into the queue together, and behind a change that is waiting. */
+  async shareSchedule({ client, tenantId }: TenantTransaction): Promise<void> {
+    await client.$executeRaw`SELECT pg_advisory_xact_lock_shared(hashtextextended(${tenantId}, 0))`;
+  }
+
   /** The times of the week, in the order of their start. */
   async list({ client, tenantId }: TenantTransaction): Promise<WeekWindow[]> {
     const windows = await client.scheduleWindow.findMany({

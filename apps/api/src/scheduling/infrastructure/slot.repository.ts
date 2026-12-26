@@ -1,0 +1,67 @@
+import { Injectable } from '@nestjs/common';
+import type { TenantTransaction } from '../../shared/database/database.service.js';
+
+/** What a reservation asks for, and the rules of the store that it must respect. */
+export interface ReservationRequest {
+  windowId: string;
+  /** As "2027-05-06", in the calendar of the store. */
+  date: string;
+  units: number;
+  now: Date;
+  timezone: string;
+  minLeadHours: number;
+  maxAdvanceDays: number;
+}
+
+/** The records of a time in a date. */
+@Injectable()
+export class SlotRepository {
+  /**
+   * Gives the time a record of its own in the date, with what the week says now. It does nothing
+   * when the record exists, when the week does not offer the time in that date, or when the record
+   * of another time crosses it: `ON CONFLICT` covers the exclusion constraint too.
+   */
+  async createFromWeek(
+    { client, tenantId }: TenantTransaction,
+    { windowId, date }: { windowId: string; date: string },
+  ): Promise<void> {
+    await client.$executeRaw`
+      INSERT INTO capacity_slots
+        (tenant_id, window_id, slot_date, starts_at, ends_at, capacity_units)
+      SELECT tenant_id, id, ${date}::date, starts_at, ends_at, capacity_units
+      FROM schedule_windows
+      WHERE tenant_id = ${tenantId}::uuid
+        AND id = ${windowId}::uuid
+        AND is_active
+        AND weekday = EXTRACT(DOW FROM ${date}::date)
+      ON CONFLICT DO NOTHING`;
+  }
+
+  /**
+   * Checks and takes the places in one command, so that two reservations never take the same ones:
+   * the second waits for the first and checks again. Gives the id of the record, or nothing.
+   */
+  async takePlaces(
+    { client, tenantId }: TenantTransaction,
+    request: ReservationRequest,
+  ): Promise<string | undefined> {
+    const { windowId, date, units, now, timezone, minLeadHours, maxAdvanceDays } = request;
+    const [record] = await client.$queryRaw<{ id: string }[]>`
+      UPDATE capacity_slots s
+      SET reserved_units = s.reserved_units + ${units}::int
+      WHERE s.tenant_id = ${tenantId}::uuid
+        AND s.window_id = ${windowId}::uuid
+        AND s.slot_date = ${date}::date
+        AND NOT s.is_blocked
+        AND s.reserved_units + ${units}::int <= s.capacity_units
+        AND (s.slot_date + s.starts_at) AT TIME ZONE ${timezone}::text
+            >= ${now}::timestamptz + make_interval(hours => ${minLeadHours}::int)
+        AND s.slot_date
+            <= (${now}::timestamptz AT TIME ZONE ${timezone}::text)::date + ${maxAdvanceDays}::int
+        AND NOT EXISTS (
+          SELECT 1 FROM schedule_closures c
+          WHERE c.tenant_id = s.tenant_id AND c.closed_date = s.slot_date)
+      RETURNING s.id`;
+    return record?.id;
+  }
+}

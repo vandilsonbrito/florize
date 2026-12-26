@@ -155,11 +155,11 @@ T20
 
 **Done when**:
 
-- [ ] 50 reservas simultâneas para 10 vagas: 10 aceitas e um registro, em três rodadas
-- [ ] Toda recusa deixa o banco igual, sem registro novo
-- [ ] Às 12h00:00 com 2 horas de antecedência, 14h é aceito; um segundo depois, não
-- [ ] Cada condição do comando, retirada de propósito, faz ao menos um teste falhar; o roteiro e o resultado ficam em `validation.md`
-- [ ] A verificação `full` passa
+- [x] 50 reservas simultâneas para 10 vagas: 10 aceitas e um registro, em três rodadas
+- [x] Toda recusa deixa o banco igual, sem registro novo
+- [x] Às 12h00:00 com 2 horas de antecedência, 14h é aceito; um segundo depois, não
+- [x] Cada condição do comando, retirada de propósito, faz ao menos um teste falhar; o roteiro e o resultado ficam em `validation.md`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
