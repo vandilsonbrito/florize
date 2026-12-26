@@ -26,6 +26,10 @@
   white-space: nowrap;
 }
 
+.actions {
+  white-space: nowrap;
+}
+
 .field {
   width: 60px;
   height: 44px;
