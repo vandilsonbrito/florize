@@ -10,6 +10,7 @@ import { getFailureMessage } from '../../../lib/error-messages';
 import { formatPrice } from '../../../lib/format-price';
 import { AreaSwitch } from './area-switch';
 import type { Area } from './areas';
+import styles from './areas.module.css';
 import { getOverlapMessage } from './overlap-message';
 
 interface Refusal {
@@ -22,8 +23,13 @@ export function AreasTable({ areas, onSaved }: { areas: Area[]; onSaved(): void 
 
   const columns: TableProps<Area>['columns'] = [
     { id: 'name', header: 'Área', render: (area) => area.name },
-    { id: 'start', header: 'CEP de', width: '170px', render: (area) => formatCep(area.cepStart) },
-    { id: 'end', header: 'CEP até', width: '170px', render: (area) => formatCep(area.cepEnd) },
+    {
+      id: 'start',
+      header: 'CEP de',
+      width: '170px',
+      render: (area) => <Cep value={area.cepStart} />,
+    },
+    { id: 'end', header: 'CEP até', width: '170px', render: (area) => <Cep value={area.cepEnd} /> },
     {
       id: 'fee',
       header: 'Taxa',
@@ -73,6 +79,11 @@ export function AreasTable({ areas, onSaved }: { areas: Area[]; onSaved(): void 
       />
     </>
   );
+}
+
+/** In one line: a long name of an area would break it at the hyphen. */
+function Cep({ value }: { value: string }) {
+  return <span className={styles.cep}>{formatCep(value)}</span>;
 }
 
 function getRefusalMessage(failure: ApiFailure): string {

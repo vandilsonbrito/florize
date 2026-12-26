@@ -79,3 +79,7 @@
   align-items: stretch;
   gap: var(--espaco-12);
 }
+
+.cep {
+  white-space: nowrap;
+}

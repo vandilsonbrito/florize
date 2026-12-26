@@ -207,6 +207,26 @@ describe('the delivery areas', () => {
     expect(await findAlert(page).count()).toBe(0);
   });
 
+  it('AREA-55 keeps each CEP in one line, with a name that has no space to break at', async () => {
+    api.areas.push(area('a'.repeat(60), '82000000', '82000999', 100));
+    const page = await open(PATH, 640);
+    await findRows(page).first().waitFor();
+
+    // A text that breaks has one box for each of its lines.
+    const lines = await findRows(page)
+      .locator('td')
+      .filter({ hasText: /^\d{5}-\d{3}$/ })
+      .evaluateAll((cells) =>
+        cells.map((cell) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return new Set([...range.getClientRects()].map(({ top }) => top)).size;
+        }),
+      );
+
+    expect(lines).toEqual(Array(10).fill(1));
+  });
+
   it('AREA-06 sends one change at a time', async () => {
     let release = () => {};
     const after = new Promise<void>((resolve) => (release = resolve));
