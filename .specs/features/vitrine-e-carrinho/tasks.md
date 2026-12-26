@@ -734,7 +734,7 @@ Proof: run integration | ✓ VITR-45
 Proof: run integration | ✓ VITR-46
 
 **C80** - The system SHALL manter o carrinho sem prazo de validade, até o cliente remover os itens ou `pagamento-asaas` esvaziá-lo ao mostrar o pedido confirmado. (VITR-90, AC 7)
-Proof: run integration | ✓ VITR-90
+Proof: run unit | ✓ VITR-90
 
 **C81** - WHEN `pagamento-asaas` esvazia o carrinho de uma loja THEN o sistema SHALL manter iguais os carrinhos das outras lojas no mesmo navegador. (VITR-91, AC 8)
 Proof: run unit | ✓ VITR-91
