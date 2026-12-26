@@ -46,6 +46,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Tempo limite do ViaCEP | 3 segundos | AD-024, item 53 | y |
 | O que "Outra data" abre | Os 7 dias seguintes na mesma grade, com "Semana anterior" e "Próxima semana" | AD-051 | y |
 | Destino de "Usar este horário" até o checkout existir | Uma página simples diz que a etapa de dados ainda não está disponível | AD-051 | y |
+| Semana mostrada sem horário possível, com horário em outra | Uma frase diz isso e pede para ver outra semana | AD-052 | y |
 
 **Open questions:** none - all resolved or logged above
 
@@ -153,6 +154,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 11. WHEN o visitante usa "Ver horários" na página da loja, ou abre a etapa direto, com o carrinho vazio, THEN the system SHALL mostrar dias e horários calculados para 1 arranjo **HORA-67** (AD-024)
 12. WHILE o carrinho está vazio the system SHALL não oferecer "Usar este horário" e oferecer um caminho para escolher os arranjos **HORA-68** (AD-024)
 13. WHILE a etapa de dados não existe, WHEN o cliente usa "Usar este horário" THEN the system SHALL dizer que a etapa ainda não está disponível, manter o carrinho e a escolha, e oferecer a volta aos horários **HORA-76** (AD-051)
+14. IF nenhum dos dias mostrados tem horário possível para o carrinho, mas outra data até o limite tem, THEN the system SHALL dizer que não há horários para aquela quantidade nesta semana e pedir para ver outra semana, como em "Não há horários para 2 arranjos nesta semana. Veja outra semana." **HORA-77** (AD-052)
 
 **Independent Test**: trocar o dia, ver o primeiro horário possível marcado, usar o horário e conferir no banco que nenhuma vaga foi ocupada. Esvaziar o carrinho, usar "Ver horários" e ver a disponibilidade para 1 arranjo, sem caminho para a etapa de dados.
 
@@ -304,6 +306,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | HORA-74 | P1: Ver só os horários que servem para o carrinho | - | Pending |
 | HORA-75 | P1: Ver só os horários que servem para o carrinho | - | Pending |
 | HORA-76 | P1: Usar o horário escolhido | - | Pending |
+| HORA-77 | P1: Usar o horário escolhido | - | Pending |
 
 **Coverage:** 75 total, 75 mapped to tasks, 0 unmapped. HORA-56 foi retirado: nenhuma consulta desta feature recebe um horário, e HORA-55 prova o isolamento.
 
@@ -320,6 +323,9 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | Bairro e cidade sempre antes da taxa | Só a taxa quando o ViaCEP falha ou não conhece o CEP | y - AD-008 |
 | "Outra data" sem destino desenhado | Os 7 dias seguintes, com "Semana anterior" e "Próxima semana" | y - AD-051 |
 | "Falar com a loja" sem destino definido (`estado-vitrine-erro`) | Abre o WhatsApp da loja | y - AD-003 |
+| Título da falha com cerca de 32 px (`estado-vitrine-erro`) | 28 px, o tamanho do componente | y - AD-052 |
+| Rótulo do CEP com 16 px (`vitrine-04-entrega-e-horario`) | 15 px, o tamanho do componente | y - AD-052 |
+| "Outra data" em duas linhas (`vitrine-04-entrega-e-horario`) | Em uma linha | y - AD-052 |
 
 ## Sources
 

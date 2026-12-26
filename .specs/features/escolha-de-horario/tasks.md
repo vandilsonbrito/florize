@@ -80,6 +80,7 @@ T8 → T15
 ```
 T16
 T17
+T18
 ```
 
 ---
@@ -389,6 +390,23 @@ T17
 **Gate**: full
 **Commit**: `test(web): check the choice of a time for accessibility`
 
+#### T18: Dizer que a semana mostrada não tem horário
+
+**What**: A frase que manda ver outra semana
+**Where**: `apps/web/src/app/loja/[slug]/horario/day-and-time.tsx`
+**Depends on**: T10, T11
+**Requirement**: HORA-77
+
+**Done when**:
+
+- [ ] A frase aparece só quando os dias mostrados não têm horário possível e outra data tem
+- [ ] A frase de HORA-38 continua igual quando nenhuma data serve
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): point to another week when the shown one is full`
+
 ---
 
 ## Checks
@@ -553,6 +571,9 @@ Proof: run integration | ✓ HORA-68
 
 **C53** - WHILE a etapa de dados não existe, WHEN o cliente usa "Usar este horário" THEN o sistema SHALL dizer que a etapa ainda não está disponível, manter o carrinho e a escolha, e oferecer a volta aos horários. (HORA-76, AC 13)
 Proof: run integration | ✓ HORA-76
+
+**C76** - IF nenhum dos dias mostrados tem horário possível para o carrinho, mas outra data até o limite tem, THEN o sistema SHALL dizer que não há horários para aquela quantidade nesta semana e pedir para ver outra semana. (HORA-77, AC 14)
+Proof: run integration | ✓ HORA-77
 
 **C54** - IF a consulta de horários falha THEN o sistema SHALL mostrar `.specs/features/escolha-de-horario/captures/estado-vitrine-erro.png`. (HORA-41, AC 1)
 Proof: browser captures/estado-vitrine-erro.running.png

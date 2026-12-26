@@ -410,4 +410,12 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-052 (active)
+- **Decision**: Quando os dias mostrados não têm horário possível, mas outra data tem, a etapa de horário diz "Não há horários para 2 arranjos nesta semana. Veja outra semana.", com a quantidade do carrinho. Três detalhes ficam como nos componentes, diferentes das capturas: título da falha com 28 px, rótulo do CEP com 15 px e "Outra data" em uma linha.
+- **Reason**: Sem a frase, o cliente vê só dias sem vaga e pode desistir da compra. Os componentes são usados em outras telas e a diferença quase não se nota. Resposta do usuário às duas perguntas: "Sim".
+- **Trade-off**: As telas não ficam idênticas às capturas nesses três pontos.
+- **Scope**: escolha-de-horario
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff
