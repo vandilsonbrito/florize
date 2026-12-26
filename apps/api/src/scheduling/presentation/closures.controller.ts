@@ -8,8 +8,10 @@ import {
   Param,
   Put,
   Query,
+  UseInterceptors,
 } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../../shared/http/access.js';
+import { ChangeLogInterceptor, LoggedChange } from '../../shared/http/change-log.js';
 import { pageSchema, type Page, type PageQuery } from '../../shared/http/pagination.js';
 import { Closures, type NewClosure } from '../application/closures.js';
 import type { ClosedDate } from '../infrastructure/closure.repository.js';
@@ -17,6 +19,7 @@ import { closeDateSchema } from './closure.schema.js';
 import { dayParamsSchema } from './day.schema.js';
 
 /** The closed dates of the schedule. Staff reads them, and only the owner changes them. */
+@UseInterceptors(ChangeLogInterceptor)
 @Controller('store/schedule/closures')
 export class ClosuresController {
   constructor(private readonly closures: Closures) {}
@@ -31,6 +34,7 @@ export class ClosuresController {
 
   @Put(':date')
   @Access('owner')
+  @LoggedChange('date closing')
   @HttpCode(HttpStatus.NO_CONTENT)
   close(
     @Current() { store }: CurrentAccess,
@@ -42,6 +46,7 @@ export class ClosuresController {
 
   @Delete(':date')
   @Access('owner')
+  @LoggedChange('date reopening')
   @HttpCode(HttpStatus.NO_CONTENT)
   reopen(
     @Current() { store }: CurrentAccess,

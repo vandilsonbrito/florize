@@ -269,10 +269,10 @@ T20
 
 **Done when**:
 
-- [ ] Nas duas ordens da AGEN-86, nunca nasce registro de um horário removido
-- [ ] Toda rota responde 401 sem sessão, 403 para `staff` na escrita e para vínculo revogado, e 404 para outra loja
-- [ ] O motivo da data fechada não aparece em nenhum log
-- [ ] A verificação `full` passa
+- [x] Nas duas ordens da AGEN-86, nunca nasce registro de um horário removido
+- [x] Toda rota responde 401 sem sessão, 403 para `staff` na escrita e para vínculo revogado, e 404 para outra loja
+- [x] O motivo da data fechada não aparece em nenhum log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

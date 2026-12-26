@@ -1,5 +1,4 @@
-import { setTimeout as sleep } from 'node:timers/promises';
-import { expect } from 'vitest';
+import { expect, vi } from 'vitest';
 import type { TenantTransaction } from '../src/shared/database/database.service.js';
 import { StoreApi, type Person } from './store-api.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
@@ -100,32 +99,38 @@ export class ScheduleApi {
   }
 
   /**
-   * Holds a reservation that was made and not yet confirmed, sends the change, checks that it
-   * waits, and confirms the reservation.
+   * Holds a transaction of store A before its end, sends the change, waits until the database
+   * shows it in the queue of the store, and then confirms the transaction. It fails when the
+   * change does not go into the queue.
    */
-  async whileReserving<Answer>(
-    reserve: (tx: TenantTransaction) => Promise<unknown>,
+  async whileHolding<Answer>(
+    work: (tx: TenantTransaction) => Promise<unknown>,
     change: () => Promise<Answer>,
-  ): Promise<{ answer: Answer }> {
+  ): Promise<Answer> {
     let confirm!: () => void;
     const confirmation = new Promise<void>((resolve) => (confirm = resolve));
-    let reserved!: () => void;
-    const taken = new Promise<void>((resolve) => (reserved = resolve));
-    const reservation = this.api.service.withTenant(this.stores.a, async (tx) => {
-      await reserve(tx);
-      reserved();
+    let done!: () => void;
+    const worked = new Promise<void>((resolve) => (done = resolve));
+    const held = this.api.service.withTenant(this.stores.a, async (tx) => {
+      await work(tx);
+      done();
       await confirmation;
     });
-    await Promise.race([taken, reservation]);
+    await Promise.race([worked, held]);
 
-    let isAnswered = false;
-    const answer = change().finally(() => (isAnswered = true));
-    await sleep(300);
-    const answeredEarly = isAnswered;
-    confirm();
-    await reservation;
-    expect(answeredEarly, 'the change did not wait for the reservation').toBe(false);
-    return { answer: await answer };
+    const answer = change();
+    try {
+      await vi.waitFor(async () => {
+        const waiting = await this.api.database.queryAsSuperuser(
+          `SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND NOT granted`,
+        );
+        expect(waiting, 'the change is not waiting in the queue').toHaveLength(1);
+      });
+    } finally {
+      confirm();
+      await held;
+    }
+    return answer;
   }
 
   /** The times of the week of a store, as the database keeps them, turned off ones included. */

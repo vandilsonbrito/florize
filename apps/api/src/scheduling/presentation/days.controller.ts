@@ -1,5 +1,6 @@
-import { Body, Controller, Delete, Get, Param, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Put, UseInterceptors } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../../shared/http/access.js';
+import { ChangeLogInterceptor, LoggedChange } from '../../shared/http/change-log.js';
 import { idPipe } from '../../shared/http/id-param.js';
 import { AdjustCapacity } from '../application/adjust-capacity.js';
 import { BlockWindow } from '../application/block-window.js';
@@ -7,6 +8,7 @@ import { ReadDay, type Day } from '../application/read-day.js';
 import { adjustCapacitySchema, dayParamsSchema } from './day.schema.js';
 
 /** One date of the schedule. Staff reads it, and only the owner changes it. */
+@UseInterceptors(ChangeLogInterceptor)
 @Controller('store/schedule/days/:date')
 export class DaysController {
   constructor(
@@ -25,6 +27,7 @@ export class DaysController {
 
   @Put('windows/:id')
   @Access('owner')
+  @LoggedChange('date capacity')
   adjust(
     @Current() { store }: CurrentAccess,
     @Param({ schema: dayParamsSchema }) { date }: { date: string },
@@ -36,6 +39,7 @@ export class DaysController {
 
   @Put('windows/:id/block')
   @Access('owner')
+  @LoggedChange('time block')
   block(
     @Current() { store }: CurrentAccess,
     @Param({ schema: dayParamsSchema }) { date }: { date: string },
@@ -46,6 +50,7 @@ export class DaysController {
 
   @Delete('windows/:id/block')
   @Access('owner')
+  @LoggedChange('time release')
   unblock(
     @Current() { store }: CurrentAccess,
     @Param({ schema: dayParamsSchema }) { date }: { date: string },

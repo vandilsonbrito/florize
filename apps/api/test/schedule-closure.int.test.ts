@@ -174,13 +174,11 @@ describe('closing a date', () => {
 
   it('AGEN-85 waits for a reservation in progress, and counts it', async () => {
     const [id] = await saveWeek(window());
-    const closeWhileReserving = async (expectedReservedUnits: number) => {
-      const { answer } = await schedule.whileReserving(
+    const closeWhileReserving = (expectedReservedUnits: number) =>
+      schedule.whileHolding(
         (tx) => reservations.reserve(tx, { windowId: id!, date: SECOND, units: 1 }),
         () => schedule.close(SECOND, { expectedReservedUnits }),
       );
-      return answer;
-    };
 
     // The total is compared after the reservation ends, never before.
     expect(await closeWhileReserving(0)).toMatchObject({

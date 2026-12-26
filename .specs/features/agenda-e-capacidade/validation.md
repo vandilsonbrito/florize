@@ -23,3 +23,14 @@ Cada condição do comando de reserva foi retirada sozinha, e os testes da reser
 | Ocupar as vagas | a data fechada é a do registro | AGEN-42 refuses every time of a closed date, with and without a record |
 
 Na primeira rodada duas retiradas passaram, as duas do filtro de loja: o RLS e o desfazer da transação as escondiam. O teste da AGEN-100 passou a conferir sem RLS, também quando quem chama continua a transação depois da recusa.
+
+## A fila da loja
+
+**Testes**: `apps/api/test/schedule-*.int.test.ts` (151). Cada trava de `week.repository.ts` foi desligada sozinha, e o arquivo voltou ao normal depois, conferido com `git diff`.
+
+| Trava desligada | Testes que falharam |
+| --- | --- |
+| Exclusiva (`lockSchedule`) | AGEN-86 (as duas ordens), AGEN-85 e AGEN-40 (mudança durante uma reserva), AGEN-92 (dois salvamentos) |
+| Compartilhada (`shareSchedule`) | AGEN-86 (as duas ordens), AGEN-85, AGEN-40 (mudança durante uma reserva) |
+
+Na primeira rodada a AGEN-85 passou sem a trava compartilhada: ela esperava 300 ms para concluir que o fechamento estava parado, e com a máquina carregada ele demorava mais do que isso sem esperar ninguém. Agora o teste espera o banco mostrar a mudança parada na fila da loja (`pg_locks`).

@@ -187,7 +187,7 @@ describe('blocking a time of a date', () => {
   it('AGEN-40 waits for a reservation in progress, which stays', async () => {
     const [id] = await saveWeek(window());
 
-    const { answer } = await schedule.whileReserving(
+    const answer = await schedule.whileHolding(
       (tx) => reservations.reserve(tx, { windowId: id!, date: SECOND, units: 3 }),
       () => schedule.block(SECOND, id!),
     );
