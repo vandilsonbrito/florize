@@ -8,12 +8,15 @@ const MAX_PAGE = 1_000_000;
 const positiveInteger = z.coerce.number().int().min(1);
 
 /** A larger page is not an error: it is the largest one. */
-export const pageSchema = z.object({
-  page: positiveInteger.max(MAX_PAGE).default(1),
-  pageSize: positiveInteger
-    .default(DEFAULT_PAGE_SIZE)
-    .transform((size) => Math.min(size, MAX_PAGE_SIZE)),
-});
+export const pageSchemaOf = (defaultSize: number) =>
+  z.object({
+    page: positiveInteger.max(MAX_PAGE).default(1),
+    pageSize: positiveInteger
+      .default(defaultSize)
+      .transform((size) => Math.min(size, MAX_PAGE_SIZE)),
+  });
+
+export const pageSchema = pageSchemaOf(DEFAULT_PAGE_SIZE);
 
 export type PageQuery = z.infer<typeof pageSchema>;
 

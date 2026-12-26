@@ -171,6 +171,39 @@ export class CatalogApi {
     return authorization.id;
   }
 
+  /** Straight in the database, with what the publication rule asks for. */
+  publish(tenantId: string) {
+    return this.asSuperuser((client) =>
+      client.query(
+        `UPDATE tenants SET phone = '41900000210', pickup_address = 'Rua das Camélias, 210',
+           is_published = true WHERE id = $1`,
+        [tenantId],
+      ),
+    );
+  }
+
+  /**
+   * Products on sale written straight in the database, with a photo that has no file. `Arranjo 1`
+   * is the newest one.
+   */
+  seedOnSale(tenantId: string, count: number) {
+    return this.asSuperuser((client) =>
+      client.query(
+        `WITH seeded AS (
+           INSERT INTO products
+             (tenant_id, id, name, search_name, price_cents, is_available, created_at)
+           SELECT $1, gen_random_uuid(), 'Arranjo ' || n, 'arranjo ' || n, 100, true,
+                  now() - n * interval '1 second'
+           FROM generate_series(1, $2::int) AS n
+           RETURNING tenant_id, id
+         )
+         INSERT INTO product_images (tenant_id, id, product_id, s3_key, position)
+         SELECT tenant_id, gen_random_uuid(), id, tenant_id || '/' || id, 0 FROM seeded`,
+        [tenantId, count],
+      ),
+    );
+  }
+
   /** Straight in the storage, as if the file had never arrived. */
   async deleteFile(key: string): Promise<void> {
     const { S3_BUCKET, S3_REGION, S3_ENDPOINT } = this.storage.env;

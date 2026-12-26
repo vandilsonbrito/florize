@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { TenantTransaction } from '../shared/database/database.service.js';
 
 export interface ProductRow {
@@ -38,6 +39,18 @@ export interface ListedProduct {
   firstPhotoKey: string | null;
 }
 
+export interface OnSaleProduct {
+  id: string;
+  name: string;
+  priceCents: number;
+  photoKey: string;
+}
+
+const NEWEST_FIRST: Prisma.ProductOrderByWithRelationInput[] = [
+  { createdAt: 'desc' },
+  { id: 'desc' },
+];
+
 const LISTED = {
   id: true,
   name: true,
@@ -56,6 +69,12 @@ const kept = (tenantId: string, search: string) => ({
   archivedAt: null,
   searchName: { contains: search.replace(PATTERN_CHARACTERS, '\\$&') },
 });
+
+/**
+ * What the store sells: the switch on and not archived. A product without a photo never has the
+ * switch on.
+ */
+const onSale = (tenantId: string) => ({ tenantId, archivedAt: null, isAvailable: true });
 
 const PRODUCT = {
   id: true,
@@ -77,7 +96,7 @@ export class ProductRepository {
   ): Promise<ListedProduct[]> {
     const rows = await client.product.findMany({
       where: kept(tenantId, search),
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      orderBy: NEWEST_FIRST,
       select: LISTED,
       ...page,
     });
@@ -93,8 +112,26 @@ export class ProductRepository {
   }
 
   countOnSale({ client, tenantId }: TenantTransaction): Promise<number> {
-    const where = { ...kept(tenantId, ''), isAvailable: true };
-    return client.product.count({ where });
+    return client.product.count({ where: onSale(tenantId) });
+  }
+
+  /** From the newest to the oldest, each with its main photo. */
+  async listOnSale(
+    { client, tenantId }: TenantTransaction,
+    page: { skip: number; take: number },
+  ): Promise<OnSaleProduct[]> {
+    const rows = await client.product.findMany({
+      where: onSale(tenantId),
+      orderBy: NEWEST_FIRST,
+      select: {
+        id: true,
+        name: true,
+        priceCents: true,
+        images: { select: { s3Key: true }, orderBy: { position: 'asc' }, take: 1 },
+      },
+      ...page,
+    });
+    return rows.map(({ images, ...product }) => ({ ...product, photoKey: images[0]!.s3Key }));
   }
 
   find({ client, tenantId }: TenantTransaction, id: string): Promise<StoredProduct | null> {

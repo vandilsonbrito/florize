@@ -55,6 +55,11 @@ export class PhotosService {
     return this.storage.getUrl(key);
   }
 
+  /** The address of the small copy of a photo, from the key of the photo. */
+  getSmallUrl(key: string): Promise<string> {
+    return this.storage.getUrl(smallPhotoKey(key));
+  }
+
   /** Records the refusal of a photo of a product, and returns the error to throw. */
   refuse({ tenantId, userId }: Actor, photoId?: string): ValidationError {
     this.log.warn({ tenantId, userId, ...(photoId && { photoId }) }, 'photo refused');

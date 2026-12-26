@@ -1,10 +1,12 @@
 import { z } from 'zod';
-import { pageSchema } from '../shared/http/pagination.js';
+import { pageSchema, pageSchemaOf } from '../shared/http/pagination.js';
 import { optionalText, requiredText } from '../shared/http/required-text.js';
 import { toSearchName } from './search-name.js';
 
 const MAX_PRICE_CENTS = 1_000_000;
 const MAX_PHOTOS = 6;
+// Two or three columns of the storefront end in a full line.
+const STOREFRONT_PAGE_SIZE = 24;
 
 // One spelling for each id: it is compared here and used in the path of a file.
 const id = (code: string) => z.uuid(code).transform((value) => value.toLowerCase());
@@ -42,5 +44,9 @@ export const productListSchema = pageSchema.extend({
 });
 
 export type ProductListQuery = z.infer<typeof productListSchema>;
+
+export const storefrontListSchema = pageSchemaOf(STOREFRONT_PAGE_SIZE);
+
+export type StorefrontListQuery = z.infer<typeof storefrontListSchema>;
 export type ProductInput = z.infer<typeof updateProductSchema>;
 export type NewProductInput = z.infer<typeof createProductSchema>;
