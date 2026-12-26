@@ -26,6 +26,7 @@ export class Reservations {
 
   /** Takes all the places asked for, or none. Gives the id of the record that keeps them. */
   async reserve(tx: TenantTransaction, reservation: Reservation): Promise<string> {
+    assertUnits(reservation.units);
     // The week must not change between creating the record and taking the places.
     await this.weeks.shareSchedule(tx);
     const store = await this.stores.read(tx);
@@ -34,4 +35,9 @@ export class Reservations {
     if (!slotId) throw new ConflictError('SLOT_UNAVAILABLE');
     return slotId;
   }
+}
+
+/** A negative quantity would do the opposite of what was asked. It is a mistake of who calls. */
+function assertUnits(units: number): void {
+  if (!Number.isInteger(units) || units < 1) throw new RangeError(`Invalid quantity: ${units}`);
 }

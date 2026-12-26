@@ -112,6 +112,18 @@ describe('reservation of the capacity', () => {
     expect(await records()).toMatchObject([{ reserved_units: 10 }]);
   });
 
+  it('AGEN-87 refuses a quantity that is not a whole number above zero', async () => {
+    const [id] = await saveWeek(window());
+    await reserve(id!, NEXT_SATURDAY, 7);
+    const before = await records();
+
+    for (const units of [-5, 0, 1.5, Number.NaN]) {
+      await expect(reserve(id!, NEXT_SATURDAY, units), `${units}`).rejects.toThrow(RangeError);
+    }
+
+    expect(await records()).toEqual(before);
+  });
+
   it('AGEN-88 refuses more places than the time has, with no record of the date yet', async () => {
     const [id] = await saveWeek(window());
 
