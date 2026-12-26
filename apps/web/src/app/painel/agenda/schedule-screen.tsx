@@ -13,6 +13,8 @@ import { ScheduleHeader } from './schedule-header';
 import styles from './schedule.module.css';
 import type { Week } from './schedule';
 import { UnchangedDates } from './unchanged-dates';
+import { useBlocks } from './use-blocks';
+import { useClosures } from './use-closures';
 import { useDay } from './use-day';
 import { useDayChanges } from './use-day-changes';
 import { useSaveWeek } from './use-save-week';
@@ -39,7 +41,18 @@ export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
   const notify = (message: string | null) =>
     setToast(message === null ? null : { id: crypto.randomUUID(), message });
   const read = useDay(date, openTab === 'day');
-  const changes = useDayChanges({ replace: read.replace, reload: read.reload, notify });
+  const isDayOpen = openTab === 'day';
+  const closing = useClosures({ isShown: isDayOpen, reloadDay: read.reload, notify });
+  const blocking = useBlocks({ isShown: isDayOpen, replaceDay: read.replace, notify });
+  const changes = useDayChanges({
+    // The alert of the vacancies also blocks times.
+    replace: (day) => {
+      read.replace(day);
+      blocking.list.reload();
+    },
+    reload: read.reload,
+    notify,
+  });
   const windowPanel = useWindowPanel(rows, setRows);
   const saving = useSaveWeek({ rows, setRows, minLeadHours, notify });
   const isReady = useIsReady();
@@ -111,6 +124,8 @@ export function ScheduleScreen({ week, linkedDate }: ScheduleScreenProps) {
                 onDateChange={changeDate}
                 read={read}
                 changes={changes}
+                closing={closing}
+                blocking={blocking}
               />
             ),
           },

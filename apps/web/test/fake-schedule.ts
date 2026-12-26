@@ -60,6 +60,14 @@ export const createSchedule = (): FakeSchedule => ({
 export function followSchedule(schedule: FakeSchedule, route: string, body: string): Answer {
   if (route === 'GET /api/v1/store/schedule') return { status: 200, body: readWeek(schedule) };
   if (route === 'PUT /api/v1/store/schedule') return saveWeek(schedule, body);
+  if (route.startsWith('GET /api/v1/store/schedule/blocks')) {
+    return listPage(route, listBlocks(schedule));
+  }
+  if (route.startsWith('GET /api/v1/store/schedule/closures')) {
+    return listPage(route, listClosures(schedule));
+  }
+  const closure = /^(PUT|DELETE) \/api\/v1\/store\/schedule\/closures\/([^/]+)$/.exec(route);
+  if (closure) return changeClosure(schedule, closure[1]!, closure[2]!, body);
   const [, method, date, id, isBlock] =
     /^(\w+) \/api\/v1\/store\/schedule\/days\/([^/]+)(?:\/windows\/([^/]+?)(\/block)?)?$/.exec(
       route,
@@ -96,6 +104,59 @@ function readDay(schedule: FakeSchedule, date: string) {
     });
   const closure = date in schedule.closures ? { reason: schedule.closures[date]! } : null;
   return { date, isPast: date < schedule.today, closure, windows };
+}
+
+function listPage(route: string, items: unknown[]): Answer {
+  const query = new URL(route.split(' ')[1]!, 'http://localhost').searchParams;
+  const page = Number(query.get('page') ?? 1);
+  const pageSize = Math.min(Number(query.get('pageSize') ?? 20), 100);
+  const sliced = items.slice((page - 1) * pageSize, page * pageSize);
+  return { status: 200, body: { items: sliced, page, pageSize, totalItems: items.length } };
+}
+
+/** From today on, in order of date and start. */
+function listBlocks(schedule: FakeSchedule) {
+  return Object.entries(schedule.records)
+    .filter(([, record]) => record.isBlocked)
+    .flatMap(([key, { reserved }]) => {
+      const [date, windowId] = key.split(' ') as [string, string];
+      const window = readDay(schedule, date).windows.find(({ id }) => id === windowId);
+      if (date < schedule.today || !window) return [];
+      const { startsAt, endsAt } = window;
+      return [{ date, windowId, startsAt, endsAt, reserved }];
+    })
+    .sort((a, b) => `${a.date} ${a.startsAt}`.localeCompare(`${b.date} ${b.startsAt}`));
+}
+
+const listClosures = ({ today, closures }: FakeSchedule) =>
+  Object.keys(closures)
+    .filter((date) => date >= today)
+    .sort()
+    .map((date) => ({ date, reason: closures[date]! }));
+
+function changeClosure(schedule: FakeSchedule, method: string, date: string, body: string): Answer {
+  if (!isDate(date)) return refuse('date', 'INVALID_DATE');
+  if (date < schedule.today) return refuse('date', 'PAST_DATE');
+  if (method === 'DELETE') {
+    delete schedule.closures[date];
+    return { status: 204 };
+  }
+
+  const { reason, expectedReservedUnits } = JSON.parse(body) as {
+    reason: string | null;
+    expectedReservedUnits: number;
+  };
+  if (reason !== null && reason.length > 100) return refuse('reason', 'TOO_LONG');
+  const reservedUnits = readDay(schedule, date).windows.reduce(
+    (total, window) => total + window.reserved,
+    0,
+  );
+  if (reservedUnits !== expectedReservedUnits) {
+    const details = { reservedUnits };
+    return { status: 409, body: { code: 'RESERVED_CHANGED', details } };
+  }
+  schedule.closures[date] = reason;
+  return { status: 204 };
 }
 
 interface Change {

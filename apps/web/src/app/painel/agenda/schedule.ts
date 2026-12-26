@@ -33,4 +33,17 @@ export interface Day {
   windows: DayWindow[];
 }
 
+export interface Closure {
+  date: string;
+  reason: string | null;
+}
+
+export interface Block {
+  date: string;
+  windowId: string;
+  startsAt: string;
+  endsAt: string;
+  reserved: number;
+}
+
 export const getDayPath = (date: string): string => `/api/v1/store/schedule/days/${date}`;

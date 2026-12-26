@@ -5,10 +5,14 @@ import { Card } from '../../../components/card/card';
 import { Field } from '../../../components/field/field';
 import { Loading, Skeleton } from '../../../components/loading/loading';
 import { ScreenState } from '../../../components/screen-state/screen-state';
+import { BlocksCard } from './blocks-card';
+import { ClosuresCard } from './closures-card';
 import { DayWindows } from './day-windows';
 import { formatDate } from './format-date';
 import styles from './schedule.module.css';
 import type { Day } from './schedule';
+import type { BlocksControl } from './use-blocks';
+import type { ClosuresControl } from './use-closures';
 import type { useDay } from './use-day';
 import type { useDayChanges } from './use-day-changes';
 
@@ -19,9 +23,12 @@ interface DayTabProps {
   onDateChange(typed: string): void;
   read: ReturnType<typeof useDay>;
   changes: ReturnType<typeof useDayChanges>;
+  closing: ClosuresControl;
+  blocking: BlocksControl;
 }
 
-export function DayTab({ date, typedDate, onDateChange, read, changes }: DayTabProps) {
+export function DayTab(props: DayTabProps) {
+  const { date, typedDate, onDateChange, read, changes, closing, blocking } = props;
   return (
     <div className={styles.panel}>
       <Card title={`Horários de ${formatDate(date)}`}>
@@ -38,6 +45,10 @@ export function DayTab({ date, typedDate, onDateChange, read, changes }: DayTabP
           <Refusal date={date} changes={changes} />
         </div>
       </Card>
+      <div className={styles.cards}>
+        <ClosuresCard closing={closing} date={date} />
+        <BlocksCard blocking={blocking} date={date} />
+      </div>
     </div>
   );
 }
