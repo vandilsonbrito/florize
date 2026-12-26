@@ -5,6 +5,7 @@ import { Tabs } from '../../../components/tabs/tabs';
 import { ScheduleHeader } from './schedule-header';
 import styles from './schedule.module.css';
 import type { Week } from './schedule';
+import { useWindowPanel } from './use-window-panel';
 import { toRows } from './week-rows';
 import { WeekTab } from './week-tab';
 
@@ -13,6 +14,7 @@ export function ScheduleScreen({ week }: { week: Week }) {
   const [rows, setRows] = useState(() => toRows(week.windows));
   const [minLeadHours, setMinLeadHours] = useState(week.minLeadHours);
   const [openTab, setOpenTab] = useState('week');
+  const windowPanel = useWindowPanel(rows, setRows);
 
   return (
     <div className={styles.page}>
@@ -29,6 +31,7 @@ export function ScheduleScreen({ week }: { week: Week }) {
               <WeekTab
                 rows={rows}
                 onRowsChange={setRows}
+                windowPanel={windowPanel}
                 minLeadHours={minLeadHours}
                 onMinLeadHoursChange={setMinLeadHours}
               />

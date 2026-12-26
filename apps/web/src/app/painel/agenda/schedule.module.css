@@ -31,3 +31,49 @@
   align-items: start;
   gap: var(--espaco-24);
 }
+
+/* A line, and not another card inside the card of the grid. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  margin-top: var(--espaco-16);
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+.formTitle {
+  margin: 0;
+  font-size: 17px;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: var(--espaco-16);
+}
+
+.days {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dayOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espaco-20);
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}

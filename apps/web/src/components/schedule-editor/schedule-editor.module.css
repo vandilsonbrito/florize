@@ -32,6 +32,11 @@
   white-space: nowrap;
 }
 
+/* Holds the hidden name of the column, which would otherwise escape and widen the page. */
+.schedule th {
+  position: relative;
+}
+
 .field {
   width: 60px;
   height: 44px;

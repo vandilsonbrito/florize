@@ -1,23 +1,43 @@
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Button } from '../../../components/button/button';
 import { Card } from '../../../components/card/card';
+import { IconButton } from '../../../components/icon-button/icon-button';
 import type { ScheduleRow } from '../../../components/schedule-editor/find-capacity-conflicts';
 import { ScheduleEditor } from '../../../components/schedule-editor/schedule-editor';
 import { ScreenState } from '../../../components/screen-state/screen-state';
 import { LeadTime } from './lead-time';
 import styles from './schedule.module.css';
+import type { WindowPanelControl } from './use-window-panel';
 import { WEEKDAYS } from './week-rows';
+import { WindowForm } from './window-form';
 
 interface WeekTabProps {
   rows: ScheduleRow[];
   onRowsChange(rows: ScheduleRow[]): void;
   minLeadHours: number;
   onMinLeadHoursChange(hours: number): void;
+  windowPanel: WindowPanelControl;
 }
 
-export function WeekTab({ rows, onRowsChange, minLeadHours, onMinLeadHoursChange }: WeekTabProps) {
+export function WeekTab(props: WeekTabProps) {
+  const { rows, onRowsChange, minLeadHours, onMinLeadHoursChange, windowPanel } = props;
+  const { panel, open, addButton } = windowPanel;
+
   return (
     <div className={styles.panel}>
-      <Card title="Vagas por semana">
+      <Card
+        title="Vagas por semana"
+        actions={
+          <Button
+            ref={addButton}
+            variant="outline"
+            icon={<Plus />}
+            onClick={(event) => open('add', event)}
+          >
+            Novo horário
+          </Button>
+        }
+      >
         {rows.length === 0 ? (
           <EmptyWeek />
         ) : (
@@ -28,6 +48,27 @@ export function WeekTab({ rows, onRowsChange, minLeadHours, onMinLeadHoursChange
             onCapacityChange={(rowId, day, capacity) =>
               onRowsChange(changeCapacity(rows, rowId, day, capacity))
             }
+            rowActions={(row) => (
+              <>
+                <IconButton
+                  label={`Editar ${row.label}`}
+                  icon={<Pencil />}
+                  onClick={(event) => open('edit', event, row)}
+                />
+                <IconButton
+                  label={`Remover ${row.label}`}
+                  icon={<Trash2 />}
+                  onClick={(event) => open('remove', event, row)}
+                />
+              </>
+            )}
+          />
+        )}
+        {panel && (
+          <WindowForm
+            key={`${panel.action} ${panel.row?.id}`}
+            panel={panel}
+            control={windowPanel}
           />
         )}
       </Card>
