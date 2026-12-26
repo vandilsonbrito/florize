@@ -71,10 +71,15 @@ const kept = (tenantId: string, search: string) => ({
 });
 
 /**
- * What the store sells: the switch on and not archived. A product without a photo never has the
- * switch on.
+ * What the store sells: the switch on and not archived, among the ids if they are given. A product
+ * without a photo never has the switch on.
  */
-const onSale = (tenantId: string) => ({ tenantId, archivedAt: null, isAvailable: true });
+const onSale = (tenantId: string, ids?: string[]) => ({
+  tenantId,
+  archivedAt: null,
+  isAvailable: true,
+  ...(ids && { id: { in: ids } }),
+});
 
 const PRODUCT = {
   id: true,
@@ -111,17 +116,18 @@ export class ProductRepository {
     return client.product.count({ where: kept(tenantId, search) });
   }
 
-  countOnSale({ client, tenantId }: TenantTransaction): Promise<number> {
-    return client.product.count({ where: onSale(tenantId) });
+  countOnSale({ client, tenantId }: TenantTransaction, ids?: string[]): Promise<number> {
+    return client.product.count({ where: onSale(tenantId, ids) });
   }
 
   /** From the newest to the oldest, each with its main photo. */
   async listOnSale(
     { client, tenantId }: TenantTransaction,
     page: { skip: number; take: number },
+    ids?: string[],
   ): Promise<OnSaleProduct[]> {
     const rows = await client.product.findMany({
-      where: onSale(tenantId),
+      where: onSale(tenantId, ids),
       orderBy: NEWEST_FIRST,
       select: {
         id: true,

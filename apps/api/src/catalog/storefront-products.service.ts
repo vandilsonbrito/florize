@@ -21,10 +21,13 @@ export class StorefrontProductsService {
     private readonly products: ProductRepository,
   ) {}
 
-  async list(tenantId: string, page: StorefrontListQuery): Promise<Page<StorefrontProduct>> {
+  async list(
+    tenantId: string,
+    { ids, ...page }: StorefrontListQuery,
+  ): Promise<Page<StorefrontProduct>> {
     const found = await this.database.withTenant(tenantId, async (tx) => ({
-      rows: await this.products.listOnSale(tx, toSkipTake(page)),
-      totalItems: await this.products.countOnSale(tx),
+      rows: await this.products.listOnSale(tx, toSkipTake(page), ids),
+      totalItems: await this.products.countOnSale(tx, ids),
     }));
     const items = await Promise.all(found.rows.map((row) => this.toListed(row)));
     return { items, ...page, totalItems: found.totalItems };

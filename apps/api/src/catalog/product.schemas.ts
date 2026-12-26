@@ -7,6 +7,8 @@ const MAX_PRICE_CENTS = 1_000_000;
 const MAX_PHOTOS = 6;
 // Two or three columns of the storefront end in a full line.
 const STOREFRONT_PAGE_SIZE = 24;
+// The most arrangements that one order takes.
+const MAX_CART_IDS = 20;
 
 // One spelling for each id: it is compared here and used in the path of a file.
 const id = (code: string) => z.uuid(code).transform((value) => value.toLowerCase());
@@ -45,7 +47,15 @@ export const productListSchema = pageSchema.extend({
 
 export type ProductListQuery = z.infer<typeof productListSchema>;
 
-export const storefrontListSchema = pageSchemaOf(STOREFRONT_PAGE_SIZE);
+/** `?ids=a,b` asks which products of a cart are still on sale. */
+const cartIds = z
+  .string({ error: 'INVALID' })
+  .transform((value) => value.split(','))
+  .pipe(z.array(id('INVALID')).max(MAX_CART_IDS, 'TOO_MANY'));
+
+export const storefrontListSchema = pageSchemaOf(STOREFRONT_PAGE_SIZE).extend({
+  ids: cartIds.optional(),
+});
 
 export type StorefrontListQuery = z.infer<typeof storefrontListSchema>;
 export type ProductInput = z.infer<typeof updateProductSchema>;
