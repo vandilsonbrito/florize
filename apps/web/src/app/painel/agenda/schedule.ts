@@ -13,3 +13,24 @@ export interface SavedWeek extends Week {
   /** From today on, the dates in which a change does not apply. */
   unchangedDates: string[];
 }
+
+export interface DayWindow {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  capacity: number;
+  reserved: number;
+  isBlocked: boolean;
+  /** Without a record of its own: a change in the week still applies. */
+  followsWeek: boolean;
+}
+
+/** What `GET /store/schedule/days/{date}` and the changes of a date answer. */
+export interface Day {
+  date: string;
+  isPast: boolean;
+  closure: { reason: string | null } | null;
+  windows: DayWindow[];
+}
+
+export const getDayPath = (date: string): string => `/api/v1/store/schedule/days/${date}`;

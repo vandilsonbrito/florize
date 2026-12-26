@@ -11,14 +11,15 @@ interface Draft {
   rows: ScheduleRow[];
   setRows: Dispatch<SetStateAction<ScheduleRow[]>>;
   minLeadHours: number;
+  /** Shows a message that leaves with time, or takes it away. */
+  notify(message: string | null): void;
 }
 
 /** Saves the week and the lead time. What was typed stays when the api refuses it. */
-export function useSaveWeek({ rows, setRows, minLeadHours }: Draft) {
+export function useSaveWeek({ rows, setRows, minLeadHours, notify }: Draft) {
   const [isSaving, setIsSaving] = useState(false);
   const [refusal, setRefusal] = useState<SaveRefusal | null>(null);
   const [unchangedDates, setUnchangedDates] = useState<string[]>([]);
-  const [toast, setToast] = useState<{ id: string; message: string } | null>(null);
 
   // The first marked cell of the grid takes the focus, when the grid is on the screen.
   useEffect(() => {
@@ -28,7 +29,7 @@ export function useSaveWeek({ rows, setRows, minLeadHours }: Draft) {
   async function save(): Promise<void> {
     setIsSaving(true);
     setRefusal(null);
-    setToast(null);
+    notify(null);
     const windows = toWindows(rows);
     const failure = await sendToApi(
       'PUT',
@@ -37,7 +38,7 @@ export function useSaveWeek({ rows, setRows, minLeadHours }: Draft) {
       (body) => keep(body as SavedWeek),
     );
     setIsSaving(false);
-    if (!failure) return setToast({ id: crypto.randomUUID(), message: 'Agenda salva.' });
+    if (!failure) return notify('Agenda salva.');
 
     const refused = describeRefusal(failure, windows);
     setRefusal(refused);
@@ -57,7 +58,5 @@ export function useSaveWeek({ rows, setRows, minLeadHours }: Draft) {
     refusal,
     unchangedDates,
     dismissDates: () => setUnchangedDates([]),
-    toast,
-    dismissToast: () => setToast(null),
   };
 }

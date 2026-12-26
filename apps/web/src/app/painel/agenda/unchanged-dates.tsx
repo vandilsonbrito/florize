@@ -7,10 +7,11 @@ import styles from './schedule.module.css';
 interface UnchangedDatesProps {
   dates: string[];
   onDismiss(): void;
+  onOpenDate(date: string): void;
 }
 
 /** It does not leave by time: the person still has to look at these dates. */
-export function UnchangedDates({ dates, onDismiss }: UnchangedDatesProps) {
+export function UnchangedDates({ dates, onDismiss, onOpenDate }: UnchangedDatesProps) {
   if (dates.length === 0) return null;
   const title =
     dates.length === 1
@@ -31,7 +32,15 @@ export function UnchangedDates({ dates, onDismiss }: UnchangedDatesProps) {
       <ul className={styles.dates}>
         {dates.map((date) => (
           <li key={date}>
-            <Link href={`/painel/agenda?data=${date}`} className={styles.dateLink}>
+            <Link
+              href={`/painel/agenda?data=${date}`}
+              className={styles.dateLink}
+              // The page stays, with what was typed. A new tab of the browser still opens it.
+              onNavigate={(event) => {
+                event.preventDefault();
+                onOpenDate(date);
+              }}
+            >
               {formatDate(date)}
             </Link>
           </li>
