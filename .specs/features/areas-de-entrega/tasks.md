@@ -102,9 +102,9 @@ T18
 
 **Done when**:
 
-- [ ] O banco recusa faixas ligadas que se cruzam na mesma loja e aceita em lojas diferentes ou com uma desligada
-- [ ] RLS forçado: a loja A não lê nem grava linha da loja B
-- [ ] A verificação `full` passa
+- [x] O banco recusa faixas ligadas que se cruzam na mesma loja e aceita em lojas diferentes ou com uma desligada
+- [x] RLS forçado: a loja A não lê nem grava linha da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
