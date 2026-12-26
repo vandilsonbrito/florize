@@ -101,7 +101,7 @@ T18
 - [x] Às 10h00, com antecedência de 4 horas, o horário das 14h00 é possível; às 10h01, não
 - [x] Com registro próprio e semana mudada, cada horário usa o número certo
 - [x] Às 2h UTC de 7 de maio, hoje é 6 de maio em São Paulo
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -138,7 +138,7 @@ T18
 - [x] O motivo da data fechada não aparece em nenhuma parte da resposta
 - [x] Consultar não cria nem muda registro
 - [x] Com 365 dias de limite, a resposta traz 7 dias
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -155,7 +155,7 @@ T18
 
 - [x] Todo horário mostrado como possível é reservado, e nenhum dos outros
 - [x] Vaga tomada depois da consulta: a reserva responde 409
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -172,7 +172,7 @@ T18
 
 - [x] Sem área ligada, é falso; com uma, verdadeiro
 - [x] Área de outra loja não conta
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -189,7 +189,7 @@ T18
 
 - [x] Resposta certa, sem rua, sem bairro, `erro`, 500, texto que não é JSON e silêncio são testados com um servidor falso
 - [x] O log traz o tipo da falha e o ID de correlação, sem o CEP
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -206,7 +206,7 @@ T18
 
 - [x] CEP não atendido ou inválido não chega ao ViaCEP
 - [x] A consulta externa acontece fora da transação do banco
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -260,7 +260,7 @@ T18
 - [x] Com o carrinho vazio, usa 1 arranjo
 - [x] O primeiro dia e o primeiro horário possíveis abrem marcados
 - [x] Nada aparece antes de o carrinho ser lido
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -277,7 +277,7 @@ T18
 
 - [x] Nas pontas, o botão correspondente fica indisponível
 - [x] O foco vai para o grupo novo
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -295,7 +295,7 @@ T18
 - [x] A taxa aparece antes do endereço
 - [x] Só o resultado do último CEP aparece, com respostas fora de ordem
 - [x] Sem retirada, nenhum texto a sugere
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -313,7 +313,7 @@ T18
 - [x] O total soma a taxa só na entrega
 - [x] Voltar da etapa de dados recupera a escolha e consulta de novo
 - [x] Sem rua, a escolha salva diz que o endereço falta
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -330,7 +330,7 @@ T18
 
 - [x] "Tentar de novo" mantém o CEP
 - [x] Um 404 mostra página não encontrada, e não a falha
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -347,7 +347,7 @@ T18
 
 - [x] Uma consulta lenta não atrasa a foto nem os arranjos
 - [x] O teste de velocidade continua abaixo de 2,5 segundos
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -367,7 +367,7 @@ T18
 - [x] Com o ViaCEP certo e fora do ar, a taxa e o total são iguais
 - [x] Nenhuma vaga é ocupada
 - [x] A jornada passa três vezes seguidas
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -384,7 +384,7 @@ T18
 
 - [x] Sem violações AA a 390 e a 1.280 px
 - [x] A escolha inteira funciona só com o teclado
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -401,7 +401,7 @@ T18
 
 - [x] A frase aparece só quando os dias mostrados não têm horário possível e outra data tem
 - [x] A frase de HORA-38 continua igual quando nenhuma data serve
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
