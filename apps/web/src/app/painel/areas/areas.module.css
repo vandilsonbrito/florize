@@ -16,3 +16,33 @@
   margin: var(--espaco-4) 0 0;
   color: var(--texto-suave);
 }
+
+.subtitle,
+.header > div:first-child {
+  overflow-wrap: anywhere;
+}
+
+.header > div:first-child {
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  max-width: 480px;
+}
+
+/* The two ends of the range, one below the other when they get too narrow. */
+.range {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: start;
+  gap: var(--espaco-16);
+}

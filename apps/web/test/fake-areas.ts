@@ -33,12 +33,41 @@ export const createAreas = (): FakeArea[] => [
   area('Santa Felicidade', '82020000', '82030999', 3200, false),
 ];
 
-export function followAreas(areas: FakeArea[], route: string): Answer {
+export function followAreas(areas: FakeArea[], route: string, body: string): Answer {
   const url = new URL(route.split(' ')[1]!, 'http://localhost');
   if (route.startsWith('GET ') && url.pathname === '/api/v1/store/areas') {
     return listPage(areas, url.searchParams);
   }
-  return NOT_FOUND;
+  if (route === 'POST /api/v1/store/areas') return save(areas, JSON.parse(body) as FakeArea);
+  const [, method, id] = /^(GET|PUT) \/api\/v1\/store\/areas\/([^/]+)$/.exec(route) ?? [];
+  const found = areas.find((item) => item.id === id);
+  if (!found) return NOT_FOUND;
+  if (method === 'GET') return { status: 200, body: found };
+  return save(areas, { ...(JSON.parse(body) as FakeArea), id: found.id });
+}
+
+/** Creates the area or, with an id that the store has, changes it. */
+function save(areas: FakeArea[], values: FakeArea): Answer {
+  const index = areas.findIndex(({ id }) => id === values.id);
+  // Turning on and off is not a change of the data.
+  const saved = { ...values, isActive: areas[index]?.isActive ?? true };
+  const refusal = saved.isActive ? findOverlap(areas, saved) : undefined;
+  if (refusal) return refusal;
+  areas[index === -1 ? areas.length : index] = saved;
+  return { status: 200, body: saved };
+}
+
+function findOverlap(areas: FakeArea[], wanted: FakeArea): Answer | undefined {
+  const other = areas.find(
+    (item) =>
+      item.id !== wanted.id &&
+      item.isActive &&
+      item.cepStart <= wanted.cepEnd &&
+      wanted.cepStart <= item.cepEnd,
+  );
+  if (!other) return undefined;
+  const { name, cepStart, cepEnd } = other;
+  return { status: 409, body: { code: 'AREA_OVERLAP', details: { name, cepStart, cepEnd } } };
 }
 
 const NOT_FOUND = { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };

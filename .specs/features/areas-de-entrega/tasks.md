@@ -299,10 +299,10 @@ T18
 
 **Done when**:
 
-- [ ] Cada erro aparece no campo certo, e o que foi digitado fica
-- [ ] O conflito diz o nome e a faixa da outra área
-- [ ] Um clique duplo cria uma área só
-- [ ] A verificação `full` passa
+- [x] Cada erro aparece no campo certo, e o que foi digitado fica
+- [x] O conflito diz o nome e a faixa da outra área
+- [x] Um clique duplo cria uma área só
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

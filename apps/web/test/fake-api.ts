@@ -312,7 +312,7 @@ export class FakeApi {
         }
         if (route.includes('/products')) return this.followProductContract(route, body);
         if (route.includes('/store/schedule')) return followSchedule(this.schedule, route, body);
-        if (route.includes('/store/areas')) return followAreas(this.areas, route);
+        if (route.includes('/store/areas')) return followAreas(this.areas, route, body);
         return this.followTeamContract(route, body);
     }
   }
