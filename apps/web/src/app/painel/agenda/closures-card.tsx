@@ -107,7 +107,7 @@ export function ClosuresCard({ canEdit, closing, date }: ClosuresCardProps) {
               </div>
             </form>
           ) : (
-            <Button ref={opener} variant="outline" icon={<CalendarOff />} onClick={open}>
+            <Button ref={opener} variant="secondary" icon={<CalendarOff />} onClick={open}>
               Fechar uma data
             </Button>
           ))}

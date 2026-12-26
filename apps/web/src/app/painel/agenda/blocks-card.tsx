@@ -72,7 +72,7 @@ export function BlocksCard({ canEdit, blocking, date }: BlocksCardProps) {
           (draft ? (
             <BlockForm ref={form} blocking={blocking} onGiveUp={giveUp} onDone={follow} />
           ) : (
-            <Button ref={opener} variant="outline" icon={<Ban />} onClick={open}>
+            <Button ref={opener} variant="secondary" icon={<Ban />} onClick={open}>
               Bloquear um horário
             </Button>
           ))}
