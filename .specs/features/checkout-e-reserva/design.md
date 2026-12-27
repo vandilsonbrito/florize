@@ -161,6 +161,7 @@ A rota é pública e procura a loja pelo endereço, publicada ou não. Um pedido
 
 - `recipient: null` quer dizer que o comprador recebe ou retira. `address` é `null` na retirada.
 - Na primeira entrega (só a reserva), a resposta do `POST` traz `token`; `paymentUrl` entra com o pagamento, no lugar dele.
+- `paymentEndsAt` é `null` enquanto o pedido não tem página de pagamento.
 - `after` faz `firstAvailable` ignorar os horários até aquele, e o grupo de dias mostrado acompanha.
 
 | 409 | Quando | `details` |

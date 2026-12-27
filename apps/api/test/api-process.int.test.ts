@@ -38,6 +38,7 @@ describe('api process', () => {
     const api = startProcess(entry, {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       ...TEST_STORAGE,
       PORT: String(port),
       ...env,
@@ -56,6 +57,7 @@ describe('api process', () => {
     const env: Record<string, string> = {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       ...TEST_STORAGE,
     };
     delete env[name];
@@ -106,6 +108,7 @@ describe('api process', () => {
     const api = startProcess('test/fixtures/api-that-cannot-start.mjs', {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       ...TEST_STORAGE,
     });
 
@@ -125,6 +128,7 @@ describe('api process', () => {
     const api = startProcess(API, {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       ...TEST_STORAGE,
       PORT: String(port),
     });
@@ -162,6 +166,7 @@ describe('api process', () => {
       const api = startProcess(API, {
         DATABASE_URL: database.url('florize_app'),
         LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+        PAYMENT_PROVIDER: 'simulated',
         ...TEST_STORAGE,
         PORT: String(await findFreePort()),
         ...stopWhileLoading(signal),

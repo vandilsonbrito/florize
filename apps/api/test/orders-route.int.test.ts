@@ -33,14 +33,15 @@ describe('POST /stores/{slug}/orders', () => {
     await shop?.api.stop();
   });
 
-  const tokenOf = ({ body }: { body: unknown }) => (body as { token: string }).token;
+  const urlOf = ({ body }: { body: unknown }) => (body as { paymentUrl: string }).paymentUrl;
   const unpublish = () => shop.query('UPDATE tenants SET is_published = false');
 
-  it('CHEC-28 answers 201 with the token of the order and nothing else', async () => {
+  it('CHEC-28 answers 201 with the page of payment and nothing else', async () => {
     const answer = await shop.buy();
 
     expect(answer.status, answer.text).toBe(201);
-    expect(answer.body).toEqual({ token: expect.stringMatching(/^[\w-]{43}$/) });
+    const page = /^http:\/\/localhost:3000\/loja\/loja-a\/pagamento\/[\w-]{43}$/;
+    expect(answer.body).toEqual({ paymentUrl: expect.stringMatching(page) });
     expect(await shop.kept()).toMatchObject({ orders: 1, reserved: 2 });
   });
 
@@ -109,7 +110,7 @@ describe('POST /stores/{slug}/orders', () => {
     const second = await shop.buy(ofB, { key, slug: 'loja-b' });
 
     expect([first.status, second.status], second.text).toEqual([201, 201]);
-    expect(tokenOf(second)).not.toBe(tokenOf(first));
+    expect(urlOf(second).split('/').at(-1)).not.toBe(urlOf(first).split('/').at(-1));
     expect(await shop.kept()).toMatchObject({ orders: 1, reserved: 2 });
     expect(await shop.kept(shop.stores.b)).toMatchObject({ orders: 1, reserved: 2 });
   });

@@ -66,6 +66,7 @@ describe('invitation e-mail', () => {
     startProcess('dist/worker.js', {
       DATABASE_URL: api.database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       WEB_ORIGIN: 'http://localhost:3000',
       SMTP_URL: mailpit.smtpUrl,
       EMAIL_FROM: 'nao-responda@florize.local',

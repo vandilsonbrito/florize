@@ -65,6 +65,7 @@ describe('the journey of the schedule, with the real api and database', () => {
     const api = startProcess('dist/main.js', {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: 'test-only-fake-link-token-secret',
+      PAYMENT_PROVIDER: 'simulated',
       S3_BUCKET: 'test-only-bucket',
       S3_REGION: 'us-east-1',
       WEB_ORIGIN: browser.url,

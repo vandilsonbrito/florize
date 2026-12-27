@@ -3,6 +3,7 @@ import type { PinoLogger } from 'nestjs-pino';
 import { InvitationEmailTask } from './notifications/invitation-email.task.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { PasswordResetEmailTask } from './notifications/password-reset-email.task.js';
+import { ExpireOrderTask, OrderExpiryModule } from './orders/index.js';
 import { ActiveDeliveryAreasModule } from './scheduling/index.js';
 import type { WorkerEnv } from './shared/config/env.js';
 import { DatabaseModule } from './shared/database/database.module.js';
@@ -20,18 +21,26 @@ export class WorkerModule {
   ): DynamicModule {
     const runner = {
       provide: OutboxRunner,
-      inject: [DatabaseService, OutboxRepository, InvitationEmailTask, PasswordResetEmailTask],
+      inject: [
+        DatabaseService,
+        OutboxRepository,
+        InvitationEmailTask,
+        PasswordResetEmailTask,
+        ExpireOrderTask,
+      ],
       useFactory: (
         database: DatabaseService,
         outbox: OutboxRepository,
         invitationEmail: InvitationEmailTask,
         passwordResetEmail: PasswordResetEmailTask,
+        expireOrder: ExpireOrderTask,
       ) =>
         new OutboxRunner(database, outbox, logger, {
           // One entry for each type of task that the api adds to the outbox.
           handlers: {
             'invitation.email': invitationEmail,
             'password_reset.email': passwordResetEmail,
+            'order.expire': expireOrder,
             ...extraHandlers,
           },
           maxAttempts: env.OUTBOX_MAX_ATTEMPTS,
@@ -45,6 +54,7 @@ export class WorkerModule {
         OutboxModule,
         ActiveDeliveryAreasModule,
         NotificationsModule.forRoot(env),
+        OrderExpiryModule,
       ],
       providers: [runner],
     };

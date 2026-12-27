@@ -32,10 +32,20 @@ export interface WeekOfDates {
   nextDate: string | null;
 }
 
-/** The first time, in the order of the dates, that is in time and has room for the order. */
-export function findFirst(dates: AvailableDate[], quantity: number): FirstAvailable | null {
+/**
+ * The first time, in the order of the dates, that is in time and has room for the order. With
+ * `after`, a date and a time as "2027-05-07T10:00", only what starts later counts.
+ */
+export function findFirst(
+  dates: AvailableDate[],
+  quantity: number,
+  after = '',
+): FirstAvailable | null {
   for (const { date, windows } of dates) {
-    const found = windows.find((time) => !time.isPastLeadTime && time.vacancies >= quantity);
+    const found = windows.find(
+      (time) =>
+        !time.isPastLeadTime && time.vacancies >= quantity && `${date}T${time.startsAt}` > after,
+    );
     if (!found) continue;
     const { id: windowId, startsAt, endsAt } = found;
     return { date, windowId, startsAt, endsAt };

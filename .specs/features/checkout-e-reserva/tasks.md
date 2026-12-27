@@ -274,9 +274,9 @@ T27
 
 **Done when**:
 
-- [ ] Sem a variável, a api e o worker não iniciam
-- [ ] `compose.yaml` e `infra/local.env` dizem `simulated`
-- [ ] A verificação `quick` passa
+- [x] Sem a variável, a api e o worker não iniciam
+- [x] `compose.yaml` e `infra/local.env` dizem `simulated`
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -291,8 +291,8 @@ T27
 
 **Done when**:
 
-- [ ] O provedor dos testes simula criada, falha, silêncio, paga e não paga
-- [ ] A verificação `quick` passa
+- [x] O provedor dos testes simula criada, falha, silêncio, paga e não paga
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -307,10 +307,10 @@ T27
 
 **Done when**:
 
-- [ ] Um pedido tem no máximo um pagamento
-- [ ] Dois pedidos em aberto têm cada um a sua página
-- [ ] A loja A não lê o pagamento da loja B
-- [ ] A verificação `full` passa
+- [x] Um pedido tem no máximo um pagamento
+- [x] Dois pedidos em aberto têm cada um a sua página
+- [x] A loja A não lê o pagamento da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -325,10 +325,10 @@ T27
 
 **Done when**:
 
-- [ ] Aos 4 minutos, o prazo é de 11
-- [ ] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
-- [ ] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
-- [ ] A verificação `full` passa
+- [x] Aos 4 minutos, o prazo é de 11
+- [x] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
+- [x] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -343,10 +343,10 @@ T27
 
 **Done when**:
 
-- [ ] 50 execuções ao mesmo tempo devolvem uma vez
-- [ ] Pago não expira; provedor fora do ar expira
-- [ ] Repetir a chave depois de 5 minutos sem página expira e responde 409
-- [ ] Um pedido expirado não muda o outro do mesmo cliente
+- [x] 50 execuções ao mesmo tempo devolvem uma vez
+- [x] Pago não expira; provedor fora do ar expira
+- [x] Repetir a chave depois de 5 minutos sem página expira e responde 409
+- [x] Um pedido expirado não muda o outro do mesmo cliente
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -362,9 +362,9 @@ T27
 
 **Done when**:
 
-- [ ] Token alterado ou inexistente dá 404 com o mesmo corpo
-- [ ] Abre com a loja despublicada
-- [ ] O token não aparece nos logs
+- [x] Token alterado ou inexistente dá 404 com o mesmo corpo
+- [x] Abre com a loja despublicada
+- [x] O token não aparece nos logs
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -380,9 +380,9 @@ T27
 
 **Done when**:
 
-- [ ] `firstAvailable` vem depois do horário informado, em ordem de data e hora
-- [ ] Sem horário depois, é `null`
-- [ ] A verificação `full` passa
+- [x] `firstAvailable` vem depois do horário informado, em ordem de data e hora
+- [x] Sem horário depois, é `null`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

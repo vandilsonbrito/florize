@@ -541,6 +541,7 @@ describe('store settings', () => {
         phone,
         pickupAddress,
         isDeliveryOffered: false,
+        isPaymentSimulated: true,
       });
     });
 

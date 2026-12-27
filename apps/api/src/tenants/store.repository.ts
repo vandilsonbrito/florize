@@ -29,6 +29,14 @@ export interface StoreProfile {
   pickupAddress: string | null;
 }
 
+/** What a page about something bought shows of the store. */
+export interface StoreHeading {
+  id: string;
+  slug: string;
+  name: string;
+  timezone: string;
+}
+
 /** What the schedule of the store depends on. */
 export interface StoreSchedule {
   timezone: string;
@@ -64,6 +72,11 @@ export class StoreRepository {
     slug: string,
   ): Promise<{ id: string; isPublished: boolean } | null> {
     return client.tenant.findUnique({ where: { slug }, select: { id: true, isPublished: true } });
+  }
+
+  findHeading({ client }: Transaction, id: string): Promise<StoreHeading> {
+    const select = { id: true, slug: true, name: true, timezone: true };
+    return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 
   findPublishedBySlug({ client }: Transaction, slug: string): Promise<{ id: string } | null> {

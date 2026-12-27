@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products`, `product_images`, `schedule_windows`, `capacity_slots`, `schedule_closures`, `orders`, `order_items`, `order_status_history`, `order_counters` e `order_links`; as outras tabelas são proposta |
+| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products`, `product_images`, `schedule_windows`, `capacity_slots`, `schedule_closures`, `orders`, `order_items`, `order_status_history`, `order_counters`, `order_links`, `payments` e `provider_checkouts`; as outras tabelas são proposta |
 | **Atualizado em** | 26/12/2026 |
 
 Os fluxos completos estão no [System Design](SYSTEM_DESIGN.md) e os motivos das escolhas, nos [ADRs](ADR/README.md). Os códigos RN, RF e RNF vêm dos [requisitos](../product/REQUIREMENTS.md).
