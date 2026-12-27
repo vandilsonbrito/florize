@@ -9,7 +9,7 @@ import { createLinkToken, hashLinkToken } from '../../shared/links/link-token.js
 import { OutboxService } from '../../shared/outbox/outbox.service.js';
 import { quote, type Quote, type QuoteLine } from '../domain/quote.js';
 import { OrderRepository, type NewOrder } from '../infrastructure/order.repository.js';
-import type { CreateOrderInput } from '../presentation/create-order.schema.js';
+import type { CreateOrderInput } from './create-order-input.js';
 
 const RESERVATION_MS = 20 * 60 * 1_000;
 

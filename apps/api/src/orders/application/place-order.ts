@@ -11,7 +11,7 @@ import {
 import { createLinkToken } from '../../shared/links/link-token.js';
 import { StoresService } from '../../tenants/index.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
-import type { CreateOrderInput } from '../presentation/create-order.schema.js';
+import type { CreateOrderInput } from './create-order-input.js';
 import { CreateOrder, hashRequest, type PlacedOrder } from './create-order.js';
 import { OrderAttempts } from './order-attempts.js';
 

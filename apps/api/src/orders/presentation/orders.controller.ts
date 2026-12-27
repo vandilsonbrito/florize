@@ -1,14 +1,11 @@
 import { Body, Controller, Headers, Ip, Param, Post } from '@nestjs/common';
 import { Access } from '../../shared/http/access.js';
 import { createValidationPipe } from '../../shared/http/validation.js';
+import type { CreateOrderInput } from '../application/create-order-input.js';
 import type { PlacedOrder } from '../application/create-order.js';
 import { OrderAttempts } from '../application/order-attempts.js';
 import { PlaceOrder } from '../application/place-order.js';
-import {
-  createOrderSchema,
-  readIdempotencyKey,
-  type CreateOrderInput,
-} from './create-order.schema.js';
+import { createOrderSchema, readIdempotencyKey } from './create-order.schema.js';
 
 // Not `storefront`: a purchase already made is answered after the store leaves the air.
 @Access('public')

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { BadRequestError } from '../../shared/errors/app-errors.js';
 import { optionalText, requiredText } from '../../shared/http/required-text.js';
+import type { CreateOrderInput } from '../application/create-order-input.js';
 
 const MAX_UNITS = 20;
 const MAX_MESSAGE = 200;
@@ -100,9 +101,7 @@ export const createOrderSchema = z.discriminatedUnion(
     purchase.extend({ fulfillment: z.literal('pickup'), address: z.null({ error: 'INVALID' }) }),
   ],
   { error: 'INVALID' },
-);
-
-export type CreateOrderInput = z.infer<typeof createOrderSchema>;
+) satisfies z.ZodType<CreateOrderInput>;
 
 /** The `Idempotency-Key` header, which tells a repeated purchase from a new one. */
 export function readIdempotencyKey(header: string | undefined): string {
