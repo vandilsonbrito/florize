@@ -8,7 +8,7 @@ import {
 } from '../../../../lib/customer-data';
 import { getFieldMessage } from '../../../../lib/error-messages';
 import type { ChosenTime } from './chosen-time';
-import { startAddress } from './start-address';
+import { isReadyAddress, startAddress } from './start-address';
 import { validateCustomer, type AddressKind } from './validate-customer';
 
 const EMPTY: CustomerData = {
@@ -58,7 +58,7 @@ export function useCustomerForm(storeId: string, choice: ChosenTime) {
 
 function addressKind({ method, address }: ChosenTime): AddressKind {
   if (method === 'pickup') return 'none';
-  return address?.street ? 'ready' : 'typed';
+  return isReadyAddress(address) ? 'ready' : 'typed';
 }
 
 export type CustomerFormState = ReturnType<typeof useCustomerForm>['form'];

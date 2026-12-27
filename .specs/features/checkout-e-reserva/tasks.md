@@ -449,7 +449,7 @@ T27
 
 **Done when**:
 
-- [x] Sem rua do ViaCEP, os três campos aparecem com o que veio
+- [x] Sem rua, bairro ou cidade do ViaCEP, os três campos aparecem com o que veio
 - [x] "Trocar" preserva os dados
 - [x] A verificação `full` passa
 
@@ -595,10 +595,10 @@ Proof: run integration | ✓ CHEC-04
 **C5** - WHILE a forma de receber é entrega o sistema SHALL exigir o número do endereço e aceitar o complemento vazio. (CHEC-05, AC 5)
 Proof: run integration | ✓ CHEC-05
 
-**C6** - WHEN a consulta do CEP devolveu a rua THEN o sistema SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite. (CHEC-06, AC 6)
+**C6** - WHEN a consulta do CEP devolveu rua, bairro e cidade THEN o sistema SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite. (CHEC-06, AC 6)
 Proof: run integration | ✓ CHEC-06
 
-**C7** - IF a consulta do CEP falhou ou não devolveu a rua THEN o sistema SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram. (CHEC-07, AC 7)
+**C7** - IF a consulta do CEP falhou ou não devolveu rua, bairro ou cidade THEN o sistema SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram. (CHEC-07, AC 7)
 Proof: run integration | ✓ CHEC-07
 
 **C8** - WHEN o cliente usa "Trocar" ao lado do endereço THEN o sistema SHALL voltar à escolha de horário para mudar o CEP, com os dados já digitados preservados. (CHEC-08, AC 8)

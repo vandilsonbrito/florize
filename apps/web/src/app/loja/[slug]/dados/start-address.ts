@@ -1,17 +1,23 @@
 import type { CustomerData } from '../../../../lib/customer-data';
 import type { ChosenTime } from './chosen-time';
 
+/** The api requires the three: with all of them, the address is shown ready. */
+export function isReadyAddress(address: ChosenTime['address']): boolean {
+  return Boolean(address?.street && address.neighborhood && address.city);
+}
+
 /**
- * The parts that the CEP knows fill the ones not typed yet. What was typed for another CEP goes
- * away, and the number and the complement stay.
+ * A ready address is what the screen shows, so it is what goes. Otherwise, the parts that the CEP
+ * knows fill the ones not typed yet. What was typed for another CEP goes away, and the number and
+ * the complement stay.
  */
 export function startAddress(
   typed: CustomerData['address'],
   { cep, address }: Pick<ChosenTime, 'cep' | 'address'>,
 ): CustomerData['address'] {
-  const isSameCep = typed.cep === cep;
+  const keepsTyped = typed.cep === cep && !isReadyAddress(address);
   const keep = (value: string, found: string | null | undefined) =>
-    (isSameCep && value) || (found ?? '');
+    (keepsTyped && value) || (found ?? '');
 
   return {
     ...typed,

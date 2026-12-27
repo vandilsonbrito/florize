@@ -30,7 +30,7 @@ function checkPhone(phone: string): string | undefined {
   return isPhone(phone) ? undefined : 'INVALID_PHONE';
 }
 
-/** `typed` when the CEP gave no street, and `none` without a delivery. */
+/** `typed` when the CEP missed a part of the address, and `none` without a delivery. */
 export type AddressKind = 'ready' | 'typed' | 'none';
 
 const checkOptional = (text: string, max: number): string | undefined =>

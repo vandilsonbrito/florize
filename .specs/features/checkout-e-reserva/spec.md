@@ -73,8 +73,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 3. WHEN o cliente marca "Outra pessoa, é um presente" THEN the system SHALL pedir o nome de quem recebe e, como opcional, o celular **CHEC-03** (RF-14)
 4. WHEN o cliente marca "Eu mesmo" THEN the system SHALL esconder nome e celular de quem recebe e gravar no pedido os do comprador como destinatário, com a indicação de que são a mesma pessoa **CHEC-04** (RF-14, AD-024)
 5. WHILE a forma de receber é entrega the system SHALL exigir o número do endereço e aceitar o complemento vazio **CHEC-05** (RF-14)
-6. WHEN a consulta do CEP devolveu a rua THEN the system SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite **CHEC-06** (RN-26)
-7. IF a consulta do CEP falhou ou não devolveu a rua THEN the system SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram **CHEC-07** (RN-26, AD-008)
+6. WHEN a consulta do CEP devolveu rua, bairro e cidade THEN the system SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite **CHEC-06** (RN-26)
+7. IF a consulta do CEP falhou ou não devolveu rua, bairro ou cidade THEN the system SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram **CHEC-07** (RN-26, AD-008)
 8. WHEN o cliente usa "Trocar" ao lado do endereço THEN the system SHALL voltar à escolha de horário para mudar o CEP, com os dados já digitados preservados **CHEC-08** (RN-12)
 9. IF um campo obrigatório está vazio ou inválido ao sair dele ou ao usar "Pagar com Pix" THEN the system SHALL mostrar o erro abaixo do campo e não criar pedido **CHEC-09** (RNF-07)
 10. IF o e-mail não tem formato válido, o celular do comprador não tem 11 números, contando o DDD, ou o celular de quem recebe foi informado sem os 11 números THEN the system SHALL tratar o campo como inválido **CHEC-10** (AD-024)
@@ -445,7 +445,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Source shows | Product shows | Confirmed |
 | --- | --- | --- |
-| Rua, bairro e cidade sempre prontos (`vitrine-05-dados`) | Campos para digitar o endereço quando a consulta do CEP falha ou não traz a rua | y - AD-008 |
+| Rua, bairro e cidade sempre prontos (`vitrine-05-dados`) | Campos para digitar o endereço quando a consulta do CEP falha ou não traz rua, bairro ou cidade | y - AD-008 |
 | Etapa de dados só para entrega | Na retirada, só o nome de quem retira e o celular, opcional, sem endereço, sem a frase sobre o endereço e sem a linha "Entrega" | y - AD-024 (item 50) |
 | "Pagar com Pix" sempre segue para o pagamento | Se preço, taxa ou item mudou, a etapa mostra a mudança e o total novo e espera outro toque | y - AD-016 |
 | "Este horário acabou de ser preenchido" em qualquer caso (`estado-vitrine-horario-esgotado`) | "Este horário não está mais disponível" quando o horário caiu por bloqueio, data fechada ou antecedência | y - AD-024 (item 19) |

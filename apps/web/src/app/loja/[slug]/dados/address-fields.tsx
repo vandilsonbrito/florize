@@ -4,11 +4,12 @@ import { Field } from '../../../../components/field/field';
 import type { CustomerData } from '../../../../lib/customer-data';
 import type { ChosenTime } from './chosen-time';
 import styles from './customer.module.css';
+import { isReadyAddress } from './start-address';
 import type { CustomerFormState } from './use-customer-form';
 
 type Part = keyof CustomerData['address'];
 
-/** Ready when the CEP gave the street. Otherwise, it is typed. */
+/** Ready when the CEP gave street, neighborhood and city. Otherwise, it is typed. */
 export function AddressFields({
   slug,
   form,
@@ -19,8 +20,8 @@ export function AddressFields({
   choice: ChosenTime;
 }) {
   const found = choice.address;
-  const ready = found?.street
-    ? [found.street, found.neighborhood, found.city].filter(Boolean).join(', ')
+  const ready = isReadyAddress(found)
+    ? [found!.street, found!.neighborhood, found!.city].join(', ')
     : null;
 
   return (

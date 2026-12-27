@@ -312,6 +312,11 @@ describe('the step of the data', () => {
       { street: null, neighborhood: 'Batel', city: 'Curitiba', state: 'PR' },
       ['', 'Batel', 'Curitiba'],
     ],
+    [
+      'has no neighborhood',
+      { street: 'Rua Fictícia', neighborhood: null, city: 'Curitiba', state: 'PR' },
+      ['Rua Fictícia', '', 'Curitiba'],
+    ],
   ])(
     'CHEC-07 asks for the street, neighborhood and city when the lookup %s',
     async (_case, address, values) => {
@@ -322,7 +327,8 @@ describe('the step of the data', () => {
       expect(await readMain(page)).toContain('CEP 80420-000');
       await findPay(page).click();
 
-      expect(await readDescription(fields[0]!)).toContain('Preencha este campo.');
+      const empty = fields[values.indexOf('')]!;
+      expect(await readDescription(empty)).toContain('Preencha este campo.');
     },
   );
 
