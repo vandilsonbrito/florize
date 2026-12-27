@@ -172,6 +172,15 @@ export class ProductRepository {
     });
   }
 
+  /** The ones of the store among the ids, on sale or not. */
+  listForOrder({ client, tenantId }: TenantTransaction, ids: string[]) {
+    return client.product.findMany({
+      where: { tenantId, id: { in: ids } },
+      select: { id: true, name: true, priceCents: true, isAvailable: true, archivedAt: true },
+      take: ids.length,
+    });
+  }
+
   /** `false` when the store already has this id. One at the same time waits and gets `false`. */
   async insertIfMissing(
     { client, tenantId }: TenantTransaction,

@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
+  BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
@@ -32,6 +33,7 @@ const ERRORS: Record<string, () => Error> = {
     new ConflictError('SLUG_TAKEN', { fields: [{ path: 'slug', code: 'SLUG_TAKEN' }] }),
   'conflict-with-details': () =>
     new ConflictError('PRICES_CHANGED', { details: { totalCents: 18900 } }),
+  'bad-request': () => new BadRequestError('IDEMPOTENCY_KEY_REQUIRED'),
   attempts: () => new TooManyAttemptsError(840),
   unavailable: () => new UnavailableError(),
   provider: () => new UnavailableError('PAYMENT_PROVIDER_UNAVAILABLE'),
@@ -85,6 +87,7 @@ describe('format of the errors', () => {
     ['wrong-password', 401, { code: 'INVALID_CREDENTIALS', message: 'Not authenticated' }],
     ['forbidden', 403, { code: 'FORBIDDEN', message: 'Not allowed' }],
     ['no-store', 403, { code: 'NO_ACTIVE_STORE', message: 'Not allowed' }],
+    ['bad-request', 400, { code: 'IDEMPOTENCY_KEY_REQUIRED', message: 'Bad request' }],
     ['missing', 404, { code: 'NOT_FOUND', message: 'Not found' }],
     ['conflict', 409, { code: 'ORDER_EXPIRED', message: 'Conflict with the current state' }],
     [

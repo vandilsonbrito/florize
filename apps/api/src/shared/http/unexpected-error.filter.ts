@@ -11,12 +11,14 @@ import {
 import { isDatabaseUnavailable } from '../database/database-errors.js';
 import {
   AppError,
+  BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
   TooManyAttemptsError,
   UnauthenticatedError,
   UnavailableError,
+  UnprocessableError,
   ValidationError,
 } from '../errors/app-errors.js';
 import { CORRELATION_ID_HEADER } from './correlation-id.js';
@@ -27,11 +29,13 @@ interface Answer {
 }
 
 const STATUS_BY_ERROR = [
+  [BadRequestError, HttpStatus.BAD_REQUEST],
   [UnauthenticatedError, HttpStatus.UNAUTHORIZED],
   [ForbiddenError, HttpStatus.FORBIDDEN],
   [NotFoundError, HttpStatus.NOT_FOUND],
   [ConflictError, HttpStatus.CONFLICT],
   [ValidationError, HttpStatus.UNPROCESSABLE_ENTITY],
+  [UnprocessableError, HttpStatus.UNPROCESSABLE_ENTITY],
   [TooManyAttemptsError, HttpStatus.TOO_MANY_REQUESTS],
   [UnavailableError, HttpStatus.SERVICE_UNAVAILABLE],
 ] as const;

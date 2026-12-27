@@ -51,6 +51,23 @@ describe('first time that fits an order', () => {
   });
 });
 
+describe('first time after another', () => {
+  const morning = window();
+  const afternoon = window({ id: 'afternoon', startsAt: '14:00', endsAt: '18:00' });
+  const dates = [date(0, morning, afternoon), date(1, morning)];
+  const after = (when: string) => findFirst(dates, 1, when);
+
+  it('CHEC-49 takes the next one in the order of date and time', () => {
+    expect(after(`${TODAY}T10:00`)).toMatchObject({ date: TODAY, windowId: 'afternoon' });
+    expect(after(`${TODAY}T14:00`)).toMatchObject({ date: '2027-05-07', windowId: 'morning' });
+    expect(after(`${TODAY}T09:59`)).toMatchObject({ date: TODAY, windowId: 'morning' });
+  });
+
+  it('CHEC-50 finds nothing after the last one', () => {
+    expect(after('2027-05-07T10:00')).toBeNull();
+  });
+});
+
 describe('group of 7 dates', () => {
   it('HORA-14 counts the groups from today and shows the one of the date', () => {
     const dates = closedDates(31);

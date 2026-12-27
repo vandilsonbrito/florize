@@ -167,16 +167,19 @@ A rota é pública e procura a loja pelo endereço, publicada ou não. Um pedido
 
 - `recipient: null` quer dizer que o comprador recebe ou retira. `address` é `null` na retirada.
 - Na primeira entrega (só a reserva), a resposta do `POST` traz `token`; `paymentUrl` entra com o pagamento, no lugar dele.
+- `paymentEndsAt` é `null` enquanto o pedido não tem página de pagamento.
 - `after` faz `firstAvailable` ignorar os horários até aquele, e o grupo de dias mostrado acompanha.
 
 | 409 | Quando | `details` |
 |---|---|---|
 | `SLOT_FULL` | Não cabem todos os arranjos | nenhum |
 | `SLOT_UNAVAILABLE` | Bloqueado, data fechada, fora do prazo ou cruzado com outro | nenhum |
-| `PRICES_CHANGED` | Preço ou taxa diferente do visto | itens e taxa, com valor visto e atual, e `totalCents` |
-| `PRODUCT_UNAVAILABLE` | Produto fora de venda | nomes e `totalCents` sem eles |
+| `PRICES_CHANGED` | Preço ou taxa diferente do visto | `{ priceChanges: [{ productId, name, seenPriceCents, priceCents }], feeChange: { seenFeeCents, feeCents } \| null, totalCents }` |
+| `PRODUCT_UNAVAILABLE` | Produto fora de venda | `{ unavailable: [{ productId, name }], totalCents }`, com o total sem eles |
 | `FULFILLMENT_UNAVAILABLE` | CEP sem área ativa ou forma de receber desligada | nenhum |
 | `ORDER_EXPIRED` | A chave é de um pedido expirado | nenhum |
+
+Com produto fora de venda e valor mudado ao mesmo tempo, a resposta é `PRODUCT_UNAVAILABLE`. `priceChanges` pode vir vazio, quando só a taxa mudou. Um produto em duas linhas do carrinho pode aparecer duas vezes, e a tela mostra uma.
 
 ### Etapa de dados (web)
 

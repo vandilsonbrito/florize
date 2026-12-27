@@ -254,6 +254,7 @@ describe('public routes of the api', () => {
       'DELETE /session',
       'GET /health',
       'GET /invitation-links/:token',
+      'GET /order-links/:token/payment',
       'GET /password-reset-links/:token',
       // Open to the customers, and answers 404 unless the store is published.
       'GET /stores/:slug',
@@ -268,6 +269,8 @@ describe('public routes of the api', () => {
       'POST /password-resets',
       'POST /session',
       'POST /signup',
+      // Open to the customers, who buy without an account.
+      'POST /stores/:slug/orders',
     ]);
   });
 });

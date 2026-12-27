@@ -31,7 +31,7 @@ describe('tables of the schedule', () => {
   beforeEach(async () => {
     await database.query(
       'florize_migrator',
-      'TRUNCATE capacity_slots, schedule_windows, schedule_closures',
+      'TRUNCATE capacity_slots, schedule_windows, schedule_closures CASCADE',
     );
   });
 

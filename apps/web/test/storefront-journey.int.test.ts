@@ -59,6 +59,7 @@ describe(SUITE, { timeout: CASE_LIMIT_MS }, () => {
       ...STORAGE_CREDENTIALS,
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       WEB_ORIGIN: url,
       PORT: String(port),
     });

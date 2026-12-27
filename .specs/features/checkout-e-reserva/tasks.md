@@ -114,10 +114,10 @@ T27
 
 **Done when**:
 
-- [ ] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
-- [ ] `check-rls` passa, com `order_links` entre as exceções
-- [ ] A loja A não lê nem altera pedidos da loja B
-- [ ] A verificação `full` passa
+- [x] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
+- [x] `check-rls` passa, com `order_links` entre as exceções
+- [x] A loja A não lê nem altera pedidos da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -132,9 +132,9 @@ T27
 
 **Done when**:
 
-- [ ] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
-- [ ] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
-- [ ] A verificação `full` passa
+- [x] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
+- [x] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -149,9 +149,9 @@ T27
 
 **Done when**:
 
-- [ ] Produto de outra loja ou inexistente dá 404
-- [ ] Indisponível e arquivado voltam como fora de venda
-- [ ] A verificação `full` passa
+- [x] Produto de outra loja ou inexistente dá 404
+- [x] Indisponível e arquivado voltam como fora de venda
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -166,9 +166,9 @@ T27
 
 **Done when**:
 
-- [ ] Um preço que sobe e outro que desce, com o mesmo total, são mudança
-- [ ] Retirada tem taxa zero
-- [ ] A verificação `quick` passa
+- [x] Um preço que sobe e outro que desce, com o mesmo total, são mudança
+- [x] Retirada tem taxa zero
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -183,10 +183,10 @@ T27
 
 **Done when**:
 
-- [ ] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
-- [ ] Limites exatos de cada campo
-- [ ] Sem chave, ou com chave que não é UUID, responde 400
-- [ ] A verificação `quick` passa
+- [x] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
+- [x] Limites exatos de cada campo
+- [x] Sem chave, ou com chave que não é UUID, responde 400
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -201,10 +201,10 @@ T27
 
 **Done when**:
 
-- [ ] Uma falha plantada em cada passo não deixa pedido nem vagas
-- [ ] O primeiro pedido da loja é o 1001
-- [ ] A recusa por valores traz o visto, o atual e o total novo
-- [ ] A verificação `full` passa
+- [x] Uma falha plantada em cada passo não deixa pedido nem vagas
+- [x] O primeiro pedido da loja é o 1001
+- [x] A recusa por valores traz o visto, o atual e o total novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -219,11 +219,11 @@ T27
 
 **Done when**:
 
-- [ ] Duas requisições iguais ao mesmo tempo dão um pedido
-- [ ] Clique duplo na última vaga devolve o pedido às duas
-- [ ] Loja despublicada: repetição funciona e pedido novo recebe 404
-- [ ] O log não tem nome, e-mail, telefone, endereço nem mensagem
-- [ ] A verificação `full` passa
+- [x] Duas requisições iguais ao mesmo tempo dão um pedido
+- [x] Clique duplo na última vaga devolve o pedido às duas
+- [x] Loja despublicada: repetição funciona e pedido novo recebe 404
+- [x] O log não tem nome, e-mail, telefone, endereço nem mensagem
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -238,9 +238,9 @@ T27
 
 **Done when**:
 
-- [ ] A 11ª recebe 429 com `Retry-After`
-- [ ] Recusa conta; repetição do mesmo pedido não
-- [ ] A verificação `full` passa
+- [x] A 11ª recebe 429 com `Retry-After`
+- [x] Recusa conta; repetição do mesmo pedido não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -255,10 +255,11 @@ T27
 
 **Done when**:
 
-- [ ] Três rodadas com 10 aceitas e 40 respostas 409
-- [ ] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
-- [ ] Cada defeito plantado no SQL da reserva reprova ao menos um teste, com a lista em `verification.md`
-- [ ] A verificação `full` passa
+- [x] Três rodadas com 10 aceitas e 40 respostas 409
+- [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
+- [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste
+- [ ] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -275,9 +276,9 @@ T27
 
 **Done when**:
 
-- [ ] Sem a variável, a api e o worker não iniciam
-- [ ] `compose.yaml` e `infra/local.env` dizem `simulated`
-- [ ] A verificação `quick` passa
+- [x] Sem a variável, a api e o worker não iniciam
+- [x] `compose.yaml` e `infra/local.env` dizem `simulated`
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -292,8 +293,8 @@ T27
 
 **Done when**:
 
-- [ ] O provedor dos testes simula criada, falha, silêncio, paga e não paga
-- [ ] A verificação `quick` passa
+- [x] O provedor dos testes simula criada, falha, silêncio, paga e não paga
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -308,10 +309,10 @@ T27
 
 **Done when**:
 
-- [ ] Um pedido tem no máximo um pagamento
-- [ ] Dois pedidos em aberto têm cada um a sua página
-- [ ] A loja A não lê o pagamento da loja B
-- [ ] A verificação `full` passa
+- [x] Um pedido tem no máximo um pagamento
+- [x] Dois pedidos em aberto têm cada um a sua página
+- [x] A loja A não lê o pagamento da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -326,10 +327,10 @@ T27
 
 **Done when**:
 
-- [ ] Aos 4 minutos, o prazo é de 11
-- [ ] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
-- [ ] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
-- [ ] A verificação `full` passa
+- [x] Aos 4 minutos, o prazo é de 11
+- [x] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
+- [x] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -344,10 +345,10 @@ T27
 
 **Done when**:
 
-- [ ] 50 execuções ao mesmo tempo devolvem uma vez
-- [ ] Pago não expira; provedor fora do ar expira
-- [ ] Repetir a chave depois de 5 minutos sem página expira e responde 409
-- [ ] Um pedido expirado não muda o outro do mesmo cliente
+- [x] 50 execuções ao mesmo tempo devolvem uma vez
+- [x] Pago não expira; provedor fora do ar expira
+- [x] Repetir a chave depois de 5 minutos sem página expira e responde 409
+- [x] Um pedido expirado não muda o outro do mesmo cliente
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -363,9 +364,9 @@ T27
 
 **Done when**:
 
-- [ ] Token alterado ou inexistente dá 404 com o mesmo corpo
-- [ ] Abre com a loja despublicada
-- [ ] O token não aparece nos logs
+- [x] Token alterado ou inexistente dá 404 com o mesmo corpo
+- [x] Abre com a loja despublicada
+- [x] O token não aparece nos logs
 - [ ] A verificação `full` passa
 
 **Tests**: integration
@@ -381,9 +382,9 @@ T27
 
 **Done when**:
 
-- [ ] `firstAvailable` vem depois do horário informado, em ordem de data e hora
-- [ ] Sem horário depois, é `null`
-- [ ] A verificação `full` passa
+- [x] `firstAvailable` vem depois do horário informado, em ordem de data e hora
+- [x] Sem horário depois, é `null`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

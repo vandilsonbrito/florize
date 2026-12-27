@@ -102,6 +102,7 @@ describe('the team and password journeys, with the real api, worker, database an
     api = startProcess('dist/main.js', {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       S3_BUCKET: 'test-only-bucket',
       S3_REGION: 'us-east-1',
       WEB_ORIGIN: url,
@@ -136,6 +137,7 @@ describe('the team and password journeys, with the real api, worker, database an
       DATABASE_URL: database.url('florize_app'),
       // The one of the api, or the links of the e-mails would not open.
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       WEB_ORIGIN: url,
       SMTP_URL: relay.url,
       EMAIL_FROM: 'nao-responda@florize.local',

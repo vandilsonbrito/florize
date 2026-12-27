@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Prisma } from '../../generated/prisma/client.js';
 import type { TenantTransaction } from '../../shared/database/database.service.js';
 import type { WeekChanges } from '../domain/week.js';
 import { toClock } from './clock.js';
@@ -40,6 +41,18 @@ export interface DayWindow {
   followsWeek: boolean;
 }
 
+/** What makes the record `s` sell, apart from how many places it has left. */
+const sells = ({ date, now, timezone, minLeadHours, maxAdvanceDays }: ReservationRequest) =>
+  Prisma.sql`
+    NOT s.is_blocked
+    AND (s.slot_date + s.starts_at) AT TIME ZONE ${timezone}::text
+        >= ${now}::timestamptz + make_interval(hours => ${minLeadHours}::int)
+    AND s.slot_date
+        <= (${now}::timestamptz AT TIME ZONE ${timezone}::text)::date + ${maxAdvanceDays}::int
+    AND NOT EXISTS (
+      SELECT 1 FROM schedule_closures c
+      WHERE c.tenant_id = s.tenant_id AND c.closed_date = ${date}::date)`;
+
 /** The records of a time in a date. */
 @Injectable()
 export class SlotRepository {
@@ -72,24 +85,31 @@ export class SlotRepository {
     { client, tenantId }: TenantTransaction,
     request: ReservationRequest,
   ): Promise<string | undefined> {
-    const { windowId, date, units, now, timezone, minLeadHours, maxAdvanceDays } = request;
+    const { windowId, date, units } = request;
     const [record] = await client.$queryRaw<{ id: string }[]>`
       UPDATE capacity_slots s
       SET reserved_units = s.reserved_units + ${units}::int
       WHERE s.tenant_id = ${tenantId}::uuid
         AND s.window_id = ${windowId}::uuid
         AND s.slot_date = ${date}::date
-        AND NOT s.is_blocked
         AND s.reserved_units + ${units}::int <= s.capacity_units
-        AND (s.slot_date + s.starts_at) AT TIME ZONE ${timezone}::text
-            >= ${now}::timestamptz + make_interval(hours => ${minLeadHours}::int)
-        AND s.slot_date
-            <= (${now}::timestamptz AT TIME ZONE ${timezone}::text)::date + ${maxAdvanceDays}::int
-        AND NOT EXISTS (
-          SELECT 1 FROM schedule_closures c
-          WHERE c.tenant_id = s.tenant_id AND c.closed_date = s.slot_date)
+        AND ${sells(request)}
       RETURNING s.id`;
     return record?.id;
+  }
+
+  /** Tells if the time sells in the date, however many places it has left. */
+  async isOnSale(
+    { client, tenantId }: TenantTransaction,
+    request: ReservationRequest,
+  ): Promise<boolean> {
+    const records = await client.$queryRaw<unknown[]>`
+      SELECT 1 FROM capacity_slots s
+      WHERE s.tenant_id = ${tenantId}::uuid
+        AND s.window_id = ${request.windowId}::uuid
+        AND s.slot_date = ${request.date}::date
+        AND ${sells(request)}`;
+    return records.length === 1;
   }
 
   /** Tells if the places were given back. It is one command for the same reason as above. */

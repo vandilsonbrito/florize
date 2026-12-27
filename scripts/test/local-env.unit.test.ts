@@ -6,7 +6,7 @@ describe('infra/local.env', () => {
   it('FUND-20 gives the api the application role, and the migrations another one', async () => {
     const text = await readFile(new URL('../../infra/local.env', import.meta.url), 'utf8');
     // The other variables are not addresses of the database.
-    const { LINK_TOKEN_SECRET, SMTP_URL, EMAIL_FROM, ...others } = parseEnv(text);
+    const { LINK_TOKEN_SECRET, PAYMENT_PROVIDER, SMTP_URL, EMAIL_FROM, ...others } = parseEnv(text);
     const isStorage = ([name]: [string, unknown]) => /^(S3|AWS)_/.test(name);
     const storage = Object.fromEntries(Object.entries(others).filter(isStorage));
     const databases = Object.fromEntries(
@@ -20,6 +20,7 @@ describe('infra/local.env', () => {
       AWS_ACCESS_KEY_ID: 'local-only-access-key',
       AWS_SECRET_ACCESS_KEY: 'local-only-secret-key',
     });
+    expect(PAYMENT_PROVIDER).toBe('simulated');
     expect(LINK_TOKEN_SECRET).toMatch(/^local-only-.{21,}$/);
     expect([SMTP_URL, EMAIL_FROM]).toEqual(['smtp://127.0.0.1:1025', 'nao-responda@florize.local']);
     const roles = Object.entries(databases).map(([name, url]) => [

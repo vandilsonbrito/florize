@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { OrderProductsService } from './order-products.service.js';
 import { PHOTO_STORAGE } from './photo-storage.js';
 import { PhotosController } from './photos.controller.js';
 import { PhotosService } from './photos.service.js';
@@ -17,7 +18,9 @@ import { StorefrontProductsService } from './storefront-products.service.js';
     ProductRepository,
     PhotosService,
     StorefrontProductsService,
+    OrderProductsService,
     { provide: PHOTO_STORAGE, useClass: S3PhotoStorage },
   ],
+  exports: [OrderProductsService],
 })
 export class CatalogModule {}

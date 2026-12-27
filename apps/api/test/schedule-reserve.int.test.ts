@@ -13,6 +13,8 @@ const PAST_SATURDAY = '2026-12-26';
 // 12h of that Saturday in São Paulo.
 const NOON = new Date('2027-01-02T15:00:00.000Z');
 const UNAVAILABLE = { code: 'SLOT_UNAVAILABLE' };
+const FULL = { code: 'SLOT_FULL' };
+const NOT_FOUND = { code: 'NOT_FOUND' };
 
 describe('reservation of the capacity', () => {
   let schedule: ScheduleApi;
@@ -69,9 +71,12 @@ describe('reservation of the capacity', () => {
     );
 
   /** A refused reservation creates no record and changes none. */
-  async function expectRefused(attempt: () => Promise<unknown>): Promise<void> {
+  async function expectRefused(
+    attempt: () => Promise<unknown>,
+    refusal = UNAVAILABLE,
+  ): Promise<void> {
     const before = await records();
-    await expect(attempt()).rejects.toMatchObject(UNAVAILABLE);
+    await expect(attempt()).rejects.toMatchObject(refusal);
     expect(await records()).toEqual(before);
   }
 
@@ -113,7 +118,7 @@ describe('reservation of the capacity', () => {
     const [id] = await saveWeek(window());
     const slotId = await reserve(id!, NEXT_SATURDAY, 7);
 
-    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 4));
+    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 4), FULL);
 
     await expect(reserve(id!, NEXT_SATURDAY, 3)).resolves.toBe(slotId);
     expect(await records()).toMatchObject([{ reserved_units: 10 }]);
@@ -134,7 +139,7 @@ describe('reservation of the capacity', () => {
   it('AGEN-88 refuses more places than the time has, with no record of the date yet', async () => {
     const [id] = await saveWeek(window());
 
-    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 11));
+    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 11), FULL);
   });
 
   it('AGEN-97 accepts exactly 10 of 50 reservations made at once', async () => {
@@ -149,7 +154,7 @@ describe('reservation of the capacity', () => {
       const accepted = attempts.filter(({ status }) => status === 'fulfilled');
       expect(accepted, date).toHaveLength(10);
       for (const attempt of attempts) {
-        if (attempt.status === 'rejected') expect(attempt.reason).toMatchObject(UNAVAILABLE);
+        if (attempt.status === 'rejected') expect(attempt.reason).toMatchObject(FULL);
       }
       expect(
         await sql('SELECT reserved_units FROM capacity_slots WHERE slot_date = $1', [date]),
@@ -275,7 +280,7 @@ describe('reservation of the capacity', () => {
     await release(slotId, 3);
 
     expect(await records()).toMatchObject([{ reserved_units: 7 }]);
-    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 4));
+    await expectRefused(() => reserve(id!, NEXT_SATURDAY, 4), FULL);
     await expect(reserve(id!, NEXT_SATURDAY, 3)).resolves.toBe(slotId);
   });
 
@@ -308,8 +313,8 @@ describe('reservation of the capacity', () => {
     const [ofB] = await schedule.rows(schedule.stores.b);
     await reserve(ofB!.id, NEXT_SATURDAY, 1, schedule.stores.b);
 
-    await expectRefused(() => reserve(ofB!.id));
-    await expectRefused(() => reserve(ofB!.id, THIRD_SATURDAY));
+    await expectRefused(() => reserve(ofB!.id), NOT_FOUND);
+    await expectRefused(() => reserve(ofB!.id, THIRD_SATURDAY), NOT_FOUND);
   });
 
   it('AGEN-100 keeps the stores apart even where row-level security does not apply', async () => {
@@ -326,7 +331,7 @@ describe('reservation of the capacity', () => {
       const [ofB] = await schedule.rows(schedule.stores.b);
       await reserve(ofB!.id, NEXT_SATURDAY, 1, schedule.stores.b);
 
-      await expectRefused(() => reserveUnprotected(ofB!.id));
+      await expectRefused(() => reserveUnprotected(ofB!.id), NOT_FOUND);
       const [slotOfB] = (await records()) as { id: string }[];
       await expect(
         unprotected.withTenant(schedule.stores.a, (tx) => reservations.release(tx, slotOfB!.id, 1)),
@@ -336,7 +341,7 @@ describe('reservation of the capacity', () => {
       const before = await records();
       await unprotected.withTenant(schedule.stores.a, async (tx) => {
         const attempt = { windowId: ofB!.id, date: THIRD_SATURDAY, units: 1 };
-        await expect(reservations.reserve(tx, attempt)).rejects.toMatchObject(UNAVAILABLE);
+        await expect(reservations.reserve(tx, attempt)).rejects.toMatchObject(NOT_FOUND);
       });
       expect(await records()).toEqual(before);
 
@@ -346,5 +351,74 @@ describe('reservation of the capacity', () => {
     } finally {
       await unprotected.onApplicationShutdown();
     }
+  });
+
+  it('CHEC-19 says unavailable, not full, for a full time that no longer sells', async () => {
+    const [blocked, closed, late] = await saveWeek(
+      window('08:00', '10:00', { capacity: 1 }),
+      window('10:00', '12:00', { capacity: 1 }),
+      window('14:00', '18:00', { capacity: 1 }),
+    );
+    await reserve(late!, SATURDAY);
+    await expectRefused(() => reserve(late!, SATURDAY), FULL);
+    // Past the notice of the store, and then beyond its limit of days.
+    vi.setSystemTime(new Date(NOON.getTime() + 1_000));
+    await expectRefused(() => reserve(late!, SATURDAY));
+    vi.setSystemTime(NOON);
+    await reserve(late!, THIRD_SATURDAY);
+    await setStore('max_advance_days = 7');
+    await expectRefused(() => reserve(late!, THIRD_SATURDAY));
+
+    await reserve(blocked!);
+    await expectRefused(() => reserve(blocked!), FULL);
+    await block(blocked!);
+    await expectRefused(() => reserve(blocked!));
+
+    await reserve(closed!);
+    await expectRefused(() => reserve(closed!), FULL);
+    await closeDate(2);
+    await expectRefused(() => reserve(closed!));
+  });
+
+  it('CHEC-20 says unavailable for a time that crosses the record of an old one', async () => {
+    const [old] = await saveWeek(window('08:00', '12:00', { capacity: 1 }));
+    await reserve(old!);
+    const [crossing] = await saveWeek(window('10:00', '14:00'));
+
+    await expectRefused(() => reserve(crossing!));
+  });
+
+  it('CHEC-76 says unavailable for a date of another weekday', async () => {
+    const [id] = await saveWeek(window());
+    vi.setSystemTime(new Date('2026-12-30T15:00:00Z'));
+
+    await expectRefused(() => reserve(id!, FRIDAY, 11));
+  });
+
+  it('CHEC-92 sells a removed time by the places of its record of the date', async () => {
+    const [id] = await saveWeek(window('08:00', '12:00', { capacity: 3 }));
+    await reserve(id!);
+    await saveWeek();
+
+    await reserve(id!, NEXT_SATURDAY, 2);
+
+    await expectRefused(() => reserve(id!), FULL);
+    expect(await records()).toMatchObject([{ reserved_units: 3, capacity_units: 3 }]);
+  });
+
+  it('CHEC-93 sells a time of the week in a date where another one has a record', async () => {
+    const [morning, afternoon] = await saveWeek(
+      window('08:00', '12:00'),
+      window('12:00', '18:00', { capacity: 2 }),
+    );
+    await reserve(morning!);
+
+    await reserve(afternoon!, NEXT_SATURDAY, 2);
+
+    await expectRefused(() => reserve(afternoon!), FULL);
+  });
+
+  it('RN-01 answers a time that does not exist as not found', async () => {
+    await expectRefused(() => reserve('01999999-9999-7999-8999-999999999999'), NOT_FOUND);
   });
 });
