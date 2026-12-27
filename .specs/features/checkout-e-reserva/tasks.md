@@ -89,6 +89,7 @@ T21 → T23
 T17 → T24
 T21 → T28
 T24 → T28
+T28 → T29
 ```
 
 ### Phase 4: Fechamento
@@ -545,6 +546,22 @@ T27
 **Gate**: full
 **Commit**: `feat(web): say that the payment is simulated`
 
+#### T29: Não prometer o e-mail na simulação
+
+**What**: Frase abaixo do e-mail conforme `isPaymentSimulated` da loja
+**Where**: `apps/web/src/app/loja/[slug]/dados/buyer-fields.tsx`
+**Depends on**: T28
+**Requirement**: CHEC-121
+
+**Done when**:
+
+- [x] Os dois valores testados, e o campo sem descrição apontando para nada
+- [x] A verificação `full` passa nos arquivos da etapa de dados e da compra
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): promise no e-mail while the payment is simulated`
+
 ### Phase 4 tasks: Fechamento
 
 #### T25: Percorrer a compra com tudo real
@@ -958,6 +975,9 @@ Proof: run integration | ✓ CHEC-119
 
 **C120** - WHILE o pagamento simulado está ligado o sistema SHALL não mostrar o aviso "Já pagou?" na tela de reserva expirada. (CHEC-120, AC 15)
 Proof: run integration | ✓ CHEC-120
+
+**C121** - WHILE o pagamento simulado está ligado o sistema SHALL não mostrar, abaixo do e-mail na etapa de dados, a frase "Enviamos aqui o link para acompanhar o pedido.". (CHEC-121, AC 16)
+Proof: run integration | ✓ CHEC-121
 
 ---
 

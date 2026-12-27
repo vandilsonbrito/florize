@@ -442,4 +442,12 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-056 (active)
+- **Decision**: Enquanto o pagamento é simulado, "Seus dados" esconde a frase "Enviamos aqui o link para acompanhar o pedido." abaixo do e-mail. Sem simulação, fica como no desenho.
+- **Reason**: Na simulação nenhum pedido é confirmado, então esse e-mail nunca chega. Resposta do usuário: "Sim".
+- **Trade-off**: A etapa de dados da demonstração difere da captura em mais um texto.
+- **Scope**: checkout-e-reserva, pagamento-asaas
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff
