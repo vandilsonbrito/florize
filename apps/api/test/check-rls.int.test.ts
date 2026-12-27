@@ -5,7 +5,13 @@ import { migrate } from './migrate.js';
 import { startPostgres, type TestDatabase } from './postgres.js';
 
 const SCRIPT = fileURLToPath(new URL('../scripts/check-rls.ts', import.meta.url));
-const EXCEPTIONS = ['memberships', 'invitations', 'provider_checkouts', 'outbox_messages'];
+const EXCEPTIONS = [
+  'memberships',
+  'invitations',
+  'provider_checkouts',
+  'outbox_messages',
+  'order_links',
+];
 
 describe('check-rls', () => {
   let database: TestDatabase;
@@ -95,7 +101,7 @@ describe('check-rls', () => {
     );
   });
 
-  it('FUND-25 accepts the four exceptions and tables without tenant_id', async () => {
+  it('FUND-25 accepts the five exceptions and tables without tenant_id', async () => {
     for (const name of EXCEPTIONS) await createTable(name);
     await database.query('florize_migrator', 'CREATE TABLE plans (id uuid)');
 
@@ -127,7 +133,7 @@ describe('check-rls', () => {
     expect(result.stderr).toContain('- sales.orders\n');
   });
 
-  it('FUND-26 accepts the four exceptions without FORCE', async () => {
+  it('FUND-26 accepts the five exceptions without FORCE', async () => {
     for (const name of EXCEPTIONS) await createTable(name, 'ENABLE ROW LEVEL SECURITY');
 
     expect(checkRls().status).toBe(0);

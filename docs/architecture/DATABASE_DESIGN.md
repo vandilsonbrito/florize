@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products`, `product_images`, `schedule_windows`, `capacity_slots` e `schedule_closures`; as outras tabelas são proposta |
+| **Status** | Em construção. Existem `tenants`, `users`, `memberships`, `sessions`, `outbox_messages`, `invitations`, `password_reset_tokens`, `products`, `product_images`, `schedule_windows`, `capacity_slots`, `schedule_closures`, `orders`, `order_items`, `order_status_history`, `order_counters` e `order_links`; as outras tabelas são proposta |
 | **Atualizado em** | 26/12/2026 |
 
 Os fluxos completos estão no [System Design](SYSTEM_DESIGN.md) e os motivos das escolhas, nos [ADRs](ADR/README.md). Os códigos RN, RF e RNF vêm dos [requisitos](../product/REQUIREMENTS.md).
@@ -228,6 +228,7 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 | `orders` | Pedido, comprador e destinatário | `version` detecta mudança baseada em tela antiga |
 | `order_items` | Itens comprados | Copia nome e preço (RN-11) |
 | `order_status_history` | Mudanças de status | Só recebe inserções; autor nulo é o sistema |
+| `order_counters` | Número do último pedido | Uma linha por loja; o primeiro pedido é o 1001 |
 | `payments` | Pagamento e estorno | Um por pedido. Guarda a URL, para repetir a compra devolver o mesmo link |
 
 `search_name` é o nome sem acentos e em minúsculas, preenchido pela aplicação, para a busca. Um produto está em uma destas situações:
@@ -247,6 +248,7 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 | `provider_checkouts` | De qual loja é cada checkout | O webhook (aviso enviado pelo provedor) não informa a loja |
 | `payment_events` | Avisos recebidos | O ID do evento é a chave e barra repetições. `outcome` diz se foi processado, ignorado ou não associado |
 | `outbox_messages` | Tarefas para o worker | Só IDs, com o `correlation_id` da requisição. `tenant_id` pode ser nulo: o aviso chega antes de se saber a loja |
+| `order_links` | De qual loja e pedido é cada link secreto | Guarda só o hash do link |
 
 ## 4. Restrições que protegem as regras
 
@@ -383,7 +385,7 @@ SELECT set_config('app.tenant_id', $1, true);
 
 O usuário da aplicação não é dono das tabelas nem tem `BYPASSRLS`. Ele não altera `order_status_history` e não apaga pedidos nem pagamentos.
 
-Um teste no CI lista tabelas com `tenant_id` sem proteção, em todos os schemas que não são do PostgreSQL. As quatro exceções só valem no schema `public`. O resultado esperado é vazio:
+Um teste no CI lista tabelas com `tenant_id` sem proteção, em todos os schemas que não são do PostgreSQL. As cinco exceções só valem no schema `public`. O resultado esperado é vazio:
 
 ```sql
 -- Tabelas da loja sem RLS
@@ -395,7 +397,8 @@ WHERE c.relkind = 'r'
   AND n.nspname NOT LIKE 'pg\_%' AND n.nspname <> 'information_schema'
   AND NOT (c.relrowsecurity AND c.relforcerowsecurity)
   AND NOT (n.nspname = 'public' AND c.relname IN
-    ('memberships', 'invitations', 'provider_checkouts', 'outbox_messages'));
+    ('memberships', 'invitations', 'provider_checkouts', 'outbox_messages',
+     'order_links'));
 ```
 
 ## 5. Reserva e liberação

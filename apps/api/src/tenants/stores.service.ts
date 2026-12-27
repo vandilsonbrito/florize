@@ -57,6 +57,13 @@ export class StoresService {
     return store && { tenantId: store.id };
   }
 
+  /** Published or not: who uses it answers for what a store out of the air may still do. */
+  async findBySlug(slug: string): Promise<{ tenantId: string; isPublished: boolean } | null> {
+    if (!SLUG_CHARACTERS.test(slug)) return null;
+    const store = await this.stores.findBySlug(this.database, slug);
+    return store && { tenantId: store.id, isPublished: store.isPublished };
+  }
+
   async findPublicProfile(tenantId: string): Promise<PublicStore> {
     const found = await this.stores.findProfile(this.database, tenantId);
     const { isPickupEnabled, pickupAddress, ...profile } = found;

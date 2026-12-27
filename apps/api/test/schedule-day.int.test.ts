@@ -167,7 +167,7 @@ describe('a date of the schedule', () => {
     });
     expect(await day(THIRD)).toMatchObject({ windows: [{ capacity: 10, followsWeek: true }] });
     expect((await schedule.readWeek()).body).toMatchObject({ windows: [{ capacity: 10 }] });
-    await expect(reserve(id!, SECOND, 5)).rejects.toMatchObject({ code: 'SLOT_UNAVAILABLE' });
+    await expect(reserve(id!, SECOND, 5)).rejects.toMatchObject({ code: 'SLOT_FULL' });
   });
 
   it('AGEN-30 AGEN-33 accepts 7 places for 7 reserved, and refuses 6', async () => {

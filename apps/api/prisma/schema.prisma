@@ -8,17 +8,17 @@ datasource db {
 }
 
 model Tenant {
-  id               String            @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  id               String               @id @default(dbgenerated("uuidv7()")) @db.Uuid
   name             String
-  slug             String            @unique
-  timezone         String            @default("America/Sao_Paulo")
+  slug             String               @unique
+  timezone         String               @default("America/Sao_Paulo")
   phone            String?
-  pickupAddress    String?           @map("pickup_address")
-  isPickupEnabled  Boolean           @default(true) @map("is_pickup_enabled")
-  minLeadHours     Int               @default(2) @map("min_lead_hours")
-  maxAdvanceDays   Int               @default(30) @map("max_advance_days")
-  isPublished      Boolean           @default(false) @map("is_published")
-  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  pickupAddress    String?              @map("pickup_address")
+  isPickupEnabled  Boolean              @default(true) @map("is_pickup_enabled")
+  minLeadHours     Int                  @default(2) @map("min_lead_hours")
+  maxAdvanceDays   Int                  @default(30) @map("max_advance_days")
+  isPublished      Boolean              @default(false) @map("is_published")
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
   memberships      Membership[]
   invitations      Invitation[]
   products         Product[]
@@ -26,20 +26,26 @@ model Tenant {
   capacitySlots    CapacitySlot[]
   scheduleClosures ScheduleClosure[]
   deliveryZones    DeliveryZone[]
+  orders           Order[]
+  orderItems       OrderItem[]
+  orderHistory     OrderStatusHistory[]
+  orderCounter     OrderCounter?
+  orderLinks       OrderLink[]
 
   @@map("tenants")
 }
 
 model User {
-  id           String              @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  id           String               @id @default(dbgenerated("uuidv7()")) @db.Uuid
   name         String
-  email        String              @unique
-  passwordHash String              @map("password_hash")
-  createdAt    DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  email        String               @unique
+  passwordHash String               @map("password_hash")
+  createdAt    DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
   memberships  Membership[]
   sessions     Session[]
   invitations  Invitation[]
   resetLink    PasswordResetToken?
+  orderChanges OrderStatusHistory[]
 
   @@map("users")
 }
@@ -126,6 +132,7 @@ model Product {
   archivedAt  DateTime?      @map("archived_at") @db.Timestamptz(3)
   tenant      Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   images      ProductImage[]
+  orderItems  OrderItem[]
 
   @@id([tenantId, id])
   @@map("products")
@@ -172,6 +179,7 @@ model CapacitySlot {
   isBlocked     Boolean        @default(false) @map("is_blocked")
   tenant        Tenant         @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   window        ScheduleWindow @relation(fields: [tenantId, windowId], references: [tenantId, id], onDelete: Restrict)
+  orders        Order[]
 
   @@id([tenantId, id])
   @@unique([tenantId, windowId, slotDate], map: "capacity_slots_window_date_key")
@@ -202,4 +210,100 @@ model DeliveryZone {
 
   @@id([tenantId, id])
   @@map("delivery_zones")
+}
+
+model Order {
+  tenantId             String               @map("tenant_id") @db.Uuid
+  id                   String               @default(dbgenerated("uuidv7()")) @db.Uuid
+  slotId               String               @map("slot_id") @db.Uuid
+  code                 String
+  status               String
+  units                Int
+  holdsCapacity        Boolean              @map("holds_capacity")
+  idempotencyKey       String               @map("idempotency_key") @db.Uuid
+  requestHash          Bytes                @map("request_hash")
+  fulfillmentType      String               @map("fulfillment_type")
+  itemsTotalCents      Int                  @map("items_total_cents")
+  deliveryFeeCents     Int                  @map("delivery_fee_cents")
+  totalCents           Int                  @map("total_cents")
+  buyerName            String               @map("buyer_name")
+  buyerEmail           String               @map("buyer_email")
+  buyerPhone           String               @map("buyer_phone")
+  recipientName        String               @map("recipient_name")
+  recipientPhone       String?              @map("recipient_phone")
+  isBuyerRecipient     Boolean              @map("is_buyer_recipient")
+  deliveryCep          Int?                 @map("delivery_cep")
+  deliveryStreet       String?              @map("delivery_street")
+  deliveryNumber       String?              @map("delivery_number")
+  deliveryComplement   String?              @map("delivery_complement")
+  deliveryNeighborhood String?              @map("delivery_neighborhood")
+  deliveryCity         String?              @map("delivery_city")
+  createdAt            DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  reservationEndsAt    DateTime             @map("reservation_ends_at") @db.Timestamptz(3)
+  tenant               Tenant               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  slot                 CapacitySlot         @relation(fields: [tenantId, slotId], references: [tenantId, id], onDelete: Restrict)
+  items                OrderItem[]
+  history              OrderStatusHistory[]
+  links                OrderLink[]
+
+  @@id([tenantId, id])
+  @@unique([tenantId, code], map: "orders_code_key")
+  @@unique([tenantId, idempotencyKey], map: "orders_idempotency_key")
+  @@index([tenantId, slotId], map: "orders_slot_idx")
+  @@map("orders")
+}
+
+model OrderItem {
+  tenantId       String  @map("tenant_id") @db.Uuid
+  id             String  @default(dbgenerated("uuidv7()")) @db.Uuid
+  orderId        String  @map("order_id") @db.Uuid
+  productId      String  @map("product_id") @db.Uuid
+  productName    String  @map("product_name")
+  unitPriceCents Int     @map("unit_price_cents")
+  quantity       Int
+  message        String?
+  tenant         Tenant  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  order          Order   @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  product        Product @relation(fields: [tenantId, productId], references: [tenantId, id], onDelete: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, orderId], map: "order_items_order_idx")
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  tenantId    String   @map("tenant_id") @db.Uuid
+  id          String   @default(dbgenerated("uuidv7()")) @db.Uuid
+  orderId     String   @map("order_id") @db.Uuid
+  fromStatus  String?  @map("from_status")
+  toStatus    String   @map("to_status")
+  actorUserId String?  @map("actor_user_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  order       Order    @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@id([tenantId, id])
+  @@index([tenantId, orderId, createdAt], map: "order_status_history_order_idx")
+  @@map("order_status_history")
+}
+
+/// The number of the last order of each store.
+model OrderCounter {
+  tenantId String @id @map("tenant_id") @db.Uuid
+  lastCode Int    @map("last_code")
+  tenant   Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@map("order_counters")
+}
+
+/// Read before the store is known: it has no row-level security.
+model OrderLink {
+  tokenHash Bytes  @id @map("token_hash")
+  tenantId  String @map("tenant_id") @db.Uuid
+  orderId   String @map("order_id") @db.Uuid
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  order     Order  @relation(fields: [tenantId, orderId], references: [tenantId, id], onDelete: Restrict)
+
+  @@map("order_links")
 }

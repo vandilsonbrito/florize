@@ -12,7 +12,8 @@ const DAYS_AHEAD = 20;
 // 10h of that Saturday in São Paulo.
 const TEN = new Date('2027-01-02T13:00:00.000Z');
 const QUANTITY = 3;
-const UNAVAILABLE = { code: 'SLOT_UNAVAILABLE' };
+// A time is refused either for lack of places or for not selling.
+const REFUSED = { code: expect.stringMatching(/^SLOT_(FULL|UNAVAILABLE)$/) };
 
 interface Day {
   date: string;
@@ -92,7 +93,7 @@ describe('what the storefront shows and the reservation accepts', () => {
           await reserve(id, date, QUANTITY);
           accepted.push(`${date} ${id}`);
         } catch (error) {
-          expect(error).toMatchObject(UNAVAILABLE);
+          expect(error).toMatchObject(REFUSED);
         }
       }
     }
@@ -148,7 +149,7 @@ describe('what the storefront shows and the reservation accepts', () => {
     });
 
     expect(await second).toBeInstanceOf(ConflictError);
-    expect(await second).toMatchObject(UNAVAILABLE);
+    expect(await second).toMatchObject({ code: 'SLOT_FULL' });
     expect(shownAsPossible(await readEveryDay())).not.toContain(`${SECOND} ${id}`);
     expect(await sql('SELECT reserved_units FROM capacity_slots')).toEqual([
       { reserved_units: QUANTITY },

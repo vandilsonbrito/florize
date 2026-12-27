@@ -18,6 +18,11 @@ export class WeekRepository {
     await client.$executeRaw`SELECT pg_advisory_xact_lock_shared(hashtextextended(${tenantId}, 0))`;
   }
 
+  /** A time that left the week still is one of the store. */
+  async hasWindow({ client, tenantId }: TenantTransaction, windowId: string): Promise<boolean> {
+    return (await client.scheduleWindow.count({ where: { tenantId, id: windowId } })) === 1;
+  }
+
   /** The times of the week, in the order of their start. */
   async list({ client, tenantId }: TenantTransaction): Promise<WeekWindow[]> {
     const windows = await client.scheduleWindow.findMany({

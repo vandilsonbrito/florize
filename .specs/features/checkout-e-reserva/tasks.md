@@ -112,10 +112,10 @@ T27
 
 **Done when**:
 
-- [ ] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
-- [ ] `check-rls` passa, com `order_links` entre as exceções
-- [ ] A loja A não lê nem altera pedidos da loja B
-- [ ] A verificação `full` passa
+- [x] Total diferente da soma, `expired` ocupando vaga e chave repetida na loja são recusados pelo banco
+- [x] `check-rls` passa, com `order_links` entre as exceções
+- [x] A loja A não lê nem altera pedidos da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -130,9 +130,9 @@ T27
 
 **Done when**:
 
-- [ ] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
-- [ ] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
-- [ ] A verificação `full` passa
+- [x] Cheio, bloqueado, fechado, sem antecedência, além do limite, cruzado e dia errado têm teste
+- [x] Os testes da agenda para horário cheio passam a exigir `SLOT_FULL`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -147,9 +147,9 @@ T27
 
 **Done when**:
 
-- [ ] Produto de outra loja ou inexistente dá 404
-- [ ] Indisponível e arquivado voltam como fora de venda
-- [ ] A verificação `full` passa
+- [x] Produto de outra loja ou inexistente dá 404
+- [x] Indisponível e arquivado voltam como fora de venda
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -164,9 +164,9 @@ T27
 
 **Done when**:
 
-- [ ] Um preço que sobe e outro que desce, com o mesmo total, são mudança
-- [ ] Retirada tem taxa zero
-- [ ] A verificação `quick` passa
+- [x] Um preço que sobe e outro que desce, com o mesmo total, são mudança
+- [x] Retirada tem taxa zero
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -181,10 +181,10 @@ T27
 
 **Done when**:
 
-- [ ] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
-- [ ] Limites exatos de cada campo
-- [ ] Sem chave, ou com chave que não é UUID, responde 400
-- [ ] A verificação `quick` passa
+- [x] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
+- [x] Limites exatos de cada campo
+- [x] Sem chave, ou com chave que não é UUID, responde 400
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -199,10 +199,10 @@ T27
 
 **Done when**:
 
-- [ ] Uma falha plantada em cada passo não deixa pedido nem vagas
-- [ ] O primeiro pedido da loja é o 1001
-- [ ] A recusa por valores traz o visto, o atual e o total novo
-- [ ] A verificação `full` passa
+- [x] Uma falha plantada em cada passo não deixa pedido nem vagas
+- [x] O primeiro pedido da loja é o 1001
+- [x] A recusa por valores traz o visto, o atual e o total novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -217,11 +217,11 @@ T27
 
 **Done when**:
 
-- [ ] Duas requisições iguais ao mesmo tempo dão um pedido
-- [ ] Clique duplo na última vaga devolve o pedido às duas
-- [ ] Loja despublicada: repetição funciona e pedido novo recebe 404
-- [ ] O log não tem nome, e-mail, telefone, endereço nem mensagem
-- [ ] A verificação `full` passa
+- [x] Duas requisições iguais ao mesmo tempo dão um pedido
+- [x] Clique duplo na última vaga devolve o pedido às duas
+- [x] Loja despublicada: repetição funciona e pedido novo recebe 404
+- [x] O log não tem nome, e-mail, telefone, endereço nem mensagem
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -236,9 +236,9 @@ T27
 
 **Done when**:
 
-- [ ] A 11ª recebe 429 com `Retry-After`
-- [ ] Recusa conta; repetição do mesmo pedido não
-- [ ] A verificação `full` passa
+- [x] A 11ª recebe 429 com `Retry-After`
+- [x] Recusa conta; repetição do mesmo pedido não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -253,10 +253,11 @@ T27
 
 **Done when**:
 
-- [ ] Três rodadas com 10 aceitas e 40 respostas 409
-- [ ] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
-- [ ] Cada defeito plantado no SQL da reserva reprova ao menos um teste, com a lista em `verification.md`
-- [ ] A verificação `full` passa
+- [x] Três rodadas com 10 aceitas e 40 respostas 409
+- [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
+- [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste
+- [ ] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -109,7 +109,7 @@ describe('blocking a time of a date', () => {
     });
     expect(await records()).toMatchObject([{ capacity_units: 4, is_blocked: false }]);
     expect((await schedule.listBlocks()).body).toMatchObject({ items: [], totalItems: 0 });
-    await expect(reserve(id!, SECOND, 5)).rejects.toMatchObject(UNAVAILABLE);
+    await expect(reserve(id!, SECOND, 5)).rejects.toMatchObject({ code: 'SLOT_FULL' });
     await expect(reserve(id!, SECOND, 4)).resolves.toBeDefined();
   });
 

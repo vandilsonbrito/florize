@@ -123,7 +123,7 @@ describe('dates that keep the old schedule', () => {
 
     expect(await save(early, window('10:00', '12:00', { capacity: 2 }))).toEqual([]);
 
-    await expect(reserve(second!, SECOND, 3)).rejects.toMatchObject(UNAVAILABLE);
+    await expect(reserve(second!, SECOND, 3)).rejects.toMatchObject({ code: 'SLOT_FULL' });
     await expect(reserve(second!, SECOND, 2)).resolves.toBeDefined();
     expect(await save(early)).toEqual([SECOND]);
   });
