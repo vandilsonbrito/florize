@@ -11,6 +11,7 @@ import {
 import { isDatabaseUnavailable } from '../database/database-errors.js';
 import {
   AppError,
+  BadRequestError,
   ConflictError,
   ForbiddenError,
   NotFoundError,
@@ -27,6 +28,7 @@ interface Answer {
 }
 
 const STATUS_BY_ERROR = [
+  [BadRequestError, HttpStatus.BAD_REQUEST],
   [UnauthenticatedError, HttpStatus.UNAUTHORIZED],
   [ForbiddenError, HttpStatus.FORBIDDEN],
   [NotFoundError, HttpStatus.NOT_FOUND],

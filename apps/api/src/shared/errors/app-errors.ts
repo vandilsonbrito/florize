@@ -35,6 +35,13 @@ export class ValidationError extends AppError {
   }
 }
 
+/** The request lacks what is needed to understand it at all. */
+export class BadRequestError extends AppError {
+  constructor(code = 'BAD_REQUEST') {
+    super(code, 'Bad request');
+  }
+}
+
 export class UnauthenticatedError extends AppError {
   constructor(code = 'UNAUTHENTICATED') {
     super(code, 'Not authenticated');

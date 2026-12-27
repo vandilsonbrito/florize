@@ -181,10 +181,10 @@ T27
 
 **Done when**:
 
-- [ ] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
-- [ ] Limites exatos de cada campo
-- [ ] Sem chave, ou com chave que não é UUID, responde 400
-- [ ] A verificação `quick` passa
+- [x] 20 arranjos passam e 21 não; 200 caracteres passam e 201 não
+- [x] Limites exatos de cada campo
+- [x] Sem chave, ou com chave que não é UUID, responde 400
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
