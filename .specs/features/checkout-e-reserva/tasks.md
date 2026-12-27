@@ -236,9 +236,9 @@ T27
 
 **Done when**:
 
-- [ ] A 11ª recebe 429 com `Retry-After`
-- [ ] Recusa conta; repetição do mesmo pedido não
-- [ ] A verificação `full` passa
+- [x] A 11ª recebe 429 com `Retry-After`
+- [x] Recusa conta; repetição do mesmo pedido não
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

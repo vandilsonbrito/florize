@@ -1,6 +1,8 @@
-import { Body, Controller, Headers, Param, Post } from '@nestjs/common';
+import { Body, Controller, Headers, Ip, Param, Post } from '@nestjs/common';
 import { Access } from '../../shared/http/access.js';
+import { createValidationPipe } from '../../shared/http/validation.js';
 import type { PlacedOrder } from '../application/create-order.js';
+import { OrderAttempts } from '../application/order-attempts.js';
 import { PlaceOrder } from '../application/place-order.js';
 import {
   createOrderSchema,
@@ -12,14 +14,33 @@ import {
 @Access('public')
 @Controller('stores/:slug/orders')
 export class OrdersController {
-  constructor(private readonly placeOrder: PlaceOrder) {}
+  private readonly validation = createValidationPipe();
 
+  constructor(
+    private readonly placeOrder: PlaceOrder,
+    private readonly attempts: OrderAttempts,
+  ) {}
+
+  /**
+   * The body is validated here, and not by `@Body({ schema })`, so that a purchase refused for
+   * what it has also counts in the limit of its address.
+   */
   @Post()
-  create(
+  async create(
     @Param('slug') slug: string,
-    @Headers('idempotency-key') key: string | undefined,
-    @Body({ schema: createOrderSchema }) request: CreateOrderInput,
+    @Ip() ip: string,
+    @Headers('idempotency-key') header: string | undefined,
+    @Body() body: unknown,
   ): Promise<PlacedOrder> {
-    return this.placeOrder.execute({ slug, key: readIdempotencyKey(key), request });
+    const sent = await this.attempts.countRefusal(ip, async () => ({
+      key: readIdempotencyKey(header),
+      request: await this.readBody(body),
+    }));
+    return this.placeOrder.execute({ slug, ip, ...sent });
+  }
+
+  private readBody(body: unknown): Promise<CreateOrderInput> {
+    const metadata = { type: 'body', schema: createOrderSchema } as const;
+    return this.validation.transform(body, metadata) as Promise<CreateOrderInput>;
   }
 }

@@ -38,11 +38,17 @@ export class OrdersApi {
   windowId!: string;
   bouquet!: string;
   basket!: string;
+  private addresses = 0;
 
   private constructor(readonly api: StoreApi) {}
 
   static async start(): Promise<OrdersApi> {
     return new OrdersApi(await StoreApi.start());
+  }
+
+  newAddress(): string {
+    this.addresses += 1;
+    return `10.0.${this.addresses >> 8}.${this.addresses % 256}`;
   }
 
   async reset(): Promise<void> {
@@ -86,9 +92,15 @@ export class OrdersApi {
     return { ...line, ...changes };
   }
 
-  /** Sends a purchase as the web does, with a new key unless the test gives one. */
-  buy(purchase: object = this.purchase(), { key = randomUUID() as string, slug = 'loja-a' } = {}) {
-    const headers = { 'Idempotency-Key': key };
+  /**
+   * Sends a purchase as the web does, with a new key unless the test gives one. Each one comes
+   * from an address of its own, so that the limit of one does not reach the other tests.
+   */
+  buy(
+    purchase: object = this.purchase(),
+    { key = randomUUID() as string, slug = 'loja-a', ip = this.newAddress() } = {},
+  ) {
+    const headers = { 'Idempotency-Key': key, 'X-Forwarded-For': ip };
     return this.api.send('POST', `/stores/${slug}/orders`, { body: purchase, headers });
   }
 
