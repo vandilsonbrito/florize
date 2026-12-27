@@ -209,6 +209,16 @@ describe('the step of the data', () => {
     expect(await findRecipientPhone(page).getAttribute('aria-invalid')).toBeNull();
   });
 
+  it('CHEC-01 puts one choice of who receives below the other, as drawn', async () => {
+    const page = await open();
+    const topOf = async (name: string) =>
+      (await page.getByRole('radio', { name }).boundingBox())!.y;
+
+    const gift = await topOf('Outra pessoa, é um presente');
+
+    expect(await topOf('Eu mesmo')).toBeGreaterThan(gift + 30);
+  });
+
   it('CHEC-04 hides the name and the phone of who receives for "Eu mesmo"', async () => {
     const page = await open();
 

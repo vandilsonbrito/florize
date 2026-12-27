@@ -1,4 +1,4 @@
-import { CalendarDays, ExternalLink } from 'lucide-react';
+import { Calendar, ExternalLink } from 'lucide-react';
 import { Button } from '../../../../components/button/button';
 import { CheckoutSteps } from '../../../../components/checkout-steps/checkout-steps';
 import type { CartItem } from '../../../../lib/cart/cart';
@@ -29,7 +29,7 @@ export function CustomerForm({
       <div className={styles.top}>
         <CheckoutSteps current={2} />
         <div className={styles.when}>
-          <CalendarDays aria-hidden />
+          <Calendar aria-hidden />
           <div>
             <strong>
               {formatDate(choice.date)}, {formatWindow(choice.startsAt, choice.endsAt)}

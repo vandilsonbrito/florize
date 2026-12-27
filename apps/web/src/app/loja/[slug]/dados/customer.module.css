@@ -38,6 +38,7 @@
   padding: var(--espaco-16);
   border-radius: var(--raio-cartao);
   background: var(--cinza-claro);
+  line-height: 1.375;
 }
 
 .when svg {
@@ -64,6 +65,11 @@
 
 .recipient {
   background: var(--rosa-claro);
+}
+
+.recipient fieldset > div {
+  flex-direction: column;
+  gap: 0;
 }
 
 .title {
