@@ -62,6 +62,16 @@
   margin: 0;
 }
 
+/* The screen of a lost time is drawn tighter: the day comes right after the cart. */
+.again {
+  gap: var(--espaco-16);
+}
+
+.again .schedule,
+.again .dayHeading:first-child {
+  margin-top: 0;
+}
+
 .dayBlocks {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

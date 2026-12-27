@@ -8,6 +8,7 @@ import { countArrangements, subtotalCents, type CartItem } from '../../../../lib
 import { describeCart } from '../../../../lib/cart/cart-texts';
 import { useCart } from '../../../../lib/cart/use-cart';
 import { formatPrice } from '../../../../lib/format-price';
+import { joinClasses } from '../../../../lib/join-classes';
 import type { LostTime } from '../../../../lib/lost-time';
 import type { Store } from '../read-store';
 import { DayAndTime } from './day-and-time';
@@ -63,7 +64,7 @@ function Schedule({ slug, store, lost, items }: Props & { items: CartItem[] }) {
   const isPickingAgain = Boolean(lost?.after) && arrangements > 0;
 
   return (
-    <main className={styles.content}>
+    <main className={joinClasses(styles.content, isPickingAgain && styles.again)}>
       <CheckoutSteps current={1} />
       {/* Drawn once with all of its text, so that it is read whole. */}
       {lost && (lost.reason === 'pagamento' || availability.data) && (

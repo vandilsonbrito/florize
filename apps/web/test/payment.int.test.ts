@@ -164,6 +164,15 @@ describe('the page of the payment', () => {
     expect(await read(page)).not.toContain('continuam salvos');
   });
 
+  it('CHEC-62 does not let "e-mail" break at its hyphen', async () => {
+    api.payments.set(ORDER_TOKEN, { ...EXPIRED, isSimulated: false });
+    const page = await open({ width: 320 });
+
+    await findTitle(page).waitFor();
+
+    expect(await read(page)).toContain('avisar por e\u2011mail.');
+  });
+
   it.each([
     [true, 0],
     [false, 1],

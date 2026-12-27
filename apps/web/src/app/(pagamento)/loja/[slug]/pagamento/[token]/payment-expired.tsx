@@ -38,7 +38,10 @@ export function PaymentExpired({ payment }: { payment: Payment }) {
         {/* A simulated payment takes no money and sends no e-mail. */}
         {!payment.isSimulated && (
           <Alert tone="info" title="Já pagou?">
-            Se o Pix saiu da sua conta, espere um pouco. Vamos conferir e avisar por e-mail.
+            {/* U+2011 is a hyphen that does not break the line. */}
+            {
+              'Se o Pix saiu da sua conta, espere um pouco. Vamos conferir e avisar por e\u2011mail.'
+            }
           </Alert>
         )}
       </div>

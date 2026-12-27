@@ -89,6 +89,16 @@ describe('the time that was lost', () => {
     expect(text).not.toMatch(/Que dia\?|CEP|total/);
   });
 
+  it('CHEC-48 keeps the day close to the cart, as drawn', async () => {
+    const page = await openAfter('2027-05-07T10:00');
+    await findUse(page).waitFor();
+
+    const cart = (await page.getByText('2 arranjos no carrinho').boundingBox())!;
+    const day = (await page.getByRole('heading', { name: 'Sexta, 7 de maio' }).boundingBox())!;
+
+    expect(day.y - (cart.y + cart.height)).toBe(16);
+  });
+
   it('CHEC-49 marks the next time after the refused one and says which', async () => {
     const page = await lose('SLOT_FULL');
     await findUse(page).waitFor();
