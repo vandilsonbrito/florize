@@ -8,8 +8,10 @@ import { BuyerFields } from './buyer-fields';
 import type { ChosenTime } from './chosen-time';
 import styles from './customer.module.css';
 import { OrderValues } from './order-values';
+import { PurchaseRefusal } from './purchase-refusal';
 import { RecipientFields } from './recipient-fields';
 import { useCustomerForm } from './use-customer-form';
+import { usePurchase } from './use-purchase';
 
 export function CustomerForm({
   slug,
@@ -22,7 +24,8 @@ export function CustomerForm({
   items: CartItem[];
   choice: ChosenTime;
 }) {
-  const { formRef, form } = useCustomerForm(storeId, choice);
+  const purchase = usePurchase(slug, storeId, items, choice);
+  const { formRef, form } = useCustomerForm(storeId, choice, purchase);
 
   return (
     <main className={styles.content}>
@@ -47,7 +50,16 @@ export function CustomerForm({
         </RecipientFields>
         <div className={styles.footer}>
           <OrderValues items={items} method={choice.method} feeCents={choice.feeCents} />
-          <Button type="submit" size="large" fullWidth>
+          {purchase.failure && purchase.failure.fields.length === 0 && (
+            <PurchaseRefusal slug={slug} failure={purchase.failure} />
+          )}
+          <Button
+            type="submit"
+            size="large"
+            fullWidth
+            saving={purchase.isSending}
+            savingText="Abrindo o pagamento"
+          >
             Pagar com Pix <ExternalLink aria-hidden className={styles.external} />
           </Button>
           <p className={styles.note}>

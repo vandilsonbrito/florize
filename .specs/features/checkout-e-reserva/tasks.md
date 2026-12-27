@@ -466,9 +466,9 @@ T27
 
 **Done when**:
 
-- [ ] Dois toques enviam uma compra
-- [ ] 503 mostra que o pagamento não abriu e repete a mesma chave
-- [ ] A verificação `full` passa
+- [x] Dois toques enviam uma compra
+- [x] 503 mostra que o pagamento não abriu e repete a mesma chave
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
