@@ -30,13 +30,37 @@ function checkPhone(phone: string): string | undefined {
   return isPhone(phone) ? undefined : 'INVALID_PHONE';
 }
 
-export function validateCustomer({ buyer, isGift, recipient }: CustomerData): FieldCodes {
+/** `typed` when the CEP gave no street, and `none` without a delivery. */
+export type AddressKind = 'ready' | 'typed' | 'none';
+
+const checkOptional = (text: string, max: number): string | undefined =>
+  countCharacters(text.trim()) > max ? 'TOO_LONG' : undefined;
+
+function checkAddress(address: CustomerData['address'], kind: AddressKind) {
+  if (kind === 'none') return {};
+  const typed = {
+    'address.street': checkText(address.street, 120),
+    'address.neighborhood': checkText(address.neighborhood, 80),
+    'address.city': checkText(address.city, 80),
+  };
+  return {
+    ...(kind === 'typed' && typed),
+    'address.number': checkText(address.number, 10),
+    'address.complement': checkOptional(address.complement, 60),
+  };
+}
+
+export function validateCustomer(
+  { buyer, isGift, recipient, address }: CustomerData,
+  addressKind: AddressKind = 'none',
+): FieldCodes {
   const codes: Record<string, string | undefined> = {
     'buyer.name': checkText(buyer.name, 120),
     'buyer.email': checkEmail(buyer.email),
     'buyer.phone': checkPhone(buyer.phone),
     'recipient.name': isGift ? checkText(recipient.name, 120) : undefined,
     'recipient.phone': isGift && recipient.phone.trim() ? checkPhone(recipient.phone) : undefined,
+    ...checkAddress(address, addressKind),
   };
   return Object.fromEntries(Object.entries(codes).filter(([, code]) => code)) as FieldCodes;
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { RadioGroup } from '../../../../components/checkbox/checkbox';
 import { Field } from '../../../../components/field/field';
 import type { CustomerData } from '../../../../lib/customer-data';
@@ -23,9 +24,11 @@ const WORDS = {
 export function RecipientFields({
   form,
   method,
+  children,
 }: {
   form: CustomerFormState;
   method: keyof typeof WORDS;
+  children: ReactNode;
 }) {
   const words = WORDS[method];
 
@@ -46,6 +49,7 @@ export function RecipientFields({
         onChange={(value) => form.change('isGift', value === 'gift')}
       />
       {form.data.isGift && <OtherPerson form={form} words={words} />}
+      {children}
     </section>
   );
 }

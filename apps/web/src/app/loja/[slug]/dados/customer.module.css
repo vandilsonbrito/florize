@@ -73,6 +73,39 @@
   letter-spacing: -0.02em;
 }
 
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-16);
+  padding: var(--espaco-20) var(--espaco-24);
+  border-radius: var(--raio-cartao);
+  background: var(--branco);
+}
+
+.address p {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.change {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  color: var(--destaque-texto);
+  font-weight: 600;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--espaco-12);
+}
+
 .footer {
   composes: footer from '../carrinho/cart.module.css';
 }

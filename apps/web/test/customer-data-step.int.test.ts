@@ -113,6 +113,11 @@ describe('the step of the data', () => {
         .join(' ')
         .trim(),
     );
+  const findNumber = (page: Page) => page.getByLabel('Número', { exact: true });
+  const findComplement = (page: Page) => page.getByLabel('Complemento (opcional)');
+  const findStreetFields = (page: Page) =>
+    ['Rua', 'Bairro', 'Cidade'].map((label) => page.getByLabel(label, { exact: true }));
+  const findChange = (page: Page) => page.getByRole('link', { name: 'Trocar' });
   const sent = () => api.requests.filter(({ route }) => !route.startsWith('GET '));
 
   it('CHEC-01 shows what was chosen before, after "Usar este horário"', async () => {
@@ -184,7 +189,7 @@ describe('the step of the data', () => {
     await findEmail(page).fill('rafael@exemplo.com');
     await findPhone(page).fill('41900000142');
     await findRecipient(page).fill('Célia Nogueira');
-    await findRecipient(page).blur();
+    await findNumber(page).fill('85');
 
     await findPay(page).click();
 
@@ -214,6 +219,7 @@ describe('the step of the data', () => {
     await findName(page).fill('Rafael Nogueira');
     await findEmail(page).fill('rafael@exemplo.com');
     await findPhone(page).fill('41900000142');
+    await findNumber(page).fill('85');
     await findPay(page).click();
     expect(await page.getByText('Preencha este campo.').count()).toBe(0);
   });
@@ -271,6 +277,110 @@ describe('the step of the data', () => {
 
     expect(await findName(page).inputValue()).toBe('Rafael Nogueira');
     expect(await findRecipient(page).inputValue()).toBe('Célia Nogueira');
+  });
+
+  it('CHEC-05 requires the number of the address and takes an empty complement', async () => {
+    const page = await open();
+
+    await findPay(page).click();
+
+    expect(await readDescription(findNumber(page))).toContain('Preencha este campo.');
+    expect(await findComplement(page).getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('CHEC-06 shows the address of the CEP ready, when its street is known', async () => {
+    const page = await open();
+
+    expect(await readMain(page)).toContain('Rua Fictícia, Batel, Curitiba\nCEP 80420-000\nTrocar');
+    for (const field of findStreetFields(page)) expect(await field.count()).toBe(0);
+  });
+
+  it.each([
+    ['failed', null, ['', '', '']],
+    [
+      'has no street',
+      { street: null, neighborhood: 'Batel', city: 'Curitiba', state: 'PR' },
+      ['', 'Batel', 'Curitiba'],
+    ],
+  ])(
+    'CHEC-07 asks for the street, neighborhood and city when the lookup %s',
+    async (_case, address, values) => {
+      const page = await open({ choice: { ...DELIVERY, address } });
+      const fields = findStreetFields(page);
+
+      expect(await Promise.all(fields.map((field) => field.inputValue()))).toEqual(values);
+      expect(await readMain(page)).toContain('CEP 80420-000');
+      await findPay(page).click();
+
+      expect(await readDescription(fields[0]!)).toContain('Preencha este campo.');
+    },
+  );
+
+  it('CHEC-08 goes back to the choice with "Trocar" and keeps what was typed', async () => {
+    const page = await open();
+    await findName(page).fill('Rafael Nogueira');
+    await findNumber(page).fill('85');
+    await findComplement(page).fill('Ap. 32');
+
+    await findChange(page).click();
+    await page.waitForURL(`${browser.url}${STORE}/horario`);
+    await page.getByRole('link', { name: 'Usar este horário' }).click();
+    await findPay(page).waitFor();
+
+    expect(await findName(page).inputValue()).toBe('Rafael Nogueira');
+    expect(await findNumber(page).inputValue()).toBe('85');
+    expect(await findComplement(page).inputValue()).toBe('Ap. 32');
+  });
+
+  it('CHEC-08 does not take the street typed for a CEP to another', async () => {
+    const page = await open({ choice: { ...DELIVERY, address: null } });
+    const [street, neighborhood] = findStreetFields(page);
+    await street!.fill('Rua do Primeiro CEP');
+    await findNumber(page).fill('85');
+
+    await page.evaluate(
+      ([key, text]) => sessionStorage.setItem(key!, text!),
+      [
+        CHOICE_KEY,
+        JSON.stringify({
+          ...DELIVERY,
+          cep: '80010000',
+          address: { street: null, neighborhood: 'Centro', city: 'Curitiba', state: 'PR' },
+        }),
+      ],
+    );
+    await page.reload();
+    await findPay(page).waitFor();
+
+    expect(await street!.inputValue()).toBe('');
+    expect(await neighborhood!.inputValue()).toBe('Centro');
+    expect(await findNumber(page).inputValue()).toBe('85');
+  });
+
+  it('CHEC-88 takes a number with letters', async () => {
+    const page = await open();
+
+    await findNumber(page).fill('s/n');
+    await findPay(page).click();
+
+    expect(await findNumber(page).getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('CHEC-86 shows no address and no delivery fee for a pickup', async () => {
+    const page = await open({ choice: PICKUP });
+
+    const text = await readMain(page);
+    expect(text).not.toMatch(/Rua|CEP|Número|Complemento|Só ligamos|Entrega/);
+    expect(text).toContain('Total\nR$ 308,00');
+    expect(await findNumber(page).count()).toBe(0);
+  });
+
+  it.each([320, 390, 1280])('CHEC-84 fits the typed address at %i px', async (width) => {
+    const page = await open({ width, choice: { ...DELIVERY, address: null } });
+
+    await findPay(page).click();
+
+    await expectUsable(page, 'typed address with errors');
   });
 
   it.each([320, 390, 1280])(

@@ -449,9 +449,9 @@ T27
 
 **Done when**:
 
-- [ ] Sem rua do ViaCEP, os três campos aparecem com o que veio
-- [ ] "Trocar" preserva os dados
-- [ ] A verificação `full` passa
+- [x] Sem rua do ViaCEP, os três campos aparecem com o que veio
+- [x] "Trocar" preserva os dados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

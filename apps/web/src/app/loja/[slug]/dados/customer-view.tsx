@@ -47,7 +47,7 @@ function ChosenTime({ slug, store, items }: { slug: string; store: Store; items:
   }, [complete, router, slug]);
 
   if (!complete) return <Waiting />;
-  return <CustomerForm storeId={store.id} items={items} choice={complete} />;
+  return <CustomerForm slug={slug} storeId={store.id} items={items} choice={complete} />;
 }
 
 function Waiting() {

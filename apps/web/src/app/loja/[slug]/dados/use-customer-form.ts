@@ -7,7 +7,9 @@ import {
   type CustomerData,
 } from '../../../../lib/customer-data';
 import { getFieldMessage } from '../../../../lib/error-messages';
-import { validateCustomer } from './validate-customer';
+import type { ChosenTime } from './chosen-time';
+import { startAddress } from './start-address';
+import { validateCustomer, type AddressKind } from './validate-customer';
 
 const EMPTY: CustomerData = {
   buyer: { name: '', email: '', phone: '' },
@@ -17,14 +19,18 @@ const EMPTY: CustomerData = {
 };
 
 /** What was typed, kept at every change, and what is wrong with it. */
-export function useCustomerForm(storeId: string) {
+export function useCustomerForm(storeId: string, choice: ChosenTime) {
   // Only read in the browser: the form is drawn after the cart is.
-  const [data, setData] = useState(() => readCustomerData(storeId) ?? EMPTY);
+  const [data, setData] = useState(() => {
+    const saved = readCustomerData(storeId) ?? EMPTY;
+    if (choice.method === 'pickup') return saved;
+    return { ...saved, address: startAddress(saved.address, choice) };
+  });
   // An error appears once its field is left, or once the person tries to pay.
   const [left, setLeft] = useState<ReadonlySet<string>>(new Set());
   const [isTried, setIsTried] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const codes = validateCustomer(data);
+  const codes = validateCustomer(data, addressKind(choice));
 
   useEffect(() => saveCustomerData(storeId, data), [storeId, data]);
 
@@ -48,6 +54,11 @@ export function useCustomerForm(storeId: string) {
   };
   // Apart from the rest, which the fields read while the page is drawn.
   return { formRef, form };
+}
+
+function addressKind({ method, address }: ChosenTime): AddressKind {
+  if (method === 'pickup') return 'none';
+  return address?.street ? 'ready' : 'typed';
 }
 
 export type CustomerFormState = ReturnType<typeof useCustomerForm>['form'];

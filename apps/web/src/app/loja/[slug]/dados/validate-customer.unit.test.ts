@@ -67,6 +67,39 @@ describe('the data of the customer', () => {
     });
   });
 
+  const address = (change: Partial<CustomerData['address']>) => ({
+    ...DATA,
+    address: { ...DATA.address, number: '85', ...change },
+  });
+
+  it('CHEC-05 requires the number of a delivery and not the complement', () => {
+    expect(validateCustomer(address({ number: ' ' }), 'ready')).toEqual({
+      'address.number': 'REQUIRED',
+    });
+    expect(validateCustomer(address({ complement: '' }), 'ready')).toEqual({});
+  });
+
+  it('CHEC-07 requires the street, neighborhood and city that are typed', () => {
+    expect(validateCustomer(address({}), 'typed')).toEqual({
+      'address.street': 'REQUIRED',
+      'address.neighborhood': 'REQUIRED',
+      'address.city': 'REQUIRED',
+    });
+  });
+
+  const limits = { street: 120, neighborhood: 80, city: 80, complement: 60, number: 10 };
+  const filled = (extra: number) =>
+    Object.fromEntries(
+      Object.entries(limits).map(([name, max]) => [name, 'a'.repeat(max + extra)]),
+    );
+
+  it('CHEC-87 takes each part of the address up to its limit, and not one more', () => {
+    expect(validateCustomer(address(filled(0)), 'typed')).toEqual({});
+    expect(validateCustomer(address(filled(1)), 'typed')).toEqual(
+      Object.fromEntries(Object.keys(limits).map((name) => [`address.${name}`, 'TOO_LONG'])),
+    );
+  });
+
   it('CHEC-04 does not look at who receives when it is the buyer', () => {
     const data = { ...DATA, isGift: false, recipient: { name: '', phone: '1' } };
 
