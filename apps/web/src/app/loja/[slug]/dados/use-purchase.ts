@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { sendToApi, type ApiFailure } from '../../../../lib/api-client';
 import type { CartItem } from '../../../../lib/cart/cart';
+import { useCart } from '../../../../lib/cart/use-cart';
 import type { CustomerData } from '../../../../lib/customer-data';
 import { getPurchaseKey } from '../../../../lib/purchase-key';
+import type { PriceChanges } from './changed-values';
 import type { ChosenTime } from './chosen-time';
 import { toPurchase } from './to-purchase';
 
 /** Sends the order once, and goes to the payment. */
-export function usePurchase(slug: string, storeId: string, items: CartItem[], choice: ChosenTime) {
+export function usePurchase(
+  slug: string,
+  storeId: string,
+  items: CartItem[],
+  choice: ChosenTime,
+  onFeeChange: (feeCents: number) => void,
+) {
+  const { accept } = useCart(storeId);
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   // The fields refused by the api that were not changed since.
@@ -27,6 +36,12 @@ export function usePurchase(slug: string, storeId: string, items: CartItem[], ch
     return () => window.removeEventListener('pageshow', comeBack);
   }, []);
 
+  /** What the customer is shown becomes what was seen, to be sent on another tap. */
+  function keepSeen({ priceChanges, feeChange }: PriceChanges) {
+    accept(new Map(priceChanges.map((item) => [item.productId, item.priceCents])));
+    if (feeChange) onFeeChange(feeChange.feeCents);
+  }
+
   async function pay(data: CustomerData) {
     if (isBusy.current) return;
     isBusy.current = true;
@@ -44,6 +59,9 @@ export function usePurchase(slug: string, storeId: string, items: CartItem[], ch
     );
     // Without a refusal, the button stays busy while the payment opens.
     if (!refusal) return;
+    if (refusal.code === 'PRICES_CHANGED') {
+      keepSeen(refusal.details as unknown as PriceChanges);
+    }
     setFailure(refusal);
     setFields(refusal.fields);
     finish();

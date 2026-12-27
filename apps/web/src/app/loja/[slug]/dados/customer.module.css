@@ -140,6 +140,11 @@
   font-weight: 700;
 }
 
+.changes {
+  margin: 0;
+  padding-left: var(--espaco-20);
+}
+
 .external {
   vertical-align: -3px;
 }

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Loading } from '../../../../components/loading/loading';
 import type { CartItem } from '../../../../lib/cart/cart';
 import { useCart } from '../../../../lib/cart/use-cart';
-import { readTimeChoice } from '../../../../lib/time-choice';
+import { readTimeChoice, saveTimeChoice } from '../../../../lib/time-choice';
 import { EmptyCart } from '../carrinho/empty-cart';
 import type { Store } from '../read-store';
 import type { ListedProduct } from '../storefront-products';
@@ -39,7 +39,7 @@ export function CustomerView({ slug, store, suggestions }: Props) {
 function ChosenTime({ slug, store, items }: { slug: string; store: Store; items: CartItem[] }) {
   const router = useRouter();
   // Read once, and only in the browser: this is drawn after the cart is read.
-  const [choice] = useState(() => readTimeChoice(store.id));
+  const [choice, setChoice] = useState(() => readTimeChoice(store.id));
   const complete = isComplete(choice, store) ? choice : null;
 
   useEffect(() => {
@@ -47,7 +47,21 @@ function ChosenTime({ slug, store, items }: { slug: string; store: Store; items:
   }, [complete, router, slug]);
 
   if (!complete) return <Waiting />;
-  return <CustomerForm slug={slug} storeId={store.id} items={items} choice={complete} />;
+  function changeFee(feeCents: number) {
+    const changed = { ...complete!, feeCents };
+    saveTimeChoice(store.id, changed);
+    setChoice(changed);
+  }
+
+  return (
+    <CustomerForm
+      slug={slug}
+      storeId={store.id}
+      items={items}
+      choice={complete}
+      onFeeChange={changeFee}
+    />
+  );
 }
 
 function Waiting() {

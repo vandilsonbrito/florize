@@ -18,13 +18,15 @@ export function CustomerForm({
   storeId,
   items,
   choice,
+  onFeeChange,
 }: {
   slug: string;
   storeId: string;
   items: CartItem[];
   choice: ChosenTime;
+  onFeeChange: (feeCents: number) => void;
 }) {
-  const purchase = usePurchase(slug, storeId, items, choice);
+  const purchase = usePurchase(slug, storeId, items, choice, onFeeChange);
   const { formRef, form } = useCustomerForm(storeId, choice, purchase);
 
   return (

@@ -483,9 +483,9 @@ T27
 
 **Done when**:
 
-- [ ] O pedido novo só sai com outro toque
-- [ ] Produto fora de venda leva ao carrinho
-- [ ] A verificação `full` passa
+- [x] O pedido novo só sai com outro toque
+- [x] Produto fora de venda leva ao carrinho
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
