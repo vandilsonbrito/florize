@@ -91,6 +91,17 @@ describe('the page of the payment', () => {
     expect(text).toContain('Pagamento simulado. Nada será cobrado.');
   });
 
+  it('CHEC-40 waits with no deadline while there is no page of payment', async () => {
+    api.answer(ROUTE, { status: 200, body: { ...PAYMENT, paymentEndsAt: null } });
+    const page = await open();
+
+    const text = await read(page);
+    expect(text).toContain('Aguardando o pagamento');
+    expect(text).toContain('R$ 326,00');
+    expect(text).not.toContain('Pague até');
+    expect(await page.getByRole('timer').count()).toBe(0);
+  });
+
   it('CHEC-63 does not show the end while the server waits, whatever the clock says', async () => {
     const page = await open({ clockStoppedAt: '2027-05-06T16:12:00Z' });
     await page.getByRole('timer').waitFor();

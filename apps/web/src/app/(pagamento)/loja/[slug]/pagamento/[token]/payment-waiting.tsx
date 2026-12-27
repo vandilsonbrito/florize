@@ -16,18 +16,22 @@ export function PaymentWaiting({
   hasFailed: boolean;
   ask: () => void;
 }) {
+  const { paymentEndsAt } = payment;
+
   return (
     <main className={styles.content}>
       <CheckoutSteps current={3} />
       <h1 className={styles.title}>Aguardando o pagamento</h1>
-      <PaymentDeadline
-        endsAt={payment.paymentEndsAt}
-        serverNow={payment.serverNow}
-        title={`Pague até ${formatClock(payment.paymentEndsAt, payment.store.timezone)}`}
-        onExpire={ask}
-      >
-        Seu horário está reservado.
-      </PaymentDeadline>
+      {paymentEndsAt && (
+        <PaymentDeadline
+          endsAt={paymentEndsAt}
+          serverNow={payment.serverNow}
+          title={`Pague até ${formatClock(paymentEndsAt, payment.store.timezone)}`}
+          onExpire={ask}
+        >
+          Seu horário está reservado.
+        </PaymentDeadline>
+      )}
       <p className={styles.total}>
         <span>Total</span>
         <span>{formatPrice(payment.totalCents)}</span>

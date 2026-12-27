@@ -8,7 +8,8 @@ export interface Payment {
   status: 'pending_payment' | 'expired';
   isSimulated: boolean;
   totalCents: number;
-  paymentEndsAt: string;
+  /** `null` while the order has no page of payment. */
+  paymentEndsAt: string | null;
   reservationEndsAt: string;
   serverNow: string;
   store: { id: string; slug: string; name: string; timezone: string };
