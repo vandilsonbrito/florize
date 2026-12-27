@@ -380,9 +380,9 @@ T27
 
 **Done when**:
 
-- [ ] `firstAvailable` vem depois do horário informado, em ordem de data e hora
-- [ ] Sem horário depois, é `null`
-- [ ] A verificação `full` passa
+- [x] `firstAvailable` vem depois do horário informado, em ordem de data e hora
+- [x] Sem horário depois, é `null`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

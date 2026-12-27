@@ -250,4 +250,41 @@ describe('available times of the storefront', () => {
     expect(b.days[0]!.windows).toMatchObject([{ id: ofB!.id, startsAt: '15:00', vacancies: 4 }]);
     expect(b.firstAvailable).toMatchObject({ windowId: ofB!.id });
   });
+
+  it('CHEC-49 gives the first time with room after the one that was refused', async () => {
+    const [early, late] = await saveWeek(window('11:00', '12:00'), window('14:00', '18:00'));
+
+    const answer = await read(`quantity=1&after=${SECOND}T11:00`);
+    expect(answer.firstAvailable).toMatchObject({ date: SECOND, windowId: late });
+    expect(datesOf(answer)[0]).toBe(SECOND);
+
+    // After the last time of a date comes the next date, and the days shown go with it.
+    const next = await read(`quantity=1&after=${SECOND}T14:00`);
+    expect(next.firstAvailable).toMatchObject({ date: THIRD, windowId: early });
+    expect(datesOf(next)[0]).toBe(THIRD);
+  });
+
+  it('CHEC-50 gives no time when there is none after it', async () => {
+    await saveWeek(window('14:00', '18:00'));
+
+    const answer = await read(`quantity=1&after=${THIRD}T14:00`);
+
+    expect(answer.firstAvailable).toBeNull();
+    expect(datesOf(answer)[0]).toBe(SATURDAY);
+  });
+
+  it.each([
+    '',
+    SECOND,
+    `${SECOND}T24:00`,
+    `${SECOND}T10:00Z`,
+    `${SECOND}T10:00T`,
+    '2027-02-30T10:00',
+    '0000-01-01T10:00',
+  ])('CHEC-49 answers 422 to after=%s', async (after) => {
+    const answer = await ask(`quantity=1&after=${after}`);
+
+    expect(answer.status, answer.text).toBe(422);
+    expect(answer.body).toMatchObject({ fields: [{ path: 'after', code: 'INVALID_DATE' }] });
+  });
 });

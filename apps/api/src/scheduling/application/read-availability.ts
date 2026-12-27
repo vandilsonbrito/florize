@@ -28,10 +28,10 @@ export class ReadAvailability {
   /** Without a date, shows the group of the first time that fits or, with none, of today. */
   async execute(
     tenantId: string,
-    { quantity, date }: { quantity: number; date?: string },
+    { quantity, date, after }: { quantity: number; date?: string; after?: string },
   ): Promise<Availability> {
     const { today, dates } = await this.database.withTenant(tenantId, (tx) => this.listAll(tx));
-    const firstAvailable = findFirst(dates, quantity);
+    const firstAvailable = findFirst(dates, quantity, after);
     const week = getWeek(dates, date ?? firstAvailable?.date ?? today);
     return { today, ...week, firstAvailable };
   }
