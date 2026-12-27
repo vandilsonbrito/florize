@@ -59,6 +59,7 @@ function ChosenTime({ slug, store, items }: { slug: string; store: Store; items:
       storeId={store.id}
       items={items}
       choice={complete}
+      isPaymentSimulated={store.isPaymentSimulated}
       onFeeChange={changeFee}
     />
   );

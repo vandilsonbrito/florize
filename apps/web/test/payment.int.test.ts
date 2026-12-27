@@ -113,7 +113,6 @@ describe('the page of the payment', () => {
       'O pagamento não chegou até 13h32, então o horário voltou a ficar disponível. Nada foi cobrado.',
     );
     expect(await read(page)).toContain('Expirado');
-    expect(await read(page)).toContain('Já pagou?');
   });
 
   it('CHEC-62 keeps the last answer and offers another try when it cannot ask', async () => {
@@ -164,6 +163,22 @@ describe('the page of the payment', () => {
 
     expect(await read(page)).not.toContain('continuam salvos');
   });
+
+  it.each([
+    [true, 0],
+    [false, 1],
+  ])(
+    'CHEC-120 asks who expired, simulated %s, if they paid %i time(s)',
+    async (simulated, times) => {
+      api.payments.set(ORDER_TOKEN, { ...EXPIRED, isSimulated: simulated });
+
+      const page = await open();
+
+      await findTitle(page).waitFor();
+      expect(await page.getByText('Já pagou?').count()).toBe(times);
+      expect(await page.getByText('avisar por').count()).toBe(times);
+    },
+  );
 
   it('CHEC-115 opens with the store unpublished', async () => {
     api.stores.delete(SLUG);

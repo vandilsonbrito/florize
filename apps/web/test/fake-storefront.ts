@@ -18,6 +18,7 @@ export interface FakeStore {
   /** `null` with the pickup off or without an address, as the api sends it. */
   pickupAddress: string | null;
   isDeliveryOffered: boolean;
+  isPaymentSimulated: boolean;
   /** The active delivery areas. */
   areas: FakeArea[];
   /** What ViaCEP knows, by CEP. */
@@ -41,6 +42,7 @@ export const publishedStores = () =>
         phone: '41999990000',
         pickupAddress: null,
         isDeliveryOffered: true,
+        isPaymentSimulated: false,
         areas: [
           { cepStart: '80420000', cepEnd: '80440999', name: 'Batel', feeCents: 1800 },
           { cepStart: '80010000', cepEnd: '80060999', name: 'Centro', feeCents: 1500 },
@@ -112,8 +114,9 @@ export function answerStorefront(stores: Map<string, FakeStore>, route: string) 
     return answerCep(store, resource, url.searchParams.get('cep') ?? '');
   }
   if (!resource) {
-    const { id, name, phone, pickupAddress, isDeliveryOffered } = store;
-    return { status: 200, body: { id, name, phone, pickupAddress, isDeliveryOffered } };
+    const { id, name, phone, pickupAddress, isDeliveryOffered, isPaymentSimulated } = store;
+    const body = { id, name, phone, pickupAddress, isDeliveryOffered, isPaymentSimulated };
+    return { status: 200, body };
   }
 
   const onSale = store.products.filter((product) => product.isAvailable);

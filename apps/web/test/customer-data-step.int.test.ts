@@ -257,6 +257,19 @@ describe('the step of the data', () => {
     await page.waitForURL(`${browser.url}${STORE}/horario`);
   });
 
+  it.each([
+    [true, 'Pagamento simulado. Nada será cobrado.'],
+    [false, 'O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.'],
+  ])('CHEC-119 says below the button, simulated %s, what happens next', async (simulated, note) => {
+    api.stores.get(SLUG)!.isPaymentSimulated = simulated;
+
+    const page = await open();
+
+    const text = await readMain(page);
+    expect(text).toContain(note);
+    expect(text.includes('Asaas')).toBe(!simulated);
+  });
+
   it('CHEC-77 shows the empty cart', async () => {
     const page = await visit({ quantity: 0 });
 

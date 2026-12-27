@@ -537,8 +537,8 @@ T27
 
 **Done when**:
 
-- [ ] Os dois valores testados nas duas telas
-- [ ] A verificação `full` passa
+- [x] Os dois valores testados nas duas telas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -35,9 +35,12 @@ export function PaymentExpired({ payment }: { payment: Payment }) {
             Seu carrinho e os dados de entrega continuam salvos.
           </p>
         )}
-        <Alert tone="info" title="Já pagou?">
-          Se o Pix saiu da sua conta, espere um pouco. Vamos conferir e avisar por e-mail.
-        </Alert>
+        {/* A simulated payment takes no money and sends no e-mail. */}
+        {!payment.isSimulated && (
+          <Alert tone="info" title="Já pagou?">
+            Se o Pix saiu da sua conta, espere um pouco. Vamos conferir e avisar por e-mail.
+          </Alert>
+        )}
       </div>
       <div className={styles.footer}>
         <Button href={`/loja/${slug}/horario`} size="large" fullWidth>

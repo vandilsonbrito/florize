@@ -18,12 +18,14 @@ export function CustomerForm({
   storeId,
   items,
   choice,
+  isPaymentSimulated,
   onFeeChange,
 }: {
   slug: string;
   storeId: string;
   items: CartItem[];
   choice: ChosenTime;
+  isPaymentSimulated: boolean;
   onFeeChange: (feeCents: number) => void;
 }) {
   const purchase = usePurchase(slug, storeId, items, choice, onFeeChange);
@@ -65,7 +67,9 @@ export function CustomerForm({
             Pagar com Pix <ExternalLink aria-hidden className={styles.external} />
           </Button>
           <p className={styles.note}>
-            O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.
+            {isPaymentSimulated
+              ? 'Pagamento simulado. Nada será cobrado.'
+              : 'O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.'}
           </p>
         </div>
       </form>
