@@ -84,6 +84,20 @@ export class OrderRepository {
     return order?.status ?? null;
   }
 
+  /** Keeps the end of the reservation of an order that expires after it. */
+  async expire(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    now: Date,
+  ): Promise<{ slotId: string; units: number }> {
+    const [order] = await client.$queryRaw<{ slotId: string; units: number }[]>`
+      UPDATE orders SET status = 'expired', holds_capacity = false,
+        reservation_ends_at = LEAST(reservation_ends_at, ${now})
+      WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid
+      RETURNING slot_id AS "slotId", units`;
+    return order!;
+  }
+
   async create({ client, tenantId }: TenantTransaction, order: NewOrder): Promise<string> {
     const data = { ...order, tenantId };
     const { id } = await client.order.create({ data, select: { id: true } });
@@ -104,7 +118,7 @@ export class OrderRepository {
   async addHistory(
     { client, tenantId }: TenantTransaction,
     orderId: string,
-    change: { toStatus: string; createdAt: Date },
+    change: { fromStatus?: string; toStatus: string; createdAt: Date },
   ): Promise<void> {
     const data = { ...change, tenantId, orderId };
     await client.orderStatusHistory.create({ data, select: { id: true } });

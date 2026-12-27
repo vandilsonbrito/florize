@@ -166,7 +166,17 @@ describe('the page of payment of an order', () => {
     expect(await shop.kept()).toMatchObject({ orders: 1, reserved: 2 });
   });
 
-  it('CHEC-41 still makes the page 5 minutes after the order, and not after that', async () => {
+  it('CHEC-41 still makes the page 5 minutes after the order', async () => {
+    const repeat = await buyWithoutPage();
+    vi.setSystemTime(after(5 * MINUTE));
+
+    const inTime = await repeat();
+
+    expect(inTime.status, inTime.text).toBe(201);
+    expect(fake.requests.at(-1)).toMatchObject({ minutes: 10 });
+  });
+
+  it('CHEC-42 makes no page after the first 5 minutes of the order', async () => {
     const repeat = await buyWithoutPage();
     vi.setSystemTime(after(5 * MINUTE + 1));
 
@@ -175,10 +185,6 @@ describe('the page of payment of an order', () => {
     expect(late.status, late.text).toBe(409);
     expect(late.body).toMatchObject({ code: 'ORDER_EXPIRED' });
     expect(fake.requests).toHaveLength(1);
-    vi.setSystemTime(after(5 * MINUTE));
-    const inTime = await repeat();
-    expect(inTime.status, inTime.text).toBe(201);
-    expect(fake.requests.at(-1)).toMatchObject({ minutes: 10 });
   });
 
   it('CHEC-44 keeps one of two pages made at once, and cancels the other', async () => {

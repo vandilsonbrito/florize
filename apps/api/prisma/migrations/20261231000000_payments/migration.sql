@@ -54,3 +54,4 @@ CREATE POLICY tenant_isolation ON payments
 -- A payment is never deleted.
 -- `provider_checkouts` has no row-level security: a notice of the provider comes without the store.
 GRANT SELECT, INSERT ON payments, provider_checkouts TO florize_app;
+GRANT UPDATE (status) ON payments TO florize_app;

@@ -7,6 +7,7 @@ import { createLinkToken } from '../../shared/links/link-token.js';
 import { paymentMinutes } from '../domain/payment-minutes.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
 import type { PlacedOrder } from './create-order.js';
+import { ExpireOrder } from './expire-order.js';
 
 export interface OrderToPay extends PlacedOrder {
   tenantId: string;
@@ -21,18 +22,17 @@ export class OpenPayment {
     private readonly database: DatabaseService,
     private readonly orders: OrderRepository,
     private readonly payments: Payments,
+    private readonly expireOrder: ExpireOrder,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
   /** No transaction stays open while the provider answers. */
   async execute(order: OrderToPay): Promise<string> {
-    const page = await this.database.withTenant(order.tenantId, (tx) =>
-      this.payments.findPage(tx, order.id),
-    );
+    const page = await this.findPage(order);
     if (page) return page.checkoutUrl;
     const now = new Date();
     const minutes = paymentMinutes(order.reservationEndsAt, now);
-    if (minutes === null) throw new ConflictError('ORDER_EXPIRED');
+    if (minutes === null) return this.giveUp(order);
     const checkout = await this.payments.open({
       amountCents: order.totalCents,
       code: order.code,
@@ -40,6 +40,18 @@ export class OpenPayment {
       returnUrl: this.returnUrl(order),
     });
     return this.keep(order, checkout, new Date(now.getTime() + minutes * 60_000));
+  }
+
+  private findPage({ tenantId, id }: OrderToPay) {
+    return this.database.withTenant(tenantId, (tx) => this.payments.findPage(tx, id));
+  }
+
+  /** Too late to make a page: the order expires now, unless another request has just saved one. */
+  private async giveUp(order: OrderToPay): Promise<string> {
+    if (await this.expireOrder.expireWithoutPage(order.tenantId, order.id)) {
+      throw new ConflictError('ORDER_EXPIRED');
+    }
+    return (await this.findPage(order))!.checkoutUrl;
   }
 
   private returnUrl({ slug, id }: OrderToPay): string {

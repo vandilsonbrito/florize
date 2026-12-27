@@ -15,7 +15,7 @@ import {
 
 const PROVIDER_TIMEOUT_MS = 10_000;
 
-/** What the other modules do with a payment. `open` and `cancel` go to the network. */
+/** What the other modules do with a payment. `open`, `cancel` and `isPaid` go to the network. */
 @Injectable()
 export class Payments {
   private readonly log = new Logger(Payments.name);
@@ -41,6 +41,24 @@ export class Payments {
     } catch (error) {
       this.log.error({ err: error }, 'checkout not cancelled');
     }
+  }
+
+  /** A provider that does not answer counts as not paid, or its failure would keep the places. */
+  async isPaid(id: string): Promise<boolean> {
+    try {
+      return await inTime(this.provider.isPaid(id));
+    } catch (error) {
+      this.log.error({ err: error }, 'payment not checked');
+      return false;
+    }
+  }
+
+  findCheckoutId(tx: TenantTransaction, orderId: string): Promise<string | null> {
+    return this.payments.findCheckoutId(tx, orderId);
+  }
+
+  expire(tx: TenantTransaction, orderId: string): Promise<void> {
+    return this.payments.expire(tx, orderId);
   }
 
   findPage(tx: TenantTransaction, orderId: string): Promise<Page | null> {

@@ -51,9 +51,9 @@ describe('payment provider of the tests', () => {
   it('CHEC-46 says paid or not paid, and keeps what was cancelled', async () => {
     const provider = new FakePaymentProvider();
 
-    await expect(provider.isPaid()).resolves.toBe(false);
+    await expect(provider.isPaid('fake_1')).resolves.toBe(false);
     provider.isAnswerPaid = true;
-    await expect(provider.isPaid()).resolves.toBe(true);
+    await expect(provider.isPaid('fake_1')).resolves.toBe(true);
     await provider.cancel('fake_1');
     expect(provider.cancelled).toEqual(['fake_1']);
   });

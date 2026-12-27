@@ -30,6 +30,25 @@ export class PaymentRepository {
     });
   }
 
+  async findCheckoutId(
+    { client, tenantId }: TenantTransaction,
+    orderId: string,
+  ): Promise<string | null> {
+    // The table has no row-level security: this filter is all that keeps a store from another.
+    const checkout = await client.providerCheckout.findUnique({
+      where: { tenantId_orderId: { tenantId, orderId } },
+      select: { providerCheckoutId: true },
+    });
+    return checkout?.providerCheckoutId ?? null;
+  }
+
+  async expire({ client, tenantId }: TenantTransaction, orderId: string): Promise<void> {
+    await client.payment.updateMany({
+      where: { tenantId, orderId, status: 'pending' },
+      data: { status: 'expired' },
+    });
+  }
+
   findByOrder({ client, tenantId }: TenantTransaction, orderId: string): Promise<Page | null> {
     return client.payment.findUnique({
       where: { tenantId_orderId: { tenantId, orderId } },

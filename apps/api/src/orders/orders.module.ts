@@ -9,11 +9,19 @@ import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
 import { OrderRepository } from './infrastructure/order.repository.js';
+import { OrderExpiryModule } from './order-expiry.module.js';
 import { OrdersController } from './presentation/orders.controller.js';
 
 /** What was bought, and the places that it holds. */
 @Module({
-  imports: [CatalogModule, SchedulingModule, TenantsModule, PaymentsModule, OutboxModule],
+  imports: [
+    CatalogModule,
+    SchedulingModule,
+    TenantsModule,
+    PaymentsModule,
+    OutboxModule,
+    OrderExpiryModule,
+  ],
   controllers: [OrdersController],
   providers: [PlaceOrder, OrderAttempts, CreateOrder, OpenPayment, OrderRepository],
 })
