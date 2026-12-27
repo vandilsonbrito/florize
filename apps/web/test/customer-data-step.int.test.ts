@@ -347,6 +347,11 @@ describe('the step of the data', () => {
       { street: 'Rua Fictícia', neighborhood: null, city: 'Curitiba', state: 'PR' },
       ['Rua Fictícia', '', 'Curitiba'],
     ],
+    [
+      'has no city',
+      { street: 'Rua Fictícia', neighborhood: 'Batel', city: null, state: 'PR' },
+      ['Rua Fictícia', 'Batel', ''],
+    ],
   ])(
     'CHEC-07 asks for the street, neighborhood and city when the lookup %s',
     async (_case, address, values) => {

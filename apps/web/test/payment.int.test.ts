@@ -1,8 +1,8 @@
-import type { Page } from 'playwright';
+import type { Page, Route } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
-import { KEYS, STORE, TYPED } from './checkout-visit';
+import { CART, KEYS, STORE, TYPED } from './checkout-visit';
 import { FakeApi } from './fake-api';
 import { ORDER_TOKEN, PAYMENT } from './fake-orders';
 import { SLUG } from './fake-storefront';
@@ -107,8 +107,13 @@ describe('the page of the payment', () => {
     await page.getByRole('timer').waitFor();
 
     await page.clock.runFor('21:00');
-
     await expect.poll(() => page.getByRole('timer').innerText()).toContain('00:00');
+    // The clock alone redraws only the countdown: the whole page is redrawn by an answer.
+    const answered = page.waitForResponse(`**/order-links/${ORDER_TOKEN}/payment`);
+    await page.clock.runFor(10_000);
+    await (await answered).finished();
+    await waitForReact(page);
+
     expect(await findTitle(page).count()).toBe(0);
   });
 
@@ -124,6 +129,29 @@ describe('the page of the payment', () => {
       'O pagamento não chegou até 13h32, então o horário voltou a ficar disponível. Nada foi cobrado.',
     );
     expect(await read(page)).toContain('Expirado');
+  });
+
+  it('CHEC-62 keeps the end when an older answer arrives after it', async () => {
+    const page = await open({ clockStoppedAt: '2027-05-06T16:12:00Z' });
+    await page.getByRole('timer').waitFor();
+    // The first question stays without an answer until the second one is answered.
+    const held: Route[] = [];
+    await page.route(`**/order-links/${ORDER_TOKEN}/payment`, async (route) => {
+      if (held.length === 0) held.push(route);
+      else await route.fulfill({ json: EXPIRED });
+    });
+    await page.clock.runFor(10_000);
+    await expect.poll(() => held.length).toBe(1);
+    await page.clock.runFor(10_000);
+    await findTitle(page).waitFor();
+
+    const answered = page.waitForResponse(`**/order-links/${ORDER_TOKEN}/payment`);
+    await held[0]!.fulfill({ json: PAYMENT });
+    await (await answered).finished();
+    await waitForReact(page);
+
+    expect(await findTitle(page).count()).toBe(1);
+    expect(await page.getByRole('timer').count()).toBe(0);
   });
 
   it('CHEC-62 keeps the last answer and offers another try when it cannot ask', async () => {
@@ -157,13 +185,22 @@ describe('the page of the payment', () => {
     await page.waitForURL(`${browser.url}${STORE}/horario`);
   });
 
-  it('CHEC-65 opens the cart', async () => {
+  it('CHEC-65 opens the cart with the same items', async () => {
     expire();
     const page = await open();
+    await page.evaluate(
+      ([key, text]) => localStorage.setItem(key!, text!),
+      [KEYS.cart, JSON.stringify({ version: 1, items: CART })],
+    );
+    await page.reload();
 
     await page.getByRole('link', { name: 'Ver carrinho' }).click();
 
     await page.waitForURL(`${browser.url}${STORE}/carrinho`);
+    await page.getByRole('heading', { name: CART[0]!.name }).waitFor();
+    expect(await page.evaluate((key) => localStorage.getItem(key), KEYS.cart)).toContain(
+      `"quantity":${CART[0]!.quantity}`,
+    );
   });
 
   it('CHEC-112 does not say that the data are kept in a tab without them', async () => {

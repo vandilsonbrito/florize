@@ -212,7 +212,7 @@ describe('the journey of a purchase, with the real api, worker and database', ()
     expect(await readReserved()).toEqual([{ date: tomorrow, reserved: 2 }]);
   });
 
-  it('CHEC-102 goes to the same order after going back and paying again', async () => {
+  it('CHEC-91 CHEC-102 goes to the same order after going back and paying again', async () => {
     await first.goBack();
     await first.waitForURL(`${browser.url}${STORE}/dados`);
 
@@ -235,7 +235,7 @@ describe('the journey of a purchase, with the real api, worker and database', ()
     expect(await readOrders()).toHaveLength(1);
   });
 
-  it('CHEC-51 buys the new time with what was typed', async () => {
+  it('CHEC-51 CHEC-52 CHEC-91 buys the new time with what was typed', async () => {
     await findUse(second).click();
     await second.waitForURL(`${browser.url}${STORE}/dados`);
     expect(await second.getByLabel('Nome de quem recebe').inputValue()).toBe('Célia Nogueira');
@@ -276,7 +276,7 @@ describe('the journey of a purchase, with the real api, worker and database', ()
     ]);
   });
 
-  it('CHEC-64 chooses the freed time again, with the cart kept', async () => {
+  it('CHEC-64 CHEC-91 chooses the freed time again, with the cart kept', async () => {
     await first.getByRole('link', { name: 'Escolher horário de novo' }).click();
     await first.waitForURL(`${browser.url}${STORE}/horario`);
 
@@ -289,5 +289,9 @@ describe('the journey of a purchase, with the real api, worker and database', ()
     }).format(new Date(tomorrow));
     await waitForText(first, `, ${day}\nSeus 2 arranjos`);
     await waitForText(first, '2 vagas, selecionado');
+    // What was typed is still there after the order expired.
+    await findUse(first).click();
+    await first.waitForURL(`${browser.url}${STORE}/dados`);
+    expect(await first.getByLabel('Nome de quem recebe').inputValue()).toBe('Célia Nogueira');
   });
 });

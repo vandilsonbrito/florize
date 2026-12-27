@@ -5,6 +5,7 @@ import { startBrowser, type TestBrowser } from './browser';
 import {
   CART,
   DELIVERY,
+  KEYS,
   ORDERS,
   STORE,
   TYPED,
@@ -164,7 +165,7 @@ describe('paying for the order', () => {
     expect(new Set(keys()).size).toBe(1);
   });
 
-  it('CHEC-67 says that there were too many attempts and when to try again', async () => {
+  it('CHEC-52 CHEC-67 says that there were too many attempts and when to try again', async () => {
     const page = await open();
     api.answer(ORDERS, {
       status: 429,
@@ -178,6 +179,12 @@ describe('paying for the order', () => {
     expect(await findAlert(page).innerText()).toContain(
       'Muitas tentativas. Tente de novo em 5 minutos.',
     );
+    const saved = await page.evaluate(
+      (keys) => [sessionStorage.getItem(keys.customer), localStorage.getItem(keys.cart)],
+      KEYS,
+    );
+    expect(saved[0]).toContain('Célia Nogueira');
+    expect(saved[1]).toContain(CART[0]!.name);
   });
 
   it('CHEC-09 shows below its field what the api refused, until it is changed', async () => {
