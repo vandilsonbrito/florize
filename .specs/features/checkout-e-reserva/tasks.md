@@ -291,8 +291,8 @@ T27
 
 **Done when**:
 
-- [ ] O provedor dos testes simula criada, falha, silêncio, paga e não paga
-- [ ] A verificação `quick` passa
+- [x] O provedor dos testes simula criada, falha, silêncio, paga e não paga
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
