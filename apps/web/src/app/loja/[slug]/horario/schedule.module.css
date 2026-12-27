@@ -46,6 +46,17 @@
   flex: 1;
 }
 
+.cart {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-12);
+  margin: 0;
+}
+
+.cart svg {
+  flex: none;
+}
+
 .places,
 .none {
   margin: 0;

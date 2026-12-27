@@ -4,29 +4,32 @@ import type { PickerDay } from '../../../../components/time-slot-picker/availabi
 import type { Store } from '../read-store';
 import { pickSelection, type Selection } from './pick-selection';
 import { toPickerDays, type AvailableDay } from './to-picker-days';
-import { useAvailability } from './use-availability';
+import { useAvailability, type Availability } from './use-availability';
 import { useDelivery } from './use-delivery';
 
 /**
  * What the person chose. It stays above the content that leaves when the times do not load, starts
  * with what was saved before and is saved at every change.
  */
-export function useTimeChoice(slug: string, store: Store, quantity: number) {
+export function useTimeChoice(slug: string, store: Store, quantity: number, after: string | null) {
   // Only read in the browser: nothing of this is drawn before the cart is.
   const [saved] = useState(() => readTimeChoice(store.id));
   const [wantedMethod, setMethod] = useState(saved?.method ?? 'delivery');
   const [cep, setCep] = useState(saved?.cep ?? '');
+  // What was saved is the time that was lost, when there is one.
+  const savedDate = after ? null : (saved?.date ?? null);
   // The week asked for, by one of its dates.
-  const [date, setDate] = useState(saved?.date ?? null);
+  const [date, setDate] = useState(savedDate);
   const [wanted, setWanted] = useState<Selection | null>(
-    saved?.date ? { date: saved.date, slotId: saved.windowId } : null,
+    savedDate ? { date: savedDate, slotId: saved!.windowId } : null,
   );
 
   const method = offeredMethod(store, wantedMethod);
   const delivery = useDelivery(slug, cep);
-  const availability = useAvailability(slug, quantity, date);
+  const availability = useAvailability(slug, quantity, date, after);
   const days: PickerDay[] | null = availability.data && toPickerDays(availability.data.days);
-  const selection = days && pickSelection(days, quantity, wanted);
+  const next = availability.data?.firstAvailable;
+  const selection = days && select(days, quantity, wanted, after, next);
   const isDelivery = method === 'delivery';
   const feeCents = isDelivery && delivery.answer?.isServed ? delivery.answer.feeCents : null;
 
@@ -62,6 +65,18 @@ export function useTimeChoice(slug: string, store: Store, quantity: number) {
     select: setWanted,
     changeWeek: setDate,
   };
+}
+
+/** After a lost time, the next one is marked until the person chooses, or none when there is none. */
+function select(
+  days: PickerDay[],
+  quantity: number,
+  wanted: Selection | null,
+  after: string | null,
+  next: Availability['firstAvailable'] | undefined,
+): Selection | null {
+  if (wanted || !after) return pickSelection(days, quantity, wanted);
+  return next ? pickSelection(days, quantity, { date: next.date, slotId: next.windowId }) : null;
 }
 
 function findTimes(days: AvailableDay[], kept: Selection | null) {

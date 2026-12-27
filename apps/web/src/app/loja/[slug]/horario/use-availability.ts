@@ -13,9 +13,19 @@ export interface Availability {
   firstAvailable: { date: string; windowId: string; startsAt: string; endsAt: string } | null;
 }
 
-/** `date` asks for the group that has it. Without it, comes the one of the first possible time. */
-export function useAvailability(slug: string, quantity: number, date: string | null) {
-  const query = `quantity=${quantity}${date ? `&date=${date}` : ''}`;
+/**
+ * `date` asks for the group that has it. Without it, comes the one of the first possible time.
+ * With `after`, the first possible time is the first one later than it.
+ */
+export function useAvailability(
+  slug: string,
+  quantity: number,
+  date: string | null,
+  after: string | null,
+) {
+  const query = [`quantity=${quantity}`, date && `date=${date}`, after && `after=${after}`]
+    .filter(Boolean)
+    .join('&');
   const answer = useAnswer<Availability>(`/api/v1/stores/${slug}/availability?${query}`);
 
   return {

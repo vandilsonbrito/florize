@@ -17,6 +17,7 @@ export function DayAndTime({
   days,
   selection,
   arrangements,
+  isPickingAgain,
   onSelect,
   onChangeWeek,
 }: {
@@ -25,6 +26,8 @@ export function DayAndTime({
   selection: Selection | null;
   /** In the cart, which may be empty. */
   arrangements: number;
+  /** After a lost time: the times of the day come first, and the other days after them. */
+  isPickingAgain: boolean;
   onSelect: (selection: Selection) => void;
   onChangeWeek: (date: string) => void;
 }) {
@@ -52,9 +55,9 @@ export function DayAndTime({
     grid.current?.focus();
   }, [availability]);
 
-  return (
-    <section className={styles.schedule}>
-      <h2 className={styles.title}>Que dia?</h2>
+  const otherDays = (
+    <>
+      <h2 className={styles.title}>{isPickingAgain ? 'Ou outro dia' : 'Que dia?'}</h2>
       <DayGrid
         ref={grid}
         days={days}
@@ -68,31 +71,41 @@ export function DayAndTime({
       {isBrowsing && (
         <WeekNavigation previousDate={previousDate} nextDate={nextDate} onChange={changeWeek} />
       )}
-      {!availability.firstAvailable && (
+    </>
+  );
+  const times = day && (
+    <>
+      <div className={styles.dayHeading}>
+        <h2 className={styles.title}>{day.heading}</h2>
+        {arrangements > 0 && !isPickingAgain && (
+          <p className={styles.places}>{describePlaces(arrangements)}</p>
+        )}
+      </div>
+      <SlotList
+        day={day}
+        quantity={quantity}
+        selectedSlotId={selection?.slotId ?? null}
+        onSelect={onSelect}
+      />
+    </>
+  );
+
+  return (
+    <section className={styles.schedule}>
+      {isPickingAgain ? times : otherDays}
+      {/* After a lost time, the notice already says that there is nothing later. */}
+      {!isPickingAgain && !availability.firstAvailable && (
         <p className={styles.none}>
           {describeNoTimes(quantity, 'nas datas que a loja atende')}
           {arrangements > 0 && ' Seu carrinho está salvo.'}
         </p>
       )}
-      {!selection && availability.firstAvailable && (
+      {!isPickingAgain && !selection && availability.firstAvailable && (
         <p className={styles.none}>
           {describeNoTimes(quantity, 'nesta semana')} Veja outra semana.
         </p>
       )}
-      {day && (
-        <>
-          <div className={styles.dayHeading}>
-            <h2 className={styles.title}>{day.heading}</h2>
-            {arrangements > 0 && <p className={styles.places}>{describePlaces(arrangements)}</p>}
-          </div>
-          <SlotList
-            day={day}
-            quantity={quantity}
-            selectedSlotId={selection?.slotId ?? null}
-            onSelect={onSelect}
-          />
-        </>
-      )}
+      {isPickingAgain ? otherDays : times}
     </section>
   );
 }

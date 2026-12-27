@@ -1,9 +1,11 @@
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { sendToApi, type ApiFailure } from '../../../../lib/api-client';
 import type { CartItem } from '../../../../lib/cart/cart';
 import { useCart } from '../../../../lib/cart/use-cart';
 import type { CustomerData } from '../../../../lib/customer-data';
-import { getPurchaseKey } from '../../../../lib/purchase-key';
+import { lostTimeAddress } from '../../../../lib/lost-time';
+import { forgetPurchaseKey, getPurchaseKey } from '../../../../lib/purchase-key';
 import type { PriceChanges } from './changed-values';
 import type { ChosenTime } from './chosen-time';
 import { toPurchase } from './to-purchase';
@@ -17,6 +19,7 @@ export function usePurchase(
   onFeeChange: (feeCents: number) => void,
 ) {
   const { accept } = useCart(storeId);
+  const router = useRouter();
   const [isSending, setIsSending] = useState(false);
   const [failure, setFailure] = useState<ApiFailure | null>(null);
   // The fields refused by the api that were not changed since.
@@ -59,6 +62,10 @@ export function usePurchase(
     );
     // Without a refusal, the button stays busy while the payment opens.
     if (!refusal) return;
+    // Its key is refused from now on.
+    if (refusal.code === 'ORDER_EXPIRED') forgetPurchaseKey(storeId);
+    const otherTime = lostTimeAddress(slug, refusal.code, choice);
+    if (otherTime) return router.push(otherTime);
     if (refusal.code === 'PRICES_CHANGED') {
       keepSeen(refusal.details as unknown as PriceChanges);
     }

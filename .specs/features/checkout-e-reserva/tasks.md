@@ -500,9 +500,9 @@ T27
 
 **Done when**:
 
-- [ ] Três textos: preenchido, não disponível e pagamento não abriu
-- [ ] O horário seguinte vem marcado e citado
-- [ ] A verificação `full` passa
+- [x] Três textos: preenchido, não disponível e pagamento não abriu
+- [x] O horário seguinte vem marcado e citado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
