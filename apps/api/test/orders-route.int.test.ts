@@ -174,7 +174,7 @@ describe('POST /stores/{slug}/orders', () => {
     expect(await shop.query('SELECT total_cents FROM orders')).toEqual([{ total_cents: 32600 }]);
   });
 
-  it('CHEC-79 does not open an expired order again', async () => {
+  it('CHEC-79 CHEC-101 does not open an expired order again', async () => {
     const key = randomUUID();
     await shop.buy(shop.purchase(), { key });
     await shop.query(`UPDATE orders SET status = 'expired', holds_capacity = false`);
@@ -207,6 +207,35 @@ describe('POST /stores/{slug}/orders', () => {
         totalCents: 32600,
       },
     });
+  });
+
+  // Each reason of a 409 has a code of its own, which the screen tells apart.
+  it.each([
+    ['SLOT_FULL', () => shop.setCapacity(1), () => ({})],
+    [
+      'SLOT_UNAVAILABLE',
+      () => null,
+      () => ({ slot: { windowId: shop.windowId, date: '2027-01-10' } }),
+    ],
+    ['PRICES_CHANGED', () => null, () => ({ seenFeeCents: 1500 })],
+    [
+      'PRODUCT_UNAVAILABLE',
+      () => shop.query('UPDATE products SET is_available = false'),
+      () => ({}),
+    ],
+    [
+      'FULFILLMENT_UNAVAILABLE',
+      () => shop.query('UPDATE delivery_zones SET is_active = false'),
+      () => ({}),
+    ],
+  ])('CHEC-101 answers 409 with the code %s', async (code, arrange, changes) => {
+    await arrange();
+
+    const answer = await shop.buy(shop.purchase(changes()));
+
+    expect(answer.status, answer.text).toBe(409);
+    expect(answer.body).toMatchObject({ code });
+    expect(await shop.kept()).toMatchObject({ orders: 0, reserved: 0 });
   });
 
   it('CHEC-09 answers 422 to an invalid field and keeps nothing', async () => {

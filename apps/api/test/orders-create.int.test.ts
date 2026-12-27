@@ -223,7 +223,7 @@ describe('creation of an order', () => {
   });
 
   it.each(['is_available = false', 'is_available = false, archived_at = now()'])(
-    'CHEC-99 names the product out of sale and the total without it: %s',
+    'CHEC-24 CHEC-99 names the product out of sale and the total without it: %s',
     async (change) => {
       await shop.query(`UPDATE products SET ${change} WHERE id = $1`, [shop.basket]);
 
