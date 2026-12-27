@@ -253,10 +253,10 @@ T27
 
 **Done when**:
 
-- [ ] Três rodadas com 10 aceitas e 40 respostas 409
-- [ ] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
-- [ ] Cada defeito plantado no SQL da reserva reprova ao menos um teste, com a lista em `verification.md`
-- [ ] A verificação `full` passa
+- [x] Três rodadas com 10 aceitas e 40 respostas 409
+- [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
+- [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste, com a lista em `verification.md`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
