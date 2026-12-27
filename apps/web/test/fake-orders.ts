@@ -3,6 +3,30 @@ import type { IncomingHttpHeaders } from 'node:http';
 
 export const ORDER_TOKEN = 'token-of-the-order_43';
 
+/** What `GET /order-links/{token}/payment` answers. The reservation ends at 13:32 of the store. */
+export const PAYMENT = {
+  status: 'pending_payment' as 'pending_payment' | 'expired',
+  isSimulated: true,
+  totalCents: 32600,
+  paymentEndsAt: '2027-05-06T16:27:00.000Z',
+  reservationEndsAt: '2027-05-06T16:32:00.000Z',
+  serverNow: '2027-05-06T16:12:00.000Z',
+  store: {
+    id: 'store-casa-jacinta',
+    slug: 'casa-jacinta',
+    name: 'Casa Jacinta',
+    timezone: 'America/Sao_Paulo',
+  },
+};
+
+export function answerPayment(payments: Map<string, typeof PAYMENT>, route: string) {
+  const token = /^GET \/api\/v1\/order-links\/([^/]+)\/payment$/.exec(route)?.[1];
+  const payment = payments.get(token ?? '');
+  return payment
+    ? { status: 200, body: payment }
+    : { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+}
+
 const UUID_V4 = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/;
 
 /** Every key goes always, with `null` when empty. */

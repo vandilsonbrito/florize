@@ -86,6 +86,21 @@ describe('the calls with a token in the address', () => {
     expect(response.headers.get('set-cookie')).toBe('session=1; Path=/');
   });
 
+  it('CHEC-28 keeps the token of an order out of the log', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.reject(new TypeError('fetch failed'))),
+    );
+    const written = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const response = await proxy(
+      new NextRequest('http://web.test/api/v1/order-links/SECRET/payment'),
+    );
+
+    expect(response.status).toBe(503);
+    expect(String(written.mock.calls)).not.toContain('SECRET');
+  });
+
   it('TEAM-70 writes only the name of the error when the api does not answer', async () => {
     vi.stubGlobal(
       'fetch',

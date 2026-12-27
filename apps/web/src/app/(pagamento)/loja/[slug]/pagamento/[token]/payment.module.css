@@ -1,0 +1,53 @@
+.page {
+  composes: page from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}
+
+.header {
+  composes: header from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}
+
+.heading {
+  composes: heading from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-24);
+  padding: var(--espaco-12) var(--espaco-20) var(--espaco-24);
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-16);
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.expired {
+  composes: main from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}
+
+.kept {
+  display: flex;
+  gap: var(--espaco-12);
+  margin: 0;
+}
+
+.kept svg {
+  flex: none;
+}
+
+.footer {
+  composes: footer from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}

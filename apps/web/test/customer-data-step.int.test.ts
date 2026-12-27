@@ -118,6 +118,7 @@ describe('the step of the data', () => {
   const findStreetFields = (page: Page) =>
     ['Rua', 'Bairro', 'Cidade'].map((label) => page.getByLabel(label, { exact: true }));
   const findChange = (page: Page) => page.getByRole('link', { name: 'Trocar' });
+  const waitForPayment = (page: Page) => page.waitForURL(/\/pagamento\//);
   const sent = () => api.requests.filter(({ route }) => !route.startsWith('GET '));
 
   it('CHEC-01 shows what was chosen before, after "Usar este horário"', async () => {
@@ -191,10 +192,10 @@ describe('the step of the data', () => {
     await findRecipient(page).fill('Célia Nogueira');
     await findNumber(page).fill('85');
 
+    expect(await findPhone(page).inputValue()).toBe('(41) 90000-0142');
     await findPay(page).click();
 
-    expect(await findPhone(page).inputValue()).toBe('(41) 90000-0142');
-    expect(await page.locator('[aria-invalid="true"]').count()).toBe(0);
+    await waitForPayment(page);
   });
 
   it('CHEC-03 asks for who receives the gift, with the phone as optional', async () => {
@@ -231,7 +232,7 @@ describe('the step of the data', () => {
     await findPhone(page).fill('41900000142');
     await findNumber(page).fill('85');
     await findPay(page).click();
-    expect(await page.getByText('Preencha este campo.').count()).toBe(0);
+    await waitForPayment(page);
   });
 
   it('CHEC-11 asks for no CPF and no bank data', async () => {
@@ -376,10 +377,14 @@ describe('the step of the data', () => {
   it('CHEC-88 takes a number with letters', async () => {
     const page = await open();
 
+    await findName(page).fill('Rafael Nogueira');
+    await findEmail(page).fill('rafael@exemplo.com');
+    await findPhone(page).fill('41900000142');
+    await findRecipient(page).fill('Célia Nogueira');
     await findNumber(page).fill('s/n');
     await findPay(page).click();
 
-    expect(await findNumber(page).getAttribute('aria-invalid')).toBeNull();
+    await waitForPayment(page);
   });
 
   it('CHEC-86 shows no address and no delivery fee for a pickup', async () => {

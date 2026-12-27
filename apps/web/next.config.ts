@@ -16,13 +16,18 @@ const nextConfig: NextConfig = {
         source: '/:page(convite|recuperar-senha)/:token',
         headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
       },
+      {
+        source: '/loja/:slug/pagamento/:token',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+      },
     ]),
   // The token in these addresses is a secret, which `next dev` must not write.
   logging: {
     incomingRequests: {
       ignore: [
         /^\/(convite|recuperar-senha)\/./,
-        /^\/api\/v1\/(invitation|password-reset)-links\//,
+        /^\/loja\/[^/]+\/pagamento\/./,
+        /^\/api\/v1\/(invitation|password-reset|order)-links\//,
       ],
     },
   },

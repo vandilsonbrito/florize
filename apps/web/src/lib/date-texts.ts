@@ -17,3 +17,13 @@ export function formatTime(time: string): string {
 
 export const formatWindow = (startsAt: string, endsAt: string): string =>
   `${formatTime(startsAt)} às ${formatTime(endsAt)}`;
+
+/** The hour of an instant in the time zone of the store, as "13h32". */
+export function formatClock(instant: string, timeZone: string): string {
+  const clock = new Intl.DateTimeFormat('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone,
+  });
+  return formatTime(clock.format(new Date(instant)));
+}

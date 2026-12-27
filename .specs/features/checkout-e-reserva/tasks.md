@@ -517,10 +517,10 @@ T27
 
 **Done when**:
 
-- [ ] A tela de expirado só aparece com a resposta do servidor
-- [ ] Abre com a loja despublicada
-- [ ] O token entra em `PATHS_WITH_TOKEN` do proxy
-- [ ] A verificação `full` passa
+- [x] A tela de expirado só aparece com a resposta do servidor
+- [x] Abre com a loja despublicada
+- [x] O token entra em `PATHS_WITH_TOKEN` do proxy
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
