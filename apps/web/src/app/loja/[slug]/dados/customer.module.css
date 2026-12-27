@@ -1,0 +1,110 @@
+.page {
+  composes: page from '../carrinho/cart.module.css';
+}
+
+.header {
+  composes: header from '../carrinho/cart.module.css';
+}
+
+.heading {
+  composes: heading from '../carrinho/cart.module.css';
+}
+
+.loading {
+  composes: loading from '../carrinho/cart.module.css';
+}
+
+.empty {
+  composes: main from '../carrinho/cart.module.css';
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+  padding: 0 var(--espaco-20);
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-16);
+  padding: var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--cinza-claro);
+}
+
+.when svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.when div {
+  min-width: 0;
+}
+
+.when p {
+  margin: 0;
+}
+
+.section,
+.recipient {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+  padding: var(--espaco-24) var(--espaco-20);
+}
+
+.recipient {
+  background: var(--rosa-claro);
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.footer {
+  composes: footer from '../carrinho/cart.module.css';
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+  margin: 0;
+}
+
+.values div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-16);
+}
+
+.values dd {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.external {
+  vertical-align: -3px;
+}
+
+.note {
+  composes: note from '../carrinho/cart.module.css';
+}

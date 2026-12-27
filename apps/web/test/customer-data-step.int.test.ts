@@ -1,0 +1,287 @@
+import type { Page } from 'playwright';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { TimeChoice } from '../src/lib/time-choice';
+import { expectUsable } from './accessibility';
+import { startBrowser, type TestBrowser } from './browser';
+import { FakeApi } from './fake-api';
+import { SLUG } from './fake-storefront';
+
+const STORE = `/loja/${SLUG}`;
+const PATH = `${STORE}/dados`;
+const CART_KEY = 'florize:cart:store-casa-jacinta';
+const CHOICE_KEY = 'florize:time-choice:store-casa-jacinta';
+
+const DELIVERY: TimeChoice = {
+  method: 'delivery',
+  cep: '80420000',
+  feeCents: 1800,
+  address: { street: 'Rua Fictícia', neighborhood: 'Batel', city: 'Curitiba', state: 'PR' },
+  date: '2027-05-07',
+  windowId: 'window-1000',
+  startsAt: '10:00',
+  endsAt: '12:00',
+};
+const PICKUP: TimeChoice = { ...DELIVERY, method: 'pickup', cep: '', feeCents: null };
+
+const cartOf = (quantity: number) =>
+  quantity === 0
+    ? []
+    : [
+        {
+          id: 'line-astromelias',
+          productId: 'astromelias',
+          name: 'Buquê de astromélias',
+          quantity,
+          message: '',
+          seenPriceCents: 15400,
+        },
+      ];
+
+describe('the step of the data', () => {
+  const api = new FakeApi();
+  let browser: TestBrowser;
+  let pages: Page[] = [];
+
+  beforeAll(async () => {
+    await api.start();
+    browser = await startBrowser(api.url);
+  });
+
+  beforeEach(() => {
+    api.reset();
+    api.stores.get(SLUG)!.pickupAddress = 'Rua das Camélias, 210';
+  });
+
+  afterEach(async () => {
+    await Promise.all(pages.map((page) => page.context().close()));
+    pages = [];
+  });
+
+  afterAll(async () => {
+    await browser?.stop();
+    api.stop();
+  });
+
+  interface Visit {
+    choice?: TimeChoice | null;
+    quantity?: number;
+    width?: number;
+  }
+
+  /** The cart is kept by the browser and the choice by the tab, so both are put before the step. */
+  async function visit({ choice = DELIVERY, quantity = 2, width = 390 }: Visit = {}) {
+    const value = JSON.stringify({ version: 1, items: cartOf(quantity) });
+    const page = await browser.openPage({
+      path: `${STORE}/carrinho`,
+      width,
+      storageState: {
+        cookies: [],
+        origins: [{ origin: browser.url, localStorage: [{ name: CART_KEY, value }] }],
+      },
+    });
+    pages.push(page);
+    if (choice) {
+      await page.evaluate(
+        ([key, text]) => sessionStorage.setItem(key!, text!),
+        [CHOICE_KEY, JSON.stringify(choice)],
+      );
+    }
+    await page.goto(`${browser.url}${PATH}`);
+    return page;
+  }
+
+  async function open(options: Visit = {}): Promise<Page> {
+    const page = await visit(options);
+    await findPay(page).waitFor();
+    return page;
+  }
+
+  const findPay = (page: Page) => page.getByRole('button', { name: 'Pagar com Pix' });
+  const findName = (page: Page) => page.getByLabel('Nome completo');
+  const findEmail = (page: Page) => page.getByLabel('E-mail');
+  const findPhone = (page: Page) => page.getByLabel('Celular com DDD');
+  const findRecipient = (page: Page) => page.getByLabel('Nome de quem recebe');
+  const findRecipientPhone = (page: Page) => page.getByLabel('Celular de quem recebe (opcional)');
+  const readMain = async (page: Page) =>
+    (await page.getByRole('main').innerText()).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n');
+  /** What a screen reader says of a field beyond its name. */
+  const readDescription = (field: ReturnType<typeof findName>) =>
+    field.evaluate((input) =>
+      (input.getAttribute('aria-describedby') ?? '')
+        .split(' ')
+        .map((id) => document.getElementById(id)?.textContent ?? '')
+        .join(' ')
+        .trim(),
+    );
+  const sent = () => api.requests.filter(({ route }) => !route.startsWith('GET '));
+
+  it('CHEC-01 shows what was chosen before, after "Usar este horário"', async () => {
+    const page = await visit({ choice: null });
+    await page.goto(`${browser.url}${STORE}/horario`);
+    await page.getByLabel('CEP de quem vai receber').fill('80420000');
+    await expect.poll(() => readMain(page)).toContain('Entrega por R$ 18,00.');
+    await page.getByRole('button', { name: /^14h às 16h/ }).click();
+    await page.getByRole('link', { name: 'Usar este horário' }).click();
+
+    await findPay(page).waitFor();
+
+    expect(await page.title()).toBe('Seus dados');
+    expect(await page.getByRole('img', { name: 'Etapa 2 de 3' }).count()).toBe(1);
+    const text = await readMain(page);
+    expect(text).toContain('qui., 6 de maio, 14h às 16h');
+    expect(text).toContain('o horário fica reservado por 20 minutos.');
+    expect(text).toContain('2 arranjos\nR$ 308,00\nEntrega\nR$ 18,00\nTotal\nR$ 326,00');
+  });
+
+  it('CHEC-02 requires the name, the e-mail and the phone of who buys', async () => {
+    const page = await open();
+
+    await findPay(page).click();
+
+    for (const field of [findName(page), findEmail(page), findPhone(page)]) {
+      expect(await readDescription(field)).toContain('Preencha este campo.');
+      expect(await field.getAttribute('aria-invalid')).toBe('true');
+    }
+    expect(await findName(page).evaluate((input) => input === document.activeElement)).toBe(true);
+    expect(sent()).toEqual([]);
+  });
+
+  it('CHEC-09 shows the error below a field that is left empty, and not while it is typed', async () => {
+    const page = await open();
+
+    await findName(page).focus();
+    expect(await findName(page).getAttribute('aria-invalid')).toBeNull();
+    await findEmail(page).focus();
+
+    await expect.poll(() => readDescription(findName(page))).toBe('Preencha este campo.');
+
+    await findEmail(page).pressSequentially('rafael');
+    expect(await findEmail(page).getAttribute('aria-invalid')).toBeNull();
+    await findPhone(page).focus();
+    await expect
+      .poll(() => readDescription(findEmail(page)))
+      .toContain('Confira o e-mail. Exemplo: nome@exemplo.com.');
+  });
+
+  it('CHEC-10 refuses a wrong e-mail and a phone without 11 numbers', async () => {
+    const page = await open();
+    await findEmail(page).fill('rafael@exemplo');
+    await findPhone(page).fill('4130000142');
+    await findRecipientPhone(page).fill('41 9000');
+
+    await findPay(page).click();
+
+    expect(await readDescription(findEmail(page))).toContain('Confira o e-mail.');
+    const phone = 'Informe o DDD e o número, com 11 dígitos. Exemplo: (41) 90000-0142.';
+    expect(await readDescription(findPhone(page))).toContain(phone);
+    expect(await readDescription(findRecipientPhone(page))).toContain(phone);
+    expect(sent()).toEqual([]);
+  });
+
+  it('CHEC-10 accepts the right values, and writes the phone as it is read', async () => {
+    const page = await open();
+    await findName(page).fill('Rafael Nogueira');
+    await findEmail(page).fill('rafael@exemplo.com');
+    await findPhone(page).fill('41900000142');
+    await findRecipient(page).fill('Célia Nogueira');
+    await findRecipient(page).blur();
+
+    await findPay(page).click();
+
+    expect(await findPhone(page).inputValue()).toBe('(41) 90000-0142');
+    expect(await page.locator('[aria-invalid="true"]').count()).toBe(0);
+  });
+
+  it('CHEC-03 asks for who receives the gift, with the phone as optional', async () => {
+    const page = await open();
+
+    expect(await page.getByRole('radio', { name: 'Outra pessoa, é um presente' }).isChecked()).toBe(
+      true,
+    );
+    await findPay(page).click();
+
+    expect(await readDescription(findRecipient(page))).toContain('Preencha este campo.');
+    expect(await findRecipientPhone(page).getAttribute('aria-invalid')).toBeNull();
+  });
+
+  it('CHEC-04 hides the name and the phone of who receives for "Eu mesmo"', async () => {
+    const page = await open();
+
+    await page.getByRole('radio', { name: 'Eu mesmo' }).check();
+
+    expect(await findRecipient(page).count()).toBe(0);
+    expect(await findRecipientPhone(page).count()).toBe(0);
+    await findName(page).fill('Rafael Nogueira');
+    await findEmail(page).fill('rafael@exemplo.com');
+    await findPhone(page).fill('41900000142');
+    await findPay(page).click();
+    expect(await page.getByText('Preencha este campo.').count()).toBe(0);
+  });
+
+  it('CHEC-11 asks for no CPF and no bank data', async () => {
+    const page = await open();
+
+    const names = await page
+      .locator('input, select, textarea')
+      .evaluateAll((inputs) =>
+        inputs.map((input) => (input as HTMLInputElement).labels![0]!.textContent),
+      );
+
+    expect(names.join('|')).not.toMatch(/cpf|cartão|banco|conta|agência/i);
+  });
+
+  it.each([
+    ['no choice', null],
+    ['no time', { ...DELIVERY, windowId: null, startsAt: null, endsAt: null }],
+    ['a CEP without a fee', { ...DELIVERY, feeCents: null }],
+  ])('CHEC-12 goes back to the choice of the time with %s', async (_case, choice) => {
+    const page = await visit({ choice });
+
+    await page.waitForURL(`${browser.url}${STORE}/horario`);
+  });
+
+  it('CHEC-77 shows the empty cart', async () => {
+    const page = await visit({ quantity: 0 });
+
+    await page.getByRole('heading', { name: 'Seu carrinho está vazio' }).waitFor();
+
+    expect(await findPay(page).count()).toBe(0);
+  });
+
+  it('CHEC-85 asks of who picks up only the name and the phone, this one optional', async () => {
+    const page = await open({ choice: PICKUP });
+
+    expect(await page.getByRole('heading', { name: 'Quem vai retirar?' }).count()).toBe(1);
+    const names = await page
+      .getByRole('region', { name: 'Quem vai retirar?' })
+      .locator('input:not([type=radio])')
+      .evaluateAll((inputs) =>
+        inputs.map((input) => (input as HTMLInputElement).labels![0]!.textContent),
+      );
+    expect(names).toEqual(['Nome de quem retira', 'Celular de quem retira (opcional)']);
+  });
+
+  it('CHEC-89 recovers what was typed after the step is loaded again', async () => {
+    const page = await open();
+    await findName(page).fill('Rafael Nogueira');
+    await findRecipient(page).fill('Célia Nogueira');
+
+    await page.reload();
+    await findPay(page).waitFor();
+
+    expect(await findName(page).inputValue()).toBe('Rafael Nogueira');
+    expect(await findRecipient(page).inputValue()).toBe('Célia Nogueira');
+  });
+
+  it.each([320, 390, 1280])(
+    'CHEC-84 has no sideways scroll or axe finding at %i px',
+    async (width) => {
+      const page = await open({ width });
+      await expectUsable(page, 'empty');
+
+      await findPay(page).click();
+
+      await expectUsable(page, 'with errors');
+    },
+  );
+});

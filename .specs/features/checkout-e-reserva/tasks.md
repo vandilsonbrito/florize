@@ -431,10 +431,10 @@ T27
 
 **Done when**:
 
-- [ ] Sem horário escolhido, volta à escolha
-- [ ] Carrinho vazio mostra o estado que já existe
-- [ ] Retirada pede só o nome e o celular, opcional
-- [ ] A verificação `full` passa
+- [x] Sem horário escolhido, volta à escolha
+- [x] Carrinho vazio mostra o estado que já existe
+- [x] Retirada pede só o nome e o celular, opcional
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

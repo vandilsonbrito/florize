@@ -678,6 +678,8 @@ describe('the choice of the day and the time', () => {
       address: store().addresses.get('80420000'),
       date: '2027-05-07',
       windowId: 'window-1400',
+      startsAt: '14:00',
+      endsAt: '16:00',
     });
   });
 
@@ -727,20 +729,18 @@ describe('the choice of the day and the time', () => {
     expect(await readChoice(page)).toMatchObject({ address, feeCents: 1800 });
   });
 
-  it('HORA-76 says that the step of the data is not there yet, and keeps everything', async () => {
+  it('HORA-40 keeps everything in the step of the data, and goes back to the times', async () => {
     const page = await open(2);
     await choose(page);
 
     await goOn(page);
-    await page
-      .getByRole('heading', { name: 'A etapa de dados ainda não está disponível' })
-      .waitFor();
+    await page.getByRole('heading', { name: 'Quem está comprando?' }).waitFor();
 
     expect(await page.evaluate((key) => localStorage.getItem(key), CART_KEY)).toContain(
       '"quantity":2',
     );
     expect(await readChoice(page)).toMatchObject({ windowId: 'window-1400' });
-    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+    await page.getByRole('link', { name: 'Voltar' }).click();
     await page.waitForURL(`${browser.url}${PATH}`);
   });
 
@@ -750,7 +750,7 @@ describe('the choice of the day and the time', () => {
     await goOn(page);
     const before = asked().length;
 
-    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+    await page.getByRole('link', { name: 'Voltar' }).click();
     await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nEntrega, total\nR$ 396,00');
 
     expect(await findCep(page).inputValue()).toBe('80420-000');
@@ -781,7 +781,7 @@ describe('the choice of the day and the time', () => {
     await goOn(page);
     store().days[1]!.windows = [fakeWindow('10:00', '12:00', 5), fakeWindow('14:00', '16:00', 0)];
 
-    await page.getByRole('link', { name: 'Voltar aos horários' }).click();
+    await page.getByRole('link', { name: 'Voltar' }).click();
 
     await waitForText(page, 'Sexta, 7 de maio, 10h às 12h\nEntrega, total');
   });
