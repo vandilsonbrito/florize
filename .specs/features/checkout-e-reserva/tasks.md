@@ -347,7 +347,7 @@ T27
 - [x] Pago não expira; provedor fora do ar expira
 - [x] Repetir a chave depois de 5 minutos sem página expira e responde 409
 - [x] Um pedido expirado não muda o outro do mesmo cliente
-- [x] A verificação `full` passa
+- [ ] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
