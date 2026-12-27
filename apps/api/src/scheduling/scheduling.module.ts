@@ -58,6 +58,6 @@ import { StorefrontDeliveryController } from './presentation/storefront-delivery
     SlotRepository,
     ClosureRepository,
   ],
-  exports: [Reservations],
+  exports: [Reservations, DeliveryLookup],
 })
 export class SchedulingModule {}

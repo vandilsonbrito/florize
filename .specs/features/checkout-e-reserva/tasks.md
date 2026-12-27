@@ -199,10 +199,10 @@ T27
 
 **Done when**:
 
-- [ ] Uma falha plantada em cada passo não deixa pedido nem vagas
-- [ ] O primeiro pedido da loja é o 1001
-- [ ] A recusa por valores traz o visto, o atual e o total novo
-- [ ] A verificação `full` passa
+- [x] Uma falha plantada em cada passo não deixa pedido nem vagas
+- [x] O primeiro pedido da loja é o 1001
+- [x] A recusa por valores traz o visto, o atual e o total novo
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

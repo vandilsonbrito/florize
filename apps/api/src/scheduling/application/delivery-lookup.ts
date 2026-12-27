@@ -23,9 +23,13 @@ export class DeliveryLookup {
   /** The one rule for the panel, the storefront and, in its own transaction, the order. */
   async lookup(tx: TenantTransaction, cep: string): Promise<DeliveryAnswer> {
     const area = await this.areas.findServing(tx, cep);
-    const { isEnabled, address } = await this.pickup.read(tx);
-    const isPickupOffered = isEnabled && address !== null;
+    const isPickupOffered = await this.isPickupOffered(tx);
     if (!area) return { isServed: false, isPickupOffered };
     return { isServed: true, areaName: area.name, feeCents: area.feeCents, isPickupOffered };
+  }
+
+  async isPickupOffered(tx: TenantTransaction): Promise<boolean> {
+    const { isEnabled, address } = await this.pickup.read(tx);
+    return isEnabled && address !== null;
   }
 }
