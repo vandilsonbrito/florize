@@ -556,7 +556,7 @@ T27
 
 **Done when**:
 
-- [ ] Comprar, perder o horário e expirar passam em um navegador
+- [x] Comprar, perder o horário e expirar passam em um navegador
 - [ ] A verificação `full` passa
 
 **Tests**: integration
