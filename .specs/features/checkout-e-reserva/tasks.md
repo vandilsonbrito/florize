@@ -259,7 +259,7 @@ T27
 - [x] Três rodadas com 10 aceitas e 40 respostas 409
 - [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
 - [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste
-- [ ] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
+- [x] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
 - [x] A verificação `full` passa
 
 **Tests**: integration
@@ -350,7 +350,7 @@ T27
 - [x] Pago não expira; provedor fora do ar expira
 - [x] Repetir a chave depois de 5 minutos sem página expira e responde 409
 - [x] Um pedido expirado não muda o outro do mesmo cliente
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -368,7 +368,7 @@ T27
 - [x] Token alterado ou inexistente dá 404 com o mesmo corpo
 - [x] Abre com a loja despublicada
 - [x] O token não aparece nos logs
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -574,7 +574,7 @@ T27
 **Done when**:
 
 - [x] Comprar, perder o horário e expirar passam em um navegador
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -590,7 +590,7 @@ T27
 **Done when**:
 
 - [x] Sem rolagem horizontal e sem falha de nível AA
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -606,7 +606,7 @@ T27
 **Done when**:
 
 - [x] Cada tabela e código criado está nos documentos
-- [ ] A verificação `build` passa
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
