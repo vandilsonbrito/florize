@@ -307,10 +307,10 @@ T27
 
 **Done when**:
 
-- [ ] Um pedido tem no máximo um pagamento
-- [ ] Dois pedidos em aberto têm cada um a sua página
-- [ ] A loja A não lê o pagamento da loja B
-- [ ] A verificação `full` passa
+- [x] Um pedido tem no máximo um pagamento
+- [x] Dois pedidos em aberto têm cada um a sua página
+- [x] A loja A não lê o pagamento da loja B
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
