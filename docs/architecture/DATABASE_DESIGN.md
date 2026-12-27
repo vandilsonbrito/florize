@@ -198,6 +198,8 @@ erDiagram
 
 `payment_events` e `outbox_messages` não têm chave estrangeira: são registros de processamento.
 
+O diagrama mostra o desenho completo. `orders.version`, `orders.cancellation_reason`, `payments.paid_amount_cents`, `provider_checkouts.provider_payment_id` e a tabela `payment_events` ainda não existem. As colunas de hoje estão na seção 3.
+
 ## 3. Dicionário
 
 ### Tabelas globais, sem RLS
@@ -241,6 +243,22 @@ Sair apaga a linha da sessão. Trocar a senha apaga todas as sessões do usuári
 
 `payments` separa o valor cobrado (`amount_cents`) do recebido (`paid_amount_cents`). Se forem diferentes, o pedido é cancelado, e é preciso saber quanto estornar.
 
+#### Pedido e pagamento: colunas de hoje
+
+Toda tabela desta lista, menos `order_counters`, `order_links` e `provider_checkouts`, tem `tenant_id` e `id`, que juntos são a chave.
+
+| Tabela | Colunas próprias |
+|---|---|
+| `orders` | `slot_id`, `code` (texto, único na loja), `status`, `units`, `holds_capacity`, `idempotency_key` (UUID), `request_hash` (SHA-256 do pedido recebido), `fulfillment_type`, `items_total_cents`, `delivery_fee_cents`, `total_cents`, `buyer_name`, `buyer_email`, `buyer_phone`, `recipient_name`, `recipient_phone`, `is_buyer_recipient`, `delivery_cep` (inteiro), `delivery_street`, `delivery_number`, `delivery_complement`, `delivery_neighborhood`, `delivery_city`, `created_at`, `reservation_ends_at` |
+| `order_items` | `order_id`, `product_id`, `product_name`, `unit_price_cents`, `quantity`, `message` |
+| `order_status_history` | `order_id`, `from_status`, `to_status`, `actor_user_id`, `created_at` |
+| `order_counters` | `tenant_id` (a chave), `last_code` |
+| `order_links` | `token_hash` (a chave), `tenant_id`, `order_id` |
+| `payments` | `order_id` (único), `amount_cents`, `status`, `checkout_url`, `checkout_expires_at` |
+| `provider_checkouts` | `provider_checkout_id` (a chave), `tenant_id`, `order_id` (único na loja) |
+
+A aplicação não apaga nenhuma delas. Ela só pode alterar `status`, `holds_capacity` e `reservation_ends_at` em `orders`, `last_code` em `order_counters` e `status` em `payments`.
+
 ### Tabelas técnicas, sem RLS
 
 | Tabela | Guarda | Detalhe |
@@ -265,7 +283,7 @@ O banco é a segunda barreira. A aplicação valida antes, para dar uma mensagem
 | RN-23 | `CHECK` em `tenants`: loja publicada tem telefone e, com a retirada ligada, endereço de retirada. As áreas de entrega, em outra tabela, ficam com a aplicação |
 | RN-24, RN-25 | `EXCLUDE` impede horários cruzados em `schedule_windows` (ativos) e em `capacity_slots` |
 | RN-12 | `EXCLUDE` impede áreas ativas sobrepostas, então um CEP tem no máximo uma taxa |
-| RN-13 | Um pagamento só fica `paid` se o valor recebido for igual ao cobrado. Evento repetido e segundo pagamento do pedido são recusados |
+| RN-13 | Um pedido tem um só pagamento (`UNIQUE` em `payments`). Recusar valor recebido diferente e evento repetido chega com `pagamento-asaas` |
 | RN-15 | `UNIQUE (tenant_id, idempotency_key)` em `orders` |
 | RN-17, RN-19 | `status` limitado a valores conhecidos e coerente com `holds_capacity` |
 
@@ -286,15 +304,31 @@ ALTER TABLE orders
     items_total_cents > 0 AND delivery_fee_cents >= 0
     AND total_cents = items_total_cents + delivery_fee_cents),
   ADD CONSTRAINT orders_fulfillment_ck CHECK (
-    (fulfillment_type = 'pickup' AND delivery_fee_cents = 0 AND delivery_cep IS NULL)
-    OR (fulfillment_type = 'delivery' AND delivery_cep IS NOT NULL
-        AND delivery_street IS NOT NULL AND recipient_name IS NOT NULL)),
+    (fulfillment_type = 'pickup' AND delivery_fee_cents = 0
+      AND num_nonnulls(delivery_cep, delivery_street, delivery_number, delivery_complement,
+                       delivery_neighborhood, delivery_city) = 0)
+    OR (fulfillment_type = 'delivery'
+      AND num_nulls(delivery_cep, delivery_street, delivery_number,
+                    delivery_neighborhood, delivery_city) = 0)),
   ADD CONSTRAINT orders_capacity_ck CHECK (
     CASE status
       WHEN 'expired' THEN NOT holds_capacity
       WHEN 'cancelled' THEN true
       ELSE holds_capacity
     END),
+  ADD CONSTRAINT orders_request_hash_ck CHECK (octet_length(request_hash) = 32);
+ALTER TABLE order_items
+  ADD CONSTRAINT order_items_quantity_ck CHECK (quantity > 0),
+  ADD CONSTRAINT order_items_price_ck CHECK (unit_price_cents > 0);
+ALTER TABLE order_links
+  ADD CONSTRAINT order_links_token_hash_ck CHECK (octet_length(token_hash) = 32);
+```
+
+O motivo do cancelamento ainda não existe. Ele chega com a coluna `cancellation_reason` e esta restrição:
+
+```sql
+-- Regra futura do cancelamento
+ALTER TABLE orders
   ADD CONSTRAINT orders_cancellation_ck CHECK (
     (status = 'cancelled') = (cancellation_reason IS NOT NULL)
     AND cancellation_reason IN ('owner_request', 'paid_too_late', 'amount_mismatch'));
@@ -307,7 +341,15 @@ Cancelar após o início do preparo não devolve vagas. Com isso, vale sempre: `
 ALTER TABLE payments
   ADD CONSTRAINT payments_status_ck CHECK (status IN (
     'pending', 'paid', 'expired', 'refund_pending', 'refunded', 'refund_failed')),
-  ADD CONSTRAINT payments_amount_ck CHECK (amount_cents > 0 AND paid_amount_cents > 0),
+  ADD CONSTRAINT payments_amount_ck CHECK (amount_cents > 0);
+```
+
+As regras do valor recebido e do aviso chegam com `pagamento-asaas`:
+
+```sql
+-- Regras futuras do pagamento e do aviso
+ALTER TABLE payments
+  ADD CONSTRAINT payments_paid_amount_ck CHECK (paid_amount_cents > 0),
   ADD CONSTRAINT payments_received_ck CHECK (
     (status IN ('pending', 'expired')) = (paid_at IS NULL)
     AND (paid_at IS NULL) = (paid_amount_cents IS NULL)),
@@ -456,6 +498,8 @@ Num clique duplo pela última vaga, a segunda requisição também recebe zero l
 
 ### Devolver as vagas uma única vez
 
+A expiração já usa este caminho, sem `version` nem motivo: o passo 1 grava `status = 'expired'`, `holds_capacity = false` e a hora em que a reserva terminou, com a condição `status = 'pending_payment'`. O SQL abaixo é o desenho completo.
+
 Expiração, cancelamento em `confirmed` e valor pago divergente usam o mesmo caminho. O primeiro comando pertence ao módulo de pedidos: `$3` é o status novo, `$4` o esperado e `$5` o motivo do cancelamento, nulo na expiração.
 
 ```sql
@@ -538,7 +582,7 @@ O nível de isolamento é o padrão, `READ COMMITTED`. Nenhuma chamada de rede o
 
 | Transação | Ordem das escritas |
 |---|---|
-| Criar pedido | horário → pedido, itens, histórico e outbox |
+| Criar pedido | horário → contador → pedido, itens, histórico, link e outbox |
 | Salvar checkout | trava o pedido e confere `pending_payment` → pagamento → `provider_checkouts` |
 | Confirmar no prazo | pedido → pagamento → histórico e outbox |
 | Confirmar com atraso | pedido → horário → pagamento → histórico e outbox |

@@ -605,7 +605,7 @@ T27
 
 **Done when**:
 
-- [ ] Cada tabela e código criado está nos documentos
+- [x] Cada tabela e código criado está nos documentos
 - [ ] A verificação `build` passa
 
 **Tests**: none

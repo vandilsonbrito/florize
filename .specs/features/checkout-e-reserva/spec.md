@@ -321,129 +321,129 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| CHEC-01 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-02 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-03 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-04 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-05 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-06 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-07 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-08 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-09 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-10 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-11 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-12 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-13 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-14 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-15 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-16 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-17 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-18 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-19 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-20 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-21 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-22 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-23 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-24 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-25 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-26 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-27 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-28 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-29 | P1: Um só pedido por compra | - | Pending |
-| CHEC-30 | P1: Um só pedido por compra | - | Pending |
-| CHEC-31 | P1: Um só pedido por compra | - | Pending |
-| CHEC-32 | P1: Um só pedido por compra | - | Pending |
-| CHEC-33 | P1: Um só pedido por compra | - | Pending |
-| CHEC-34 | P1: Um só pedido por compra | - | Pending |
-| CHEC-35 | P1: Um só pedido por compra | - | Pending |
-| CHEC-36 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-37 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-38 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-39 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-40 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-41 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-42 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-43 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-44 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-45 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-46 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-47 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-48 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-49 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-50 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-51 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-52 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-53 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-54 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-55 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-56 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-57 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-58 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-59 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-60 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-61 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-62 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-63 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-64 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-65 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-66 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-67 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-68 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-69 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-70 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-71 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-72 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-73 | Edge Cases | - | Pending |
-| CHEC-74 | Edge Cases | - | Pending |
-| CHEC-75 | Edge Cases | - | Pending |
-| CHEC-76 | Edge Cases | - | Pending |
-| CHEC-77 | Edge Cases | - | Pending |
-| CHEC-78 | Edge Cases | - | Pending |
-| CHEC-79 | Edge Cases | - | Pending |
-| CHEC-80 | Edge Cases | - | Pending |
-| CHEC-81 | Edge Cases | - | Pending |
-| CHEC-82 | Edge Cases | - | Pending |
-| CHEC-83 | Edge Cases | - | Pending |
-| CHEC-84 | Edge Cases | - | Pending |
-| CHEC-85 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-86 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-87 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-88 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-89 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-90 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-91 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-92 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-93 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-94 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-95 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-96 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-97 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-98 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-99 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-100 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-101 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-102 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-103 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-104 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-105 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-106 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-107 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-108 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-109 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-110 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-111 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-112 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-113 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-114 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-115 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-118 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-119 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-120 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-121 | P1: Abrir o pagamento dentro do prazo | - | Pending |
+| CHEC-01 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-02 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-03 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-04 | P1: Informar quem compra e quem recebe | T6 | Pending |
+| CHEC-05 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-06 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-07 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-08 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-09 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-10 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-11 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-12 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-13 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-14 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-15 | P1: Criar o pedido e reservar as vagas de uma vez | T9 | Pending |
+| CHEC-16 | P1: Criar o pedido e reservar as vagas de uma vez | T9 | Pending |
+| CHEC-17 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-18 | P1: Criar o pedido e reservar as vagas de uma vez | T1 | Pending |
+| CHEC-19 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Pending |
+| CHEC-20 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Pending |
+| CHEC-21 | P1: Criar o pedido e reservar as vagas de uma vez | T4 | Pending |
+| CHEC-22 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-23 | P1: Criar o pedido e reservar as vagas de uma vez | T4 | Pending |
+| CHEC-24 | P1: Criar o pedido e reservar as vagas de uma vez | T3 | Pending |
+| CHEC-25 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-26 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-27 | P1: Criar o pedido e reservar as vagas de uma vez | T5 | Pending |
+| CHEC-28 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-29 | P1: Um só pedido por compra | T7 | Pending |
+| CHEC-30 | P1: Um só pedido por compra | T7 | Pending |
+| CHEC-31 | P1: Um só pedido por compra | T7 | Pending |
+| CHEC-32 | P1: Um só pedido por compra | T7 | Pending |
+| CHEC-33 | P1: Um só pedido por compra | T5 | Pending |
+| CHEC-34 | P1: Um só pedido por compra | T21 | Pending |
+| CHEC-35 | P1: Um só pedido por compra | T7 | Pending |
+| CHEC-36 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-37 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-38 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-39 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-40 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-41 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-42 | P1: Abrir o pagamento dentro do prazo | T14 | Pending |
+| CHEC-43 | P1: Abrir o pagamento dentro do prazo | T18 | Pending |
+| CHEC-44 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-45 | P1: Abrir o pagamento dentro do prazo | T13 | Pending |
+| CHEC-46 | P1: Abrir o pagamento dentro do prazo | T11 | Pending |
+| CHEC-47 | P1: Abrir o pagamento dentro do prazo | T10 | Pending |
+| CHEC-48 | P1: Avisar quem perdeu o horário | T23 | Pending |
+| CHEC-49 | P1: Avisar quem perdeu o horário | T16 | Pending |
+| CHEC-50 | P1: Avisar quem perdeu o horário | T16 | Pending |
+| CHEC-51 | P1: Avisar quem perdeu o horário | T23 | Pending |
+| CHEC-52 | P1: Avisar quem perdeu o horário | T17 | Pending |
+| CHEC-53 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-54 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-55 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-56 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-57 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-58 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-59 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-60 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-61 | P1: Devolver as vagas quando o prazo termina | T14 | Pending |
+| CHEC-62 | P1: Devolver as vagas quando o prazo termina | T24 | Pending |
+| CHEC-63 | P1: Devolver as vagas quando o prazo termina | T24 | Pending |
+| CHEC-64 | P1: Devolver as vagas quando o prazo termina | T24 | Pending |
+| CHEC-65 | P1: Devolver as vagas quando o prazo termina | T24 | Pending |
+| CHEC-66 | P1: Impedir abuso e mistura entre lojas | T8 | Pending |
+| CHEC-67 | P1: Impedir abuso e mistura entre lojas | T21 | Pending |
+| CHEC-68 | P1: Impedir abuso e mistura entre lojas | T8 | Pending |
+| CHEC-69 | P1: Impedir abuso e mistura entre lojas | T7 | Pending |
+| CHEC-70 | P1: Impedir abuso e mistura entre lojas | T15 | Pending |
+| CHEC-71 | P1: Impedir abuso e mistura entre lojas | T7 | Pending |
+| CHEC-72 | P1: Impedir abuso e mistura entre lojas | T7 | Pending |
+| CHEC-73 | Edge Cases | T6 | Pending |
+| CHEC-74 | Edge Cases | T5 | Pending |
+| CHEC-75 | Edge Cases | T5 | Pending |
+| CHEC-76 | Edge Cases | T2 | Pending |
+| CHEC-77 | Edge Cases | T19 | Pending |
+| CHEC-78 | Edge Cases | T13 | Pending |
+| CHEC-79 | Edge Cases | T7 | Pending |
+| CHEC-80 | Edge Cases | T14 | Pending |
+| CHEC-81 | Edge Cases | T7 | Pending |
+| CHEC-82 | Edge Cases | T6 | Pending |
+| CHEC-83 | Edge Cases | T14 | Pending |
+| CHEC-84 | Edge Cases | T26 | Pending |
+| CHEC-85 | P1: Informar quem compra e quem recebe | T19 | Pending |
+| CHEC-86 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-87 | P1: Informar quem compra e quem recebe | T5 | Pending |
+| CHEC-88 | P1: Informar quem compra e quem recebe | T20 | Pending |
+| CHEC-89 | P1: Informar quem compra e quem recebe | T17 | Pending |
+| CHEC-90 | P1: Informar quem compra e quem recebe | T17 | Pending |
+| CHEC-91 | P1: Informar quem compra e quem recebe | T17 | Pending |
+| CHEC-92 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Pending |
+| CHEC-93 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Pending |
+| CHEC-94 | P1: Mostrar o que mudou antes de cobrar | T6 | Pending |
+| CHEC-95 | P1: Mostrar o que mudou antes de cobrar | T22 | Pending |
+| CHEC-96 | P1: Mostrar o que mudou antes de cobrar | T22 | Pending |
+| CHEC-97 | P1: Mostrar o que mudou antes de cobrar | T22 | Pending |
+| CHEC-98 | P1: Mostrar o que mudou antes de cobrar | T4 | Pending |
+| CHEC-99 | P1: Mostrar o que mudou antes de cobrar | T6 | Pending |
+| CHEC-100 | P1: Mostrar o que mudou antes de cobrar | T7 | Pending |
+| CHEC-101 | P1: Mostrar o que mudou antes de cobrar | T6 | Pending |
+| CHEC-102 | P1: Comprar de novo com um pedido em aberto | T18 | Pending |
+| CHEC-103 | P1: Comprar de novo com um pedido em aberto | T18 | Pending |
+| CHEC-104 | P1: Comprar de novo com um pedido em aberto | T14 | Pending |
+| CHEC-105 | P1: Comprar de novo com um pedido em aberto | T14 | Pending |
+| CHEC-106 | P1: Comprar de novo com um pedido em aberto | T12 | Pending |
+| CHEC-107 | P1: Comprar de novo com um pedido em aberto | T14 | Pending |
+| CHEC-108 | P1: Comprar de novo com um pedido em aberto | T14 | Pending |
+| CHEC-109 | P1: Abrir o pagamento dentro do prazo | T23 | Pending |
+| CHEC-110 | P1: Avisar quem perdeu o horário | T23 | Pending |
+| CHEC-111 | P1: Avisar quem perdeu o horário | T23 | Pending |
+| CHEC-112 | P1: Devolver as vagas quando o prazo termina | T24 | Pending |
+| CHEC-113 | P1: Impedir abuso e mistura entre lojas | T8 | Pending |
+| CHEC-114 | P1: Impedir abuso e mistura entre lojas | T8 | Pending |
+| CHEC-115 | P1: Impedir abuso e mistura entre lojas | T7 | Pending |
+| CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Pending |
+| CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | T5 | Pending |
+| CHEC-118 | P1: Abrir o pagamento dentro do prazo | T24 | Pending |
+| CHEC-119 | P1: Abrir o pagamento dentro do prazo | T28 | Pending |
+| CHEC-120 | P1: Devolver as vagas quando o prazo termina | T28 | Pending |
+| CHEC-121 | P1: Abrir o pagamento dentro do prazo | T29 | Pending |
 
-**Coverage:** 120 total, 0 mapped to tasks, 120 unmapped (as tarefas ainda não existem).
+**Coverage:** 121 total, 121 mapped to tasks, 0 unmapped.
 
 ---
 
