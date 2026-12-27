@@ -274,9 +274,9 @@ T27
 
 **Done when**:
 
-- [ ] Sem a variável, a api e o worker não iniciam
-- [ ] `compose.yaml` e `infra/local.env` dizem `simulated`
-- [ ] A verificação `quick` passa
+- [x] Sem a variável, a api e o worker não iniciam
+- [x] `compose.yaml` e `infra/local.env` dizem `simulated`
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

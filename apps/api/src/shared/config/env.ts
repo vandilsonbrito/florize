@@ -8,6 +8,8 @@ const envSchema = z.object({
   LISTEN_ADDRESS: z.ipv4().default('127.0.0.1'),
   // Signs the links sent by e-mail, the same in the api and in the worker. No default on purpose.
   LINK_TOKEN_SECRET: z.string().min(32),
+  // No default: nothing may simulate payments unless somebody asks for it.
+  PAYMENT_PROVIDER: z.enum(['simulated']),
   // The first one is the official address of the web.
   WEB_ORIGIN: z
     .string()

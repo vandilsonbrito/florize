@@ -15,6 +15,7 @@ const READY = 'worker ready';
 const RETRY = 'database unavailable, trying again in 2 seconds';
 const VARIABLES = {
   LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+  PAYMENT_PROVIDER: 'simulated',
   SMTP_URL: 'smtp://localhost:1',
   EMAIL_FROM: 'nao-responda@florize.local',
 };

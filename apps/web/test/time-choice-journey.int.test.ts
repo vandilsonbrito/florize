@@ -72,6 +72,7 @@ describe('the journey of choosing a time, with the real api and database', () =>
       ...STORAGE_CREDENTIALS,
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       VIACEP_URL: `http://127.0.0.1:${(viaCep.address() as AddressInfo).port}/ws`,
       WEB_ORIGIN: browser.url,
       PORT: String(port),

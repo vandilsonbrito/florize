@@ -79,6 +79,7 @@ describe('password reset e-mail', () => {
     startProcess('dist/worker.js', {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       WEB_ORIGIN: WEB,
       SMTP_URL: mailpit.smtpUrl,
       EMAIL_FROM: 'nao-responda@florize.local',

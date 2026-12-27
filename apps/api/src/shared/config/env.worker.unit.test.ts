@@ -3,7 +3,7 @@ import { InvalidEnvError, loadEnv, loadWorkerEnv } from './env.js';
 
 const SECRET = 'test-only-fake-link-token-secret';
 const DATABASE_URL = 'postgresql://florize_app:s3cret@localhost:5440/florize';
-const BASE = { DATABASE_URL, LINK_TOKEN_SECRET: SECRET };
+const BASE = { DATABASE_URL, LINK_TOKEN_SECRET: SECRET, PAYMENT_PROVIDER: 'simulated' };
 const API = { ...BASE, S3_BUCKET: 'florize-photos', S3_REGION: 'us-east-1' };
 const WORKER = {
   ...BASE,
@@ -42,6 +42,19 @@ describe('environment of the links, the e-mails and the outbox', () => {
     for (const LINK_TOKEN_SECRET of [undefined, '', 'a'.repeat(31)]) {
       expect(refusedVariables(() => load({ ...valid, LINK_TOKEN_SECRET }))).toEqual([
         'LINK_TOKEN_SECRET',
+      ]);
+    }
+  });
+
+  it.each([
+    ['the api', loadEnv, API],
+    ['the worker', loadWorkerEnv, WORKER],
+  ])('CHEC-47 asks %s which payment provider to use', (_name, load, valid) => {
+    expect(load(valid).PAYMENT_PROVIDER).toBe('simulated');
+
+    for (const PAYMENT_PROVIDER of [undefined, '', 'asaas', 'Simulated']) {
+      expect(refusedVariables(() => load({ ...valid, PAYMENT_PROVIDER }))).toEqual([
+        'PAYMENT_PROVIDER',
       ]);
     }
   });

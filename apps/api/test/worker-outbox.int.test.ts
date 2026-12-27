@@ -44,6 +44,7 @@ describe('worker and the outbox', () => {
     startProcess(entry, {
       DATABASE_URL: database.url('florize_app'),
       LINK_TOKEN_SECRET: TEST_LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       SMTP_URL: 'smtp://localhost:1',
       EMAIL_FROM: 'nao-responda@florize.local',
       TMPDIR: directory,

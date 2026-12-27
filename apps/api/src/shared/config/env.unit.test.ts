@@ -6,7 +6,8 @@ const DATABASE_URL = 'postgresql://florize_app:s3cret@localhost:5440/florize';
 const LINK_TOKEN_SECRET = 'test-only-fake-link-token-secret';
 const STORAGE = { S3_BUCKET: 'florize-photos', S3_REGION: 'us-east-1' };
 // What every environment needs, besides what each test looks at.
-const load = (source: NodeJS.ProcessEnv) => loadEnv({ LINK_TOKEN_SECRET, ...STORAGE, ...source });
+const load = (source: NodeJS.ProcessEnv) =>
+  loadEnv({ LINK_TOKEN_SECRET, PAYMENT_PROVIDER: 'simulated', ...STORAGE, ...source });
 
 function catchInvalidEnv(source: NodeJS.ProcessEnv): InvalidEnvError {
   try {
@@ -23,6 +24,7 @@ describe('loadEnv', () => {
     expect(load({ DATABASE_URL, PORT: '4000', UNRELATED: 'x' })).toEqual({
       DATABASE_URL,
       LINK_TOKEN_SECRET,
+      PAYMENT_PROVIDER: 'simulated',
       ...STORAGE,
       PORT: 4000,
       LISTEN_ADDRESS: '127.0.0.1',
