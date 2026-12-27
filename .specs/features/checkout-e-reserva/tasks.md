@@ -255,7 +255,8 @@ T27
 
 - [x] Três rodadas com 10 aceitas e 40 respostas 409
 - [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
-- [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste, com a lista em `verification.md`
+- [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste
+- [ ] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
 - [x] A verificação `full` passa
 
 **Tests**: integration

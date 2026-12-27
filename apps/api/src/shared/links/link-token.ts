@@ -3,7 +3,8 @@ import { createHash, createHmac } from 'node:crypto';
 export type LinkPurpose = 'invitation' | 'password_reset' | 'order';
 
 /**
- * The secret part of a link. It can be computed again from the id, so it is never stored. The purpose keeps the token of an invitation from changing a password.
+ * The secret part of a link. It can be computed again from the id, so it is never stored. The
+ * purpose keeps the token of an invitation from changing a password.
  */
 export function createLinkToken(secret: string, purpose: LinkPurpose, id: string): string {
   return createHmac('sha256', secret).update(`${purpose}:${id}`).digest('base64url');
