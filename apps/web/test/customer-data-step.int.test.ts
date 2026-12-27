@@ -1,7 +1,7 @@
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { TimeChoice } from '../src/lib/time-choice';
-import { expectUsable } from './accessibility';
+import { expectFocusOn, expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { SLUG } from './fake-storefront';
@@ -391,6 +391,29 @@ describe('the step of the data', () => {
     await findPay(page).click();
 
     await expectUsable(page, 'typed address with errors');
+  });
+
+  it.each([320, 390, 1280])('CHEC-09 is filled with the keyboard at %i px', async (width) => {
+    const page = await open({ width });
+
+    for (const [field, value] of [
+      [findName(page), 'Rafael Nogueira'],
+      [findEmail(page), 'rafael@exemplo.com'],
+      [findPhone(page), '41900000142'],
+    ] as const) {
+      await tabTo(page, field);
+      await page.keyboard.type(value);
+    }
+    await tabTo(page, page.getByRole('radio', { name: 'Outra pessoa, é um presente' }));
+    await page.keyboard.press('ArrowDown');
+    await tabTo(page, findChange(page));
+    await tabTo(page, findComplement(page));
+    await tabTo(page, findPay(page));
+    await page.keyboard.press('Enter');
+
+    await expectFocusOn(page, findNumber(page));
+    expect(await readDescription(findNumber(page))).toContain('Preencha este campo.');
+    expect(sent()).toEqual([]);
   });
 
   it.each([320, 390, 1280])(
