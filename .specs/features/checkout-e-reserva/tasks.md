@@ -589,7 +589,7 @@ T27
 
 **Done when**:
 
-- [ ] Sem rolagem horizontal e sem falha de nível AA
+- [x] Sem rolagem horizontal e sem falha de nível AA
 - [ ] A verificação `full` passa
 
 **Tests**: integration
