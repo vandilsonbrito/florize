@@ -1,7 +1,10 @@
 import { randomUUID } from 'node:crypto';
+import { PinoLogger } from 'nestjs-pino';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ExpireOrder } from '../src/orders/application/expire-order.js';
 import { PaymentProvider, Payments } from '../src/payments/index.js';
+import { OutboxRunner } from '../src/shared/outbox/outbox-runner.js';
+import { OutboxRepository } from '../src/shared/outbox/outbox.repository.js';
 import { FakePaymentProvider } from './fake-payment-provider.js';
 import { NOW, OrdersApi } from './orders-api.js';
 
@@ -138,6 +141,48 @@ describe('the expiry of an order', () => {
     },
     20_000,
   );
+
+  it('CHEC-55 keeps the places at 16 minutes, when the page has expired', async () => {
+    await shop.setCapacity(2);
+    await shop.buy();
+    const order = await readOrder();
+    const runner = new OutboxRunner(
+      shop.api.service,
+      shop.api.app.app.get(OutboxRepository, { strict: false }),
+      new PinoLogger({ pinoHttp: { level: 'silent' } }),
+      {
+        handlers: { 'order.expire': { run: async () => void (await expire(order)) } },
+        maxAttempts: 1,
+        retryBaseSeconds: 1,
+      },
+    );
+
+    vi.setSystemTime(after(16 * MINUTE));
+    await runner.runBatch();
+
+    const [page] = await shop.query<{ checkout_expires_at: Date }>('SELECT * FROM payments');
+    expect(page!.checkout_expires_at.getTime()).toBeLessThan(Date.now());
+    await expectUntouched();
+    expect((await shop.buy()).body).toMatchObject({ code: 'SLOT_FULL' });
+  });
+
+  it('CHEC-18 keeps the places taken equal to what the orders that hold them add up to', async () => {
+    const buy = (quantity: number) => shop.buy(shop.purchase({ items: [shop.line({ quantity })] }));
+    const places = () =>
+      shop.query(
+        `SELECT (SELECT sum(reserved_units)::int FROM capacity_slots) AS reserved,
+                (SELECT sum(units)::int FROM orders WHERE holds_capacity) AS ordered`,
+      );
+    await buy(3);
+    const first = await readOrder();
+    await buy(2);
+    expect(await places()).toEqual([{ reserved: 5, ordered: 5 }]);
+
+    vi.setSystemTime(after(20 * MINUTE));
+    await expire(first);
+
+    expect(await places()).toEqual([{ reserved: 2, ordered: 2 }]);
+  });
 
   it('CHEC-59 gives the places back once when it runs 50 times at once', async () => {
     const order = await buyAndWait();

@@ -79,7 +79,7 @@ describe('the page of payment of an order', () => {
     expect(saved).toMatchObject({ orders: 1, reserved: 2 });
   });
 
-  it('CHEC-37 answers with the page, and keeps its address and its end', async () => {
+  it('CHEC-37 CHEC-38 answers with the page, and keeps its address and its end', async () => {
     const answer = await shop.buy();
 
     expect(answer.status, answer.text).toBe(201);
@@ -123,6 +123,22 @@ describe('the page of payment of an order', () => {
     expect(fake.requests).toHaveLength(1);
   });
 
+  it('CHEC-106 keeps the pages of two purchases of a buyer, both still to be paid', async () => {
+    const first = await shop.buy();
+    const second = await shop.buy();
+
+    expect([first.status, second.status], second.text).toEqual([201, 201]);
+    expect(urlOf(second)).not.toBe(urlOf(first));
+    expect(fake.cancelled).toEqual([]);
+    const open = { status: 'pending', checkout_expires_at: after(15 * MINUTE) };
+    expect(await readPayments()).toMatchObject([open, open]);
+    expect(
+      (await readPayments())
+        .map((payment) => (payment as { checkout_url: string }).checkout_url)
+        .sort(),
+    ).toEqual([urlOf(first), urlOf(second)].sort());
+  });
+
   it('CHEC-40 answers 503 when the provider fails, and keeps the order and its places', async () => {
     fake.opening = 'failure';
 
@@ -154,7 +170,7 @@ describe('the page of payment of an order', () => {
     expect(await shop.kept()).toMatchObject({ orders: 1, reserved: 2 });
   });
 
-  it('CHEC-39 gives 11 minutes to a page made 4 minutes after the order', async () => {
+  it('CHEC-38 CHEC-39 gives 11 minutes to a page made 4 minutes after the order', async () => {
     const repeat = await buyWithoutPage();
 
     vi.setSystemTime(after(4 * MINUTE));

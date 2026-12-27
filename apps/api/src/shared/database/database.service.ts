@@ -1,5 +1,6 @@
 import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool, type PoolClient } from 'pg';
 import { PrismaClient, type Prisma } from '../../generated/prisma/client.js';
 import { ENV, type Env } from '../config/env.js';
 
@@ -17,19 +18,31 @@ export interface TenantTransaction extends Transaction {
   tenantId: string;
 }
 
+/**
+ * A query that times out keeps running in the database, and the ROLLBACK after it can time out
+ * too. The connection then comes back inside the transaction, and the next work to use it would
+ * commit what was left. Ending it makes the database undo it, and the pool drops it.
+ */
+function endIfInTransaction(_error: Error, client: PoolClient): void {
+  // 'I' is idle, out of any transaction.
+  if (client.getTransactionStatus() !== 'I') void client.end();
+}
+
 /** Holds the client instead of extending it: a PrismaClient subclass breaks `instanceof`. */
 @Injectable()
 export class DatabaseService implements OnApplicationShutdown {
   readonly client: PrismaClient;
 
   constructor(@Inject(ENV) env: Env) {
+    const pool = new Pool({
+      connectionString: env.DATABASE_URL,
+      connectionTimeoutMillis: CONNECTION_TIMEOUT_MS,
+      query_timeout: QUERY_TIMEOUT_MS,
+      options: '-c timezone=UTC',
+    });
+    pool.on('release', endIfInTransaction);
     this.client = new PrismaClient({
-      adapter: new PrismaPg({
-        connectionString: env.DATABASE_URL,
-        connectionTimeoutMillis: CONNECTION_TIMEOUT_MS,
-        query_timeout: QUERY_TIMEOUT_MS,
-        options: '-c timezone=UTC',
-      }),
+      adapter: new PrismaPg(pool, { disposeExternalPool: true }),
     });
   }
 
