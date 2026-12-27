@@ -8,8 +8,10 @@ import { CreateOrder } from './application/create-order.js';
 import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
+import { ReadPaymentStatus } from './application/read-payment-status.js';
 import { OrderRepository } from './infrastructure/order.repository.js';
 import { OrderExpiryModule } from './order-expiry.module.js';
+import { OrderLinksController } from './presentation/order-links.controller.js';
 import { OrdersController } from './presentation/orders.controller.js';
 
 /** What was bought, and the places that it holds. */
@@ -22,7 +24,14 @@ import { OrdersController } from './presentation/orders.controller.js';
     OutboxModule,
     OrderExpiryModule,
   ],
-  controllers: [OrdersController],
-  providers: [PlaceOrder, OrderAttempts, CreateOrder, OpenPayment, OrderRepository],
+  controllers: [OrdersController, OrderLinksController],
+  providers: [
+    PlaceOrder,
+    OrderAttempts,
+    CreateOrder,
+    OpenPayment,
+    ReadPaymentStatus,
+    OrderRepository,
+  ],
 })
 export class OrdersModule {}

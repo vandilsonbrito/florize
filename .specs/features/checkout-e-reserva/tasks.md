@@ -362,9 +362,9 @@ T27
 
 **Done when**:
 
-- [ ] Token alterado ou inexistente dá 404 com o mesmo corpo
-- [ ] Abre com a loja despublicada
-- [ ] O token não aparece nos logs
+- [x] Token alterado ou inexistente dá 404 com o mesmo corpo
+- [x] Abre com a loja despublicada
+- [x] O token não aparece nos logs
 - [ ] A verificação `full` passa
 
 **Tests**: integration

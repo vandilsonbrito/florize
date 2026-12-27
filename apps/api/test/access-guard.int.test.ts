@@ -254,6 +254,7 @@ describe('public routes of the api', () => {
       'DELETE /session',
       'GET /health',
       'GET /invitation-links/:token',
+      'GET /order-links/:token/payment',
       'GET /password-reset-links/:token',
       // Open to the customers, and answers 404 unless the store is published.
       'GET /stores/:slug',

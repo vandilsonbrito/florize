@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { TenantTransaction } from '../../shared/database/database.service.js';
+import type { TenantTransaction, Transaction } from '../../shared/database/database.service.js';
 
 const FIRST_CODE = 1001;
 
@@ -82,6 +82,23 @@ export class OrderRepository {
       SELECT status FROM orders
       WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
     return order?.status ?? null;
+  }
+
+  /** `order_links` has no row-level security: it is read before the store is known. */
+  findLink(
+    { client }: Transaction,
+    tokenHash: Uint8Array<ArrayBuffer>,
+  ): Promise<{ tenantId: string; orderId: string } | null> {
+    const select = { tenantId: true, orderId: true };
+    return client.orderLink.findUnique({ where: { tokenHash }, select });
+  }
+
+  readPaymentFields(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+  ): Promise<{ status: string; totalCents: number; reservationEndsAt: Date }> {
+    const select = { status: true, totalCents: true, reservationEndsAt: true };
+    return client.order.findUniqueOrThrow({ where: { tenantId_id: { tenantId, id } }, select });
   }
 
   /** Keeps the end of the reservation of an order that expires after it. */
