@@ -32,9 +32,13 @@ export function fakeDays(): AvailableDay[] {
   });
 }
 
-function findFirst(days: AvailableDay[], quantity: number) {
+/** `after`, as "2027-05-07T10:00", leaves out the times until that one. */
+function findFirst(days: AvailableDay[], quantity: number, after: string) {
   for (const { date, windows } of days) {
-    const found = windows.find((item) => !item.isPastLeadTime && item.vacancies >= quantity);
+    const found = windows.find(
+      (item) =>
+        `${date}T${item.startsAt}` > after && !item.isPastLeadTime && item.vacancies >= quantity,
+    );
     if (found) {
       const { id, startsAt, endsAt } = found;
       return { date, windowId: id, startsAt, endsAt };
@@ -49,7 +53,7 @@ export function answerAvailability(days: AvailableDay[], query: URLSearchParams)
     return { status: 422, body: { code: 'VALIDATION_FAILED', message: 'Invalid quantity' } };
   }
 
-  const firstAvailable = findFirst(days, quantity);
+  const firstAvailable = findFirst(days, quantity, query.get('after') ?? '');
   const date = query.get('date') ?? firstAvailable?.date ?? days[0]!.date;
   const found = days.findIndex((day) => day.date >= date);
   const index = found < 0 ? days.length - 1 : found;

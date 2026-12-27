@@ -28,6 +28,8 @@ function formatMinutes(seconds: number): string {
 
 const SLUG_RULE = 'Use de 3 a 50 caracteres: letras minúsculas sem acento, números e hífen.';
 
+const CELLPHONE_RULE = 'Informe o DDD e o número, com 11 dígitos. Exemplo: (41) 90000-0142.';
+
 /** By code or, when the text depends on the field, by field and code. */
 const FIELD_MESSAGES = new Map([
   ['REQUIRED', 'Preencha este campo.'],
@@ -39,6 +41,16 @@ const FIELD_MESSAGES = new Map([
   ['slug TOO_LONG', SLUG_RULE],
   ['storeName TOO_LONG', 'Use até 80 caracteres.'],
   ['name TOO_LONG', 'Use até 80 caracteres.'],
+  ['address.street TOO_LONG', 'Use até 120 caracteres.'],
+  ['address.neighborhood TOO_LONG', 'Use até 80 caracteres.'],
+  ['address.city TOO_LONG', 'Use até 80 caracteres.'],
+  ['address.complement TOO_LONG', 'Use até 60 caracteres.'],
+  ['address.number TOO_LONG', 'Use até 10 caracteres.'],
+  ['buyer.name TOO_LONG', 'Use até 120 caracteres.'],
+  ['buyer.email TOO_LONG', 'Use até 254 caracteres.'],
+  ['buyer.phone INVALID_PHONE', CELLPHONE_RULE],
+  ['recipient.name TOO_LONG', 'Use até 120 caracteres.'],
+  ['recipient.phone INVALID_PHONE', CELLPHONE_RULE],
   ['email TOO_LONG', 'Use até 254 caracteres.'],
   ['password TOO_SHORT', 'Use pelo menos 10 caracteres.'],
   ['password TOO_LONG', 'Use até 128 caracteres.'],

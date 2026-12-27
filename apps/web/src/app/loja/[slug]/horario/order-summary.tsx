@@ -9,6 +9,7 @@ export function OrderSummary({
   method,
   subtotalCents,
   feeCents,
+  withTotal,
 }: {
   slug: string;
   /** "Sexta, 7 de maio, 10h às 12h" */
@@ -17,6 +18,7 @@ export function OrderSummary({
   subtotalCents: number;
   /** `null` with a delivery to a CEP that is not served yet, and with a pickup. */
   feeCents: number | null;
+  withTotal: boolean;
 }) {
   const isDelivery = method === 'delivery';
   const canGoOn = !isDelivery || feeCents !== null;
@@ -25,10 +27,12 @@ export function OrderSummary({
     <div className={styles.summary}>
       <div aria-live="polite">
         <strong>{when}</strong>
-        <p className={styles.total}>
-          <span>{isDelivery ? 'Entrega' : 'Retirada na loja'}, total</span>
-          <span className={styles.price}>{formatPrice(subtotalCents + (feeCents ?? 0))}</span>
-        </p>
+        {withTotal && (
+          <p className={styles.total}>
+            <span>{isDelivery ? 'Entrega' : 'Retirada na loja'}, total</span>
+            <span className={styles.price}>{formatPrice(subtotalCents + (feeCents ?? 0))}</span>
+          </p>
+        )}
       </div>
       {canGoOn ? (
         <Button href={`/loja/${slug}/dados`} size="large" fullWidth>

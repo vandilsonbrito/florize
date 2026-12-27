@@ -4,6 +4,7 @@ import { buffer } from 'node:stream/consumers';
 import { createAreas, createPickup, followAreas, followPickup, lookupCep } from './fake-areas';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
+import { answerPayment, ORDER_TOKEN, PAYMENT, placeOrder } from './fake-orders';
 import { createSchedule, followSchedule } from './fake-schedule';
 import { answerStorefront, publishedStores } from './fake-storefront';
 
@@ -168,6 +169,9 @@ export class FakeApi {
   /** What the public pages show. */
   stores = publishedStores();
 
+  /** The orders, by the token of their link. */
+  payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
@@ -228,6 +232,7 @@ export class FakeApi {
     this.resetTeam();
     this.products = catalog();
     this.stores = publishedStores();
+    this.payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
     this.schedule = createSchedule();
     this.areas = createAreas();
     this.pickup = createPickup();
@@ -306,8 +311,13 @@ export class FakeApi {
         return { status: 204 };
       case 'POST /api/v1/password-resets':
         return this.askForLink(body);
-      default:
+      default: {
         if (route.startsWith('GET /api/v1/stores/')) return answerStorefront(this.stores, route);
+        if (route.startsWith('GET /api/v1/order-links/')) {
+          return answerPayment(this.payments, route);
+        }
+        const order = /^POST \/api\/v1\/stores\/([^/]+)\/orders$/.exec(route);
+        if (order) return placeOrder(order[1]!, headers, body);
         if (route.includes('/password-reset-links/')) return this.followResetContract(route, body);
         if (route.includes('/invitation-links/')) return this.followLinkContract(route, body);
         if (route === 'POST /api/v1/product-photos') {
@@ -324,6 +334,7 @@ export class FakeApi {
           return followPickup({ pickup, areas, isPublished: settings.isPublished }, route, body);
         }
         return this.followTeamContract(route, body);
+      }
     }
   }
 

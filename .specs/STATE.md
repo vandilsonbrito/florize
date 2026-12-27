@@ -434,4 +434,20 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-055 (active)
+- **Decision**: Enquanto o pagamento é simulado, o rodapé de "Seus dados" diz "Pagamento simulado. Nada será cobrado." no lugar de "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.", e a tela de reserva expirada esconde o aviso "Já pagou?". Sem simulação, os dois ficam como no desenho.
+- **Reason**: A demonstração não passa pelo Asaas nem envia o e-mail que o aviso promete. Resposta do usuário: "Sim".
+- **Trade-off**: A loja pública passa a informar se o pagamento é simulado, e as duas telas da demonstração diferem das capturas.
+- **Scope**: checkout-e-reserva, pagamento-asaas
+- **Date**: 2026-12-26
+- **Status**: active
+
+### AD-056 (active)
+- **Decision**: Enquanto o pagamento é simulado, "Seus dados" esconde a frase "Enviamos aqui o link para acompanhar o pedido." abaixo do e-mail. Sem simulação, fica como no desenho.
+- **Reason**: Na simulação nenhum pedido é confirmado, então esse e-mail nunca chega. Resposta do usuário: "Sim".
+- **Trade-off**: A etapa de dados da demonstração difere da captura em mais um texto.
+- **Scope**: checkout-e-reserva, pagamento-asaas
+- **Date**: 2026-12-26
+- **Status**: active
+
 ## Handoff

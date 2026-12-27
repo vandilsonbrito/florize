@@ -96,6 +96,36 @@ sequenceDiagram
 
 O mecanismo da reserva está no [ADR 0004](ADR/0004-capacity-reservation.md).
 
+Hoje o provedor é simulado (`PAYMENT_PROVIDER=simulated`): a "URL de pagamento" é a própria página do pedido na vitrine, e nenhum pagamento é confirmado.
+
+**Contrato da compra**
+
+| Rota | Sucesso | Erros |
+|---|---|---|
+| `POST /stores/{slug}/orders`, com `Idempotency-Key` (UUID) | 201 `{ "paymentUrl" }`, também na repetição | 400; 404; 409; 422; 429; 503 |
+| `GET /order-links/{token}/payment` | 200 | 404 |
+| `GET /stores/{slug}` | 200, com `isPaymentSimulated` | 404 |
+| `GET /stores/{slug}/availability` | 200; `after=AAAA-MM-DDThh:mm` é opcional e faz `firstAvailable` ser o primeiro depois dele | 404; 422 |
+
+O corpo da compra leva `items` (`productId`, `quantity`, `message`, `seenPriceCents`), `slot` (`windowId`, `date`), `fulfillment` (`delivery` ou `pickup`), `seenFeeCents`, `buyer` (`name`, `email`, `phone`), `recipient` (`name`, `phone`, ou `null` se é o comprador) e `address` (`cep`, `street`, `number`, `complement`, `neighborhood`, `city`, ou `null` na retirada).
+
+A situação do pagamento responde `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow` e `store` (`id`, `slug`, `name`, `timezone`).
+
+| HTTP e código | Quando | `details` |
+|---|---|---|
+| 400 `IDEMPOTENCY_KEY_REQUIRED` | Sem chave, ou chave que não é UUID | |
+| 404 `NOT_FOUND` | Loja inexistente ou fora do ar, produto ou horário de outra loja, link desconhecido | |
+| 409 `SLOT_FULL` | Não cabem todos os arranjos | |
+| 409 `SLOT_UNAVAILABLE` | Bloqueado, data fechada, fora do prazo ou cruzado com outro | |
+| 409 `PRICES_CHANGED` | Preço ou taxa diferente do visto | `priceChanges`, `feeChange`, `totalCents` |
+| 409 `PRODUCT_UNAVAILABLE` | Produto fora de venda | `unavailable`, `totalCents` |
+| 409 `FULFILLMENT_UNAVAILABLE` | CEP sem área ativa ou retirada desligada | |
+| 409 `ORDER_EXPIRED` | O pedido da chave expirou | |
+| 422 `VALIDATION_FAILED` | Campo inválido; mais de 20 arranjos vem como `TOO_MANY_UNITS` em `fields` | |
+| 422 `IDEMPOTENCY_KEY_REUSED` | Chave repetida com outros dados | |
+| 429 `TOO_MANY_ATTEMPTS` | Mais de 10 tentativas por hora no mesmo IP, com `Retry-After` | |
+| 503 `PAYMENT_PROVIDER_UNAVAILABLE` | A página não abriu; o pedido e as vagas ficam | |
+
 ### 4.2 Webhook e confirmação
 
 **Webhook** é a chamada que o provedor faz para avisar que algo aconteceu.

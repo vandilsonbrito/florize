@@ -8,6 +8,8 @@ const CHOICE: TimeChoice = {
   address: { street: null, neighborhood: 'Batel', city: 'Curitiba', state: 'PR' },
   date: '2027-05-07',
   windowId: 'w1',
+  startsAt: '10:00',
+  endsAt: '12:00',
 };
 
 function memoryStorage() {
@@ -47,6 +49,8 @@ describe('the chosen time', () => {
     ['a text as fee', JSON.stringify({ ...CHOICE, feeCents: '1800' })],
     ['a number as date', JSON.stringify({ ...CHOICE, date: 7 })],
     ['a number as time', JSON.stringify({ ...CHOICE, windowId: 1 })],
+    ['a number as start', JSON.stringify({ ...CHOICE, startsAt: 10 })],
+    ['no end', JSON.stringify({ ...CHOICE, endsAt: undefined })],
     ['a text as address', JSON.stringify({ ...CHOICE, address: 'Rua' })],
   ])('HORA-40 ignores %s', (_case, text) => {
     sessionStorage.setItem('florize:time-choice:store-a', text);

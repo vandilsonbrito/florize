@@ -73,8 +73,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 3. WHEN o cliente marca "Outra pessoa, é um presente" THEN the system SHALL pedir o nome de quem recebe e, como opcional, o celular **CHEC-03** (RF-14)
 4. WHEN o cliente marca "Eu mesmo" THEN the system SHALL esconder nome e celular de quem recebe e gravar no pedido os do comprador como destinatário, com a indicação de que são a mesma pessoa **CHEC-04** (RF-14, AD-024)
 5. WHILE a forma de receber é entrega the system SHALL exigir o número do endereço e aceitar o complemento vazio **CHEC-05** (RF-14)
-6. WHEN a consulta do CEP devolveu a rua THEN the system SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite **CHEC-06** (RN-26)
-7. IF a consulta do CEP falhou ou não devolveu a rua THEN the system SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram **CHEC-07** (RN-26, AD-008)
+6. WHEN a consulta do CEP devolveu rua, bairro e cidade THEN the system SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite **CHEC-06** (RN-26)
+7. IF a consulta do CEP falhou ou não devolveu rua, bairro ou cidade THEN the system SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram **CHEC-07** (RN-26, AD-008)
 8. WHEN o cliente usa "Trocar" ao lado do endereço THEN the system SHALL voltar à escolha de horário para mudar o CEP, com os dados já digitados preservados **CHEC-08** (RN-12)
 9. IF um campo obrigatório está vazio ou inválido ao sair dele ou ao usar "Pagar com Pix" THEN the system SHALL mostrar o erro abaixo do campo e não criar pedido **CHEC-09** (RNF-07)
 10. IF o e-mail não tem formato válido, o celular do comprador não tem 11 números, contando o DDD, ou o celular de quem recebe foi informado sem os 11 números THEN the system SHALL tratar o campo como inválido **CHEC-10** (AD-024)
@@ -208,6 +208,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHERE o pagamento simulado está ligado na configuração the system SHALL usar o provedor falso, que nos testes é capaz de simular página criada, falha, falta de resposta, pagamento aprovado e pagamento ausente **CHEC-46** (Roadmap, etapa 5)
 13. IF a configuração não diz qual provedor de pagamento usar THEN the system SHALL recusar a inicialização da API e do worker, sem ligar o simulado por conta própria **CHEC-47** (AD-053)
 14. WHILE o pagamento simulado está ligado the system SHALL dizer na página de pagamento "Pagamento simulado. Nada será cobrado." **CHEC-118** (AD-053)
+15. WHILE o pagamento simulado está ligado the system SHALL dizer no rodapé da etapa de dados "Pagamento simulado. Nada será cobrado.", no lugar de "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá." **CHEC-119** (AD-055)
+16. WHILE o pagamento simulado está ligado the system SHALL não mostrar, abaixo do e-mail na etapa de dados, a frase "Enviamos aqui o link para acompanhar o pedido." **CHEC-121** (AD-056)
 
 **Independent Test**: com o provedor falso em falha, criar o pedido, religar o provedor aos 4 minutos e obter o link com 11 minutos de prazo; repetir a experiência aos 6 minutos e receber 409 com as vagas de volta.
 
@@ -255,6 +257,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHEN o cliente usa "Escolher horário de novo" THEN the system SHALL abrir a escolha de horário com carrinho, CEP e dados preservados e uma chave de compra nova **CHEC-64** (RN-15)
 13. WHEN o cliente usa "Ver carrinho" THEN the system SHALL abrir o carrinho com os mesmos itens **CHEC-65**
 14. WHILE os dados do comprador não estão na aba em que a tela de reserva expirada foi aberta the system SHALL não mostrar a frase "Seu carrinho e os dados de entrega continuam salvos." **CHEC-112** (AD-024)
+15. WHILE o pagamento simulado está ligado the system SHALL não mostrar o aviso "Já pagou?" na tela de reserva expirada **CHEC-120** (AD-055)
 
 **Independent Test**: criar um pedido, não pagar, avançar o relógio 20 minutos e ver o pedido `expired`, as vagas de volta e a tela de reserva expirada.
 
@@ -318,126 +321,129 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| CHEC-01 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-02 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-03 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-04 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-05 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-06 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-07 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-08 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-09 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-10 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-11 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-12 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-13 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-14 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-15 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-16 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-17 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-18 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-19 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-20 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-21 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-22 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-23 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-24 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-25 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-26 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-27 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-28 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-29 | P1: Um só pedido por compra | - | Pending |
-| CHEC-30 | P1: Um só pedido por compra | - | Pending |
-| CHEC-31 | P1: Um só pedido por compra | - | Pending |
-| CHEC-32 | P1: Um só pedido por compra | - | Pending |
-| CHEC-33 | P1: Um só pedido por compra | - | Pending |
-| CHEC-34 | P1: Um só pedido por compra | - | Pending |
-| CHEC-35 | P1: Um só pedido por compra | - | Pending |
-| CHEC-36 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-37 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-38 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-39 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-40 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-41 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-42 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-43 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-44 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-45 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-46 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-47 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-48 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-49 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-50 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-51 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-52 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-53 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-54 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-55 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-56 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-57 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-58 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-59 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-60 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-61 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-62 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-63 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-64 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-65 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-66 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-67 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-68 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-69 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-70 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-71 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-72 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-73 | Edge Cases | - | Pending |
-| CHEC-74 | Edge Cases | - | Pending |
-| CHEC-75 | Edge Cases | - | Pending |
-| CHEC-76 | Edge Cases | - | Pending |
-| CHEC-77 | Edge Cases | - | Pending |
-| CHEC-78 | Edge Cases | - | Pending |
-| CHEC-79 | Edge Cases | - | Pending |
-| CHEC-80 | Edge Cases | - | Pending |
-| CHEC-81 | Edge Cases | - | Pending |
-| CHEC-82 | Edge Cases | - | Pending |
-| CHEC-83 | Edge Cases | - | Pending |
-| CHEC-84 | Edge Cases | - | Pending |
-| CHEC-85 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-86 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-87 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-88 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-89 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-90 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-91 | P1: Informar quem compra e quem recebe | - | Pending |
-| CHEC-92 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-93 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-94 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-95 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-96 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-97 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-98 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-99 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-100 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-101 | P1: Mostrar o que mudou antes de cobrar | - | Pending |
-| CHEC-102 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-103 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-104 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-105 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-106 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-107 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-108 | P1: Comprar de novo com um pedido em aberto | - | Pending |
-| CHEC-109 | P1: Abrir o pagamento dentro do prazo | - | Pending |
-| CHEC-110 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-111 | P1: Avisar quem perdeu o horário | - | Pending |
-| CHEC-112 | P1: Devolver as vagas quando o prazo termina | - | Pending |
-| CHEC-113 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-114 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-115 | P1: Impedir abuso e mistura entre lojas | - | Pending |
-| CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
-| CHEC-118 | P1: Abrir o pagamento dentro do prazo | - | Pending |
+| CHEC-01 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-02 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-03 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-04 | P1: Informar quem compra e quem recebe | T6 | Verified |
+| CHEC-05 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-06 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-07 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-08 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-09 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-10 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-11 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-12 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-13 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-14 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-15 | P1: Criar o pedido e reservar as vagas de uma vez | T9 | Verified |
+| CHEC-16 | P1: Criar o pedido e reservar as vagas de uma vez | T9 | Verified |
+| CHEC-17 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-18 | P1: Criar o pedido e reservar as vagas de uma vez | T1 | Verified |
+| CHEC-19 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Verified |
+| CHEC-20 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Verified |
+| CHEC-21 | P1: Criar o pedido e reservar as vagas de uma vez | T4 | Verified |
+| CHEC-22 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-23 | P1: Criar o pedido e reservar as vagas de uma vez | T4 | Verified |
+| CHEC-24 | P1: Criar o pedido e reservar as vagas de uma vez | T3 | Verified |
+| CHEC-25 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-26 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-27 | P1: Criar o pedido e reservar as vagas de uma vez | T5 | Verified |
+| CHEC-28 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-29 | P1: Um só pedido por compra | T7 | Verified |
+| CHEC-30 | P1: Um só pedido por compra | T7 | Verified |
+| CHEC-31 | P1: Um só pedido por compra | T7 | Verified |
+| CHEC-32 | P1: Um só pedido por compra | T7 | Verified |
+| CHEC-33 | P1: Um só pedido por compra | T5 | Verified |
+| CHEC-34 | P1: Um só pedido por compra | T21 | Verified |
+| CHEC-35 | P1: Um só pedido por compra | T7 | Verified |
+| CHEC-36 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-37 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-38 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-39 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-40 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-41 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-42 | P1: Abrir o pagamento dentro do prazo | T14 | Verified |
+| CHEC-43 | P1: Abrir o pagamento dentro do prazo | T18 | Verified |
+| CHEC-44 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-45 | P1: Abrir o pagamento dentro do prazo | T13 | Verified |
+| CHEC-46 | P1: Abrir o pagamento dentro do prazo | T11 | Verified |
+| CHEC-47 | P1: Abrir o pagamento dentro do prazo | T10 | Verified |
+| CHEC-48 | P1: Avisar quem perdeu o horário | T23 | Verified |
+| CHEC-49 | P1: Avisar quem perdeu o horário | T16 | Verified |
+| CHEC-50 | P1: Avisar quem perdeu o horário | T16 | Verified |
+| CHEC-51 | P1: Avisar quem perdeu o horário | T23 | Verified |
+| CHEC-52 | P1: Avisar quem perdeu o horário | T17 | Verified |
+| CHEC-53 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-54 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-55 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-56 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-57 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-58 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-59 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-60 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-61 | P1: Devolver as vagas quando o prazo termina | T14 | Verified |
+| CHEC-62 | P1: Devolver as vagas quando o prazo termina | T24 | Verified |
+| CHEC-63 | P1: Devolver as vagas quando o prazo termina | T24 | Verified |
+| CHEC-64 | P1: Devolver as vagas quando o prazo termina | T24 | Verified |
+| CHEC-65 | P1: Devolver as vagas quando o prazo termina | T24 | Verified |
+| CHEC-66 | P1: Impedir abuso e mistura entre lojas | T8 | Verified |
+| CHEC-67 | P1: Impedir abuso e mistura entre lojas | T21 | Verified |
+| CHEC-68 | P1: Impedir abuso e mistura entre lojas | T8 | Verified |
+| CHEC-69 | P1: Impedir abuso e mistura entre lojas | T7 | Verified |
+| CHEC-70 | P1: Impedir abuso e mistura entre lojas | T15 | Verified |
+| CHEC-71 | P1: Impedir abuso e mistura entre lojas | T7 | Verified |
+| CHEC-72 | P1: Impedir abuso e mistura entre lojas | T7 | Verified |
+| CHEC-73 | Edge Cases | T6 | Verified |
+| CHEC-74 | Edge Cases | T5 | Verified |
+| CHEC-75 | Edge Cases | T5 | Verified |
+| CHEC-76 | Edge Cases | T2 | Verified |
+| CHEC-77 | Edge Cases | T19 | Verified |
+| CHEC-78 | Edge Cases | T13 | Verified |
+| CHEC-79 | Edge Cases | T7 | Verified |
+| CHEC-80 | Edge Cases | T14 | Verified |
+| CHEC-81 | Edge Cases | T7 | Verified |
+| CHEC-82 | Edge Cases | T6 | Verified |
+| CHEC-83 | Edge Cases | T14 | Verified |
+| CHEC-84 | Edge Cases | T26 | Verified |
+| CHEC-85 | P1: Informar quem compra e quem recebe | T19 | Verified |
+| CHEC-86 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-87 | P1: Informar quem compra e quem recebe | T5 | Verified |
+| CHEC-88 | P1: Informar quem compra e quem recebe | T20 | Verified |
+| CHEC-89 | P1: Informar quem compra e quem recebe | T17 | Verified |
+| CHEC-90 | P1: Informar quem compra e quem recebe | T17 | Verified |
+| CHEC-91 | P1: Informar quem compra e quem recebe | T17 | Verified |
+| CHEC-92 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Verified |
+| CHEC-93 | P1: Criar o pedido e reservar as vagas de uma vez | T2 | Verified |
+| CHEC-94 | P1: Mostrar o que mudou antes de cobrar | T6 | Verified |
+| CHEC-95 | P1: Mostrar o que mudou antes de cobrar | T22 | Verified |
+| CHEC-96 | P1: Mostrar o que mudou antes de cobrar | T22 | Verified |
+| CHEC-97 | P1: Mostrar o que mudou antes de cobrar | T22 | Verified |
+| CHEC-98 | P1: Mostrar o que mudou antes de cobrar | T4 | Verified |
+| CHEC-99 | P1: Mostrar o que mudou antes de cobrar | T6 | Verified |
+| CHEC-100 | P1: Mostrar o que mudou antes de cobrar | T7 | Verified |
+| CHEC-101 | P1: Mostrar o que mudou antes de cobrar | T6 | Verified |
+| CHEC-102 | P1: Comprar de novo com um pedido em aberto | T18 | Verified |
+| CHEC-103 | P1: Comprar de novo com um pedido em aberto | T18 | Verified |
+| CHEC-104 | P1: Comprar de novo com um pedido em aberto | T14 | Verified |
+| CHEC-105 | P1: Comprar de novo com um pedido em aberto | T14 | Verified |
+| CHEC-106 | P1: Comprar de novo com um pedido em aberto | T12 | Verified |
+| CHEC-107 | P1: Comprar de novo com um pedido em aberto | T14 | Verified |
+| CHEC-108 | P1: Comprar de novo com um pedido em aberto | T14 | Verified |
+| CHEC-109 | P1: Abrir o pagamento dentro do prazo | T23 | Verified |
+| CHEC-110 | P1: Avisar quem perdeu o horário | T23 | Verified |
+| CHEC-111 | P1: Avisar quem perdeu o horário | T23 | Verified |
+| CHEC-112 | P1: Devolver as vagas quando o prazo termina | T24 | Verified |
+| CHEC-113 | P1: Impedir abuso e mistura entre lojas | T8 | Verified |
+| CHEC-114 | P1: Impedir abuso e mistura entre lojas | T8 | Verified |
+| CHEC-115 | P1: Impedir abuso e mistura entre lojas | T7 | Verified |
+| CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | T6 | Verified |
+| CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | T5 | Verified |
+| CHEC-118 | P1: Abrir o pagamento dentro do prazo | T24 | Verified |
+| CHEC-119 | P1: Abrir o pagamento dentro do prazo | T28 | Verified |
+| CHEC-120 | P1: Devolver as vagas quando o prazo termina | T28 | Verified |
+| CHEC-121 | P1: Abrir o pagamento dentro do prazo | T29 | Verified |
 
-**Coverage:** 117 total, 0 mapped to tasks, 117 unmapped (as tarefas ainda não existem).
+**Coverage:** 121 total, 121 mapped to tasks, 0 unmapped.
 
 ---
 
@@ -445,11 +451,14 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 | Source shows | Product shows | Confirmed |
 | --- | --- | --- |
-| Rua, bairro e cidade sempre prontos (`vitrine-05-dados`) | Campos para digitar o endereço quando a consulta do CEP falha ou não traz a rua | y - AD-008 |
+| Rua, bairro e cidade sempre prontos (`vitrine-05-dados`) | Campos para digitar o endereço quando a consulta do CEP falha ou não traz rua, bairro ou cidade | y - AD-008 |
 | Etapa de dados só para entrega | Na retirada, só o nome de quem retira e o celular, opcional, sem endereço, sem a frase sobre o endereço e sem a linha "Entrega" | y - AD-024 (item 50) |
 | "Pagar com Pix" sempre segue para o pagamento | Se preço, taxa ou item mudou, a etapa mostra a mudança e o total novo e espera outro toque | y - AD-016 |
 | "Este horário acabou de ser preenchido" em qualquer caso (`estado-vitrine-horario-esgotado`) | "Este horário não está mais disponível" quando o horário caiu por bloqueio, data fechada ou antecedência | y - AD-024 (item 19) |
 | "Seu carrinho e os dados de entrega continuam salvos." sempre (`estado-vitrine-reserva-expirada`) | A frase some quando a tela é aberta em outra aba, onde os dados não estão | y - AD-024 (item 52) |
+| "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá." (`vitrine-05-dados`) | Com o pagamento simulado, "Pagamento simulado. Nada será cobrado." | y - AD-055 |
+| Aviso "Já pagou?" (`estado-vitrine-reserva-expirada`) | Com o pagamento simulado, o aviso não aparece | y - AD-055 |
+| "Enviamos aqui o link para acompanhar o pedido." abaixo do e-mail (`vitrine-05-dados`) | Com o pagamento simulado, a frase não aparece | y - AD-056 |
 
 ## Sources
 

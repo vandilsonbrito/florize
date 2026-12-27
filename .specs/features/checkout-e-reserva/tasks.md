@@ -87,6 +87,9 @@ T20 → T21
 T21 → T22
 T21 → T23
 T17 → T24
+T21 → T28
+T24 → T28
+T28 → T29
 ```
 
 ### Phase 4: Fechamento
@@ -256,7 +259,7 @@ T27
 - [x] Três rodadas com 10 aceitas e 40 respostas 409
 - [x] Depois de cada rodada, as vagas ocupadas são a soma dos pedidos
 - [x] Cada defeito plantado no SQL da reserva reprova ao menos um teste
-- [ ] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
+- [x] A lista dos defeitos plantados está em `verification.md`, escrita na verificação final
 - [x] A verificação `full` passa
 
 **Tests**: integration
@@ -347,7 +350,7 @@ T27
 - [x] Pago não expira; provedor fora do ar expira
 - [x] Repetir a chave depois de 5 minutos sem página expira e responde 409
 - [x] Um pedido expirado não muda o outro do mesmo cliente
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -365,7 +368,7 @@ T27
 - [x] Token alterado ou inexistente dá 404 com o mesmo corpo
 - [x] Abre com a loja despublicada
 - [x] O token não aparece nos logs
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -399,8 +402,8 @@ T27
 
 **Done when**:
 
-- [ ] Dado antigo ou alterado à mão é ignorado
-- [ ] A verificação `quick` passa
+- [x] Dado antigo ou alterado à mão é ignorado
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -415,9 +418,9 @@ T27
 
 **Done when**:
 
-- [ ] Mesmo conteúdo, mesma chave; qualquer mudança, chave nova
-- [ ] Pedido expirado apaga a chave
-- [ ] A verificação `quick` passa
+- [x] Mesmo conteúdo, mesma chave; qualquer mudança, chave nova
+- [x] Pedido expirado apaga a chave
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -432,10 +435,10 @@ T27
 
 **Done when**:
 
-- [ ] Sem horário escolhido, volta à escolha
-- [ ] Carrinho vazio mostra o estado que já existe
-- [ ] Retirada pede só o nome e o celular, opcional
-- [ ] A verificação `full` passa
+- [x] Sem horário escolhido, volta à escolha
+- [x] Carrinho vazio mostra o estado que já existe
+- [x] Retirada pede só o nome e o celular, opcional
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -450,9 +453,9 @@ T27
 
 **Done when**:
 
-- [ ] Sem rua do ViaCEP, os três campos aparecem com o que veio
-- [ ] "Trocar" preserva os dados
-- [ ] A verificação `full` passa
+- [x] Sem rua, bairro ou cidade do ViaCEP, os três campos aparecem com o que veio
+- [x] "Trocar" preserva os dados
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -467,9 +470,9 @@ T27
 
 **Done when**:
 
-- [ ] Dois toques enviam uma compra
-- [ ] 503 mostra que o pagamento não abriu e repete a mesma chave
-- [ ] A verificação `full` passa
+- [x] Dois toques enviam uma compra
+- [x] 503 mostra que o pagamento não abriu e repete a mesma chave
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -484,9 +487,9 @@ T27
 
 **Done when**:
 
-- [ ] O pedido novo só sai com outro toque
-- [ ] Produto fora de venda leva ao carrinho
-- [ ] A verificação `full` passa
+- [x] O pedido novo só sai com outro toque
+- [x] Produto fora de venda leva ao carrinho
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -501,9 +504,9 @@ T27
 
 **Done when**:
 
-- [ ] Três textos: preenchido, não disponível e pagamento não abriu
-- [ ] O horário seguinte vem marcado e citado
-- [ ] A verificação `full` passa
+- [x] Três textos: preenchido, não disponível e pagamento não abriu
+- [x] O horário seguinte vem marcado e citado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -518,14 +521,46 @@ T27
 
 **Done when**:
 
-- [ ] A tela de expirado só aparece com a resposta do servidor
-- [ ] Abre com a loja despublicada
-- [ ] O token entra em `PATHS_WITH_TOKEN` do proxy
-- [ ] A verificação `full` passa
+- [x] A tela de expirado só aparece com a resposta do servidor
+- [x] Abre com a loja despublicada
+- [x] O token entra em `PATHS_WITH_TOKEN` do proxy
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): show the payment and its end`
+
+#### T28: Ajustar os textos da simulação
+
+**What**: Rodapé da etapa de dados e tela de reserva expirada conforme `isPaymentSimulated` da loja e `isSimulated` do pagamento
+**Where**: `apps/web/src/app/loja/[slug]/dados/customer-form.tsx`
+**Depends on**: T21, T24
+**Requirement**: CHEC-119, CHEC-120
+
+**Done when**:
+
+- [x] Os dois valores testados nas duas telas
+- [x] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): say that the payment is simulated`
+
+#### T29: Não prometer o e-mail na simulação
+
+**What**: Frase abaixo do e-mail conforme `isPaymentSimulated` da loja
+**Where**: `apps/web/src/app/loja/[slug]/dados/buyer-fields.tsx`
+**Depends on**: T28
+**Requirement**: CHEC-121
+
+**Done when**:
+
+- [x] Os dois valores testados, e o campo sem descrição apontando para nada
+- [x] A verificação `full` passa nos arquivos da etapa de dados e da compra
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): promise no e-mail while the payment is simulated`
 
 ### Phase 4 tasks: Fechamento
 
@@ -538,8 +573,8 @@ T27
 
 **Done when**:
 
-- [ ] Comprar, perder o horário e expirar passam em um navegador
-- [ ] A verificação `full` passa
+- [x] Comprar, perder o horário e expirar passam em um navegador
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -554,8 +589,8 @@ T27
 
 **Done when**:
 
-- [ ] Sem rolagem horizontal e sem falha de nível AA
-- [ ] A verificação `full` passa
+- [x] Sem rolagem horizontal e sem falha de nível AA
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -570,8 +605,8 @@ T27
 
 **Done when**:
 
-- [ ] Cada tabela e código criado está nos documentos
-- [ ] A verificação `build` passa
+- [x] Cada tabela e código criado está nos documentos
+- [x] A verificação `build` passa
 
 **Tests**: none
 **Gate**: build
@@ -596,10 +631,10 @@ Proof: run integration | ✓ CHEC-04
 **C5** - WHILE a forma de receber é entrega o sistema SHALL exigir o número do endereço e aceitar o complemento vazio. (CHEC-05, AC 5)
 Proof: run integration | ✓ CHEC-05
 
-**C6** - WHEN a consulta do CEP devolveu a rua THEN o sistema SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite. (CHEC-06, AC 6)
+**C6** - WHEN a consulta do CEP devolveu rua, bairro e cidade THEN o sistema SHALL mostrar rua, bairro, cidade e CEP prontos, sem pedir que o cliente os digite. (CHEC-06, AC 6)
 Proof: run integration | ✓ CHEC-06
 
-**C7** - IF a consulta do CEP falhou ou não devolveu a rua THEN o sistema SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram. (CHEC-07, AC 7)
+**C7** - IF a consulta do CEP falhou ou não devolveu rua, bairro ou cidade THEN o sistema SHALL pedir rua, bairro e cidade em campos obrigatórios, já preenchidos com as partes que vieram. (CHEC-07, AC 7)
 Proof: run integration | ✓ CHEC-07
 
 **C8** - WHEN o cliente usa "Trocar" ao lado do endereço THEN o sistema SHALL voltar à escolha de horário para mudar o CEP, com os dados já digitados preservados. (CHEC-08, AC 8)
@@ -934,6 +969,15 @@ Proof: run integration | ✓ CHEC-83
 
 **C118** - WHEN a tela tem 390 px de largura ou mais THEN o sistema SHALL mostrar a etapa de dados e os dois estados sem rolagem horizontal. (CHEC-84, Edge Cases)
 Proof: run integration | ✓ CHEC-84
+
+**C119** - WHILE o pagamento simulado está ligado o sistema SHALL dizer no rodapé da etapa de dados "Pagamento simulado. Nada será cobrado.", no lugar de "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.". (CHEC-119, AC 15)
+Proof: run integration | ✓ CHEC-119
+
+**C120** - WHILE o pagamento simulado está ligado o sistema SHALL não mostrar o aviso "Já pagou?" na tela de reserva expirada. (CHEC-120, AC 15)
+Proof: run integration | ✓ CHEC-120
+
+**C121** - WHILE o pagamento simulado está ligado o sistema SHALL não mostrar, abaixo do e-mail na etapa de dados, a frase "Enviamos aqui o link para acompanhar o pedido.". (CHEC-121, AC 16)
+Proof: run integration | ✓ CHEC-121
 
 ---
 

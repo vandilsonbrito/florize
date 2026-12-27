@@ -29,8 +29,9 @@ export async function sendToApi(
   path: string,
   values?: object,
   onBody?: (body: unknown) => void,
+  headers?: Record<string, string>,
 ): Promise<ApiFailure | null> {
-  const failure = await send(method, path, values, onBody).catch(() => NO_ANSWER);
+  const failure = await send(method, path, values, onBody, headers).catch(() => NO_ANSWER);
 
   const nextPage = failure && PAGE_AFTER_LOST_ACCESS.get(failure.code);
   if (nextPage) window.location.assign(nextPage);
@@ -42,13 +43,12 @@ async function send(
   path: string,
   values?: object,
   onBody?: (body: unknown) => void,
+  headers?: Record<string, string>,
 ): Promise<ApiFailure | null> {
   const response = await fetch(path, {
     method,
-    ...(values && {
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(values),
-    }),
+    headers: { ...(values && { 'Content-Type': 'application/json' }), ...headers },
+    ...(values && { body: JSON.stringify(values) }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) return readFailure(response);

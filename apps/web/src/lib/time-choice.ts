@@ -14,6 +14,9 @@ export interface TimeChoice {
   address: Address | null;
   date: string | null;
   windowId: string | null;
+  /** Of the chosen time, as "10:00". */
+  startsAt: string | null;
+  endsAt: string | null;
 }
 
 const keyOf = (storeId: string) => `florize:time-choice:${storeId}`;
@@ -24,14 +27,16 @@ const isTextOrNull = (value: unknown) => value === null || typeof value === 'str
 function isTimeChoice(value: unknown): value is TimeChoice {
   if (typeof value !== 'object' || value === null) return false;
 
-  const { method, cep, feeCents, address, date, windowId } = value as TimeChoice;
+  const { method, cep, feeCents, address, date, windowId, startsAt, endsAt } = value as TimeChoice;
   return (
     (method === 'delivery' || method === 'pickup') &&
     typeof cep === 'string' &&
     (feeCents === null || typeof feeCents === 'number') &&
     typeof address === 'object' &&
     isTextOrNull(date) &&
-    isTextOrNull(windowId)
+    isTextOrNull(windowId) &&
+    isTextOrNull(startsAt) &&
+    isTextOrNull(endsAt)
   );
 }
 

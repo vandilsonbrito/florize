@@ -46,9 +46,30 @@
   flex: 1;
 }
 
+.cart {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-12);
+  margin: 0;
+}
+
+.cart svg {
+  flex: none;
+}
+
 .places,
 .none {
   margin: 0;
+}
+
+/* The screen of a lost time is drawn tighter: the day comes right after the cart. */
+.again {
+  gap: var(--espaco-16);
+}
+
+.again .schedule,
+.again .dayHeading:first-child {
+  margin-top: 0;
 }
 
 .dayBlocks {

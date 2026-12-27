@@ -17,6 +17,22 @@ describe('the log of next dev', () => {
     expect(isIgnored(path)).toBe(true);
   });
 
+  it.each(['/loja/casa-jacinta/pagamento/abc_123', '/api/v1/order-links/abc_123/payment'])(
+    'CHEC-28 does not write %s',
+    (path) => {
+      expect(isIgnored(path)).toBe(true);
+    },
+  );
+
+  it('CHEC-28 sends the address of the payment to no one as Referer', async () => {
+    const rules = await config.headers!();
+
+    expect(rules).toContainEqual({
+      source: '/loja/:slug/pagamento/:token',
+      headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+    });
+  });
+
   it.each(['/entrar', '/recuperar-senha', '/api/v1/password-resets', '/painel/equipe'])(
     'TEAM-70 still writes %s',
     (path) => {

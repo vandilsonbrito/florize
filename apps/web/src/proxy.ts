@@ -3,7 +3,7 @@ import { getApiUrl } from './lib/api-url';
 
 export const config = { matcher: '/api/:path*' };
 
-const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset)-links\//;
+const PATHS_WITH_TOKEN = /^\/api\/v1\/(invitation|password-reset|order)-links\//;
 
 // They are about one connection, and not about what is sent on. `fetch` refuses the last two.
 const HOP_HEADERS = [

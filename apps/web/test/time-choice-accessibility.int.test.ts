@@ -168,7 +168,7 @@ describe('the choice of a time, from 320 to 1,280 px', () => {
     await tabTo(page, findUse(page), STOPS);
     await page.keyboard.press('Enter');
     await page.waitForURL(`${browser.url}${STORE}/dados`);
-    await findTitle(page, 'A etapa de dados ainda não está disponível').waitFor();
+    await findTitle(page, 'Quem está comprando?').waitFor();
   });
 
   it.each(WIDTHS)('HORA-33 leaves the failure with the keyboard at %i px', async (width) => {
