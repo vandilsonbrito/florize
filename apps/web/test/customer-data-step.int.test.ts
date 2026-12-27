@@ -270,6 +270,22 @@ describe('the step of the data', () => {
     expect(text.includes('Asaas')).toBe(!simulated);
   });
 
+  it.each([true, false])(
+    'CHEC-121 promises the e-mail of the order only when it can arrive, simulated %s',
+    async (simulated) => {
+      api.stores.get(SLUG)!.isPaymentSimulated = simulated;
+      const promise = 'Enviamos aqui o link para acompanhar o pedido.';
+
+      const page = await open();
+
+      const email = page.getByLabel('E-mail', { exact: true });
+      expect((await readMain(page)).includes(promise)).toBe(!simulated);
+      // Without the text, the field points to no description.
+      const described = await email.evaluate((input) => input.getAttribute('aria-describedby'));
+      expect(described === null).toBe(simulated);
+    },
+  );
+
   it('CHEC-77 shows the empty cart', async () => {
     const page = await visit({ quantity: 0 });
 
