@@ -153,11 +153,12 @@ describe('creation of an order', () => {
   });
 
   it('CHEC-28 gives a secret token, of which the database keeps only the hash', async () => {
-    const { token } = await create();
+    const { id } = await create();
 
     const [order] = await readOrders();
+    expect(id).toBe(order!.id);
     // It comes from the secret of the server and the id, never from the number.
-    expect(token).toBe(createLinkToken(TEST_LINK_TOKEN_SECRET, 'order', order!.id as string));
+    const token = createLinkToken(TEST_LINK_TOKEN_SECRET, 'order', id);
     expect(token).toMatch(/^[\w-]{43}$/);
     const links = await shop.query(
       `SELECT encode(token_hash, 'hex') AS hash, tenant_id, order_id FROM order_links`,

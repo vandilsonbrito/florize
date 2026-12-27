@@ -1,5 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
-import { ENV, type Env } from '../../shared/config/env.js';
+import { Injectable, Logger } from '@nestjs/common';
 import { DatabaseService } from '../../shared/database/database.service.js';
 import {
   AppError,
@@ -8,11 +7,11 @@ import {
   TooManyAttemptsError,
   UnprocessableError,
 } from '../../shared/errors/app-errors.js';
-import { createLinkToken } from '../../shared/links/link-token.js';
 import { StoresService } from '../../tenants/index.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
 import type { CreateOrderInput } from './create-order-input.js';
 import { CreateOrder, hashRequest, type PlacedOrder } from './create-order.js';
+import { OpenPayment } from './open-payment.js';
 import { OrderAttempts } from './order-attempts.js';
 
 export interface Purchase {
@@ -31,13 +30,12 @@ interface Store {
 }
 
 /** The order that the key of a purchase already made. */
-interface MadeOrder {
-  id: string;
+interface MadeOrder extends PlacedOrder {
   status: string;
   isSamePurchase: boolean;
 }
 
-/** Answers a purchase: with a new order, or with the one that it already made. */
+/** Answers a purchase with the page to pay it: of a new order, or of the one it already made. */
 @Injectable()
 export class PlaceOrder {
   private readonly log = new Logger(PlaceOrder.name);
@@ -48,13 +46,15 @@ export class PlaceOrder {
     private readonly attempts: OrderAttempts,
     private readonly createOrder: CreateOrder,
     private readonly orders: OrderRepository,
-    @Inject(ENV) private readonly env: Env,
+    private readonly openPayment: OpenPayment,
   ) {}
 
-  async execute(purchase: Purchase): Promise<PlacedOrder> {
+  async execute(purchase: Purchase): Promise<{ paymentUrl: string }> {
     const store = await this.stores.findBySlug(purchase.slug);
     try {
-      return await this.answer(store, purchase);
+      const order = await this.place(store, purchase);
+      // Out of the limit of the address, which would wait for the provider.
+      return { paymentUrl: await this.openPayment.execute({ ...order, slug: purchase.slug }) };
     } catch (error) {
       if (error instanceof AppError) {
         this.log.warn({ tenantId: store?.tenantId, failure: error.code }, 'order refused');
@@ -63,7 +63,10 @@ export class PlaceOrder {
     }
   }
 
-  private async answer(store: Store | null, purchase: Purchase): Promise<PlacedOrder> {
+  private async place(
+    store: Store | null,
+    purchase: Purchase,
+  ): Promise<PlacedOrder & { tenantId: string }> {
     try {
       return await this.attempts.run(purchase.ip, (countAttempt) =>
         this.attempt(store, purchase, countAttempt),
@@ -73,7 +76,7 @@ export class PlaceOrder {
       // A repetition is not an attempt, so the limit does not keep the order from who made it.
       const made = await this.findMade(store, purchase);
       if (!made?.isSamePurchase) throw error;
-      return this.repeat(made);
+      return this.repeat(store, made);
     }
   }
 
@@ -82,7 +85,7 @@ export class PlaceOrder {
     store: Store | null,
     purchase: Purchase,
     countAttempt: () => void,
-  ): Promise<PlacedOrder> {
+  ): Promise<PlacedOrder & { tenantId: string }> {
     if (!store) {
       countAttempt();
       throw new NotFoundError();
@@ -92,7 +95,7 @@ export class PlaceOrder {
       try {
         const order = await this.createNew(store, purchase);
         countAttempt();
-        return order;
+        return { ...order, tenantId: store.tenantId };
       } catch (error) {
         // The same purchase may have been saved while this one was being refused, such as by a
         // click that came from another address.
@@ -104,7 +107,7 @@ export class PlaceOrder {
       }
     }
     if (!made.isSamePurchase) countAttempt();
-    return this.repeat(made);
+    return this.repeat(store, made);
   }
 
   private async createNew(store: Store, { key, request }: Purchase): Promise<PlacedOrder> {
@@ -121,13 +124,16 @@ export class PlaceOrder {
   ): Promise<MadeOrder | null> {
     const order = await this.database.withTenant(tenantId, (tx) => this.orders.findByKey(tx, key));
     if (!order) return null;
-    const { id, status, requestHash } = order;
-    return { id, status, isSamePurchase: hashRequest(request).equals(requestHash) };
+    const { requestHash, ...made } = order;
+    return { ...made, isSamePurchase: hashRequest(request).equals(requestHash) };
   }
 
-  private repeat({ id, status, isSamePurchase }: MadeOrder): PlacedOrder {
+  private repeat(
+    { tenantId }: Store,
+    { status, isSamePurchase, ...order }: MadeOrder,
+  ): PlacedOrder & { tenantId: string } {
     if (!isSamePurchase) throw new UnprocessableError('IDEMPOTENCY_KEY_REUSED');
     if (status === 'expired') throw new ConflictError('ORDER_EXPIRED');
-    return { token: createLinkToken(this.env.LINK_TOKEN_SECRET, 'order', id) };
+    return { ...order, tenantId };
   }
 }

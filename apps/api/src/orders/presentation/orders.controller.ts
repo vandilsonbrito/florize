@@ -2,7 +2,6 @@ import { Body, Controller, Headers, Ip, Param, Post } from '@nestjs/common';
 import { Access } from '../../shared/http/access.js';
 import { createValidationPipe } from '../../shared/http/validation.js';
 import type { CreateOrderInput } from '../application/create-order-input.js';
-import type { PlacedOrder } from '../application/create-order.js';
 import { OrderAttempts } from '../application/order-attempts.js';
 import { PlaceOrder } from '../application/place-order.js';
 import { createOrderSchema, readIdempotencyKey } from './create-order.schema.js';
@@ -28,7 +27,7 @@ export class OrdersController {
     @Ip() ip: string,
     @Headers('idempotency-key') header: string | undefined,
     @Body() body: unknown,
-  ): Promise<PlacedOrder> {
+  ): Promise<{ paymentUrl: string }> {
     const sent = await this.attempts.countRefusal(ip, async () => ({
       key: readIdempotencyKey(header),
       request: await this.readBody(body),

@@ -31,6 +31,15 @@ export interface NewOrder {
   reservationEndsAt: Date;
 }
 
+export interface KeptOrder {
+  id: string;
+  status: string;
+  requestHash: Uint8Array;
+  code: string;
+  totalCents: number;
+  reservationEndsAt: Date;
+}
+
 export interface NewOrderItem {
   productId: string;
   productName: string;
@@ -53,11 +62,26 @@ export class OrderRepository {
   findByKey(
     { client, tenantId }: TenantTransaction,
     idempotencyKey: string,
-  ): Promise<{ id: string; status: string; requestHash: Uint8Array } | null> {
+  ): Promise<KeptOrder | null> {
     return client.order.findUnique({
       where: { tenantId_idempotencyKey: { tenantId, idempotencyKey } },
-      select: { id: true, status: true, requestHash: true },
+      select: {
+        id: true,
+        status: true,
+        requestHash: true,
+        code: true,
+        totalCents: true,
+        reservationEndsAt: true,
+      },
     });
+  }
+
+  /** The status, which no other transaction changes until this one ends. */
+  async lockStatus({ client, tenantId }: TenantTransaction, id: string): Promise<string | null> {
+    const [order] = await client.$queryRaw<{ status: string }[]>`
+      SELECT status FROM orders
+      WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
+    return order?.status ?? null;
   }
 
   async create({ client, tenantId }: TenantTransaction, order: NewOrder): Promise<string> {

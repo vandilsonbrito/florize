@@ -14,8 +14,10 @@ import type { CreateOrderInput } from './create-order-input.js';
 const RESERVATION_MS = 20 * 60 * 1_000;
 
 export interface PlacedOrder {
-  /** The secret of the link of the order. */
-  token: string;
+  id: string;
+  code: string;
+  totalCents: number;
+  reservationEndsAt: Date;
 }
 
 type Line = QuoteLine & { message: string | null };
@@ -109,7 +111,8 @@ export class CreateOrder {
       tenantId: tx.tenantId,
       availableAt: order.reservationEndsAt,
     });
-    return { token };
+    const { code, totalCents, reservationEndsAt } = order;
+    return { id, code, totalCents, reservationEndsAt };
   }
 }
 

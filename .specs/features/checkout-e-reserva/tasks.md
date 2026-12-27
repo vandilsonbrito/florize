@@ -325,10 +325,10 @@ T27
 
 **Done when**:
 
-- [ ] Aos 4 minutos, o prazo é de 11
-- [ ] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
-- [ ] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
-- [ ] A verificação `full` passa
+- [x] Aos 4 minutos, o prazo é de 11
+- [x] Falha e silêncio de 10 segundos respondem 503 e mantêm as vagas
+- [x] Duas páginas ao mesmo tempo: uma fica e a outra é cancelada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
