@@ -29,7 +29,12 @@ describe('the public profile of a store', () => {
     owner = await api.signUp('Marina Lopes', { tenantId: stores.a, role: 'owner' });
     await save();
     await setPublished(true);
-    PUBLIC = { id: stores.a, ...PROFILE, isDeliveryOffered: false };
+    PUBLIC = {
+      id: stores.a,
+      ...PROFILE,
+      isDeliveryOffered: false,
+      isPaymentSimulated: true,
+    };
   });
 
   afterAll(async () => {
