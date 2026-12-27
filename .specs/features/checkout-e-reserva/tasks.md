@@ -87,6 +87,8 @@ T20 → T21
 T21 → T22
 T21 → T23
 T17 → T24
+T21 → T28
+T24 → T28
 ```
 
 ### Phase 4: Fechamento
@@ -526,6 +528,22 @@ T27
 **Gate**: full
 **Commit**: `feat(web): show the payment and its end`
 
+#### T28: Ajustar os textos da simulação
+
+**What**: Rodapé da etapa de dados e tela de reserva expirada conforme `isPaymentSimulated` da loja e `isSimulated` do pagamento
+**Where**: `apps/web/src/app/loja/[slug]/dados/customer-form.tsx`
+**Depends on**: T21, T24
+**Requirement**: CHEC-119, CHEC-120
+
+**Done when**:
+
+- [ ] Os dois valores testados nas duas telas
+- [ ] A verificação `full` passa
+
+**Tests**: integration
+**Gate**: full
+**Commit**: `feat(web): say that the payment is simulated`
+
 ### Phase 4 tasks: Fechamento
 
 #### T25: Percorrer a compra com tudo real
@@ -933,6 +951,12 @@ Proof: run integration | ✓ CHEC-83
 
 **C118** - WHEN a tela tem 390 px de largura ou mais THEN o sistema SHALL mostrar a etapa de dados e os dois estados sem rolagem horizontal. (CHEC-84, Edge Cases)
 Proof: run integration | ✓ CHEC-84
+
+**C119** - WHILE o pagamento simulado está ligado o sistema SHALL dizer no rodapé da etapa de dados "Pagamento simulado. Nada será cobrado.", no lugar de "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.". (CHEC-119, AC 15)
+Proof: run integration | ✓ CHEC-119
+
+**C120** - WHILE o pagamento simulado está ligado o sistema SHALL não mostrar o aviso "Já pagou?" na tela de reserva expirada. (CHEC-120, AC 15)
+Proof: run integration | ✓ CHEC-120
 
 ---
 

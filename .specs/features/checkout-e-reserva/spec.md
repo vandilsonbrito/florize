@@ -208,6 +208,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHERE o pagamento simulado está ligado na configuração the system SHALL usar o provedor falso, que nos testes é capaz de simular página criada, falha, falta de resposta, pagamento aprovado e pagamento ausente **CHEC-46** (Roadmap, etapa 5)
 13. IF a configuração não diz qual provedor de pagamento usar THEN the system SHALL recusar a inicialização da API e do worker, sem ligar o simulado por conta própria **CHEC-47** (AD-053)
 14. WHILE o pagamento simulado está ligado the system SHALL dizer na página de pagamento "Pagamento simulado. Nada será cobrado." **CHEC-118** (AD-053)
+15. WHILE o pagamento simulado está ligado the system SHALL dizer no rodapé da etapa de dados "Pagamento simulado. Nada será cobrado.", no lugar de "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá." **CHEC-119** (AD-055)
 
 **Independent Test**: com o provedor falso em falha, criar o pedido, religar o provedor aos 4 minutos e obter o link com 11 minutos de prazo; repetir a experiência aos 6 minutos e receber 409 com as vagas de volta.
 
@@ -255,6 +256,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 12. WHEN o cliente usa "Escolher horário de novo" THEN the system SHALL abrir a escolha de horário com carrinho, CEP e dados preservados e uma chave de compra nova **CHEC-64** (RN-15)
 13. WHEN o cliente usa "Ver carrinho" THEN the system SHALL abrir o carrinho com os mesmos itens **CHEC-65**
 14. WHILE os dados do comprador não estão na aba em que a tela de reserva expirada foi aberta the system SHALL não mostrar a frase "Seu carrinho e os dados de entrega continuam salvos." **CHEC-112** (AD-024)
+15. WHILE o pagamento simulado está ligado the system SHALL não mostrar o aviso "Já pagou?" na tela de reserva expirada **CHEC-120** (AD-055)
 
 **Independent Test**: criar um pedido, não pagar, avançar o relógio 20 minutos e ver o pedido `expired`, as vagas de volta e a tela de reserva expirada.
 
@@ -436,8 +438,10 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | CHEC-116 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
 | CHEC-117 | P1: Criar o pedido e reservar as vagas de uma vez | - | Pending |
 | CHEC-118 | P1: Abrir o pagamento dentro do prazo | - | Pending |
+| CHEC-119 | P1: Abrir o pagamento dentro do prazo | - | Pending |
+| CHEC-120 | P1: Devolver as vagas quando o prazo termina | - | Pending |
 
-**Coverage:** 117 total, 0 mapped to tasks, 117 unmapped (as tarefas ainda não existem).
+**Coverage:** 119 total, 0 mapped to tasks, 119 unmapped (as tarefas ainda não existem).
 
 ---
 
@@ -450,6 +454,8 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 | "Pagar com Pix" sempre segue para o pagamento | Se preço, taxa ou item mudou, a etapa mostra a mudança e o total novo e espera outro toque | y - AD-016 |
 | "Este horário acabou de ser preenchido" em qualquer caso (`estado-vitrine-horario-esgotado`) | "Este horário não está mais disponível" quando o horário caiu por bloqueio, data fechada ou antecedência | y - AD-024 (item 19) |
 | "Seu carrinho e os dados de entrega continuam salvos." sempre (`estado-vitrine-reserva-expirada`) | A frase some quando a tela é aberta em outra aba, onde os dados não estão | y - AD-024 (item 52) |
+| "O CPF e o Pix ficam na página do Asaas. Depois você volta para cá." (`vitrine-05-dados`) | Com o pagamento simulado, "Pagamento simulado. Nada será cobrado." | y - AD-055 |
+| Aviso "Já pagou?" (`estado-vitrine-reserva-expirada`) | Com o pagamento simulado, o aviso não aparece | y - AD-055 |
 
 ## Sources
 

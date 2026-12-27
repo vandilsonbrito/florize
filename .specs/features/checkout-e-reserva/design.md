@@ -159,6 +159,12 @@ A rota é pública e procura a loja pelo endereço, publicada ou não. Um pedido
 }
 ```
 
+`GET /stores/{slug}`, que já existe, passa a responder também `isPaymentSimulated`, com o que a configuração diz do provedor (AD-055):
+
+```json
+{ "id": "018f...", "name": "Casa Jacinta", "phone": "41999990000", "pickupAddress": null, "isDeliveryOffered": true, "isPaymentSimulated": true }
+```
+
 - `recipient: null` quer dizer que o comprador recebe ou retira. `address` é `null` na retirada.
 - Na primeira entrega (só a reserva), a resposta do `POST` traz `token`; `paymentUrl` entra com o pagamento, no lugar dele.
 - `after` faz `firstAvailable` ignorar os horários até aquele, e o grupo de dias mostrado acompanha.
