@@ -43,7 +43,9 @@ export class ExpireOrder {
     const outcome = await this.database.withTenant(tenantId, (tx) =>
       this.expire(tx, orderId, asked),
     );
-    if (outcome === 'expired') this.log.log({ tenantId }, 'order expired');
+    if (outcome === 'expired') {
+      this.log.log({ tenantId, failure: asked ? 'not_paid' : 'no_page' }, 'order expired');
+    }
     return outcome !== 'new_page';
   }
 

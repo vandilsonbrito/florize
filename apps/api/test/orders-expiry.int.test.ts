@@ -91,12 +91,18 @@ describe('the expiry of an order', () => {
     ]);
   }
 
+  /** CHEC-81: which store, and why. */
+  const expectLogged = (failure: string) =>
+    expect(shop.api.app.logs()).toContainEqual(
+      expect.objectContaining({ msg: 'order expired', tenantId: shop.stores.a, failure }),
+    );
+
   async function expectUntouched(status = 'pending_payment') {
     expect(await readOrder()).toMatchObject({ status, holds_capacity: true });
     expect(await reserved()).toBe(2);
   }
 
-  it('CHEC-53 expires an order that was not paid and gives its places back', async () => {
+  it('CHEC-53 CHEC-81 expires an order that was not paid and gives its places back', async () => {
     const order = await buyAndWait();
 
     await expire(order);
@@ -106,6 +112,7 @@ describe('the expiry of an order', () => {
     expect(await readPayments()).toEqual([{ order_id: order.id, status: 'expired' }]);
     // CHEC-56: the provider was asked first.
     expect(fake.checked).toEqual(['fake_1']);
+    expectLogged('not_paid');
   });
 
   it('CHEC-57 keeps an order that the provider says was paid', async () => {
@@ -188,6 +195,7 @@ describe('the expiry of an order', () => {
     expect(late.body).toEqual({ code: 'ORDER_EXPIRED', message: expect.any(String) });
     await expectExpired(await readOrder());
     expect((await readOrder()).reservation_ends_at).toEqual(after(5 * MINUTE + 1));
+    expectLogged('no_page');
   });
 
   it('CHEC-42 keeps the order whose page is saved while a late repetition looks for it', async () => {
