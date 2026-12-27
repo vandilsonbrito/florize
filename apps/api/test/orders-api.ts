@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto';
+import { Client } from 'pg';
+import { expect, vi } from 'vitest';
 import { StoreApi } from './store-api.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
 
@@ -82,6 +84,34 @@ export class OrdersApi {
   line(changes: Record<string, unknown> = {}) {
     const line = { productId: this.bouquet, quantity: 2, message: null, seenPriceCents: 15400 };
     return { ...line, ...changes };
+  }
+
+  /** Sends a purchase as the web does, with a new key unless the test gives one. */
+  buy(purchase: object = this.purchase(), { key = randomUUID() as string, slug = 'loja-a' } = {}) {
+    const headers = { 'Idempotency-Key': key };
+    return this.api.send('POST', `/stores/${slug}/orders`, { body: purchase, headers });
+  }
+
+  /**
+   * Sends the changes while no record of a date can be written, and lets them go only when all
+   * are waiting. So they all start before any of them is saved.
+   */
+  async together<T>(changes: (() => Promise<T>)[]): Promise<T[]> {
+    const client = new Client({ connectionString: this.api.database.container.getConnectionUri() });
+    await client.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('LOCK TABLE capacity_slots IN EXCLUSIVE MODE');
+      const answers = Promise.all(changes.map((change) => change()));
+      await vi.waitFor(async () => {
+        const waiting = await this.query('SELECT 1 FROM pg_locks WHERE NOT granted');
+        expect(waiting).toHaveLength(changes.length);
+      });
+      await client.query('COMMIT');
+      return await answers;
+    } finally {
+      await client.end();
+    }
   }
 
   /** Runs one statement as the superuser, whom no policy hides anything from. */

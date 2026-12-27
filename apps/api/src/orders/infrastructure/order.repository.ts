@@ -50,6 +50,16 @@ export class OrderRepository {
     return counter!.code;
   }
 
+  findByKey(
+    { client, tenantId }: TenantTransaction,
+    idempotencyKey: string,
+  ): Promise<{ id: string; status: string; requestHash: Uint8Array } | null> {
+    return client.order.findUnique({
+      where: { tenantId_idempotencyKey: { tenantId, idempotencyKey } },
+      select: { id: true, status: true, requestHash: true },
+    });
+  }
+
   async create({ client, tenantId }: TenantTransaction, order: NewOrder): Promise<string> {
     const data = { ...order, tenantId };
     const { id } = await client.order.create({ data, select: { id: true } });

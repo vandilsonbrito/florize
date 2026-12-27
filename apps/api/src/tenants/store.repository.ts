@@ -59,6 +59,13 @@ export class StoreRepository {
     return store !== null;
   }
 
+  findBySlug(
+    { client }: Transaction,
+    slug: string,
+  ): Promise<{ id: string; isPublished: boolean } | null> {
+    return client.tenant.findUnique({ where: { slug }, select: { id: true, isPublished: true } });
+  }
+
   findPublishedBySlug({ client }: Transaction, slug: string): Promise<{ id: string } | null> {
     return client.tenant.findUnique({ where: { slug, isPublished: true }, select: { id: true } });
   }

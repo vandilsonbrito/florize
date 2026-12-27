@@ -124,7 +124,7 @@ function refuseChanges({ unavailable, priceChanges, feeChange, totalCents }: Quo
 }
 
 /** The same purchase always gives the same hash: the schema fixes the order of the fields. */
-function hashRequest(request: CreateOrderInput): Uint8Array<ArrayBuffer> {
+export function hashRequest(request: CreateOrderInput): Buffer<ArrayBuffer> {
   return createHash('sha256').update(JSON.stringify(request)).digest();
 }
 

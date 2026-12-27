@@ -217,11 +217,11 @@ T27
 
 **Done when**:
 
-- [ ] Duas requisições iguais ao mesmo tempo dão um pedido
-- [ ] Clique duplo na última vaga devolve o pedido às duas
-- [ ] Loja despublicada: repetição funciona e pedido novo recebe 404
-- [ ] O log não tem nome, e-mail, telefone, endereço nem mensagem
-- [ ] A verificação `full` passa
+- [x] Duas requisições iguais ao mesmo tempo dão um pedido
+- [x] Clique duplo na última vaga devolve o pedido às duas
+- [x] Loja despublicada: repetição funciona e pedido novo recebe 404
+- [x] O log não tem nome, e-mail, telefone, endereço nem mensagem
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

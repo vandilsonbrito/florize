@@ -35,6 +35,13 @@ export class ValidationError extends AppError {
   }
 }
 
+/** Well formed, but it cannot be done as sent. */
+export class UnprocessableError extends AppError {
+  constructor(code: string) {
+    super(code, 'Cannot be processed');
+  }
+}
+
 /** The request lacks what is needed to understand it at all. */
 export class BadRequestError extends AppError {
   constructor(code = 'BAD_REQUEST') {
