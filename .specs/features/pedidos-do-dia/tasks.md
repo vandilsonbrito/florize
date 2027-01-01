@@ -212,7 +212,7 @@ T13
 **Gate**: full
 **Commit**: `feat(web): approve a simulated payment`
 
-#### T8: Organizar o dia
+#### T8: Organizar o dia ✅
 
 **What**: Funções puras: agrupar, ordenar, contar e somar
 **Where**: `apps/web/src/app/painel/pedidos/day-orders.ts`
@@ -221,9 +221,9 @@ T13
 
 **Done when**:
 
-- [ ] Cada situação cai em um filtro e na ordem certa
-- [ ] `Todos` deixa de fora cancelados e expirados
-- [ ] A verificação `quick` passa
+- [x] Cada situação cai em um filtro e na ordem certa
+- [x] `Todos` deixa de fora cancelados e expirados
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick

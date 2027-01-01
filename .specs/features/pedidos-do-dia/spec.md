@@ -310,17 +310,17 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
 | PEDI-01 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-02 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-02 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-03 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-04 | P1: Ver o que preparar no dia | T8 | Pending |
-| PEDI-05 | P1: Ver o que preparar no dia | T8 | Pending |
-| PEDI-06 | P1: Ver o que preparar no dia | T8 | Pending |
-| PEDI-07 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-04 | P1: Ver o que preparar no dia | T8 | Done |
+| PEDI-05 | P1: Ver o que preparar no dia | T8 | Done |
+| PEDI-06 | P1: Ver o que preparar no dia | T8 | Done |
+| PEDI-07 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-08 | P1: Ver o que preparar no dia | T9 | Pending |
 | PEDI-09 | P1: Ver o que preparar no dia | T10 | Pending |
 | PEDI-10 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-11 | P1: Ver o que preparar no dia | T8 | Pending |
-| PEDI-12 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-11 | P1: Ver o que preparar no dia | T8 | Done |
+| PEDI-12 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-13 | P1: Ver o que preparar no dia | T10 | Pending |
 | PEDI-14 | P1: Ver o que preparar no dia | T4 | Pending |
 | PEDI-15 | P1: Ver o que preparar no dia | T9 | Pending |
@@ -399,10 +399,10 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-88 | Edge Cases | T9 | Pending |
 | PEDI-89 | Edge Cases | T9 | Pending |
 | PEDI-90 | P1: Ver o que preparar no dia | - | Later |
-| PEDI-91 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-91 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-92 | P1: Ver o que preparar no dia | - | Later |
 | PEDI-93 | P1: Ver o que preparar no dia | - | Later |
-| PEDI-94 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-94 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-95 | P1: Ver o que preparar no dia | T9 | Pending |
 | PEDI-96 | P1: Ver o que preparar no dia | T9 | Pending |
 | PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Pending |
