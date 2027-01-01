@@ -1,5 +1,9 @@
 # Pedidos do dia Specification
 
+**Approved**: 2027-01-01 - user: "sim"
+
+A aprovação vale para a primeira entrega, descrita em "Entregas".
+
 ## Problem Statement
 
 A equipe precisa saber o que montar em cada horário e em que ponto está cada pedido, muitas vezes com duas pessoas mexendo ao mesmo tempo. Sem uma lista única, um arranjo é esquecido ou feito duas vezes. Quando a loja não pode atender um pedido pago, precisa cancelar e devolver o dinheiro sem sair do painel.
@@ -48,7 +52,44 @@ A equipe precisa saber o que montar em cada horário e em que ponto está cada p
 
 ---
 
+## Entregas
+
+| Entrega | O que tem | Critérios |
+| --- | --- | --- |
+| **1, agora** | Confirmar o pagamento na simulação, lista do dia, detalhe e avanço da situação | PEDI-01 a PEDI-45, PEDI-49 a PEDI-53, PEDI-85 a PEDI-89, PEDI-91, PEDI-94 a PEDI-98, PEDI-104 a PEDI-115 |
+| Com `acompanhamento` | E-mail de saída para entrega, que leva a `/pedido/[token]`, uma página que ainda não existe | PEDI-46 a PEDI-48 |
+| Com `pagamento-asaas` | Cancelar, estornar e avisar estorno com falha | PEDI-54 a PEDI-79, PEDI-90, PEDI-92, PEDI-93, PEDI-99 |
+| Depois | Imprimir a ficha e o cartão | PEDI-80 a PEDI-84, PEDI-100 a PEDI-103 |
+
+Na primeira entrega, os critérios que citam também cancelamento, estorno ou impressão valem só para a leitura e o avanço (PEDI-31, PEDI-32, PEDI-49, PEDI-104). Os botões "Cancelar pedido" e "Imprimir ficha e cartão" ainda não aparecem.
+
+---
+
 ## User Stories
+
+### P1: Confirmar o pagamento na simulação ⭐ MVP
+
+**User Story**: Como visitante da demonstração, quero simular o pagamento aprovado para ver o pedido chegar à loja.
+
+**Why P1**: Sem isso, todo pedido da demonstração expira e a loja não tem o que preparar. Atende RF-16, RN-10, RN-17, AD-053, AD-057.
+
+**Acceptance Criteria**:
+
+1. WHILE o pagamento é simulado, o pedido está em `pending_payment` e o prazo de pagamento não terminou, a web SHALL mostrar na página de pagamento o botão "Simular pagamento aprovado". `PEDI-105` (AD-057)
+2. WHEN o cliente toca nesse botão THEN a api SHALL gravar na mesma transação o pedido em `confirmed`, o pagamento em `paid` e um registro no histórico com a situação anterior, a nova, o horário e o sistema como autor. `PEDI-106` (AD-057, RN-17)
+3. WHEN o pedido passa a `confirmed` THEN a api SHALL manter as vagas que ele já ocupava, sem somar nem devolver. `PEDI-107` (RN-02, RN-03)
+4. IF o pagamento não é simulado THEN a api SHALL responder 404 a essa ação, sem alterar o pedido. `PEDI-108` (AD-057, RN-13)
+5. IF o pedido expirou, não tem página de pagamento ou o prazo de pagamento terminou THEN a api SHALL responder 409 a essa ação, sem alterar o pedido. `PEDI-109` (RN-10)
+6. WHEN a confirmação é pedida de novo, em sequência ou ao mesmo tempo, THEN a api SHALL responder com sucesso e manter um só registro de confirmação no histórico. `PEDI-110` (RN-17)
+7. WHEN a confirmação e a expiração disputam o mesmo pedido THEN o sistema SHALL aplicar só uma delas, e as vagas ocupadas do horário SHALL continuar iguais à soma dos pedidos que as ocupam. `PEDI-111` (RN-03, RN-10)
+8. WHEN o pedido está em `confirmed` ou em uma situação posterior THEN a página de pagamento SHALL mostrar "Seu pedido está confirmado", o número, o total, "Pagamento simulado. Nada foi cobrado." enquanto for simulado, e "Voltar para a loja", e parar de consultar a api. `PEDI-112` (AD-057)
+9. WHEN a página encontra pela primeira vez, naquele navegador, o pedido confirmado THEN a web SHALL esvaziar o carrinho daquela loja e apagar os dados do comprador e o horário escolhido. `PEDI-113` (AD-024, itens 52 e 58)
+10. WHEN a página de um pedido que já foi mostrado como confirmado é aberta de novo THEN a web SHALL manter o carrinho que a pessoa montou depois. `PEDI-114` (AD-024, item 58)
+11. IF a confirmação falha THEN a web SHALL manter a página de espera e dizer que não foi possível simular o pagamento. `PEDI-115` (RF-16)
+
+**Independent Test**: comprar, tocar no botão e ver o pedido confirmado na lista do dia; deixar outro pedido vencer e ver que a ação é recusada.
+
+---
 
 ### P1: Ver o que preparar no dia ⭐ MVP
 
@@ -268,112 +309,123 @@ A equipe precisa saber o que montar em cada horário e em que ponto está cada p
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| PEDI-01 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-02 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-03 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-04 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-05 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-06 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-07 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-08 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-09 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-10 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-11 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-12 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-13 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-14 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-15 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-16 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-17 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-18 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-19 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-20 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-21 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-22 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-23 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-24 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-25 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-26 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-27 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-28 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-29 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-30 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-31 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-32 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-33 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-34 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-35 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-36 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-37 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-38 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-39 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-40 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-41 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-42 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-43 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-44 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-45 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-46 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-47 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-48 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-50 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-53 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-54 | P1: Não aplicar mudança feita sobre tela antiga | - | Pending |
-| PEDI-55 | P1: Cancelar e estornar | - | Pending |
-| PEDI-56 | P1: Cancelar e estornar | - | Pending |
-| PEDI-57 | P1: Cancelar e estornar | - | Pending |
-| PEDI-58 | P1: Cancelar e estornar | - | Pending |
-| PEDI-59 | P1: Cancelar e estornar | - | Pending |
-| PEDI-60 | P1: Cancelar e estornar | - | Pending |
-| PEDI-61 | P1: Cancelar e estornar | - | Pending |
-| PEDI-62 | P1: Cancelar e estornar | - | Pending |
-| PEDI-63 | P1: Cancelar e estornar | - | Pending |
-| PEDI-64 | P1: Cancelar e estornar | - | Pending |
-| PEDI-65 | P1: Cancelar e estornar | - | Pending |
-| PEDI-66 | P1: Cancelar e estornar | - | Pending |
-| PEDI-67 | P1: Cancelar e estornar | - | Pending |
-| PEDI-68 | P1: Cancelar e estornar | - | Pending |
-| PEDI-69 | P1: Cancelar e estornar | - | Pending |
-| PEDI-70 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-71 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-72 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-73 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-74 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-75 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-76 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-77 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-78 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-79 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-80 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-81 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-82 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-83 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-84 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-85 | Edge Cases | - | Pending |
-| PEDI-86 | Edge Cases | - | Pending |
-| PEDI-87 | Edge Cases | - | Pending |
-| PEDI-88 | Edge Cases | - | Pending |
-| PEDI-89 | Edge Cases | - | Pending |
-| PEDI-90 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-91 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-92 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-93 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-94 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-95 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-96 | P1: Ver o que preparar no dia | - | Pending |
-| PEDI-97 | P1: Abrir o detalhe do pedido | - | Pending |
-| PEDI-98 | P1: Avançar a situação do pedido | - | Pending |
-| PEDI-99 | P1: Tentar o estorno de novo | - | Pending |
-| PEDI-100 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-101 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-102 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-103 | P2: Imprimir a ficha e o cartão | - | Pending |
-| PEDI-104 | Edge Cases | - | Pending |
+| PEDI-01 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-02 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-03 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-04 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-05 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-06 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-07 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-08 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-09 | P1: Ver o que preparar no dia | T10 | Pending |
+| PEDI-10 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-11 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-12 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-13 | P1: Ver o que preparar no dia | T10 | Pending |
+| PEDI-14 | P1: Ver o que preparar no dia | T4 | Pending |
+| PEDI-15 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-16 | P1: Ver o que preparar no dia | T10 | Pending |
+| PEDI-17 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-18 | P1: Ver o que preparar no dia | T10 | Pending |
+| PEDI-19 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-20 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-21 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-22 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-23 | P1: Ver o que preparar no dia | T4 | Pending |
+| PEDI-24 | P1: Ver o que preparar no dia | T4 | Pending |
+| PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-26 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-27 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-28 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-29 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-30 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-31 | P1: Abrir o detalhe do pedido | T5 | Pending |
+| PEDI-32 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-33 | P1: Abrir o detalhe do pedido | T5 | Pending |
+| PEDI-34 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-35 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-36 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-37 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-38 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-39 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-40 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-41 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-42 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-43 | P1: Avançar a situação do pedido | T6 | Pending |
+| PEDI-44 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-45 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-46 | P1: Avançar a situação do pedido | - | Later |
+| PEDI-47 | P1: Avançar a situação do pedido | - | Later |
+| PEDI-48 | P1: Avançar a situação do pedido | - | Later |
+| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
+| PEDI-50 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
+| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
+| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
+| PEDI-53 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
+| PEDI-54 | P1: Não aplicar mudança feita sobre tela antiga | - | Later |
+| PEDI-55 | P1: Cancelar e estornar | - | Later |
+| PEDI-56 | P1: Cancelar e estornar | - | Later |
+| PEDI-57 | P1: Cancelar e estornar | - | Later |
+| PEDI-58 | P1: Cancelar e estornar | - | Later |
+| PEDI-59 | P1: Cancelar e estornar | - | Later |
+| PEDI-60 | P1: Cancelar e estornar | - | Later |
+| PEDI-61 | P1: Cancelar e estornar | - | Later |
+| PEDI-62 | P1: Cancelar e estornar | - | Later |
+| PEDI-63 | P1: Cancelar e estornar | - | Later |
+| PEDI-64 | P1: Cancelar e estornar | - | Later |
+| PEDI-65 | P1: Cancelar e estornar | - | Later |
+| PEDI-66 | P1: Cancelar e estornar | - | Later |
+| PEDI-67 | P1: Cancelar e estornar | - | Later |
+| PEDI-68 | P1: Cancelar e estornar | - | Later |
+| PEDI-69 | P1: Cancelar e estornar | - | Later |
+| PEDI-70 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-71 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-72 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-73 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-74 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-75 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-76 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-77 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-78 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-79 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-80 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-81 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-82 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-83 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-84 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-85 | Edge Cases | T5 | Pending |
+| PEDI-86 | Edge Cases | T6 | Pending |
+| PEDI-87 | Edge Cases | T4 | Pending |
+| PEDI-88 | Edge Cases | T9 | Pending |
+| PEDI-89 | Edge Cases | T9 | Pending |
+| PEDI-90 | P1: Ver o que preparar no dia | - | Later |
+| PEDI-91 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-92 | P1: Ver o que preparar no dia | - | Later |
+| PEDI-93 | P1: Ver o que preparar no dia | - | Later |
+| PEDI-94 | P1: Ver o que preparar no dia | T8 | Pending |
+| PEDI-95 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-96 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-98 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-99 | P1: Tentar o estorno de novo | - | Later |
+| PEDI-100 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-101 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-102 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-103 | P2: Imprimir a ficha e o cartão | - | Later |
+| PEDI-104 | Edge Cases | T6 | Pending |
+| PEDI-105 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-106 | P1: Confirmar o pagamento na simulação | T2 | Pending |
+| PEDI-107 | P1: Confirmar o pagamento na simulação | T2 | Pending |
+| PEDI-108 | P1: Confirmar o pagamento na simulação | T3 | Pending |
+| PEDI-109 | P1: Confirmar o pagamento na simulação | T2 | Pending |
+| PEDI-110 | P1: Confirmar o pagamento na simulação | T2 | Pending |
+| PEDI-111 | P1: Confirmar o pagamento na simulação | T2 | Pending |
+| PEDI-112 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-113 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-114 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-115 | P1: Confirmar o pagamento na simulação | T7 | Pending |
 
-**Coverage:** 104 total, 0 mapped to tasks, 104 unmapped (a fase Tasks ainda não começou)
+**Coverage:** 115 total, 73 na primeira entrega e em tarefas, 42 para depois (ver "Entregas")
 
 ---
 
@@ -393,6 +445,8 @@ A equipe precisa saber o que montar em cada horário e em que ponto está cada p
 | `painel-02-pedidos-do-dia`: pedidos do mesmo horário e situação fora da ordem do número | Ordem por situação e depois por número | y - AD-024 |
 | `painel-03-detalhe-do-pedido`: "Destinatário" sem celular | Celular de quem recebe, quando informado | y - AD-024 |
 | `painel-02-pedidos-do-dia` e `painel-03-detalhe-do-pedido`: papel "dona" e menu sem "Sair" | "Dona ou dono" e botão "Sair", definidos em `cadastro-e-login` | y - AD-024 |
+| `painel-03-detalhe-do-pedido`: botões "Cancelar pedido" e "Imprimir ficha e cartão" | Não aparecem na primeira entrega | y - AD-058 |
+| `painel-03-detalhe-do-pedido`: "pelo Asaas" na linha "Pagamento confirmado" do histórico | Só data e hora enquanto o pagamento é simulado | y - AD-057 |
 
 ## Sources
 
