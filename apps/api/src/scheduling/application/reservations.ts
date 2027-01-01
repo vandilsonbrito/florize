@@ -2,7 +2,11 @@ import { Injectable } from '@nestjs/common';
 import type { TenantTransaction } from '../../shared/database/database.service.js';
 import { ConflictError, NotFoundError } from '../../shared/errors/app-errors.js';
 import { StoreScheduleService } from '../../tenants/index.js';
-import { SlotRepository, type ReservationRequest } from '../infrastructure/slot.repository.js';
+import {
+  SlotRepository,
+  type ReservationRequest,
+  type ReservedTime,
+} from '../infrastructure/slot.repository.js';
 import { WeekRepository } from '../infrastructure/week.repository.js';
 
 export interface Reservation {
@@ -46,6 +50,11 @@ export class Reservations {
       return new ConflictError('SLOT_UNAVAILABLE');
     }
     return new NotFoundError();
+  }
+
+  /** The records of a date, which are the times that an order may be in. */
+  listTimes(tx: TenantTransaction, date: string): Promise<ReservedTime[]> {
+    return this.slots.listRecords(tx, date);
   }
 
   /**

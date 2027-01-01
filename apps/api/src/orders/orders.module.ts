@@ -9,12 +9,15 @@ import { CreateOrder } from './application/create-order.js';
 import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
+import { ReadDayOrders } from './application/read-day-orders.js';
 import { ReadPaymentStatus } from './application/read-payment-status.js';
 import { SimulatePayment } from './application/simulate-payment.js';
+import { OrderPanelRepository } from './infrastructure/order-panel.repository.js';
 import { OrderRepository } from './infrastructure/order.repository.js';
 import { OrderExpiryModule } from './order-expiry.module.js';
 import { OrderLinksController } from './presentation/order-links.controller.js';
 import { OrdersController } from './presentation/orders.controller.js';
+import { StoreOrdersController } from './presentation/store-orders.controller.js';
 
 /** What was bought, and the places that it holds. */
 @Module({
@@ -26,7 +29,7 @@ import { OrdersController } from './presentation/orders.controller.js';
     OutboxModule,
     OrderExpiryModule,
   ],
-  controllers: [OrdersController, OrderLinksController],
+  controllers: [OrdersController, OrderLinksController, StoreOrdersController],
   providers: [
     PlaceOrder,
     OrderAttempts,
@@ -35,7 +38,9 @@ import { OrdersController } from './presentation/orders.controller.js';
     ReadPaymentStatus,
     ConfirmOrder,
     SimulatePayment,
+    ReadDayOrders,
     OrderRepository,
+    OrderPanelRepository,
   ],
 })
 export class OrdersModule {}

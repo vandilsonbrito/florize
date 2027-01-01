@@ -148,10 +148,10 @@ T13
 
 **Done when**:
 
-- [ ] Com 101 pedidos, dois blocos sem repetir nem faltar
-- [ ] A loja A não recebe pedidos da loja B
-- [ ] Horário bloqueado e data fechada continuam na resposta
-- [ ] A verificação `full` passa
+- [x] Com 101 pedidos, dois blocos sem repetir nem faltar
+- [x] A loja A não recebe pedidos da loja B
+- [x] Horário bloqueado e data fechada continuam na resposta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
