@@ -413,17 +413,17 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-102 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-103 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-104 | Edge Cases | T6 | Pending |
-| PEDI-105 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-105 | P1: Confirmar o pagamento na simulação | T7 | Done |
 | PEDI-106 | P1: Confirmar o pagamento na simulação | T2 | Pending |
 | PEDI-107 | P1: Confirmar o pagamento na simulação | T2 | Pending |
 | PEDI-108 | P1: Confirmar o pagamento na simulação | T3 | Pending |
 | PEDI-109 | P1: Confirmar o pagamento na simulação | T2 | Pending |
 | PEDI-110 | P1: Confirmar o pagamento na simulação | T2 | Pending |
 | PEDI-111 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-112 | P1: Confirmar o pagamento na simulação | T7 | Pending |
-| PEDI-113 | P1: Confirmar o pagamento na simulação | T7 | Pending |
-| PEDI-114 | P1: Confirmar o pagamento na simulação | T7 | Pending |
-| PEDI-115 | P1: Confirmar o pagamento na simulação | T7 | Pending |
+| PEDI-112 | P1: Confirmar o pagamento na simulação | T7 | Done |
+| PEDI-113 | P1: Confirmar o pagamento na simulação | T7 | Done |
+| PEDI-114 | P1: Confirmar o pagamento na simulação | T7 | Done |
+| PEDI-115 | P1: Confirmar o pagamento na simulação | T7 | Done |
 
 **Coverage:** 115 total, 73 na primeira entrega e em tarefas, 42 para depois (ver "Entregas")
 

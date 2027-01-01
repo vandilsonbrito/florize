@@ -1,14 +1,16 @@
-/** The order routes of the fake api, as in `checkout-e-reserva/design.md`. */
+/** The order routes of the fake api, as in the designs of `checkout-e-reserva` and `pedidos-do-dia`. */
 import type { IncomingHttpHeaders } from 'node:http';
+import type { OrderStatus } from '../src/lib/order-types';
 
 export const ORDER_TOKEN = 'token-of-the-order_43';
 
 /** What `GET /order-links/{token}/payment` answers. The reservation ends at 13:32 of the store. */
 export const PAYMENT = {
-  status: 'pending_payment' as 'pending_payment' | 'expired',
+  code: '1042',
+  status: 'pending_payment' as OrderStatus,
   isSimulated: true,
   totalCents: 32600,
-  paymentEndsAt: '2027-05-06T16:27:00.000Z',
+  paymentEndsAt: '2027-05-06T16:27:00.000Z' as string | null,
   reservationEndsAt: '2027-05-06T16:32:00.000Z',
   serverNow: '2027-05-06T16:12:00.000Z',
   store: {
@@ -25,6 +27,19 @@ export function answerPayment(payments: Map<string, typeof PAYMENT>, route: stri
   return payment
     ? { status: 200, body: payment }
     : { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+}
+
+/** Confirms the order, as the simulation does. An expired one is refused. */
+export function simulatePayment(payments: Map<string, typeof PAYMENT>, route: string) {
+  const token = /^POST \/api\/v1\/order-links\/([^/]+)\/simulated-payment$/.exec(route)?.[1];
+  const payment = payments.get(token ?? '');
+  if (!payment) return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+  if (payment.status === 'expired') {
+    return { status: 409, body: { code: 'ORDER_EXPIRED', message: 'Order expired' } };
+  }
+  const confirmed = { ...payment, status: 'confirmed' as const };
+  payments.set(token!, confirmed);
+  return { status: 200, body: confirmed };
 }
 
 const UUID_V4 = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/;

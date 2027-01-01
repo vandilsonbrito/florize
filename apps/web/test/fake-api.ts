@@ -4,7 +4,7 @@ import { buffer } from 'node:stream/consumers';
 import { createAreas, createPickup, followAreas, followPickup, lookupCep } from './fake-areas';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
-import { answerPayment, ORDER_TOKEN, PAYMENT, placeOrder } from './fake-orders';
+import { answerPayment, ORDER_TOKEN, PAYMENT, placeOrder, simulatePayment } from './fake-orders';
 import { createSchedule, followSchedule } from './fake-schedule';
 import { answerStorefront, publishedStores } from './fake-storefront';
 
@@ -315,6 +315,9 @@ export class FakeApi {
         if (route.startsWith('GET /api/v1/stores/')) return answerStorefront(this.stores, route);
         if (route.startsWith('GET /api/v1/order-links/')) {
           return answerPayment(this.payments, route);
+        }
+        if (route.startsWith('POST /api/v1/order-links/')) {
+          return simulatePayment(this.payments, route);
         }
         const order = /^POST \/api\/v1\/stores\/([^/]+)\/orders$/.exec(route);
         if (order) return placeOrder(order[1]!, headers, body);

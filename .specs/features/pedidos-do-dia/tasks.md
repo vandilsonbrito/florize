@@ -195,7 +195,7 @@ T13
 
 ### Phase 2 tasks: Telas
 
-#### T7: Simular o pagamento e mostrar o pedido confirmado
+#### T7: Simular o pagamento e mostrar o pedido confirmado ✅
 
 **What**: Botão na espera, tela de confirmado e limpeza única do carrinho
 **Where**: `apps/web/src/app/(pagamento)/loja/[slug]/pagamento/[token]/payment-confirmed.tsx`
@@ -204,9 +204,9 @@ T13
 
 **Done when**:
 
-- [ ] O carrinho montado depois continua ao reabrir a página
-- [ ] Uma resposta atrasada não traz a espera de volta
-- [ ] A verificação `full` passa
+- [x] O carrinho montado depois continua ao reabrir a página
+- [x] Uma resposta atrasada não traz a espera de volta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

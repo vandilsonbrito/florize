@@ -58,3 +58,11 @@ export function saveTimeChoice(storeId: string, choice: TimeChoice): void {
     // Without storage, the screen goes on.
   }
 }
+
+export function forgetTimeChoice(storeId: string): void {
+  try {
+    sessionStorage.removeItem(keyOf(storeId));
+  } catch {
+    // Without storage, there is nothing to remove.
+  }
+}
