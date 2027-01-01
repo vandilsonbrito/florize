@@ -450,4 +450,20 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
+### AD-057 (active)
+- **Decision**: Enquanto o pagamento é simulado, a página de pagamento tem o botão "Simular pagamento aprovado", que confirma o pedido. A rota responde 404 quando o provedor não é o simulado. A regra de confirmar fica separada do botão, para o Asaas usar a mesma.
+- **Reason**: Sem isso, todo pedido da demonstração expira e a loja não tem o que preparar. Substitui, na AD-053, a parte "todo pedido da demonstração expira". Resposta do usuário à proposta: "sim".
+- **Trade-off**: Quem visita a demonstração confirma pedidos sem pagar, o que só é aceitável com dados fictícios.
+- **Scope**: pedidos-do-dia, checkout-e-reserva, pagamento-asaas
+- **Date**: 2027-01-01
+- **Status**: active
+
+### AD-058 (active)
+- **Decision**: `pedidos-do-dia` sai em entregas. A primeira tem a confirmação simulada, a lista do dia, o detalhe e o avanço da situação. Cancelar e estornar ficam com `pagamento-asaas`, e a impressão fica para depois.
+- **Reason**: Devolver o dinheiro depende do Asaas, que o usuário deixou para outro dia. Resposta do usuário à proposta: "sim".
+- **Trade-off**: Até lá, a loja não cancela um pedido pelo painel.
+- **Scope**: pedidos-do-dia, pagamento-asaas
+- **Date**: 2027-01-01
+- **Status**: active
+
 ## Handoff
