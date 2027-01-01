@@ -131,9 +131,9 @@ T13
 
 **Done when**:
 
-- [ ] Provedor que não é o simulado responde 404 antes de ler o pedido
-- [ ] A lista de rotas públicas do teste de acesso inclui a rota
-- [ ] A verificação `full` passa
+- [x] Provedor que não é o simulado responde 404 antes de ler o pedido
+- [x] A lista de rotas públicas do teste de acesso inclui a rota
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

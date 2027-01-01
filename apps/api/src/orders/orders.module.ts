@@ -10,6 +10,7 @@ import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
 import { ReadPaymentStatus } from './application/read-payment-status.js';
+import { SimulatePayment } from './application/simulate-payment.js';
 import { OrderRepository } from './infrastructure/order.repository.js';
 import { OrderExpiryModule } from './order-expiry.module.js';
 import { OrderLinksController } from './presentation/order-links.controller.js';
@@ -33,6 +34,7 @@ import { OrdersController } from './presentation/orders.controller.js';
     OpenPayment,
     ReadPaymentStatus,
     ConfirmOrder,
+    SimulatePayment,
     OrderRepository,
   ],
 })

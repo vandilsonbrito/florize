@@ -96,8 +96,8 @@ export class OrderRepository {
   readPaymentFields(
     { client, tenantId }: TenantTransaction,
     id: string,
-  ): Promise<{ status: string; totalCents: number; reservationEndsAt: Date }> {
-    const select = { status: true, totalCents: true, reservationEndsAt: true };
+  ): Promise<{ status: string; code: string; totalCents: number; reservationEndsAt: Date }> {
+    const select = { status: true, code: true, totalCents: true, reservationEndsAt: true };
     return client.order.findUniqueOrThrow({ where: { tenantId_id: { tenantId, id } }, select });
   }
 

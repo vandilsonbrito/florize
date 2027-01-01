@@ -52,6 +52,7 @@ describe('the payment of an order, by its secret link', () => {
     expect(answer.status, answer.text).toBe(200);
     expect(answer.body).toEqual({
       status: 'pending_payment',
+      code: '1001',
       isSimulated: true,
       totalCents: 32600,
       paymentEndsAt: at(15 * MINUTE),
