@@ -101,6 +101,14 @@ export class OrderRepository {
     return client.order.findUniqueOrThrow({ where: { tenantId_id: { tenantId, id } }, select });
   }
 
+  async confirm({ client, tenantId }: TenantTransaction, id: string): Promise<void> {
+    await client.order.update({
+      where: { tenantId_id: { tenantId, id } },
+      data: { status: 'confirmed', version: { increment: 1 } },
+      select: { id: true },
+    });
+  }
+
   /** Keeps the end of the reservation of an order that expires after it. */
   async expire(
     { client, tenantId }: TenantTransaction,

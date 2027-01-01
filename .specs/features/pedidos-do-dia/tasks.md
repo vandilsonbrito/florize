@@ -113,10 +113,10 @@ T13
 
 **Done when**:
 
-- [ ] 50 confirmações ao mesmo tempo gravam um registro
-- [ ] Confirmar e expirar disputando, em 20 rodadas, deixam vagas iguais à soma dos pedidos
-- [ ] Pedido expirado, sem página ou com prazo vencido é recusado
-- [ ] A verificação `full` passa
+- [x] 50 confirmações ao mesmo tempo gravam um registro
+- [x] Confirmar e expirar disputando, em 20 rodadas, deixam vagas iguais à soma dos pedidos
+- [x] Pedido expirado, sem página ou com prazo vencido é recusado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
