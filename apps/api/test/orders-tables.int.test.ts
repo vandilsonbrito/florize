@@ -301,6 +301,19 @@ describe('tables of the orders', () => {
     await expect(asStore(stores.a, sql)).rejects.toMatchObject({ code: INSUFFICIENT_PRIVILEGE });
   });
 
+  it('PEDI-50 starts an order at version 1, which the application raises, never to zero', async () => {
+    const id = await createOrder();
+    const setVersion = (value: string) =>
+      asStore(stores.a, `UPDATE orders SET version = ${value} WHERE id = $1 RETURNING version`, [
+        id,
+      ]);
+
+    expect(await setVersion('version + 1')).toEqual([{ version: 2 }]);
+    await expect(setVersion('0')).rejects.toMatchObject(
+      refusal(CHECK_VIOLATION, 'orders_version_ck'),
+    );
+  });
+
   it('RN-01 does not let a store read or change the order of another', async () => {
     const orderOfB = await createOrder({}, stores.b);
 

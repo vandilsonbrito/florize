@@ -108,7 +108,7 @@ export class OrderRepository {
     now: Date,
   ): Promise<{ slotId: string; units: number }> {
     const [order] = await client.$queryRaw<{ slotId: string; units: number }[]>`
-      UPDATE orders SET status = 'expired', holds_capacity = false,
+      UPDATE orders SET status = 'expired', holds_capacity = false, version = version + 1,
         reservation_ends_at = LEAST(reservation_ends_at, ${now})
       WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid
       RETURNING slot_id AS "slotId", units`;

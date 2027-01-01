@@ -118,6 +118,14 @@ describe('the expiry of an order', () => {
     expectLogged('not_paid');
   });
 
+  it('PEDI-50 counts one more version when an order expires', async () => {
+    const order = await buyAndWait();
+
+    await expire(order);
+
+    expect(await shop.query('SELECT version FROM orders')).toEqual([{ version: 2 }]);
+  });
+
   it('CHEC-57 keeps an order that the provider says was paid', async () => {
     const order = await buyAndWait();
     fake.isAnswerPaid = true;

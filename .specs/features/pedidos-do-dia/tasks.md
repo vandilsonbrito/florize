@@ -95,10 +95,10 @@ T13
 
 **Done when**:
 
-- [ ] A aplicação altera `version` e continua sem alterar o que foi comprado
-- [ ] Expirar soma 1
-- [ ] `DATABASE_DESIGN.md` descreve a coluna
-- [ ] A verificação `full` passa
+- [x] A aplicação altera `version` e continua sem alterar o que foi comprado
+- [x] Expirar soma 1
+- [x] `DATABASE_DESIGN.md` descreve a coluna
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
