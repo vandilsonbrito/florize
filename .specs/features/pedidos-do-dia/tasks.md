@@ -166,10 +166,10 @@ T13
 
 **Done when**:
 
-- [ ] 404 igual para pedido de outra loja e inexistente
-- [ ] O autor que saiu da equipe continua com o nome
-- [ ] Nenhum dado pessoal no log
-- [ ] A verificação `full` passa
+- [x] 404 igual para pedido de outra loja e inexistente
+- [x] O autor que saiu da equipe continua com o nome
+- [x] Nenhum dado pessoal no log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

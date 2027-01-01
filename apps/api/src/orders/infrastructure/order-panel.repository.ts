@@ -19,6 +19,42 @@ const LINE = {
   },
 } as const;
 
+/** What the page of one order shows. */
+const DETAIL = {
+  id: true,
+  slotId: true,
+  code: true,
+  version: true,
+  status: true,
+  fulfillmentType: true,
+  reservationEndsAt: true,
+  items: {
+    select: {
+      id: true,
+      productId: true,
+      productName: true,
+      unitPriceCents: true,
+      quantity: true,
+      message: true,
+    },
+    orderBy: { id: 'asc' },
+  },
+  itemsTotalCents: true,
+  deliveryFeeCents: true,
+  totalCents: true,
+  recipientName: true,
+  recipientPhone: true,
+  buyerName: true,
+  buyerPhone: true,
+  buyerEmail: true,
+  deliveryCep: true,
+  deliveryStreet: true,
+  deliveryNumber: true,
+  deliveryComplement: true,
+  deliveryNeighborhood: true,
+  deliveryCity: true,
+} as const;
+
 /** The orders as the store reads them. */
 @Injectable()
 export class OrderPanelRepository {
@@ -38,5 +74,18 @@ export class OrderPanelRepository {
 
   countBySlots({ client, tenantId }: TenantTransaction, slotIds: string[]): Promise<number> {
     return client.order.count({ where: { tenantId, slotId: { in: slotIds } } });
+  }
+
+  find({ client, tenantId }: TenantTransaction, id: string) {
+    return client.order.findUnique({ where: { tenantId_id: { tenantId, id } }, select: DETAIL });
+  }
+
+  /** From the newest change. An order has few: each status is reached once. */
+  listHistory({ client, tenantId }: TenantTransaction, orderId: string) {
+    return client.orderStatusHistory.findMany({
+      where: { tenantId, orderId },
+      select: { toStatus: true, actorUserId: true, createdAt: true },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    });
   }
 }

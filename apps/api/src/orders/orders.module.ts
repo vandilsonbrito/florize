@@ -10,6 +10,7 @@ import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
 import { ReadDayOrders } from './application/read-day-orders.js';
+import { ReadOrder } from './application/read-order.js';
 import { ReadPaymentStatus } from './application/read-payment-status.js';
 import { SimulatePayment } from './application/simulate-payment.js';
 import { OrderPanelRepository } from './infrastructure/order-panel.repository.js';
@@ -39,6 +40,7 @@ import { StoreOrdersController } from './presentation/store-orders.controller.js
     ConfirmOrder,
     SimulatePayment,
     ReadDayOrders,
+    ReadOrder,
     OrderRepository,
     OrderPanelRepository,
   ],

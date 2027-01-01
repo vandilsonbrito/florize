@@ -50,6 +50,13 @@ export interface ReservedTime {
   reserved: number;
 }
 
+/** When a record of a time is, as "2027-05-06" and "08:00". */
+export interface SlotTime {
+  date: string;
+  startsAt: string;
+  endsAt: string;
+}
+
 /** What makes the record `s` sell, apart from how many places it has left. */
 const sells = ({ date, now, timezone, minLeadHours, maxAdvanceDays }: ReservationRequest) =>
   Prisma.sql`
@@ -215,6 +222,18 @@ export class SlotRepository {
       capacity: record.capacityUnits,
       reserved: record.reservedUnits,
     }));
+  }
+
+  async findTime({ client, tenantId }: TenantTransaction, id: string): Promise<SlotTime> {
+    const record = await client.capacitySlot.findUniqueOrThrow({
+      where: { tenantId_id: { tenantId, id } },
+      select: { slotDate: true, startsAt: true, endsAt: true },
+    });
+    return {
+      date: record.slotDate.toISOString().slice(0, 10),
+      startsAt: toClock(record.startsAt),
+      endsAt: toClock(record.endsAt),
+    };
   }
 
   /** Tells if the record took the new places. It does not when they are below what is reserved. */

@@ -6,6 +6,7 @@ import {
   SlotRepository,
   type ReservationRequest,
   type ReservedTime,
+  type SlotTime,
 } from '../infrastructure/slot.repository.js';
 import { WeekRepository } from '../infrastructure/week.repository.js';
 
@@ -55,6 +56,11 @@ export class Reservations {
   /** The records of a date, which are the times that an order may be in. */
   listTimes(tx: TenantTransaction, date: string): Promise<ReservedTime[]> {
     return this.slots.listRecords(tx, date);
+  }
+
+  /** When the record that keeps the places of an order is. */
+  findTime(tx: TenantTransaction, slotId: string): Promise<SlotTime> {
+    return this.slots.findTime(tx, slotId);
   }
 
   /**
