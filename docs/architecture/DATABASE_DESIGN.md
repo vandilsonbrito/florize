@@ -198,7 +198,7 @@ erDiagram
 
 `payment_events` e `outbox_messages` não têm chave estrangeira: são registros de processamento.
 
-O diagrama mostra o desenho completo. `orders.version`, `orders.cancellation_reason`, `payments.paid_amount_cents`, `provider_checkouts.provider_payment_id` e a tabela `payment_events` ainda não existem. As colunas de hoje estão na seção 3.
+O diagrama mostra o desenho completo. `orders.cancellation_reason`, `payments.paid_amount_cents`, `provider_checkouts.provider_payment_id` e a tabela `payment_events` ainda não existem. As colunas de hoje estão na seção 3.
 
 ## 3. Dicionário
 
@@ -249,7 +249,7 @@ Toda tabela desta lista, menos `order_counters`, `order_links` e `provider_check
 
 | Tabela | Colunas próprias |
 |---|---|
-| `orders` | `slot_id`, `code` (texto, único na loja), `status`, `units`, `holds_capacity`, `idempotency_key` (UUID), `request_hash` (SHA-256 do pedido recebido), `fulfillment_type`, `items_total_cents`, `delivery_fee_cents`, `total_cents`, `buyer_name`, `buyer_email`, `buyer_phone`, `recipient_name`, `recipient_phone`, `is_buyer_recipient`, `delivery_cep` (inteiro), `delivery_street`, `delivery_number`, `delivery_complement`, `delivery_neighborhood`, `delivery_city`, `created_at`, `reservation_ends_at` |
+| `orders` | `slot_id`, `code` (texto, único na loja), `status`, `units`, `holds_capacity`, `idempotency_key` (UUID), `request_hash` (SHA-256 do pedido recebido), `fulfillment_type`, `items_total_cents`, `delivery_fee_cents`, `total_cents`, `buyer_name`, `buyer_email`, `buyer_phone`, `recipient_name`, `recipient_phone`, `is_buyer_recipient`, `delivery_cep` (inteiro), `delivery_street`, `delivery_number`, `delivery_complement`, `delivery_neighborhood`, `delivery_city`, `created_at`, `reservation_ends_at`, `version` (começa em 1 e soma 1 a cada mudança) |
 | `order_items` | `order_id`, `product_id`, `product_name`, `unit_price_cents`, `quantity`, `message` |
 | `order_status_history` | `order_id`, `from_status`, `to_status`, `actor_user_id`, `created_at` |
 | `order_counters` | `tenant_id` (a chave), `last_code` |
@@ -257,7 +257,7 @@ Toda tabela desta lista, menos `order_counters`, `order_links` e `provider_check
 | `payments` | `order_id` (único), `amount_cents`, `status`, `checkout_url`, `checkout_expires_at` |
 | `provider_checkouts` | `provider_checkout_id` (a chave), `tenant_id`, `order_id` (único na loja) |
 
-A aplicação não apaga nenhuma delas. Ela só pode alterar `status`, `holds_capacity` e `reservation_ends_at` em `orders`, `last_code` em `order_counters` e `status` em `payments`.
+A aplicação não apaga nenhuma delas. Ela só pode alterar `status`, `holds_capacity`, `reservation_ends_at` e `version` em `orders`, `last_code` em `order_counters` e `status` em `payments`.
 
 ### Tabelas técnicas, sem RLS
 
@@ -498,7 +498,7 @@ Num clique duplo pela última vaga, a segunda requisição também recebe zero l
 
 ### Devolver as vagas uma única vez
 
-A expiração já usa este caminho, sem `version` nem motivo: o passo 1 grava `status = 'expired'`, `holds_capacity = false` e a hora em que a reserva terminou, com a condição `status = 'pending_payment'`. O SQL abaixo é o desenho completo.
+A expiração já usa este caminho, sem motivo: o passo 1 grava `status = 'expired'`, `holds_capacity = false`, `version + 1` e a hora em que a reserva terminou, com a condição `status = 'pending_payment'`. O SQL abaixo é o desenho completo.
 
 Expiração, cancelamento em `confirmed` e valor pago divergente usam o mesmo caminho. O primeiro comando pertence ao módulo de pedidos: `$3` é o status novo, `$4` o esperado e `$5` o motivo do cancelamento, nulo na expiração.
 

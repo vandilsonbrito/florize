@@ -61,6 +61,10 @@ export class Payments {
     return this.payments.expire(tx, orderId);
   }
 
+  markPaid(tx: TenantTransaction, orderId: string): Promise<void> {
+    return this.payments.markPaid(tx, orderId);
+  }
+
   findPage(tx: TenantTransaction, orderId: string): Promise<Page | null> {
     return this.payments.findByOrder(tx, orderId);
   }

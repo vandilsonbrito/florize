@@ -242,6 +242,7 @@ model Order {
   deliveryCity         String?              @map("delivery_city")
   createdAt            DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
   reservationEndsAt    DateTime             @map("reservation_ends_at") @db.Timestamptz(3)
+  version              Int                  @default(1)
   tenant               Tenant               @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   slot                 CapacitySlot         @relation(fields: [tenantId, slotId], references: [tenantId, id], onDelete: Restrict)
   items                OrderItem[]

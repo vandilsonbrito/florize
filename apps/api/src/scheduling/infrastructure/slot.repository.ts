@@ -41,6 +41,22 @@ export interface DayWindow {
   followsWeek: boolean;
 }
 
+/** The record that keeps the places of a time in a date. */
+export interface ReservedTime {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  capacity: number;
+  reserved: number;
+}
+
+/** When a record of a time is, as "2027-05-06" and "08:00". */
+export interface SlotTime {
+  date: string;
+  startsAt: string;
+  endsAt: string;
+}
+
 /** What makes the record `s` sell, apart from how many places it has left. */
 const sells = ({ date, now, timezone, minLeadHours, maxAdvanceDays }: ReservationRequest) =>
   Prisma.sql`
@@ -182,6 +198,42 @@ export class SlotRepository {
             AND kept.starts_at < w.ends_at
             AND w.starts_at < kept.ends_at)
       ORDER BY "startsAt"`;
+  }
+
+  /** No limit: the records of a date never cross, so they are few. */
+  async listRecords(
+    { client, tenantId }: TenantTransaction,
+    date: string,
+  ): Promise<ReservedTime[]> {
+    const records = await client.capacitySlot.findMany({
+      where: { tenantId, slotDate: new Date(date) },
+      select: {
+        id: true,
+        startsAt: true,
+        endsAt: true,
+        capacityUnits: true,
+        reservedUnits: true,
+      },
+    });
+    return records.map((record) => ({
+      id: record.id,
+      startsAt: toClock(record.startsAt),
+      endsAt: toClock(record.endsAt),
+      capacity: record.capacityUnits,
+      reserved: record.reservedUnits,
+    }));
+  }
+
+  async findTime({ client, tenantId }: TenantTransaction, id: string): Promise<SlotTime> {
+    const record = await client.capacitySlot.findUniqueOrThrow({
+      where: { tenantId_id: { tenantId, id } },
+      select: { slotDate: true, startsAt: true, endsAt: true },
+    });
+    return {
+      date: record.slotDate.toISOString().slice(0, 10),
+      startsAt: toClock(record.startsAt),
+      endsAt: toClock(record.endsAt),
+    };
   }
 
   /** Tells if the record took the new places. It does not when they are below what is reserved. */
