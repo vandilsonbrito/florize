@@ -4,7 +4,7 @@ import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { CART, DELIVERY, KEYS, STORE, TYPED } from './checkout-visit';
 import { FakeApi } from './fake-api';
-import { ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
+import { awayFromUtc, ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
 
 const PATH = `${STORE}/pagamento/${ORDER_TOKEN}`;
 const ROUTE = `GET /api/v1/order-links/${ORDER_TOKEN}/payment`;
@@ -176,6 +176,18 @@ describe('the simulated payment', () => {
     const text = await read(page);
     expect(text).toContain('3 arranjos');
     expect(text).not.toContain('arranjos para');
+  });
+
+  it('ACOM-39 says "hoje" by the date of the store, in the sentence and in the summary', async () => {
+    const { timezone, today } = awayFromUtc();
+    api.payments.set(ORDER_TOKEN, { ...CONFIRMED, store: { ...PAYMENT.store, timezone } });
+    changeOrder({ date: today, store: { ...TRACKING.store, timezone } });
+    const page = await open();
+
+    await findTitle(page).waitFor();
+    const text = await read(page);
+    expect(text).toContain('Entregamos hoje, entre 10h e 12h.');
+    expect(text).toContain('hoje, 10h às 12h');
   });
 
   it('ACOM-49 shows the day, the time and the address of a pickup, without a fee', async () => {

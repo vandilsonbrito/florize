@@ -25,6 +25,13 @@ export const PAYMENT = {
   },
 };
 
+/** A time zone whose date is never the one of UTC now, and that date. */
+export function awayFromUtc(): { timezone: string; today: string } {
+  const timezone = new Date().getUTCHours() < 11 ? 'Pacific/Pago_Pago' : 'Pacific/Kiritimati';
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date());
+  return { timezone, today };
+}
+
 /** What `GET /order-links/{token}` answers: the order of the design, a delivery being made. */
 export const TRACKING: Tracking = {
   code: '1042',

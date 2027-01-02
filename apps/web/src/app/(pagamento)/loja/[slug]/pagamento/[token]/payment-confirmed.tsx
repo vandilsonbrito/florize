@@ -25,7 +25,8 @@ interface Props {
 export function PaymentConfirmed({ token, payment, order }: Props) {
   const { id, slug, timezone } = payment.store;
   useEffect(() => forgetPurchase(id, payment.code), [id, payment.code]);
-  const { title, sentence } = describeConfirmed(order, todayIn(timezone));
+  const today = todayIn(timezone);
+  const { title, sentence } = describeConfirmed(order, today);
 
   return (
     <div className={styles.page}>
@@ -43,7 +44,7 @@ export function PaymentConfirmed({ token, payment, order }: Props) {
         </div>
         <div className={styles.content}>
           <StatusBadge status="confirmed" />
-          <Summary order={order} />
+          <Summary order={order} today={today} />
           <Values order={order} />
           <Notes payment={payment} order={order} />
         </div>
@@ -63,7 +64,7 @@ export function PaymentConfirmed({ token, payment, order }: Props) {
 const countUnits = (order: Tracking): string =>
   describeArrangements(countArrangements(order.items));
 
-function Summary({ order }: { order: Tracking }) {
+function Summary({ order, today }: { order: Tracking; today: string }) {
   const photoUrl = order.items[0]?.photoUrl;
   const forWhom = order.isBuyerRecipient ? '' : ` para ${getFirstName(order.recipientName)}`;
 
@@ -81,7 +82,8 @@ function Summary({ order }: { order: Tracking }) {
           {forWhom}
         </p>
         <p>
-          {formatDate(order.date)}, {formatWindow(order.startsAt, order.endsAt)}
+          {order.date === today ? 'hoje' : formatDate(order.date)},{' '}
+          {formatWindow(order.startsAt, order.endsAt)}
         </p>
       </div>
     </div>
