@@ -195,7 +195,7 @@ T13
 
 ### Phase 2 tasks: Telas
 
-#### T7: Simular o pagamento e mostrar o pedido confirmado
+#### T7: Simular o pagamento e mostrar o pedido confirmado ✅
 
 **What**: Botão na espera, tela de confirmado e limpeza única do carrinho
 **Where**: `apps/web/src/app/(pagamento)/loja/[slug]/pagamento/[token]/payment-confirmed.tsx`
@@ -204,15 +204,15 @@ T13
 
 **Done when**:
 
-- [ ] O carrinho montado depois continua ao reabrir a página
-- [ ] Uma resposta atrasada não traz a espera de volta
-- [ ] A verificação `full` passa
+- [x] O carrinho montado depois continua ao reabrir a página
+- [x] Uma resposta atrasada não traz a espera de volta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): approve a simulated payment`
 
-#### T8: Organizar o dia
+#### T8: Organizar o dia ✅
 
 **What**: Funções puras: agrupar, ordenar, contar e somar
 **Where**: `apps/web/src/app/painel/pedidos/day-orders.ts`
@@ -221,15 +221,15 @@ T13
 
 **Done when**:
 
-- [ ] Cada situação cai em um filtro e na ordem certa
-- [ ] `Todos` deixa de fora cancelados e expirados
-- [ ] A verificação `quick` passa
+- [x] Cada situação cai em um filtro e na ordem certa
+- [x] `Todos` deixa de fora cancelados e expirados
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
 **Commit**: `feat(web): group the orders of a day`
 
-#### T9: Mostrar os pedidos do dia
+#### T9: Mostrar os pedidos do dia ✅
 
 **What**: Lista, resumo, carregando, vazio e erro
 **Where**: `apps/web/src/app/painel/pedidos/orders-screen.tsx`
@@ -238,15 +238,15 @@ T13
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/pedidos-do-dia/captures/painel-02-pedidos-do-dia.png`, `.specs/features/pedidos-do-dia/captures/estado-painel-dia-sem-pedidos.png` e `.specs/features/pedidos-do-dia/captures/estado-painel-erro.png`
-- [ ] Sem rolagem lateral em 320 px
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/pedidos-do-dia/captures/painel-02-pedidos-do-dia.png`, `.specs/features/pedidos-do-dia/captures/estado-painel-dia-sem-pedidos.png` e `.specs/features/pedidos-do-dia/captures/estado-painel-erro.png`
+- [x] Sem rolagem lateral em 320 px
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): show the orders of a day`
 
-#### T10: Trocar de data e filtrar
+#### T10: Trocar de data e filtrar ✅
 
 **What**: Dias, filtros e atalhos
 **Where**: `apps/web/src/app/painel/pedidos/day-navigation.tsx`
@@ -255,15 +255,15 @@ T13
 
 **Done when**:
 
-- [ ] A data fica no endereço
-- [ ] Uma resposta atrasada de outra data é ignorada
-- [ ] A verificação `full` passa
+- [x] A data fica no endereço
+- [x] Uma resposta atrasada de outra data é ignorada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): filter the orders and change the date`
 
-#### T11: Mostrar o detalhe
+#### T11: Mostrar o detalhe ✅
 
 **What**: Itens, pessoas, valores e histórico
 **Where**: `apps/web/src/app/painel/pedidos/[id]/page.tsx`
@@ -272,15 +272,15 @@ T13
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/pedidos-do-dia/captures/painel-03-detalhe-do-pedido.png`, sem os botões de cancelar e imprimir
-- [ ] Pedido de outra loja mostra a página de não encontrado
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/pedidos-do-dia/captures/painel-03-detalhe-do-pedido.png`, sem os botões de cancelar e imprimir
+- [x] Pedido de outra loja mostra a página de não encontrado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
 **Commit**: `feat(web): show an order`
 
-#### T12: Avançar pela lista e pelo detalhe
+#### T12: Avançar pela lista e pelo detalhe ✅
 
 **What**: Botões, aviso de 8 segundos, falha e pedido já alterado
 **Where**: `apps/web/src/app/painel/pedidos/use-advance-order.ts`
@@ -289,9 +289,9 @@ T13
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/pedidos-do-dia/captures/estado-painel-situacao-ja-alterada.png`
-- [ ] Dois toques enviam uma mudança
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/pedidos-do-dia/captures/estado-painel-situacao-ja-alterada.png`
+- [x] Dois toques enviam uma mudança
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -308,9 +308,9 @@ T13
 
 **Done when**:
 
-- [ ] Uma entrega e uma retirada chegam a `completed`
-- [ ] O axe não acha violação de nível AA nas telas novas
-- [ ] A verificação `full` passa
+- [x] Uma entrega e uma retirada chegam a `completed`
+- [x] O axe não acha violação de nível AA nas telas novas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -538,3 +538,9 @@ Proof: run integration | ✓ PEDI-114
 
 **C73** - IF a confirmação falha THEN a web SHALL manter a página de espera e dizer que não foi possível simular o pagamento. (PEDI-115, AC 11)
 Proof: run integration | ✓ PEDI-115
+
+---
+
+## Handoff
+
+**Walked:** passeio automatizado, no navegador, com web, api e banco reais (`orders-journey.int.test.ts`, em e9b76ff): compra de uma entrega e de uma retirada, simulação do pagamento, lista da data, recusa a uma janela antiga, entrega concluída pela lista, retirada pela página do pedido, histórico e data sem pedidos. Estados das capturas alcançados contra uma api falsa: lista de 7 de maio; pedido 1042; "Iniciar preparo" em uma tela antiga; "Atualizar" com falha; 11 de maio sem pedidos. Não houve passeio manual.

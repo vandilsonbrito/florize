@@ -52,3 +52,11 @@ export function saveCustomerData(storeId: string, data: CustomerData): void {
     // Without storage, the screen goes on.
   }
 }
+
+export function forgetCustomerData(storeId: string): void {
+  try {
+    sessionStorage.removeItem(keyOf(storeId));
+  } catch {
+    // Without storage, there is nothing to remove.
+  }
+}

@@ -61,7 +61,7 @@ describe('the week of the schedule', () => {
   it('AGEN-01 opens from the menu on the standard week, with the grid and the lead time', async () => {
     const page = await open('/painel/pedidos');
 
-    await page.getByRole('link', { name: 'Agenda' }).click();
+    await page.getByRole('link', { name: 'Agenda', exact: true }).click();
 
     await findGrid(page).waitFor();
     const main = page.getByRole('main');
@@ -155,7 +155,7 @@ describe('the week of the schedule', () => {
     const after = new Promise<void>((resolve) => (answer = resolve));
     api.answer(GET_WEEK, { status: 200, body: api.schedule, after });
 
-    await page.getByRole('link', { name: 'Agenda' }).click();
+    await page.getByRole('link', { name: 'Agenda', exact: true }).click();
 
     await page.getByRole('status').getByText('Carregando a agenda').waitFor();
     expect(await page.getByRole('table').count()).toBe(0);

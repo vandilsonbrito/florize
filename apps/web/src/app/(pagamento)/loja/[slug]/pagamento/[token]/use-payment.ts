@@ -2,10 +2,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { sendToApi } from '../../../../../../lib/api-client';
+import type { OrderStatus } from '../../../../../../lib/order-types';
 
 /** What `GET /order-links/{token}/payment` answers. */
 export interface Payment {
-  status: 'pending_payment' | 'expired';
+  /** Names the order, as "1042". */
+  code: string;
+  status: OrderStatus;
   isSimulated: boolean;
   totalCents: number;
   /** `null` while the order has no page of payment. */
@@ -21,18 +24,19 @@ const EVERY_MS = 10_000;
 export function usePayment(token: string, first: Payment) {
   const [payment, setPayment] = useState(first);
   const [hasFailed, setFailed] = useState(false);
-  const isOver = payment.status === 'expired';
+  const isOver = payment.status !== 'pending_payment';
+
+  // An answer that was late does not bring the wait back.
+  const receive = useCallback((body: unknown) => {
+    setPayment((last) => (last.status === 'pending_payment' ? (body as Payment) : last));
+  }, []);
 
   const ask = useCallback(() => {
     // It never rejects: what went wrong comes as its answer.
-    void sendToApi(
-      'GET',
-      `/api/v1/order-links/${token}/payment`,
-      undefined,
-      // An answer that was late does not bring the wait back.
-      (body) => setPayment((last) => (last.status === 'expired' ? last : (body as Payment))),
-    ).then((failure) => setFailed(failure !== null));
-  }, [token]);
+    void sendToApi('GET', `/api/v1/order-links/${token}/payment`, undefined, receive).then(
+      (failure) => setFailed(failure !== null),
+    );
+  }, [token, receive]);
 
   useEffect(() => {
     if (isOver) return;
@@ -40,5 +44,5 @@ export function usePayment(token: string, first: Payment) {
     return () => clearInterval(interval);
   }, [isOver, ask]);
 
-  return { payment, hasFailed, ask };
+  return { payment, hasFailed, ask, receive };
 }

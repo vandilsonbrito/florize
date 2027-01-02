@@ -104,12 +104,13 @@ Hoje o provedor é simulado (`PAYMENT_PROVIDER=simulated`): a "URL de pagamento"
 |---|---|---|
 | `POST /stores/{slug}/orders`, com `Idempotency-Key` (UUID) | 201 `{ "paymentUrl" }`, também na repetição | 400; 404; 409; 422; 429; 503 |
 | `GET /order-links/{token}/payment` | 200 | 404 |
+| `POST /order-links/{token}/simulated-payment`, só com o pagamento simulado | 200, com o corpo da situação do pagamento | 404; 409 `ORDER_EXPIRED` |
 | `GET /stores/{slug}` | 200, com `isPaymentSimulated` | 404 |
 | `GET /stores/{slug}/availability` | 200; `after=AAAA-MM-DDThh:mm` é opcional e faz `firstAvailable` ser o primeiro depois dele | 404; 422 |
 
 O corpo da compra leva `items` (`productId`, `quantity`, `message`, `seenPriceCents`), `slot` (`windowId`, `date`), `fulfillment` (`delivery` ou `pickup`), `seenFeeCents`, `buyer` (`name`, `email`, `phone`), `recipient` (`name`, `phone`, ou `null` se é o comprador) e `address` (`cep`, `street`, `number`, `complement`, `neighborhood`, `city`, ou `null` na retirada).
 
-A situação do pagamento responde `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow` e `store` (`id`, `slug`, `name`, `timezone`).
+A situação do pagamento responde `code`, `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow` e `store` (`id`, `slug`, `name`, `timezone`).
 
 | HTTP e código | Quando | `details` |
 |---|---|---|
@@ -125,6 +126,21 @@ A situação do pagamento responde `status`, `isSimulated`, `totalCents`, `payme
 | 422 `IDEMPOTENCY_KEY_REUSED` | Chave repetida com outros dados | |
 | 429 `TOO_MANY_ATTEMPTS` | Mais de 10 tentativas por hora no mesmo IP, com `Retry-After` | |
 | 503 `PAYMENT_PROVIDER_UNAVAILABLE` | A página não abriu; o pedido e as vagas ficam | |
+
+**Contrato dos pedidos no painel**, para `owner` e `staff`
+
+| Rota | Sucesso | Erros |
+|---|---|---|
+| `GET /store/orders/days/{date}?page=&pageSize=` | 200, os pedidos da data em blocos de até 100 | 401; 403; 422 |
+| `GET /store/orders/{id}` | 200, o detalhe com o histórico | 401; 403; 404 |
+| `POST /store/orders/{id}/status`, com `{ version, status }` | 200, com o corpo do detalhe | 401; 403; 404; 409; 422 |
+
+| HTTP e código | Quando | `details` |
+|---|---|---|
+| 409 `ORDER_CHANGED` | A versão enviada não é a atual | `version`, `status`, `actorName` (`null` se foi o sistema), `changedAt` |
+| 409 `INVALID_STATUS_CHANGE` | Caminho fora da RN-17 para entrega ou retirada | |
+
+`GET /me` traz o fuso da loja em `store.timezone`, usado pela web para saber qual é o dia de hoje.
 
 ### 4.2 Webhook e confirmação
 

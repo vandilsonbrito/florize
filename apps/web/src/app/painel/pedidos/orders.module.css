@@ -1,0 +1,146 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
+.date {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.soft {
+  display: block;
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espaco-12) var(--espaco-32);
+  padding: var(--espaco-16) var(--espaco-20);
+  border-radius: var(--raio-cartao);
+  background: var(--rosa-claro);
+}
+
+.total {
+  margin: 0;
+  font-weight: 700;
+}
+
+.total strong {
+  margin-right: 6px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.products {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  gap: var(--espaco-8) var(--espaco-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  min-width: 0;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  overflow: hidden;
+}
+
+.groupHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-8) var(--espaco-24);
+  padding: var(--espaco-12) var(--espaco-16);
+  background: var(--cinza-claro);
+}
+
+.groupHeader h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.full {
+  margin-left: auto;
+}
+
+/* A long name breaks inside its column instead of widening the table. */
+.cells table {
+  table-layout: fixed;
+}
+
+.code {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.units {
+  font-size: 18px;
+}
+
+.line {
+  display: block;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+  margin-top: var(--espaco-4);
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.note svg,
+.recipient svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.recipient {
+  display: flex;
+  gap: var(--espaco-8);
+}
+
+.recipient > div {
+  min-width: 0;
+}
+
+.notice:empty {
+  /* Out of the way, and still in the page for screen readers. */
+  margin-top: calc(-1 * var(--espaco-20));
+}
+
+.arrow {
+  margin-left: var(--espaco-8);
+  vertical-align: middle;
+}

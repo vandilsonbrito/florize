@@ -4,7 +4,7 @@
 
 A SaaS platform that lets flower shops sell online **without accepting more orders than they can produce**. Each shop sets how many arrangements it can prepare per time window, and customers can only buy where there is room left.
 
-> **Status:** planning. The foundation of the project already runs, still without the business screens. The documents describe what will be built. Detailed documentation is in Portuguese.
+> **Status:** v1.0 in progress. Sign-up and team, products, delivery areas, schedule, storefront, checkout with a simulated payment and the orders of the day in the dashboard already work. Pix through Asaas, order tracking for the customer, cancellation with refund, printing and deployment are still to come. The documents describe the whole v1.0. Detailed documentation is in Portuguese.
 >
 > Florize is a portfolio project run like a real product. It has no customers, and the demo uses fictitious data and sandbox payments.
 
