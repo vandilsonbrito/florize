@@ -442,13 +442,13 @@
 - **Date**: 2026-12-26
 - **Status**: active
 
-### AD-056 (active)
+### AD-056 (superseded by AD-061)
 - **Decision**: Enquanto o pagamento é simulado, "Seus dados" esconde a frase "Enviamos aqui o link para acompanhar o pedido." abaixo do e-mail. Sem simulação, fica como no desenho.
 - **Reason**: Na simulação nenhum pedido é confirmado, então esse e-mail nunca chega. Resposta do usuário: "Sim".
 - **Trade-off**: A etapa de dados da demonstração difere da captura em mais um texto.
 - **Scope**: checkout-e-reserva, pagamento-asaas
 - **Date**: 2026-12-26
-- **Status**: active
+- **Status**: superseded by AD-061
 
 ### AD-057 (active)
 - **Decision**: Enquanto o pagamento é simulado, a página de pagamento tem o botão "Simular pagamento aprovado", que confirma o pedido. A rota responde 404 quando o provedor não é o simulado. A regra de confirmar fica separada do botão, para o Asaas usar a mesma.
@@ -472,6 +472,30 @@
 - **Trade-off**: As duas telas mostram mais do que as capturas.
 - **Scope**: pedidos-do-dia
 - **Date**: 2027-01-01
+- **Status**: active
+
+### AD-060 (active)
+- **Decision**: `acompanhamento` sai em entregas. A primeira tem a página do pedido, "Falar com a loja", os e-mails de confirmação e de saída para entrega e a tela completa de pedido confirmado, que era de `pagamento-asaas`. A situação "Cancelado" e os e-mails de cancelamento e de estorno ficam com `pagamento-asaas`.
+- **Reason**: Completa a demonstração sem conta nem custo: o cliente compra, a loja prepara e o cliente acompanha. Resposta do usuário à proposta: "sim, aprovo a spec, pode montar o plano".
+- **Trade-off**: A página ainda não mostra um pedido cancelado, que também ainda não pode existir.
+- **Scope**: acompanhamento, pagamento-asaas, pedidos-do-dia
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-061 (active)
+- **Decision**: A frase "Enviamos aqui o link para acompanhar o pedido." volta a aparecer em "Seus dados" na simulação.
+- **Reason**: O e-mail de confirmação passa a existir, e o motivo da AD-056 acabou. Resposta do usuário à proposta: "sim, aprovo a spec, pode montar o plano".
+- **Trade-off**: No ambiente local, o e-mail fica no Mailpit e não chega ao endereço digitado.
+- **Scope**: acompanhamento, checkout-e-reserva
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-062 (active)
+- **Decision**: As situações sem captura na página do pedido usam os títulos e as frases da tabela "Textos de cada situação" da spec `acompanhamento`.
+- **Reason**: O desenho só traz "Em preparo". Resposta do usuário à proposta: "sim, aprovo a spec, pode montar o plano".
+- **Trade-off**: Nenhum relevante.
+- **Scope**: acompanhamento
+- **Date**: 2027-01-02
 - **Status**: active
 
 ## Handoff

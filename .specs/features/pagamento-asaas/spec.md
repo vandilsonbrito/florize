@@ -16,6 +16,7 @@ O cliente paga com Pix em uma página de outro sistema, o Asaas, enquanto a vaga
 | --- | --- |
 | Criar o pedido, reservar a vaga, idempotência da compra, expirar o pedido e criar o provedor de pagamento falso | É de `checkout-e-reserva`. Esta spec acrescenta a consulta ao Asaas antes de expirar e amplia o provedor falso |
 | Tela "Sua reserva de 20 minutos terminou" | É de `checkout-e-reserva` |
+| Tela de pedido confirmado e caminho dela para o acompanhamento (PAGA-50 a PAGA-53 e PAGA-55) | Feitos antes, em `acompanhamento`, como ACOM-48 a ACOM-52 (AD-060) |
 | Página `/pedido/[token]` e conteúdo dos e-mails de confirmação, de cancelamento pelo sistema e de estorno concluído | É de `acompanhamento`. Aqui só se agenda o envio |
 | Botões "Cancelar pedido" e "Tentar estorno de novo" do painel | É de `pedidos-do-dia`. Aqui fica a execução do estorno no Asaas |
 | Infraestrutura da outbox, novas tentativas e `dead_at` | É de `equipe-e-senha` (AD-011) |

@@ -1,5 +1,9 @@
 # Acompanhamento do pedido Specification
 
+**Approved**: 2027-01-02 - user: "sim, aprovo a spec, pode montar o plano"
+
+A aprovação vale para a primeira entrega, descrita em "Entregas".
+
 ## Problem Statement
 
 Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um lugar para consultar, ele liga para a loja no meio da produção. Esta feature entrega uma página com link secreto e os e-mails que o sistema envia por conta própria.
@@ -14,8 +18,8 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 
 | Feature | Reason |
 | --- | --- |
-| Situações de pagamento em confirmação, confirmado na volta do Asaas e Pix atrasado | São de `pagamento-asaas`, em `/loja/[slug]/pagamento/[token]` |
-| E-mail de saída para entrega e e-mail de cancelamento feito pela loja | São de `pedidos-do-dia` |
+| Situações de pagamento em confirmação na volta do Asaas e Pix atrasado | São de `pagamento-asaas`, em `/loja/[slug]/pagamento/[token]` |
+| E-mail de cancelamento feito pela loja | É de `pedidos-do-dia` |
 | Outbox, worker, novas tentativas e serviço de envio de e-mail | São de `equipe-e-senha` (AD-011) |
 | Página que muda sozinha quando a loja avança o pedido | Tempo real é da v1.2 (ROADMAP) |
 | E-mail quando a reserva expira sem pagamento | O RF-22 prevê só confirmação, saída para entrega, cancelamento e estorno concluído |
@@ -34,8 +38,23 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 | Nome da loja na página | Mostrar em texto | AD-024, item 11 | y |
 | Frase "Algo mudou? Fale com a loja antes de sair para entrega." | Só em entrega ainda não despachada; o botão aparece sempre | AD-024, item 12 | y |
 | Situações sem captura: `confirmed`, `ready`, `out_for_delivery`, `completed` e `cancelled` | Mesma composição da captura, com o componente Situacao e a linha do tempo do design system | AD-010: telas sem imagem são descritas pelo comportamento | y |
+| Partes feitas agora | Página, WhatsApp, dois e-mails e tela de pedido confirmado. Cancelamento e estorno ficam com `pagamento-asaas` | AD-060 | y |
+| Frase "Enviamos aqui o link para acompanhar o pedido." na simulação | Volta a aparecer | AD-061 | y |
+| Títulos e frases das situações sem captura | Os da tabela em "Textos de cada situação" | AD-062 | y |
+| Mudança do pedido pelo link na simulação | "Simular pagamento aprovado" é a única, e só existe com o pagamento simulado | AD-057 | y |
 
 **Open questions:** none - all resolved or logged above.
+
+---
+
+## Entregas
+
+| Entrega | O que tem | Critérios |
+| --- | --- | --- |
+| **1, agora** | Página do pedido, "Falar com a loja", e-mails de confirmação e de saída para entrega, tela de pedido confirmado | ACOM-01 a ACOM-11, ACOM-13 a ACOM-32, ACOM-37 a ACOM-44, ACOM-48 a ACOM-58 |
+| Com `pagamento-asaas` | Situação "Cancelado" e e-mails de cancelamento e de estorno | ACOM-12, ACOM-33 a ACOM-36, ACOM-45 a ACOM-47 |
+
+Na primeira entrega, os critérios que citam também `cancelled` valem para as outras situações (ACOM-24, ACOM-44).
 
 ---
 
@@ -66,13 +85,26 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 15. The banco SHALL guardar só o hash do token do pedido. `ACOM-15` (RNF-04)
 16. The página do pedido SHALL pedir aos buscadores que não a indexem. `ACOM-16` (RNF-06)
 17. WHEN o cliente sai da página por um link externo THEN a web SHALL omitir o endereço de origem, que contém o token. `ACOM-17` (RNF-04)
-18. The api SHALL aceitar esse link só para leitura, sem permitir mudança no pedido. `ACOM-18` (RF-18)
+18. The api SHALL aceitar esse link só para leitura, com a única exceção da aprovação simulada do pagamento. `ACOM-18` (RF-18, AD-057)
 19. IF a busca do pedido falha por erro no servidor ou falta de conexão THEN a web SHALL dizer que não conseguiu carregar o pedido e oferecer nova tentativa. `ACOM-19` (RNF-07)
 20. WHILE a busca está em andamento, a web SHALL mostrar o componente de carregamento do design system. `ACOM-20` (RNF-07)
 21. WHILE a janela tem mais de 560 px de largura, a web SHALL manter o conteúdo em uma coluna central de até 560 px. `ACOM-21` (RNF-07)
 22. The web SHALL mostrar o nome da loja em texto na página do pedido. `ACOM-40` (AD-002, AD-024)
 23. The link do pedido SHALL continuar abrindo o pedido sem prazo de validade na v1.0. `ACOM-41` (RF-18, AD-024)
 24. WHILE a loja está despublicada, a web SHALL continuar abrindo `/pedido/[token]`. `ACOM-42` (RN-27, AD-015)
+25. WHEN o cliente abre `/pedido/[token]` THEN a web SHALL mostrar o título e a frase da tabela "Textos de cada situação" para aquela situação e forma de receber. `ACOM-58` (RF-18, AD-062)
+
+**Textos de cada situação**
+
+| Situação | Título | Frase na entrega | Frase na retirada |
+| --- | --- | --- | --- |
+| `confirmed` | Seu pedido está confirmado | A entrega chega sexta, 7 de maio, entre 10h e 12h. | Retire sexta, 7 de maio, entre 10h e 12h. |
+| `in_preparation` | Estamos montando seus arranjos | A entrega sai para chegar sexta, 7 de maio, entre 10h e 12h. | Retire sexta, 7 de maio, entre 10h e 12h. |
+| `ready` | Seus arranjos estão prontos; na retirada, "Seus arranjos estão prontos para retirar" | A entrega sai para chegar sexta, 7 de maio, entre 10h e 12h. | Retire sexta, 7 de maio, entre 10h e 12h. |
+| `out_for_delivery` | Suas flores saíram para entrega | A entrega chega sexta, 7 de maio, entre 10h e 12h. | Não existe |
+| `completed` | Seu pedido foi entregue; na retirada, "Seu pedido foi retirado" | Obrigado por comprar na Casa Jacinta. | Obrigado por comprar na Casa Jacinta. |
+
+No dia do pedido, "hoje" entra no lugar da data (ACOM-39).
 
 **Independent Test**: abrir o link de um pedido em preparo sem login; trocar um caractere do token e receber 404.
 
@@ -114,6 +146,42 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 7. IF uma tarefa de e-mail já marcada como concluída é encontrada de novo THEN o worker SHALL encerrá-la sem enviar outra mensagem. `ACOM-32` (RF-22)
 
 **Independent Test**: confirmar um pedido no ambiente local, ver um e-mail no Mailpit e abrir o link dele.
+
+---
+
+### P1: Saber que o pedido saiu para entrega ⭐ MVP
+
+**User Story**: Como cliente, quero ser avisado quando o pedido sair para entrega para combinar com quem recebe.
+
+**Why P1**: É o aviso que o cliente mais espera. Atende RF-22. Entrega os critérios PEDI-46 a PEDI-48 de `pedidos-do-dia`.
+
+**Acceptance Criteria**:
+
+1. WHEN o pedido passa a `out_for_delivery` THEN a api SHALL agendar, na mesma transação, um único e-mail ao comprador. `ACOM-55` (RF-22, PEDI-46)
+2. The e-mail de saída para entrega SHALL conter o número do pedido, o nome da loja, o horário combinado e o link `/pedido/[token]`. `ACOM-56` (RF-22, PEDI-47)
+3. IF o envio desse e-mail falha THEN o worker SHALL manter a situação do pedido e tentar de novo. `ACOM-57` (RF-22, PEDI-48)
+
+**Independent Test**: marcar uma entrega como saída no painel e ver um e-mail no Mailpit.
+
+---
+
+### P1: Ver o pedido confirmado depois de pagar ⭐ MVP
+
+**User Story**: Como cliente, quero ver o resumo do pedido assim que o pagamento é aprovado para saber que deu certo e como acompanhar.
+
+**Why P1**: É a passagem da compra para o acompanhamento. Atende RF-16, RF-18. Entrega os critérios PAGA-50 a PAGA-53 e PAGA-55 de `pagamento-asaas` e substitui a tela simples de PEDI-112.
+
+**Acceptance Criteria**:
+
+1. WHEN o pedido está em `confirmed` THEN a página de pagamento SHALL mostrar a tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`, com as mudanças de "Differences from the source". `ACOM-48` (RF-16, PAGA-50)
+2. WHERE o pedido é para retirada, WHEN está em `confirmed` a web SHALL mostrar nessa tela o dia, o horário e o endereço de retirada da loja, sem a linha "Entrega" nos valores. `ACOM-49` (RF-16, PAGA-51)
+3. WHEN o cliente toca em "Acompanhar pedido" THEN a web SHALL abrir `/pedido/[token]` do mesmo pedido. `ACOM-50` (RF-18, PAGA-52)
+4. WHEN o cliente toca em "Voltar para a loja" THEN a web SHALL abrir `/loja/[slug]`. `ACOM-51` (RF-10, PAGA-53)
+5. WHEN a página de pagamento encontra o pedido em `in_preparation`, `ready`, `out_for_delivery` ou `completed` THEN a web SHALL levar o cliente a `/pedido/[token]`. `ACOM-52` (RF-18, PAGA-55)
+6. WHILE o pagamento é simulado, a tela de pedido confirmado SHALL mostrar "Pagamento simulado. Nada foi cobrado." `ACOM-53` (AD-057)
+7. The etapa "Seus dados" SHALL mostrar "Enviamos aqui o link para acompanhar o pedido." abaixo do e-mail, também com o pagamento simulado. `ACOM-54` (AD-061)
+
+**Independent Test**: simular o pagamento de uma entrega e de uma retirada, ver o resumo de cada uma e chegar ao acompanhamento pelo botão.
 
 ---
 
@@ -161,14 +229,14 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 | Dimension | Coverage |
 | --- | --- |
 | Input validation & bounds | ACOM-14 |
-| Failure / partial-failure states | ACOM-19, ACOM-30, ACOM-38 |
-| Idempotency / retry / duplicate handling | ACOM-32, ACOM-36, ACOM-45. Em uma queda rara entre enviar e registrar, um e-mail repetido é aceito (ADR 0007) |
+| Failure / partial-failure states | ACOM-19, ACOM-30, ACOM-38, ACOM-57 |
+| Idempotency / retry / duplicate handling | ACOM-32, ACOM-36, ACOM-45, ACOM-55. Em uma queda rara entre enviar e registrar, um e-mail repetido é aceito (ADR 0007) |
 | Auth boundaries & rate limits | ACOM-14, ACOM-18, ACOM-15. Limite de tentativas: N/A because o RNF-05 não inclui esta página e o token não pode ser adivinhado na prática |
 | Concurrency / ordering | ACOM-29 |
 | Data lifecycle / expiry | ACOM-41. Apagar dados antigos: N/A because o prazo de retenção está em aberto em REQUIREMENTS, seção 6 |
 | Observability | ACOM-31, ACOM-28 |
 | External-dependency failure | ACOM-30. WhatsApp: N/A because é só um link, sem API (AD-003) |
-| State-transition integrity | ACOM-18, ACOM-13, ACOM-29 |
+| State-transition integrity | ACOM-18, ACOM-13, ACOM-29, ACOM-52 |
 
 ---
 
@@ -176,55 +244,66 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| ACOM-01 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-02 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-03 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-04 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-05 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-06 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-07 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-08 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-09 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-10 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-11 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-12 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-13 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-14 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-15 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-16 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-17 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-18 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-19 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-20 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-21 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-22 | P1: Falar com a loja | - | Pending |
-| ACOM-23 | P1: Falar com a loja | - | Pending |
-| ACOM-24 | P1: Falar com a loja | - | Pending |
-| ACOM-25 | P1: Falar com a loja | - | Pending |
-| ACOM-26 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-27 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-28 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-29 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-30 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-31 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-32 | P1: Receber a confirmação por e-mail | - | Pending |
-| ACOM-33 | P1: Saber que o sistema cancelou o pedido | - | Pending |
-| ACOM-34 | P1: Saber que o sistema cancelou o pedido | - | Pending |
-| ACOM-35 | P1: Saber que o sistema cancelou o pedido | - | Pending |
-| ACOM-36 | P1: Saber que o sistema cancelou o pedido | - | Pending |
-| ACOM-37 | Edge Cases | - | Pending |
-| ACOM-38 | Edge Cases | - | Pending |
-| ACOM-39 | Edge Cases | - | Pending |
-| ACOM-40 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-41 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-42 | P1: Ver o andamento pelo link | - | Pending |
-| ACOM-43 | P1: Falar com a loja | - | Pending |
-| ACOM-44 | P1: Falar com a loja | - | Pending |
-| ACOM-45 | P1: Saber que o dinheiro voltou | - | Pending |
-| ACOM-46 | P1: Saber que o dinheiro voltou | - | Pending |
-| ACOM-47 | P1: Saber que o dinheiro voltou | - | Pending |
+| ACOM-01 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-02 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-03 | P1: Ver o andamento pelo link | T5 | Pending |
+| ACOM-04 | P1: Ver o andamento pelo link | T5 | Pending |
+| ACOM-05 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-06 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-07 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-08 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-09 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-10 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-11 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-12 | P1: Ver o andamento pelo link | - | Later |
+| ACOM-13 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-14 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-15 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-16 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-17 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-18 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-19 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-20 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-21 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-22 | P1: Falar com a loja | T6 | Pending |
+| ACOM-23 | P1: Falar com a loja | T5 | Pending |
+| ACOM-24 | P1: Falar com a loja | T6 | Pending |
+| ACOM-25 | P1: Falar com a loja | T1 | Pending |
+| ACOM-26 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-27 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-28 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-29 | P1: Receber a confirmação por e-mail | T2 | Pending |
+| ACOM-30 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-31 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-32 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-33 | P1: Saber que o sistema cancelou o pedido | - | Later |
+| ACOM-34 | P1: Saber que o sistema cancelou o pedido | - | Later |
+| ACOM-35 | P1: Saber que o sistema cancelou o pedido | - | Later |
+| ACOM-36 | P1: Saber que o sistema cancelou o pedido | - | Later |
+| ACOM-37 | Edge Cases | T6 | Pending |
+| ACOM-38 | Edge Cases | T3 | Pending |
+| ACOM-39 | Edge Cases | T5 | Pending |
+| ACOM-40 | P1: Ver o andamento pelo link | T6 | Pending |
+| ACOM-41 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-42 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-43 | P1: Falar com a loja | T5 | Pending |
+| ACOM-44 | P1: Falar com a loja | T5 | Pending |
+| ACOM-45 | P1: Saber que o dinheiro voltou | - | Later |
+| ACOM-46 | P1: Saber que o dinheiro voltou | - | Later |
+| ACOM-47 | P1: Saber que o dinheiro voltou | - | Later |
+| ACOM-48 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-49 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-50 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-51 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-52 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-53 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
+| ACOM-54 | P1: Ver o pedido confirmado depois de pagar | T8 | Pending |
+| ACOM-55 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
+| ACOM-56 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
+| ACOM-57 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
+| ACOM-58 | P1: Ver o andamento pelo link | T5 | Pending |
 
-**Coverage:** 47 total, 0 mapped to tasks, 47 unmapped (a fase Tasks ainda não começou)
+**Coverage:** 58 total, 50 na primeira entrega e em tarefas, 8 para depois (ver "Entregas")
 
 ---
 
@@ -235,6 +314,9 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 | Botão "Falar com a loja" sem destino definido | O botão abre o WhatsApp da loja com o número do pedido | y - AD-003 |
 | A página não mostra o nome da loja | Nome da loja em texto | y - AD-024 |
 | "Algo mudou? Fale com a loja antes de sair para entrega." sem condição | A frase aparece só em entrega ainda não despachada | y - AD-024 |
+| `vitrine-06b-pagamento-confirmado`: "As flores da Célia estão garantidas." | "As flores de Célia estão garantidas.", ou "Suas flores estão garantidas." quando o comprador é quem recebe | y - AD-024 |
+| `vitrine-06b-pagamento-confirmado` não mostra o nome da loja | Nome da loja em texto | y - AD-024 |
+| `vitrine-06b-pagamento-confirmado` não fala em simulação | Aviso "Pagamento simulado. Nada foi cobrado." enquanto o pagamento é simulado | y - AD-057 |
 
 ## Sources
 
@@ -242,6 +324,7 @@ Depois de pagar, o cliente não tem login e não sabe como anda o pedido. Sem um
 - `docs/architecture/SYSTEM_DESIGN.md`, seções 5 a 9, e ADR 0007 - outbox, falhas e link com token
 - `docs/design/design-system/componentes/LinhaDoTempo.md` e `Situacao.md` - etapas da entrega e da retirada e textos das situações
 - ![vitrine-07-acompanhamento](captures/vitrine-07-acompanhamento.png) - binding - página do pedido em preparo, com entrega
+- ![vitrine-06b-pagamento-confirmado](captures/vitrine-06b-pagamento-confirmado.png) - binding - pedido confirmado, em entrega
 
 ---
 

@@ -57,7 +57,7 @@ A equipe precisa saber o que montar em cada horário e em que ponto está cada p
 | Entrega | O que tem | Critérios |
 | --- | --- | --- |
 | **1, agora** | Confirmar o pagamento na simulação, lista do dia, detalhe e avanço da situação | PEDI-01 a PEDI-45, PEDI-49 a PEDI-53, PEDI-85 a PEDI-89, PEDI-91, PEDI-94 a PEDI-98, PEDI-104 a PEDI-115 |
-| Com `acompanhamento` | E-mail de saída para entrega, que leva a `/pedido/[token]`, uma página que ainda não existe | PEDI-46 a PEDI-48 |
+| Com `acompanhamento` | E-mail de saída para entrega, que leva a `/pedido/[token]`, uma página que ainda não existe. Feito em `acompanhamento`, como ACOM-55 a ACOM-57 | PEDI-46 a PEDI-48 |
 | Com `pagamento-asaas` | Cancelar, estornar e avisar estorno com falha | PEDI-54 a PEDI-79, PEDI-90, PEDI-92, PEDI-93, PEDI-99 |
 | Depois | Imprimir a ficha e o cartão | PEDI-80 a PEDI-84, PEDI-100 a PEDI-103 |
 
