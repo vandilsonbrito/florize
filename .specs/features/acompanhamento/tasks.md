@@ -230,9 +230,9 @@ T9
 
 **Done when**:
 
-- [ ] O link aberto é o que chegou no e-mail
-- [ ] O axe não acha violação de nível AA em 320, 390 e 1280 px
-- [ ] `SYSTEM_DESIGN.md` e os README descrevem o que passou a existir
+- [x] O link aberto é o que chegou no e-mail
+- [x] O axe não acha violação de nível AA em 320, 390 e 1280 px
+- [x] `SYSTEM_DESIGN.md` e os README descrevem o que passou a existir
 - [ ] A verificação `full` passa
 
 **Tests**: integration
