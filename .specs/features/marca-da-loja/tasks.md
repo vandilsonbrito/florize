@@ -253,9 +253,9 @@ T21
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/marca-da-loja/captures/configuracoes-computador.png`
-- [ ] O link novo aparece depois de salvar, sem recarregar
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/marca-da-loja/captures/configuracoes-computador.png`
+- [x] O link novo aparece depois de salvar, sem recarregar
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

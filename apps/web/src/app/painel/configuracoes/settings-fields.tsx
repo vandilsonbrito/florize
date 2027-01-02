@@ -1,6 +1,7 @@
 import { Card } from '../../../components/card/card';
 import { Field } from '../../../components/field/field';
 import styles from './settings.module.css';
+import { StoreLink } from './store-link';
 import { toFieldValues, type StoreSettings } from './store-settings';
 import { TIMEZONES } from './timezones';
 
@@ -17,21 +18,26 @@ export function StoreFields({ settings, getFieldError }: FieldsProps) {
   return (
     <Card title="Loja">
       <div className={styles.fields}>
-        <Field
-          label="Nome da loja"
-          name="name"
-          defaultValue={values.name}
-          error={getFieldError('name')}
-        />
-        <Field
-          label="Endereço da loja online"
-          name="slug"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          defaultValue={values.slug}
-          error={getFieldError('slug')}
-        />
+        <div className={styles.wide}>
+          <Field
+            label="Nome da loja"
+            name="name"
+            defaultValue={values.name}
+            error={getFieldError('name')}
+          />
+        </div>
+        <div className={styles.wide}>
+          <Field
+            label="Endereço da loja online"
+            name="slug"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            defaultValue={values.slug}
+            error={getFieldError('slug')}
+          />
+          <StoreLink key={settings.slug} slug={settings.slug} />
+        </div>
         <Field
           label="Telefone"
           name="phone"

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi, SIGNED_IN } from './fake-api';
 import { isFocused, readDescription } from './forms';
@@ -384,5 +385,98 @@ describe('the brand of the store in the settings', () => {
     await findCard(page).getByRole('alert').getByText(message).waitFor();
     expect(await isFocused(findButton(page, 'Trocar logo'))).toBe(true);
     expect(await page.getByText('Confira os dados e tente de novo.').count()).toBe(0);
+  });
+
+  const findSlug = (page: Page) => page.getByLabel('Endereço da loja online', { exact: true });
+  const linkTo = (slug: string) => `Seu link: ${browser.url}/loja/${slug}`;
+  const copy = (page: Page) => page.getByRole('button', { name: 'Copiar link' }).click();
+
+  it('MARC-18 shows below the address the whole link of the saved store', async () => {
+    const page = await open();
+
+    const link = page.getByText(linkTo('casa-jacinta'), { exact: true });
+    await link.waitFor();
+    const [field, shown] = [await findSlug(page).boundingBox(), await link.boundingBox()];
+    expect(shown!.y).toBeGreaterThan(field!.y + field!.height);
+    await findSlug(page).fill('outro-endereco');
+    expect(await link.isVisible()).toBe(true);
+  });
+
+  it('MARC-18 draws the link with the domain of the browser without a hydration error', async () => {
+    const page = await open();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.getByText(linkTo('casa-jacinta'), { exact: true }).waitFor();
+
+    expect(errors).toEqual([]);
+  });
+
+  it('MARC-19 copies the link and says so', async () => {
+    const page = await open();
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+
+    await copy(page);
+
+    await page.getByRole('status').getByText('Link copiado', { exact: true }).waitFor();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      `${browser.url}/loja/casa-jacinta`,
+    );
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+  });
+
+  it('MARC-20 asks to copy by hand when the browser does not allow it', async () => {
+    const page = await open();
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = () => Promise.reject(new Error('not allowed'));
+    });
+
+    await copy(page);
+
+    const message = 'Não foi possível copiar. Selecione o link e copie.';
+    await page.getByRole('status').getByText(message, { exact: true }).waitFor();
+    expect(await page.getByText('Link copiado').count()).toBe(0);
+  });
+
+  it('MARC-21 shows the new link after saving, without loading the page again', async () => {
+    const page = await open();
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+    await findSlug(page).fill('jacinta-flores');
+
+    await save(page);
+    await page.getByRole('button', { name: 'Trocar endereço' }).click();
+
+    await page.getByText(linkTo('jacinta-flores'), { exact: true }).waitFor();
+    expect(await page.getByText(linkTo('casa-jacinta'), { exact: true }).count()).toBe(0);
+    expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
+  });
+
+  it.each([320, 390, 1280])(
+    'MARC-77 MARC-78 fits in %i px, with a logo, without axe violations',
+    async (width) => {
+      giveLogo();
+      api.answer('GET /storage/saved', {
+        status: 200,
+        headers: { 'Content-Type': 'image/svg+xml' },
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="100"></svg>',
+      });
+      const page = await open();
+      await page.setViewportSize({ width, height: 800 });
+
+      await expectUsable(page, `settings at ${width} px`);
+    },
+  );
+
+  it('MARC-15 reaches the logo, the link and the colours with the keyboard', async () => {
+    giveLogo();
+    const page = await open();
+
+    await tabTo(page, page.getByRole('button', { name: 'Copiar link' }));
+    await tabTo(page, findButton(page, 'Trocar logo'));
+    await tabTo(page, findButton(page, 'Remover'));
+    await page.keyboard.press('Tab');
+    await expect.poll(() => isFocused(findColour(page, 'Rosa'))).toBe(true);
   });
 });

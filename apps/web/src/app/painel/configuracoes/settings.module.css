@@ -48,6 +48,10 @@
   gap: var(--espaco-16);
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+
 .publication {
   display: flex;
   flex-direction: column;
