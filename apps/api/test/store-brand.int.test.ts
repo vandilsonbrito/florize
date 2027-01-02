@@ -188,6 +188,69 @@ describe('the logo and the colour of a store', () => {
   });
 });
 
+describe('the brand on the storefront', () => {
+  let catalog: CatalogApi;
+
+  beforeAll(async () => {
+    catalog = await CatalogApi.start();
+  });
+
+  beforeEach(async () => {
+    await catalog.reset();
+    await catalog.api.database.query(
+      'florize_migrator',
+      `UPDATE tenants SET is_published = true, phone = '41900000210', pickup_address = 'Rua A, 1'`,
+    );
+  });
+
+  afterAll(async () => {
+    await catalog?.stop();
+  });
+
+  const visit = (slug: string) => catalog.api.send('GET', `/stores/${slug}`);
+
+  /** Saves a logo and a colour as the owner of the store, and returns the id of the logo. */
+  async function brand(owner: Person, slug: string, brandColor: string): Promise<string> {
+    const logoPhotoId = await catalog.uploadPhoto(JPG, owner);
+    const body = { ...SETTINGS, slug, logoPhotoId, brandColor };
+    const answer = await catalog.api.send('PUT', '/store/settings', { cookie: owner.cookie, body });
+    expect(answer.status, answer.text).toBe(200);
+    return logoPhotoId;
+  }
+
+  it('MARC-38 gives each of two stores its own logo and colour', async () => {
+    const ofA = await brand(catalog.owner, 'loja-a', 'leaf');
+    const ofB = await brand(catalog.ownerOfB, 'loja-b', 'blue');
+
+    for (const [slug, tenantId, photoId, brandColor] of [
+      ['loja-a', catalog.stores.a, ofA, 'leaf'],
+      ['loja-b', catalog.stores.b, ofB, 'blue'],
+    ] as const) {
+      const body = (await visit(slug)).body as Brand;
+
+      expect(body.brandColor).toBe(brandColor);
+      expect(new URL(body.logoUrl!).pathname).toBe(
+        `/${catalog.storage.env.S3_BUCKET}/${tenantId}/${photoId}-small`,
+      );
+      expect(body).not.toHaveProperty('logoPhotoId');
+    }
+  });
+
+  it('MARC-38 answers the same 404, with no brand, for a store that is not published', async () => {
+    await brand(catalog.owner, 'loja-a', 'leaf');
+    await catalog.api.database.query(
+      'florize_migrator',
+      `UPDATE tenants SET is_published = false WHERE id = $1`,
+      [catalog.stores.a],
+    );
+
+    const answer = await visit('loja-a');
+
+    expect(answer.status).toBe(404);
+    expect(answer.body).toEqual({ code: 'NOT_FOUND', message: 'Not found' });
+  });
+});
+
 describe('the columns of the brand', () => {
   let database: TestDatabase;
 

@@ -149,9 +149,9 @@ T21
 
 **Done when**:
 
-- [ ] Duas lojas recebem, cada uma, a própria logo e a própria cor
-- [ ] Uma loja não publicada continua em 404, sem nenhum dado
-- [ ] A verificação `full` passa
+- [x] Duas lojas recebem, cada uma, a própria logo e a própria cor
+- [x] Uma loja não publicada continua em 404, sem nenhum dado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

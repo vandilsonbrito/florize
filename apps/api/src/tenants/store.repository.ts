@@ -30,6 +30,8 @@ export interface StoreProfile {
   phone: string | null;
   /** `null` unless the store offers the pickup and has saved where it is. */
   pickupAddress: string | null;
+  logoPhotoId: string | null;
+  brandColor: string;
 }
 
 /** What a page about something bought shows of the store. */
@@ -179,6 +181,8 @@ export class StoreRepository {
       phone: true,
       pickupAddress: true,
       isPickupEnabled: true,
+      logoPhotoId: true,
+      brandColor: true,
     };
     return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
