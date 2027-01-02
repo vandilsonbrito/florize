@@ -104,10 +104,20 @@ describe('the orders of a day', () => {
       total: 5,
       products: [
         { name: 'Buquê de astromélias', quantity: 3 },
-        { name: 'Anêmonas', quantity: 1 },
         { name: 'Zínias do campo', quantity: 1 },
+        { name: 'Anêmonas', quantity: 1 },
       ],
     });
+  });
+
+  it('PEDI-07 keeps equal quantities in the order of the screen', () => {
+    const { products } = summarizeToPrepare([
+      order('2', 'confirmed', { slot: TEN, items: [item('Anêmonas', 1)] }),
+      order('3', 'confirmed', { slot: EIGHT, items: [item('Zínias do campo', 1)] }),
+      order('1', 'confirmed', { slot: TEN, items: [item('Tulipas', 1)] }),
+    ]);
+
+    expect(products.map(({ name }) => name)).toEqual(['Zínias do campo', 'Tulipas', 'Anêmonas']);
   });
 
   it.each([

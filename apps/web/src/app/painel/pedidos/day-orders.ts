@@ -91,10 +91,11 @@ export function groupBySlot(orders: DayOrder[]): SlotGroup[] {
   );
 }
 
-/** Only what is still to be assembled. */
+/** Only what is still to be assembled. Equal quantities follow the orders on the screen. */
 export function summarizeToPrepare(orders: DayOrder[]) {
   const quantities = new Map<string, number>();
-  const items = orders
+  const items = groupBySlot(orders)
+    .flatMap((group) => group.orders)
     .filter(({ status }) => status === 'confirmed' || status === 'in_preparation')
     .flatMap((order) => order.items);
   for (const { productName, quantity } of items) {
@@ -103,8 +104,6 @@ export function summarizeToPrepare(orders: DayOrder[]) {
 
   const products = [...quantities]
     .map(([name, quantity]) => ({ name, quantity }))
-    .sort(
-      (one, other) => other.quantity - one.quantity || one.name.localeCompare(other.name, 'pt'),
-    );
+    .sort((one, other) => other.quantity - one.quantity);
   return { total: products.reduce((total, { quantity }) => total + quantity, 0), products };
 }

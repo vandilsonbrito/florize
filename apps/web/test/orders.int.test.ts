@@ -92,7 +92,7 @@ describe('the orders of a day', () => {
     expect(text).toContain('Atualizado às 9h42');
     expect(text).toContain(
       '14 arranjos para preparar 6 Cravos rosa 3 Buquê de astromélias 2 Anêmonas ' +
-        '1 Lavandas no vaso 1 Tulipas 1 Zínias do campo',
+        '1 Tulipas 1 Zínias do campo 1 Lavandas no vaso',
     );
   });
 
