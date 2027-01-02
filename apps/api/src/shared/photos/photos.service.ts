@@ -28,6 +28,9 @@ export const photoKey = (tenantId: string, photoId: string) => `${tenantId}/${ph
 
 const smallPhotoKey = (key: string) => `${key}-small`;
 
+/** The field of the request that a refused photo came in. */
+type PhotoField = 'photoIds' | 'logoPhotoId';
+
 @Injectable()
 export class PhotosService {
   private readonly log = new Logger(PhotosService.name);
@@ -47,8 +50,12 @@ export class PhotosService {
   }
 
   /** The two files of each photo must have arrived and begin as one. Never in a transaction. */
-  async assertUploaded(actor: Actor, photoIds: string[]): Promise<void> {
-    await Promise.all(photoIds.map((photoId) => this.assertPhoto(actor, photoId)));
+  async assertUploaded(
+    actor: Actor,
+    photoIds: string[],
+    field: PhotoField = 'photoIds',
+  ): Promise<void> {
+    await Promise.all(photoIds.map((photoId) => this.assertPhoto(actor, photoId, field)));
   }
 
   getUrl(key: string): Promise<string> {
@@ -60,10 +67,19 @@ export class PhotosService {
     return this.storage.getUrl(smallPhotoKey(key));
   }
 
-  /** Records the refusal of a photo of a product, and returns the error to throw. */
-  refuse({ tenantId, userId }: Actor, photoId?: string): ValidationError {
+  /** The address of the small copy of the logo, or `null` for a store without one. */
+  async findLogoUrl(tenantId: string, photoId: string | null): Promise<string | null> {
+    return photoId && this.getSmallUrl(photoKey(tenantId, photoId));
+  }
+
+  /** Records the refusal of a photo, and returns the error to throw. */
+  refuse(
+    { tenantId, userId }: Actor,
+    photoId?: string,
+    field: PhotoField = 'photoIds',
+  ): ValidationError {
     this.log.warn({ tenantId, userId, ...(photoId && { photoId }) }, 'photo refused');
-    return new ValidationError([{ path: 'photoIds', code: 'INVALID_PHOTO' }]);
+    return new ValidationError([{ path: field, code: 'INVALID_PHOTO' }]);
   }
 
   private async authorizeFile(key: string, file: PhotoFile): Promise<UploadAddress> {
@@ -72,11 +88,11 @@ export class PhotosService {
     return { url, headers };
   }
 
-  private async assertPhoto(actor: Actor, photoId: string): Promise<void> {
+  private async assertPhoto(actor: Actor, photoId: string, field: PhotoField): Promise<void> {
     const key = photoKey(actor.tenantId, photoId);
     const starts = await Promise.all([key, smallPhotoKey(key)].map((file) => this.readStart(file)));
     if (!starts.every((start) => start && hasPhotoSignature(start))) {
-      throw this.refuse(actor, photoId);
+      throw this.refuse(actor, photoId, field);
     }
   }
 

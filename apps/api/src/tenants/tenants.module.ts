@@ -15,10 +15,7 @@ import { SignupController } from './signup.controller.js';
 import { SignupService } from './signup.service.js';
 import { StorePublicationService } from './store-publication.service.js';
 import { StoreScheduleService } from './store-schedule.service.js';
-import { StoreSettingsController } from './store-settings.controller.js';
-import { StoreSettingsService } from './store-settings.service.js';
 import { StoreRepository } from './store.repository.js';
-import { StoresController } from './stores.controller.js';
 import { StoresService } from './stores.service.js';
 import { TeamController } from './team.controller.js';
 import { TeamService } from './team.service.js';
@@ -29,8 +26,6 @@ import { TeamService } from './team.service.js';
   controllers: [
     MeController,
     SignupController,
-    StoresController,
-    StoreSettingsController,
     PickupController,
     TeamController,
     InvitationsController,
@@ -38,7 +33,6 @@ import { TeamService } from './team.service.js';
   ],
   providers: [
     StoresService,
-    StoreSettingsService,
     StoreScheduleService,
     StorePublicationService,
     PickupService,
@@ -58,6 +52,7 @@ import { TeamService } from './team.service.js';
     StoreScheduleService,
     StorePublicationService,
     PickupService,
+    StoreRepository,
   ],
 })
 export class TenantsModule {}

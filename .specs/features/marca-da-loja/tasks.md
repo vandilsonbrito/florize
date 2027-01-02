@@ -130,11 +130,11 @@ T21
 
 **Done when**:
 
-- [ ] A logo enviada por outra loja recebe 422, e a anterior fica
-- [ ] Uma cor fora da paleta não grava nenhum campo
-- [ ] Com o armazenamento fora do ar, salvar sem trocar a logo funciona
-- [ ] Uma loja que já existia fica com `rose`
-- [ ] A verificação `full` passa
+- [x] A logo enviada por outra loja recebe 422, e a anterior fica
+- [x] Uma cor fora da paleta não grava nenhum campo
+- [x] Com o armazenamento fora do ar, salvar sem trocar a logo funciona
+- [x] Uma loja que já existia fica com `rose`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

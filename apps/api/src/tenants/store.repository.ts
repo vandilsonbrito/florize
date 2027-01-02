@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction, Transaction } from '../shared/database/database.service.js';
+import type { StoreSettingsInput } from './store-settings.schema.js';
 
 /** What the owner sees and changes in the settings of the store. */
 export interface StoreSettings {
@@ -10,6 +11,8 @@ export interface StoreSettings {
   timezone: string;
   maxAdvanceDays: number;
   isPublished: boolean;
+  logoPhotoId: string | null;
+  brandColor: string;
 }
 
 /** What the publication rule reads from the store itself. */
@@ -61,6 +64,8 @@ const SETTINGS = {
   timezone: true,
   maxAdvanceDays: true,
   isPublished: true,
+  logoPhotoId: true,
+  brandColor: true,
 } as const;
 
 /** `tenants` has no row-level security: it is read before the store is known. */
@@ -113,7 +118,7 @@ export class StoreRepository {
 
   updateSettings(
     { client, tenantId }: TenantTransaction,
-    data: Omit<StoreSettings, 'isPublished'>,
+    data: StoreSettingsInput,
   ): Promise<StoreSettings> {
     return client.tenant.update({ where: { id: tenantId }, data, select: SETTINGS });
   }

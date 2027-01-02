@@ -18,6 +18,8 @@ model Tenant {
   minLeadHours      Int                  @default(2) @map("min_lead_hours")
   maxAdvanceDays    Int                  @default(30) @map("max_advance_days")
   isPublished       Boolean              @default(false) @map("is_published")
+  logoPhotoId       String?              @map("logo_photo_id") @db.Uuid
+  brandColor        String               @default("rose") @map("brand_color")
   createdAt         DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
   memberships       Membership[]
   invitations       Invitation[]

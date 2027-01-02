@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { optionalText } from '../shared/http/required-text.js';
+import { BRAND_COLORS } from './brand-colors.js';
 import { BRAZIL_TIMEZONES } from './brazil-timezones.js';
 import { slug, storeName } from './store.schemas.js';
 
@@ -19,7 +20,10 @@ const maxAdvanceDays = z
   .min(1, { error: 'OUT_OF_RANGE', abort: true })
   .max(365, 'OUT_OF_RANGE');
 
-/** The six fields of the screen. Anything else is dropped, such as the lead time. */
+// One spelling for each id: it is compared with the saved one and used in the path of a file.
+const logoPhotoId = z.uuid('INVALID_PHOTO').transform((value) => value.toLowerCase());
+
+/** The fields of the screen. Anything else is dropped, such as the lead time. */
 export const storeSettingsSchema = z.object({
   name: storeName,
   slug,
@@ -27,6 +31,9 @@ export const storeSettingsSchema = z.object({
   pickupAddress: optionalText(200),
   timezone: z.enum(BRAZIL_TIMEZONES, { error: 'INVALID_TIMEZONE' }),
   maxAdvanceDays,
+  // Absent keeps what is saved; `null` removes the logo.
+  logoPhotoId: logoPhotoId.nullable().optional(),
+  brandColor: z.enum(BRAND_COLORS, { error: 'INVALID_COLOR' }).optional(),
 });
 
 export type StoreSettingsInput = z.infer<typeof storeSettingsSchema>;
