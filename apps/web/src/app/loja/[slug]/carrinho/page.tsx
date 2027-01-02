@@ -1,7 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import { IconButton } from '../../../../components/icon-button/icon-button';
-import { Logo } from '../../../../components/logo/logo';
+import { StoreFrame } from '../../../../components/store-frame/store-frame';
 import { readStore } from '../read-store';
 import { CartView } from './cart-view';
 import { readSuggestions } from './read-suggestions';
@@ -25,13 +23,14 @@ export default async function CartPage({
   const from = typeof de === 'string' && PRODUCT_ID.test(de) ? `/produtos/${de}` : '';
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <IconButton href={`/loja/${slug}${from}`} label="Voltar" icon={<ArrowLeft />} />
-        <span className={styles.heading}>Carrinho</span>
-        <Logo variant="simbolo" height={32} />
-      </header>
-      <CartView slug={slug} storeId={store.id} suggestions={await readSuggestions(slug)} />
-    </div>
+    <StoreFrame
+      slug={slug}
+      store={store}
+      back={{ href: `/loja/${slug}${from}`, label: 'Voltar', title: 'Carrinho' }}
+    >
+      <div className={styles.page}>
+        <CartView slug={slug} storeId={store.id} suggestions={await readSuggestions(slug)} />
+      </div>
+    </StoreFrame>
   );
 }

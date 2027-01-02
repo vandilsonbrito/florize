@@ -288,10 +288,10 @@ T21
 
 **Done when**:
 
-- [ ] Uma logo de 2000 × 100 px e outra de 100 × 2000 px cabem sem deformar
-- [ ] Um nome de 80 letras não cobre o menu nem o carrinho
-- [ ] Uma logo que não carrega dá lugar ao nome
-- [ ] A verificação `full` passa
+- [x] Uma logo de 2000 × 100 px e outra de 100 × 2000 px cabem sem deformar
+- [x] Um nome de 80 letras não cobre o menu nem o carrinho
+- [x] Uma logo que não carrega dá lugar ao nome
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -306,10 +306,10 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
-- [ ] O teste de velocidade mede a página com logo
-- [ ] A foto do topo sai de `apps/web`, e continua em `docs/design`
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
+- [x] O teste de velocidade mede a página com logo
+- [x] A foto do topo sai de `apps/web`, e continua em `docs/design`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -324,9 +324,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/arranjo-computador.png` e `.specs/features/marca-da-loja/captures/arranjo-celular.png`
-- [ ] O teste da coluna de 560 px passa a exigir as duas colunas
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/arranjo-computador.png` e `.specs/features/marca-da-loja/captures/arranjo-celular.png`
+- [x] O teste da coluna de 560 px passa a exigir as duas colunas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -78,8 +78,8 @@
 }
 
 .dragging {
-  border-color: var(--rosa-antigo);
-  background: var(--rosa-nevoa);
+  border-color: var(--destaque);
+  background: var(--destaque-nevoa);
 }
 
 .pickerIcon {
@@ -141,5 +141,5 @@
 }
 
 .bar {
-  background: var(--rosa-antigo);
+  background: var(--destaque);
 }

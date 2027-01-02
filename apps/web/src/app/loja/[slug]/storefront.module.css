@@ -1,20 +1,22 @@
 .page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   font-size: 16px;
 }
 
 .products {
-  padding: var(--espaco-32) var(--espaco-20) var(--espaco-48);
-  background: var(--rosa-nevoa);
+  padding: var(--espaco-32) var(--espaco-20) 56px;
 }
 
 .content {
-  max-width: 1088px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .sectionTitle {
   margin: 0 0 var(--espaco-24);
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -32,27 +34,39 @@
 }
 
 .footer {
-  padding: var(--espaco-32) var(--espaco-20);
+  margin-top: auto;
+  padding: 28px var(--espaco-20);
+  border-top: 1px solid var(--linha);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.footerLines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-8);
+}
+
+.footerLines p {
+  margin: 0;
 }
 
 .storeName {
-  margin: 0;
-  font-size: 18px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .address {
   display: flex;
-  gap: var(--espaco-12);
-  margin: var(--espaco-12) 0 var(--espaco-4);
+  gap: 10px;
   overflow-wrap: anywhere;
 }
 
 .address svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .talk {
@@ -61,19 +75,36 @@
   min-height: 44px;
   color: var(--destaque-texto);
   font-weight: 600;
+  text-decoration: none;
+}
+
+.madeWith {
+  color: var(--texto-suave);
+  font-size: 14px;
 }
 
 @media (min-width: 900px) {
   .products {
-    padding: 84px var(--espaco-96) var(--espaco-96);
+    padding: var(--espaco-48) var(--espaco-32) 80px;
   }
 
   .sectionTitle {
-    margin-bottom: var(--espaco-48);
-    font-size: 34px;
+    font-size: 30px;
   }
 
   .footer {
-    padding: var(--espaco-32) var(--espaco-96);
+    padding-inline: var(--espaco-32);
+  }
+
+  .footerLines {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-12) var(--espaco-32);
+  }
+
+  /* Stronger than the rule that takes the margins of the lines away. */
+  .footerLines .madeWith {
+    margin-left: auto;
   }
 }

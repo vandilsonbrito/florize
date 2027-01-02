@@ -1,9 +1,9 @@
 'use client';
 
 import { ShoppingBag } from 'lucide-react';
-import { IconButton } from '../../../components/icon-button/icon-button';
-import { countArrangements, describeArrangements } from '../../../lib/cart/cart';
-import { useCart } from '../../../lib/cart/use-cart';
+import { IconButton } from '../icon-button/icon-button';
+import { countArrangements, describeArrangements } from '../../lib/cart/cart';
+import { useCart } from '../../lib/cart/use-cart';
 import styles from './cart-link.module.css';
 
 function describeLink(count: number): string {

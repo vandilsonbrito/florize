@@ -1,30 +1,13 @@
 .page {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  width: 100%;
   max-width: 560px;
-  min-height: 100dvh;
   margin: 0 auto;
   font-size: 16px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-4);
-  min-height: 60px;
-  padding: var(--espaco-8) var(--espaco-16) var(--espaco-8) 6px;
-}
-
-.header img {
-  flex: none;
-}
-
-.heading {
-  flex: 1;
-  font-size: 17px;
-  font-weight: 600;
 }
 
 .main {
@@ -75,14 +58,14 @@
   margin: var(--espaco-16) 0 0;
   padding: var(--espaco-16);
   border-radius: var(--raio-cartao);
-  background: var(--rosa-claro);
+  background: var(--destaque-fundo);
 }
 
 .slots svg {
   flex: none;
   width: 22px;
   height: 22px;
-  color: var(--rosa-antigo);
+  color: var(--destaque);
 }
 
 .footer {
@@ -131,8 +114,8 @@
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--rosa-claro);
-  color: var(--rosa-antigo);
+  background: var(--destaque-fundo);
+  color: var(--destaque);
 }
 
 .emptyIcon svg {

@@ -1,7 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import { IconButton } from '../../../../components/icon-button/icon-button';
-import { Logo } from '../../../../components/logo/logo';
+import { StoreFrame } from '../../../../components/store-frame/store-frame';
 import { readLostTime } from '../../../../lib/lost-time';
 import { readStore } from '../read-store';
 import { ScheduleView } from './schedule-view';
@@ -21,13 +19,15 @@ export default async function SchedulePage({
   const store = await readStore(slug);
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <IconButton href={`/loja/${slug}/carrinho`} label="Voltar" icon={<ArrowLeft />} />
-        <span className={styles.heading}>Entrega e horário</span>
-        <Logo variant="simbolo" height={32} />
-      </header>
-      <ScheduleView slug={slug} store={store} lost={lost} />
-    </div>
+    <StoreFrame
+      slug={slug}
+      store={store}
+      current="Horários"
+      back={{ href: `/loja/${slug}/carrinho`, label: 'Voltar', title: 'Entrega e horário' }}
+    >
+      <div className={styles.page}>
+        <ScheduleView slug={slug} store={store} lost={lost} />
+      </div>
+    </StoreFrame>
   );
 }

@@ -815,7 +815,8 @@ describe('the choice of the day and the time', () => {
     expect(await page.getByRole('button', { name: 'Tentar de novo' }).count()).toBe(1);
     expect(await findTalk(page).count()).toBe(1);
     expect(await findUse(page).count()).toBe(0);
-    expect(await page.getByRole('link', { name: 'Voltar' }).count()).toBe(1);
+    // From 900 px on, the menu of the store takes the place of the arrow (MARC-50).
+    expect(await page.getByRole('link', { name: 'Voltar' }).count()).toBe(width < 900 ? 1 : 0);
     await expectUsable(page, `the failure at ${width} px`);
   });
 

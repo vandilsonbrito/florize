@@ -17,6 +17,9 @@ export interface FakeStore {
   phone: string;
   /** `null` with the pickup off or without an address, as the api sends it. */
   pickupAddress: string | null;
+  logoUrl: string | null;
+  /** The name of one of the colours of the store, as `leaf`. */
+  brandColor: string;
   isDeliveryOffered: boolean;
   isPaymentSimulated: boolean;
   /** The active delivery areas. */
@@ -41,6 +44,8 @@ export const publishedStores = () =>
         name: 'Casa Jacinta',
         phone: '41999990000',
         pickupAddress: null,
+        logoUrl: null,
+        brandColor: 'rose',
         isDeliveryOffered: true,
         isPaymentSimulated: false,
         areas: [
@@ -114,8 +119,18 @@ export function answerStorefront(stores: Map<string, FakeStore>, route: string) 
     return answerCep(store, resource, url.searchParams.get('cep') ?? '');
   }
   if (!resource) {
-    const { id, name, phone, pickupAddress, isDeliveryOffered, isPaymentSimulated } = store;
-    const body = { id, name, phone, pickupAddress, isDeliveryOffered, isPaymentSimulated };
+    const { id, name, phone, pickupAddress, logoUrl, brandColor } = store;
+    const { isDeliveryOffered, isPaymentSimulated } = store;
+    const brand = { logoUrl, brandColor };
+    const body = {
+      id,
+      name,
+      phone,
+      pickupAddress,
+      ...brand,
+      isDeliveryOffered,
+      isPaymentSimulated,
+    };
     return { status: 200, body };
   }
 

@@ -223,12 +223,66 @@ describe('the page of an arrangement', () => {
     expect((await missing.boundingBox())!.width).toBe(390);
   });
 
-  it('VITR-51 keeps to a column of 560 px in the middle of a wide screen', async () => {
+  const findAdd = (page: Page) => page.getByRole('button', { name: /^Adicionar ao carrinho/ });
+  const boxesOf = async (page: Page) => ({
+    back: await page.getByRole('link', { name: 'Voltar para a loja' }).boundingBox(),
+    photos: (await findPhotos(page).boundingBox())!,
+    title: (await findTitle(page).boundingBox())!,
+    add: (await findAdd(page).boundingBox())!,
+  });
+
+  it.each([900, 1280, 1920])(
+    'MARC-48 MARC-40 puts the photo beside the rest on a window of %i px',
+    async (width) => {
+      const page = await open({ width });
+
+      const { back, photos, title, add } = await boxesOf(page);
+
+      expect(title.x).toBeGreaterThan(photos.x + photos.width);
+      expect(add.x).toBe(title.x);
+      expect(title.y).toBeLessThan(photos.y + photos.height);
+      expect(photos.width).toBeCloseTo(photos.height, 0);
+      expect(back!.y + back!.height).toBeLessThanOrEqual(photos.y);
+      expect(back!.x).toBe(photos.x);
+      expect(await scrollWidth(page)).toBe(width);
+    },
+  );
+
+  it('MARC-40 takes the widths of the design on a window of 1280 px', async () => {
     const page = await open({ width: 1280 });
 
-    const box = (await findMain(page).boundingBox())!;
+    const { photos, title, add } = await boxesOf(page);
 
-    expect([box.x, box.width]).toEqual([360, 560]);
-    expect((await findPhotos(page).boundingBox())!.width).toBe(560);
+    expect([photos.x, Math.round(photos.width)]).toEqual([80, 553]);
+    expect([Math.round(title.x), Math.round(add.width)]).toEqual([697, 503]);
+  });
+
+  it.each([320, 390, 899])(
+    'MARC-49 MARC-41 puts the rest after the photo on a window of %i px',
+    async (width) => {
+      const page = await open({ width });
+
+      const { photos, title, add } = await boxesOf(page);
+
+      expect(title.y).toBeGreaterThanOrEqual(photos.y + photos.height);
+      expect(add.y).toBeGreaterThan(title.y);
+      expect(photos.width / photos.height).toBeCloseTo(4 / 5, 2);
+      expect(photos.width).toBe(Math.min(width, 560));
+      expect(await scrollWidth(page)).toBe(width);
+    },
+  );
+
+  it('MARC-60 moves the focus through the photos and then the options', async () => {
+    const page = await open({ width: 1280 });
+    const targets = [findNext(page), page.getByRole('button', { name: /^Aumentar/ })];
+
+    await tabTo(page, targets[0]!);
+    await tabTo(page, targets[1]!);
+
+    expect(
+      await findTitle(page).evaluate(
+        (title) => !!(document.activeElement!.compareDocumentPosition(title) & 2),
+      ),
+    ).toBe(true);
   });
 });

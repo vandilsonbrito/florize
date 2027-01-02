@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import styles from './storefront.module.css';
+import { joinClasses } from '../../../lib/join-classes';
 import { whatsappAddress } from '../../../lib/whatsapp-address';
 
 interface StoreFooterProps {
@@ -12,7 +13,7 @@ interface StoreFooterProps {
 export function StoreFooter({ name, phone, pickupAddress }: StoreFooterProps) {
   return (
     <footer className={styles.footer}>
-      <div className={styles.content}>
+      <div className={joinClasses(styles.content, styles.footerLines)}>
         <p className={styles.storeName}>{name}</p>
         {pickupAddress && (
           <p className={styles.address}>
@@ -25,6 +26,7 @@ export function StoreFooter({ name, phone, pickupAddress }: StoreFooterProps) {
             Falar com a loja
           </a>
         )}
+        <p className={styles.madeWith}>Feito com Florize</p>
       </div>
     </footer>
   );

@@ -223,7 +223,7 @@ describe('the page of a store', () => {
     it('VITR-10 VITR-56 shows the top of the page at once, and blocks in place of the list', async () => {
       const { page, status, release } = await openLoading();
 
-      await page.locator('#inicio picture img').waitFor();
+      await page.getByRole('link', { name: 'Comprar flores' }).waitFor();
       await page.getByRole('heading', { level: 1 }).waitFor();
       await page.getByRole('heading', { level: 2, name: 'Nossos arranjos' }).waitFor();
       expect(await status.count()).toBe(1);
@@ -367,7 +367,7 @@ describe('the page of a store', () => {
           await page
             .getByRole('heading', {
               level: 1,
-              name: /Flores na hora|Buquê de astromélias|carrinho/,
+              name: /Escolha o arranjo|Buquê de astromélias|carrinho/,
             })
             .waitFor();
         },
@@ -548,12 +548,12 @@ describe('the page of a store', () => {
 
   describe('the header, the top and the footer', () => {
     it.each([390, 1280])(
-      'VITR-07 shows the name of the store and the logo of Florize (%i px)',
+      'VITR-07 names the store on the tab and the footer (%i px)',
       async (width) => {
         const page = await open({ width });
 
         expect(await page.getByRole('contentinfo').innerText()).toContain('Casa Jacinta');
-        expect(await findHeader(page).getByRole('img', { name: 'Florize' }).isVisible()).toBe(true);
+        expect(await findHeader(page).getByText('Casa Jacinta').isVisible()).toBe(true);
         expect(await page.title()).toBe('Casa Jacinta');
       },
     );
@@ -652,7 +652,7 @@ describe('the page of a store', () => {
         const page = await open({ width });
 
         expect(await page.getByRole('contentinfo').innerText()).toMatch(
-          /^Casa Jacinta\s+Falar com a loja$/,
+          /^Casa Jacinta\s+Falar com a loja\s+Feito com Florize$/,
         );
         expect(await (await request(PATH)).text()).not.toContain('Camélias');
       },
@@ -673,7 +673,7 @@ describe('the page of a store', () => {
       const page = await open({ width: 390 });
 
       expect(await page.getByRole('contentinfo').innerText()).toMatch(
-        /^Casa Jacinta\s+Falar com a loja$/,
+        /^Casa Jacinta\s+Falar com a loja\s+Feito com Florize$/,
       );
     });
 
@@ -689,32 +689,124 @@ describe('the page of a store', () => {
       },
     );
 
-    it('VITR-69 gives every store the same top', async () => {
-      api.stores.set('outra', { ...api.stores.get(SLUG)!, id: 'outra', name: 'Outra' });
-      const read = async (path: string) => {
-        const page = await open({ path, width: 1280 });
-        const top = page.locator('#inicio');
-        return [await top.innerText(), await top.locator('img[alt=""]').getAttribute('src')];
-      };
+    const findTop = (page: Page) =>
+      page.locator('section').filter({ has: page.getByRole('heading', { level: 1 }) });
 
-      const first = await read(PATH);
+    it.each([390, 1280])(
+      'MARC-28 opens on the text and the buttons, without a photo or the old phrase (%i px)',
+      async (width) => {
+        const page = await open({ width });
 
-      expect(first[0]).toContain('Flores na hora que você marcar.');
-      expect(first[0]).toContain('Escolha o arranjo, o dia e o horário.');
-      expect(await read('/loja/outra')).toEqual(first);
+        expect(await findTitle(page).innerText()).toBe('Escolha o arranjo, o dia e o horário.');
+        const text = await findTop(page).innerText();
+        expect(text).toContain(
+          'Só aparecem horários em que a floricultura consegue preparar seu pedido.',
+        );
+        expect(text).not.toContain('Flores na hora que você marcar.');
+        expect(await findTop(page).locator('img, picture').count()).toBe(0);
+        expect(await (await request(PATH)).text()).not.toContain('buque-');
+      },
+    );
+
+    const boxOf = async (page: Page, name: string) =>
+      (await page.getByRole('link', { name }).boundingBox())!;
+
+    it('MARC-26 puts the buttons beside the text, on the light colour of the store', async () => {
+      api.stores.get(SLUG)!.brandColor = 'leaf';
+
+      const page = await open({ width: 1280 });
+      const title = (await findTitle(page).boundingBox())!;
+      const buy = await boxOf(page, 'Comprar flores');
+      const times = await boxOf(page, 'Ver horários');
+
+      expect(title.x).toBe(80);
+      expect(buy.x).toBeGreaterThan(title.x + title.width);
+      expect(times.y).toBe(buy.y);
+      const colourOf = (locator: ReturnType<typeof findTop>) =>
+        locator.evaluate((node) => getComputedStyle(node).backgroundColor);
+      expect(await colourOf(findTop(page))).not.toBe('rgba(0, 0, 0, 0)');
+      expect(await colourOf(findSection(page))).toBe('rgba(0, 0, 0, 0)');
+    });
+
+    it('MARC-27 stacks the text and two buttons of the same width on a phone', async () => {
+      const page = await open({ width: 390 });
+      const title = (await findTitle(page).boundingBox())!;
+      const buy = await boxOf(page, 'Comprar flores');
+      const times = await boxOf(page, 'Ver horários');
+
+      expect(title.x).toBe(20);
+      expect(buy.y).toBeGreaterThan(title.y + title.height);
+      expect(times.y).toBe(buy.y);
+      expect(times.width).toBe(buy.width);
+      expect(buy.width).toBe((390 - 40 - 12) / 2);
     });
 
     it.each([
-      [390, 'buque-celular'],
-      [1280, 'buque-astromelias'],
-    ])('VITR-56 downloads the photo of the top made for %i px', async (width, file) => {
-      const page = await open({ width });
+      ['MARC-26', 1280],
+      ['MARC-27', 390],
+    ])(
+      '%s shows each arrangement in 4 by 5, with the price under the name (%i px)',
+      async (_, width) => {
+        const page = await open({ width });
+        const card = findCards(page).first();
 
-      const source = await page.locator('#inicio picture img').evaluate((img) => {
-        return (img as HTMLImageElement).currentSrc;
+        const photo = (await card.locator('img').boundingBox())!;
+        const name = (await card.getByText('Buquê de astromélias').boundingBox())!;
+        const price = (await card.getByText('R$\u00a0189,00').boundingBox())!;
+
+        expect(photo.width / photo.height).toBeCloseTo(4 / 5, 2);
+        expect(price.y).toBeGreaterThanOrEqual(name.y + name.height);
+        expect(price.x).toBe(name.x);
+      },
+    );
+
+    it('MARC-07 uses a new logo and colour on the next page that is opened', async () => {
+      const before = await open();
+      expect(await before.locator('[data-brand="rose"]').count()).toBeGreaterThan(0);
+
+      Object.assign(api.stores.get(SLUG)!, {
+        logoUrl: 'https://logos.test/nova.png',
+        brandColor: 'blue',
+      });
+      const html = await (await request(PATH)).text();
+
+      expect(html).toContain('data-brand="blue"');
+      expect(html).toContain('src="https://logos.test/nova.png"');
+      expect(html).not.toContain('data-brand="rose"');
+    });
+
+    it('MARC-38 gives each store only its own logo and colour', async () => {
+      const own = api.stores.get(SLUG)!;
+      Object.assign(own, { logoUrl: 'https://logos.test/casa.png', brandColor: 'leaf' });
+      api.stores.set('outra', {
+        ...own,
+        id: 'outra',
+        name: 'Outra',
+        logoUrl: 'https://logos.test/outra.png',
+        brandColor: 'wine',
       });
 
-      expect(source).toContain(file);
+      const first = await (await request(PATH)).text();
+      const second = await (await request('/loja/outra')).text();
+
+      expect(first).toContain('data-brand="leaf"');
+      expect(first).toContain('https://logos.test/casa.png');
+      expect(first).not.toMatch(/outra\.png|data-brand="wine"/);
+      expect(second).toContain('data-brand="wine"');
+      expect(second).toContain('https://logos.test/outra.png');
+      expect(second).not.toMatch(/casa\.png|data-brand="leaf"/);
+    });
+
+    it('MARC-80 keeps the message and the way to try again when the arrangements fail', async () => {
+      api.answer(GET_PRODUCTS, { status: 500 });
+      const page = await browser.openPage({ path: PATH });
+      pages.push(page);
+
+      await page.getByRole('heading', { name: 'Não foi possível carregar os arranjos' }).waitFor();
+      api.followContractOn(GET_PRODUCTS);
+      await page.getByRole('button', { name: 'Tentar de novo' }).click();
+
+      await findCards(page).first().waitFor();
     });
   });
   describe('the next time', () => {
@@ -787,7 +879,9 @@ describe('the page of a store', () => {
 
       expect(await findLine(page).count()).toBe(0);
       expect(await findSection(page).getByRole('listitem').count()).toBeGreaterThan(0);
-      expect(await page.getByRole('heading', { level: 1 }).innerText()).toContain('Flores na hora');
+      expect(await page.getByRole('heading', { level: 1 }).innerText()).toContain(
+        'Escolha o arranjo',
+      );
     });
 
     it('HORA-70 has no line without a possible time up to the limit', async () => {

@@ -1,7 +1,7 @@
 .form {
   display: flex;
-  flex: 1;
   flex-direction: column;
+  gap: var(--espaco-20);
 }
 
 .quantity {
@@ -9,22 +9,20 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--espaco-16);
-  padding: 0 var(--espaco-20);
   font-weight: 600;
 }
 
 .limit {
-  margin: var(--espaco-12) 0 0;
-  padding: 0 var(--espaco-20);
+  margin: 0;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-16);
-  margin-top: var(--espaco-24);
-  padding: var(--espaco-24) var(--espaco-20);
-  background: var(--rosa-claro);
+  gap: var(--espaco-12);
+  padding: var(--espaco-20);
+  border-radius: var(--raio-cartao);
+  background: var(--destaque-fundo);
 }
 
 .cardTitle {
@@ -34,22 +32,14 @@
   letter-spacing: -0.02em;
 }
 
-/* The design explains the field in the place of its name. */
-.card label {
-  font-size: 16px;
-  font-weight: 400;
-}
-
 .card textarea {
+  height: 112px;
   border-radius: var(--raio-cartao);
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .footer {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-12);
-  margin-top: auto;
-  padding: var(--espaco-16) var(--espaco-20) var(--espaco-24);
-  border-top: 1px solid var(--linha);
 }

@@ -1,7 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import { IconButton } from '../../../../components/icon-button/icon-button';
-import { Logo } from '../../../../components/logo/logo';
+import { StoreFrame } from '../../../../components/store-frame/store-frame';
 import { readSuggestions } from '../carrinho/read-suggestions';
 import { readStore } from '../read-store';
 import { CustomerView } from './customer-view';
@@ -14,13 +12,14 @@ export default async function CustomerDataPage({ params }: { params: Promise<{ s
   const store = await readStore(slug);
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <IconButton href={`/loja/${slug}/horario`} label="Voltar" icon={<ArrowLeft />} />
-        <span className={styles.heading}>Seus dados</span>
-        <Logo variant="simbolo" height={32} />
-      </header>
-      <CustomerView slug={slug} store={store} suggestions={await readSuggestions(slug)} />
-    </div>
+    <StoreFrame
+      slug={slug}
+      store={store}
+      back={{ href: `/loja/${slug}/horario`, label: 'Voltar', title: 'Seus dados' }}
+    >
+      <div className={styles.page}>
+        <CustomerView slug={slug} store={store} suggestions={await readSuggestions(slug)} />
+      </div>
+    </StoreFrame>
   );
 }
