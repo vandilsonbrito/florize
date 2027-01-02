@@ -63,6 +63,13 @@ describe('the orders of a date', () => {
     );
   }
 
+  it('PEDI-104 lists the orders of a store that is no longer published', async () => {
+    await buy();
+    await shop.query('UPDATE tenants SET is_published = false');
+
+    expect((await readBody()).totalItems).toBe(1);
+  });
+
   it('PEDI-14 gives what the line of an order shows, with its time', async () => {
     await buy(
       shop.purchase({
