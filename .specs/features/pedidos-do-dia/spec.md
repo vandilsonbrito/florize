@@ -447,6 +447,8 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | `painel-02-pedidos-do-dia` e `painel-03-detalhe-do-pedido`: papel "dona" e menu sem "Sair" | "Dona ou dono" e botão "Sair", definidos em `cadastro-e-login` | y - AD-024 |
 | `painel-03-detalhe-do-pedido`: botões "Cancelar pedido" e "Imprimir ficha e cartão" | Não aparecem na primeira entrega | y - AD-058 |
 | `painel-03-detalhe-do-pedido`: "pelo Asaas" na linha "Pagamento confirmado" do histórico | Só data e hora enquanto o pagamento é simulado | y - AD-057 |
+| `estado-painel-dia-sem-pedidos`: só o aviso | A data, as setas, "Hoje" e "Atualizar" continuam acima do aviso | y - AD-059 |
+| `estado-painel-situacao-ja-alterada`: só aviso, situação e linha do tempo | "Voltar aos pedidos" e o detalhe do pedido continuam na tela | y - AD-059 |
 
 ## Sources
 

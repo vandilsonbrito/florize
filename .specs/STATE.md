@@ -466,4 +466,12 @@
 - **Date**: 2027-01-01
 - **Status**: active
 
+### AD-059 (active)
+- **Decision**: No painel de pedidos, o dia sem pedidos mantém a data, as setas, "Hoje" e "Atualizar" acima do aviso. O pedido que outra pessoa já mudou mantém "Voltar aos pedidos" e o detalhe abaixo da linha do tempo.
+- **Reason**: Sem as setas, a pessoa fica presa no dia vazio. Com o detalhe, ela continua trabalhando sem reabrir o pedido. Resposta do usuário: "sim, pode registrar as duas".
+- **Trade-off**: As duas telas mostram mais do que as capturas.
+- **Scope**: pedidos-do-dia
+- **Date**: 2027-01-01
+- **Status**: active
+
 ## Handoff
