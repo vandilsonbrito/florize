@@ -1,13 +1,16 @@
 'use client';
 
 import { CloudOff, RefreshCw } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button } from '../../../components/button/button';
 import { FilterGroup } from '../../../components/filter-group/filter-group';
 import { Loading, Skeleton } from '../../../components/loading/loading';
 import { ScreenState } from '../../../components/screen-state/screen-state';
+import { Toast } from '../../../components/toast/toast';
 import { formatClock, formatLongDate } from '../../../lib/date-texts';
 import { useList } from '../../../lib/use-list';
+import { AdvanceButton } from './advance-button';
+import { getAdvanceStep } from './advance-texts';
 import { DayNavigation } from './day-navigation';
 import {
   countByFilter,
@@ -19,8 +22,11 @@ import {
 } from './day-orders';
 import { EmptyDay } from './empty-day';
 import styles from './orders.module.css';
+import { getCodeId } from './orders-table';
 import { PrepareSummary } from './prepare-summary';
+import { RefusalNotice } from './refusal-notice';
 import { TimeGroup } from './time-group';
+import { useAdvanceOrder } from './use-advance-order';
 
 // The summary and two times, with their heights.
 const BLOCKS = ['76px', '220px', '220px'];
@@ -32,6 +38,7 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
   );
   // Here, and not with the list, so that "Atualizar" keeps the filter.
   const [filter, setFilter] = useState<FilterId>('all');
+  const { orders, renderAction, refusal, toast, dismissToast } = useListAdvance(items);
   const updatedAt =
     loadedAt === null ? null : formatClock(new Date(loadedAt).toISOString(), timezone);
   const title = formatLongDate(date);
@@ -58,7 +65,8 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
               </Button>
             </div>
           </header>
-          {!items || isLoading ? (
+          <RefusalNotice refusal={refusal} timezone={timezone} namesTheOrder />
+          {!orders || isLoading ? (
             <Loading label="Carregando pedidos">
               {BLOCKS.map((height, index) => (
                 <Skeleton key={index} height={height} />
@@ -66,7 +74,8 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
             </Loading>
           ) : (
             <DayContent
-              orders={items}
+              orders={orders}
+              renderAction={renderAction}
               filter={filter}
               onFilter={setFilter}
               date={date}
@@ -76,8 +85,43 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
           )}
         </>
       )}
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   );
+}
+
+/** The orders of the list, with what changed since they came, and the button of each one. */
+function useListAdvance(items: DayOrder[] | null) {
+  const { advance, isSending, ...outcome } = useAdvanceOrder();
+  const [changes, setChanges] = useState<Record<string, Pick<DayOrder, 'status' | 'version'>>>({});
+
+  // A list asked again may already be newer than what is kept here.
+  const orders =
+    items &&
+    items.map((order) => {
+      const change = changes[order.id];
+      return change && change.version > order.version ? { ...order, ...change } : order;
+    });
+
+  const renderAction = (order: DayOrder) => {
+    const step = getAdvanceStep(order.status, order.fulfillment, 'list');
+    if (!step) return null;
+    return (
+      <AdvanceButton
+        step={step}
+        variant={step.next === 'ready' ? 'primary' : 'secondary'}
+        saving={isSending(order.id)}
+        aria-describedby={getCodeId(order.id)}
+        onClick={() =>
+          void advance(order, step.next, ({ status, version }) =>
+            setChanges((before) => ({ ...before, [order.id]: { status, version } })),
+          )
+        }
+      />
+    );
+  };
+
+  return { orders, renderAction, ...outcome };
 }
 
 interface DayContentProps {
@@ -87,9 +131,11 @@ interface DayContentProps {
   date: string;
   title: string;
   timezone: string;
+  renderAction(order: DayOrder): ReactNode;
 }
 
-function DayContent({ orders, filter, onFilter, date, title, timezone }: DayContentProps) {
+function DayContent(props: DayContentProps) {
+  const { orders, filter, onFilter, date, title, timezone, renderAction } = props;
   if (!orders.length) return <EmptyDay date={date} title={title} />;
   const groups = groupBySlot(filterOrders(orders, filter));
 
@@ -104,7 +150,12 @@ function DayContent({ orders, filter, onFilter, date, title, timezone }: DayCont
       />
       {!groups.length && <p>Não há pedidos nessa situação.</p>}
       {groups.map((group) => (
-        <TimeGroup key={group.slot.id} group={group} timezone={timezone} />
+        <TimeGroup
+          key={group.slot.id}
+          group={group}
+          timezone={timezone}
+          renderAction={renderAction}
+        />
       ))}
     </>
   );

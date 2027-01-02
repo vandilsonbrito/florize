@@ -1,11 +1,17 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { CapacityIndicator } from '../../../components/capacity-indicator/capacity-indicator';
 import { formatWindow } from '../../../lib/date-texts';
-import type { SlotGroup } from './day-orders';
+import type { DayOrder, SlotGroup } from './day-orders';
 import { OrdersTable } from './orders-table';
 import styles from './orders.module.css';
 
-export function TimeGroup({ group, timezone }: { group: SlotGroup; timezone: string }) {
+interface TimeGroupProps {
+  group: SlotGroup;
+  timezone: string;
+  renderAction(order: DayOrder): ReactNode;
+}
+
+export function TimeGroup({ group, timezone, renderAction }: TimeGroupProps) {
   const { slot, isFull, orders } = group;
   const titleId = useId();
   const time = formatWindow(slot.startsAt, slot.endsAt);
@@ -17,7 +23,12 @@ export function TimeGroup({ group, timezone }: { group: SlotGroup; timezone: str
         <CapacityIndicator occupied={slot.reserved} total={slot.capacity} countsWhenFull />
         {isFull && <strong className={styles.full}>Esgotado</strong>}
       </header>
-      <OrdersTable label={`Pedidos das ${time}`} orders={orders} timezone={timezone} />
+      <OrdersTable
+        label={`Pedidos das ${time}`}
+        orders={orders}
+        timezone={timezone}
+        renderAction={renderAction}
+      />
     </section>
   );
 }

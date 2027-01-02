@@ -8,6 +8,7 @@ import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fak
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
 import {
   answerPayment,
+  advanceOrder,
   listDayOrders,
   readOrder,
   ORDER_TOKEN,
@@ -368,6 +369,9 @@ export class FakeApi {
           return listDayOrders(this.dayOrders, route);
         }
         if (route.startsWith('GET /api/v1/store/orders/')) return readOrder(this.orders, route);
+        if (route.startsWith('POST /api/v1/store/orders/')) {
+          return advanceOrder(this.orders, this.dayOrders, route, body);
+        }
         if (route.startsWith('GET /api/v1/store/areas/lookup?')) {
           return lookupCep(this.areas, this.pickup, route);
         }

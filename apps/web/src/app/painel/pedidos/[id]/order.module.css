@@ -39,6 +39,10 @@
   background: var(--cinza-claro);
 }
 
+.action {
+  margin-left: auto;
+}
+
 .columns {
   display: flex;
   flex-wrap: wrap;

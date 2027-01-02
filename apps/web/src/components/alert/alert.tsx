@@ -18,10 +18,11 @@ export interface AlertProps {
   title: string;
   children?: ReactNode;
   actions?: ReactNode;
+  /** In place of the one of the tone. */
+  icon?: LucideIcon;
 }
 
-export function Alert({ tone, title, children, actions }: AlertProps) {
-  const Icon = ICONS[tone];
+export function Alert({ tone, title, children, actions, icon: Icon = ICONS[tone] }: AlertProps) {
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}

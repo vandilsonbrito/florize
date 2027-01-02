@@ -133,3 +133,13 @@
 .recipient > div {
   min-width: 0;
 }
+
+.notice:empty {
+  /* Out of the way, and still in the page for screen readers. */
+  margin-top: calc(-1 * var(--espaco-20));
+}
+
+.arrow {
+  margin-left: var(--espaco-8);
+  vertical-align: middle;
+}

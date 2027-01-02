@@ -347,20 +347,20 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-36 | P1: Avançar a situação do pedido | T6 | Pending |
 | PEDI-37 | P1: Avançar a situação do pedido | T6 | Pending |
 | PEDI-38 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-39 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-39 | P1: Avançar a situação do pedido | T12 | Done |
 | PEDI-40 | P1: Avançar a situação do pedido | T6 | Pending |
 | PEDI-41 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-42 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-42 | P1: Avançar a situação do pedido | T12 | Done |
 | PEDI-43 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-44 | P1: Avançar a situação do pedido | T12 | Pending |
-| PEDI-45 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-44 | P1: Avançar a situação do pedido | T12 | Done |
+| PEDI-45 | P1: Avançar a situação do pedido | T12 | Done |
 | PEDI-46 | P1: Avançar a situação do pedido | - | Later |
 | PEDI-47 | P1: Avançar a situação do pedido | - | Later |
 | PEDI-48 | P1: Avançar a situação do pedido | - | Later |
-| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
+| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
 | PEDI-50 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
-| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
-| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Pending |
+| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
+| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
 | PEDI-53 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
 | PEDI-54 | P1: Não aplicar mudança feita sobre tela antiga | - | Later |
 | PEDI-55 | P1: Cancelar e estornar | - | Later |
@@ -406,7 +406,7 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-95 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-96 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-98 | P1: Avançar a situação do pedido | T12 | Pending |
+| PEDI-98 | P1: Avançar a situação do pedido | T12 | Done |
 | PEDI-99 | P1: Tentar o estorno de novo | - | Later |
 | PEDI-100 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-101 | P2: Imprimir a ficha e o cartão | - | Later |

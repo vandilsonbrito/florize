@@ -224,3 +224,28 @@ export const designOrder = (): Order => ({
     { status: 'pending_payment', at: '2027-05-06T16:12:00.000Z', actorName: null },
   ],
 });
+
+/** Takes the order one step further, as the api does. It does not check the paths of the api. */
+export function advanceOrder(
+  orders: Map<string, Order>,
+  days: Map<string, DayOrder[]>,
+  route: string,
+  body: string,
+) {
+  const id = route.split('/').at(-2)!;
+  const order = orders.get(id) ?? [...days.values()].flat().find((one) => one.id === id);
+  if (!order) return { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+
+  const sent = JSON.parse(body) as { version: number; status: OrderStatus };
+  // The list and the order of the fake are apart, so only one of them knows the latest version.
+  if (sent.version < order.version) {
+    return { status: 409, body: { code: 'ORDER_CHANGED', message: 'Order changed' } };
+  }
+  order.status = sent.status;
+  order.version += 1;
+  if ('history' in order) {
+    const at = new Date().toISOString();
+    order.history.unshift({ status: sent.status, at, actorName: 'Marina Lopes' });
+  }
+  return { status: 200, body: order };
+}

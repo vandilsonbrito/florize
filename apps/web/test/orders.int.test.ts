@@ -101,13 +101,13 @@ describe('the orders of a day', () => {
     await waitForList(page);
 
     expect(await readRow(page, '1036')).toBe(
-      '1036 2 Buquê de astromélias Com cartão Paulo Reis Entrega, Centro Em preparo',
+      '1036 2 Buquê de astromélias Com cartão Paulo Reis Entrega, Centro Em preparo Marcar pronto',
     );
     expect(await readRow(page, '1033')).toBe(
-      '1033 2 Zínias do campo Marcos Tanaka Retirada Pronto',
+      '1033 2 Zínias do campo Marcos Tanaka Retirada Pronto Entregar',
     );
     expect(await readRow(page, '1042')).toBe(
-      '1042 2 Buquê de astromélias Zínias do campo Com cartão Célia Nogueira Entrega, Batel Confirmado',
+      '1042 2 Buquê de astromélias Zínias do campo Com cartão Célia Nogueira Entrega, Batel Confirmado Iniciar preparo',
     );
   });
 

@@ -48,3 +48,9 @@ export const todayIn = (timeZone: string): string => dateIn(new Date(), timeZone
 /** When something happened, in the time zone of the store, as "qui., 6 de maio, 13h15". */
 export const formatMoment = (instant: string, timeZone: string): string =>
   `${formatDate(dateIn(new Date(instant), timeZone))}, ${formatClock(instant, timeZone)}`;
+
+/** As `formatMoment`, and "hoje, 9h50" for what happened today. */
+export const formatRecentMoment = (instant: string, timeZone: string): string =>
+  dateIn(new Date(instant), timeZone) === todayIn(timeZone)
+    ? `hoje, ${formatClock(instant, timeZone)}`
+    : formatMoment(instant, timeZone);

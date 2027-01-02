@@ -280,7 +280,7 @@ T13
 **Gate**: full
 **Commit**: `feat(web): show an order`
 
-#### T12: Avançar pela lista e pelo detalhe
+#### T12: Avançar pela lista e pelo detalhe ✅
 
 **What**: Botões, aviso de 8 segundos, falha e pedido já alterado
 **Where**: `apps/web/src/app/painel/pedidos/use-advance-order.ts`
@@ -289,9 +289,9 @@ T13
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/pedidos-do-dia/captures/estado-painel-situacao-ja-alterada.png`
-- [ ] Dois toques enviam uma mudança
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/pedidos-do-dia/captures/estado-painel-situacao-ja-alterada.png`
+- [x] Dois toques enviam uma mudança
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
