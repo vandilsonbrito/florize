@@ -317,6 +317,7 @@ No dia do pedido, "hoje" entra no lugar da data (ACOM-39).
 | `vitrine-06b-pagamento-confirmado`: "As flores da Célia estão garantidas." | "As flores de Célia estão garantidas.", ou "Suas flores estão garantidas." quando o comprador é quem recebe | y - AD-024 |
 | `vitrine-06b-pagamento-confirmado` não mostra o nome da loja | Nome da loja em texto | y - AD-024 |
 | `vitrine-06b-pagamento-confirmado` não fala em simulação | Aviso "Pagamento simulado. Nada foi cobrado." enquanto o pagamento é simulado | y - AD-057 |
+| `vitrine-06b-pagamento-confirmado` mostra o e-mail inteiro do comprador | Parte do e-mail, como "ra•••@exemplo.com" | y - AD-063 |
 
 ## Sources
 

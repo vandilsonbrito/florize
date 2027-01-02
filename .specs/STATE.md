@@ -498,4 +498,12 @@
 - **Date**: 2027-01-02
 - **Status**: active
 
+### AD-063 (active)
+- **Decision**: A rota do pagamento e a tela de pedido confirmado mostram só parte do e-mail do comprador, como "ra•••@exemplo.com".
+- **Reason**: O link do pedido pode ser encaminhado, e com ele se chega a essa tela. Resposta do usuário às três opções (esconder parte, tirar, deixar como está): "1".
+- **Trade-off**: O comprador não confere o endereço inteiro nessa tela.
+- **Scope**: acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
 ## Handoff
