@@ -309,59 +309,59 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| PEDI-01 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-02 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-03 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-04 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-05 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-06 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-07 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-08 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-09 | P1: Ver o que preparar no dia | T10 | Done |
-| PEDI-10 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-11 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-12 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-13 | P1: Ver o que preparar no dia | T10 | Done |
-| PEDI-14 | P1: Ver o que preparar no dia | T4 | Pending |
-| PEDI-15 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-16 | P1: Ver o que preparar no dia | T10 | Done |
-| PEDI-17 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-18 | P1: Ver o que preparar no dia | T10 | Done |
-| PEDI-19 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-20 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-21 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-22 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-23 | P1: Ver o que preparar no dia | T4 | Pending |
-| PEDI-24 | P1: Ver o que preparar no dia | T4 | Pending |
-| PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-26 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-27 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-28 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-29 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-30 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-31 | P1: Abrir o detalhe do pedido | T5 | Pending |
-| PEDI-32 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-33 | P1: Abrir o detalhe do pedido | T5 | Pending |
-| PEDI-34 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-35 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-36 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-37 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-38 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-39 | P1: Avançar a situação do pedido | T12 | Done |
-| PEDI-40 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-41 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-42 | P1: Avançar a situação do pedido | T12 | Done |
-| PEDI-43 | P1: Avançar a situação do pedido | T6 | Pending |
-| PEDI-44 | P1: Avançar a situação do pedido | T12 | Done |
-| PEDI-45 | P1: Avançar a situação do pedido | T12 | Done |
+| PEDI-01 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-02 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-03 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-04 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-05 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-06 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-07 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-08 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-09 | P1: Ver o que preparar no dia | T10 | Verified |
+| PEDI-10 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-11 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-12 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-13 | P1: Ver o que preparar no dia | T10 | Verified |
+| PEDI-14 | P1: Ver o que preparar no dia | T4 | Verified |
+| PEDI-15 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-16 | P1: Ver o que preparar no dia | T10 | Verified |
+| PEDI-17 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-18 | P1: Ver o que preparar no dia | T10 | Verified |
+| PEDI-19 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-20 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-21 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-22 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-23 | P1: Ver o que preparar no dia | T4 | Verified |
+| PEDI-24 | P1: Ver o que preparar no dia | T4 | Verified |
+| PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-26 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-27 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-28 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-29 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-30 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-31 | P1: Abrir o detalhe do pedido | T5 | Verified |
+| PEDI-32 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-33 | P1: Abrir o detalhe do pedido | T5 | Verified |
+| PEDI-34 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-35 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-36 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-37 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-38 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-39 | P1: Avançar a situação do pedido | T12 | Verified |
+| PEDI-40 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-41 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-42 | P1: Avançar a situação do pedido | T12 | Verified |
+| PEDI-43 | P1: Avançar a situação do pedido | T6 | Verified |
+| PEDI-44 | P1: Avançar a situação do pedido | T12 | Verified |
+| PEDI-45 | P1: Avançar a situação do pedido | T12 | Verified |
 | PEDI-46 | P1: Avançar a situação do pedido | - | Later |
 | PEDI-47 | P1: Avançar a situação do pedido | - | Later |
 | PEDI-48 | P1: Avançar a situação do pedido | - | Later |
-| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
-| PEDI-50 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
-| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
-| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Done |
-| PEDI-53 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Pending |
+| PEDI-49 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Verified |
+| PEDI-50 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Verified |
+| PEDI-51 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Verified |
+| PEDI-52 | P1: Não aplicar mudança feita sobre tela antiga | T12 | Verified |
+| PEDI-53 | P1: Não aplicar mudança feita sobre tela antiga | T6 | Verified |
 | PEDI-54 | P1: Não aplicar mudança feita sobre tela antiga | - | Later |
 | PEDI-55 | P1: Cancelar e estornar | - | Later |
 | PEDI-56 | P1: Cancelar e estornar | - | Later |
@@ -393,37 +393,37 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-82 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-83 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-84 | P2: Imprimir a ficha e o cartão | - | Later |
-| PEDI-85 | Edge Cases | T5 | Pending |
-| PEDI-86 | Edge Cases | T6 | Pending |
-| PEDI-87 | Edge Cases | T4 | Pending |
-| PEDI-88 | Edge Cases | T9 | Done |
-| PEDI-89 | Edge Cases | T9 | Done |
+| PEDI-85 | Edge Cases | T5 | Verified |
+| PEDI-86 | Edge Cases | T6 | Verified |
+| PEDI-87 | Edge Cases | T4 | Verified |
+| PEDI-88 | Edge Cases | T9 | Verified |
+| PEDI-89 | Edge Cases | T9 | Verified |
 | PEDI-90 | P1: Ver o que preparar no dia | - | Later |
-| PEDI-91 | P1: Ver o que preparar no dia | T8 | Done |
+| PEDI-91 | P1: Ver o que preparar no dia | T8 | Verified |
 | PEDI-92 | P1: Ver o que preparar no dia | - | Later |
 | PEDI-93 | P1: Ver o que preparar no dia | - | Later |
-| PEDI-94 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-95 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-96 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Done |
-| PEDI-98 | P1: Avançar a situação do pedido | T12 | Done |
+| PEDI-94 | P1: Ver o que preparar no dia | T8 | Verified |
+| PEDI-95 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-96 | P1: Ver o que preparar no dia | T9 | Verified |
+| PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Verified |
+| PEDI-98 | P1: Avançar a situação do pedido | T12 | Verified |
 | PEDI-99 | P1: Tentar o estorno de novo | - | Later |
 | PEDI-100 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-101 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-102 | P2: Imprimir a ficha e o cartão | - | Later |
 | PEDI-103 | P2: Imprimir a ficha e o cartão | - | Later |
-| PEDI-104 | Edge Cases | T6 | Pending |
-| PEDI-105 | P1: Confirmar o pagamento na simulação | T7 | Done |
-| PEDI-106 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-107 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-108 | P1: Confirmar o pagamento na simulação | T3 | Pending |
-| PEDI-109 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-110 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-111 | P1: Confirmar o pagamento na simulação | T2 | Pending |
-| PEDI-112 | P1: Confirmar o pagamento na simulação | T7 | Done |
-| PEDI-113 | P1: Confirmar o pagamento na simulação | T7 | Done |
-| PEDI-114 | P1: Confirmar o pagamento na simulação | T7 | Done |
-| PEDI-115 | P1: Confirmar o pagamento na simulação | T7 | Done |
+| PEDI-104 | Edge Cases | T6 | Verified |
+| PEDI-105 | P1: Confirmar o pagamento na simulação | T7 | Verified |
+| PEDI-106 | P1: Confirmar o pagamento na simulação | T2 | Verified |
+| PEDI-107 | P1: Confirmar o pagamento na simulação | T2 | Verified |
+| PEDI-108 | P1: Confirmar o pagamento na simulação | T3 | Verified |
+| PEDI-109 | P1: Confirmar o pagamento na simulação | T2 | Verified |
+| PEDI-110 | P1: Confirmar o pagamento na simulação | T2 | Verified |
+| PEDI-111 | P1: Confirmar o pagamento na simulação | T2 | Verified |
+| PEDI-112 | P1: Confirmar o pagamento na simulação | T7 | Verified |
+| PEDI-113 | P1: Confirmar o pagamento na simulação | T7 | Verified |
+| PEDI-114 | P1: Confirmar o pagamento na simulação | T7 | Verified |
+| PEDI-115 | P1: Confirmar o pagamento na simulação | T7 | Verified |
 
 **Coverage:** 115 total, 73 na primeira entrega e em tarefas, 42 para depois (ver "Entregas")
 

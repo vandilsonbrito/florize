@@ -310,7 +310,7 @@ T13
 
 - [x] Uma entrega e uma retirada chegam a `completed`
 - [x] O axe não acha violação de nível AA nas telas novas
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -538,3 +538,9 @@ Proof: run integration | ✓ PEDI-114
 
 **C73** - IF a confirmação falha THEN a web SHALL manter a página de espera e dizer que não foi possível simular o pagamento. (PEDI-115, AC 11)
 Proof: run integration | ✓ PEDI-115
+
+---
+
+## Handoff
+
+**Walked:** passeio automatizado, no navegador, com web, api e banco reais (`orders-journey.int.test.ts`, em e9b76ff): compra de uma entrega e de uma retirada, simulação do pagamento, lista da data, recusa a uma janela antiga, entrega concluída pela lista, retirada pela página do pedido, histórico e data sem pedidos. Estados das capturas alcançados contra uma api falsa: lista de 7 de maio; pedido 1042; "Iniciar preparo" em uma tela antiga; "Atualizar" com falha; 11 de maio sem pedidos. Não houve passeio manual.
