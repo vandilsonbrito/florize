@@ -263,7 +263,7 @@ T13
 **Gate**: full
 **Commit**: `feat(web): filter the orders and change the date`
 
-#### T11: Mostrar o detalhe
+#### T11: Mostrar o detalhe ✅
 
 **What**: Itens, pessoas, valores e histórico
 **Where**: `apps/web/src/app/painel/pedidos/[id]/page.tsx`
@@ -272,9 +272,9 @@ T13
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/pedidos-do-dia/captures/painel-03-detalhe-do-pedido.png`, sem os botões de cancelar e imprimir
-- [ ] Pedido de outra loja mostra a página de não encontrado
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/pedidos-do-dia/captures/painel-03-detalhe-do-pedido.png`, sem os botões de cancelar e imprimir
+- [x] Pedido de outra loja mostra a página de não encontrado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

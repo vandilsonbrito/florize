@@ -1,0 +1,131 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espaco-12) var(--espaco-24);
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.when {
+  margin: var(--espaco-4) 0 0;
+  color: var(--texto-suave);
+}
+
+.when::first-letter {
+  text-transform: uppercase;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-12) var(--espaco-16);
+  padding: var(--espaco-16) var(--espaco-20);
+  border-radius: var(--raio-cartao);
+  background: var(--cinza-claro);
+}
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espaco-20);
+}
+
+.columns > * {
+  flex: 2 1 260px;
+  min-width: 0;
+}
+
+.columns > .column {
+  display: flex;
+  flex: 3 1 360px;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.items,
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--espaco-16);
+}
+
+.photo {
+  flex: none;
+  width: 72px;
+  height: 88px;
+  border-radius: var(--raio-cartao);
+  background: var(--cinza-claro);
+  object-fit: cover;
+}
+
+.itemText {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemText p {
+  margin: var(--espaco-4) 0 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espaco-4) var(--espaco-16);
+}
+
+.message {
+  margin-top: var(--espaco-8);
+  padding: var(--espaco-12) var(--espaco-16);
+  border-radius: var(--raio-cartao);
+  background: var(--rosa-claro);
+  white-space: pre-line;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-8);
+  margin-top: var(--espaco-16);
+  padding-top: var(--espaco-16);
+  border-top: 1px solid var(--linha);
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--espaco-20);
+}
+
+.soft,
+.history .line {
+  color: var(--texto-suave);
+}
+
+.line {
+  display: block;
+}

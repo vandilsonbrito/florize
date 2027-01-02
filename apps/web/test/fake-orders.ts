@@ -1,6 +1,7 @@
 /** The order routes of the fake api, as in the designs of `checkout-e-reserva` and `pedidos-do-dia`. */
 import type { IncomingHttpHeaders } from 'node:http';
 import type { DayOrder, Slot } from '../src/app/painel/pedidos/day-orders';
+import type { Order } from '../src/app/painel/pedidos/order';
 import type { OrderStatus } from '../src/lib/order-types';
 
 export const ORDER_TOKEN = 'token-of-the-order_43';
@@ -165,3 +166,61 @@ export const designDay = (): DayOrder[] =>
   DESIGN_ROWS.map(([code, status, slot, recipient, items]) =>
     dayOrder({ code, status, slot, recipient, items }),
   );
+
+export function readOrder(orders: Map<string, Order>, route: string) {
+  const order = orders.get(route.split('/').at(-1)!);
+  return order
+    ? { status: 200, body: order }
+    : { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+}
+
+const CARD_MESSAGE = 'Mãe, que seu domingo seja tão bonito quanto você. Com amor, Rafa';
+
+/** The order of the capture of the design. */
+export const designOrder = (): Order => ({
+  id: 'order-1042',
+  code: '1042',
+  version: 2,
+  status: 'confirmed',
+  date: '2027-05-07',
+  startsAt: '10:00',
+  endsAt: '12:00',
+  fulfillment: 'delivery',
+  // 20 minutes after the order was made.
+  reservationEndsAt: '2027-05-06T16:32:00.000Z',
+  items: [
+    {
+      id: 'item-1',
+      productName: ASTROMELIAS,
+      unitPriceCents: 18900,
+      quantity: 1,
+      message: CARD_MESSAGE,
+      photoUrl: null,
+    },
+    {
+      id: 'item-2',
+      productName: 'Zínias do campo',
+      unitPriceCents: 11900,
+      quantity: 1,
+      message: null,
+      photoUrl: null,
+    },
+  ],
+  itemsTotalCents: 30800,
+  deliveryFeeCents: 1800,
+  totalCents: 32600,
+  recipient: { name: 'Célia Nogueira', phone: null },
+  buyer: { name: 'Rafael Nogueira', phone: '41900000142', email: 'rafael@exemplo.com' },
+  address: {
+    cep: '80420000',
+    street: 'Rua Fictícia',
+    number: '85',
+    complement: 'ap. 32',
+    neighborhood: 'Batel',
+    city: 'Curitiba',
+  },
+  history: [
+    { status: 'confirmed', at: '2027-05-06T16:15:00.000Z', actorName: null },
+    { status: 'pending_payment', at: '2027-05-06T16:12:00.000Z', actorName: null },
+  ],
+});

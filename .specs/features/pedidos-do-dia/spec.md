@@ -333,14 +333,14 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-22 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-23 | P1: Ver o que preparar no dia | T4 | Pending |
 | PEDI-24 | P1: Ver o que preparar no dia | T4 | Pending |
-| PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Pending |
-| PEDI-26 | P1: Abrir o detalhe do pedido | T11 | Pending |
-| PEDI-27 | P1: Abrir o detalhe do pedido | T11 | Pending |
-| PEDI-28 | P1: Abrir o detalhe do pedido | T11 | Pending |
-| PEDI-29 | P1: Abrir o detalhe do pedido | T11 | Pending |
-| PEDI-30 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Done |
+| PEDI-26 | P1: Abrir o detalhe do pedido | T11 | Done |
+| PEDI-27 | P1: Abrir o detalhe do pedido | T11 | Done |
+| PEDI-28 | P1: Abrir o detalhe do pedido | T11 | Done |
+| PEDI-29 | P1: Abrir o detalhe do pedido | T11 | Done |
+| PEDI-30 | P1: Abrir o detalhe do pedido | T11 | Done |
 | PEDI-31 | P1: Abrir o detalhe do pedido | T5 | Pending |
-| PEDI-32 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-32 | P1: Abrir o detalhe do pedido | T11 | Done |
 | PEDI-33 | P1: Abrir o detalhe do pedido | T5 | Pending |
 | PEDI-34 | P1: Avançar a situação do pedido | T6 | Pending |
 | PEDI-35 | P1: Avançar a situação do pedido | T6 | Pending |
@@ -405,7 +405,7 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-94 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-95 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-96 | P1: Ver o que preparar no dia | T9 | Done |
-| PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Pending |
+| PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Done |
 | PEDI-98 | P1: Avançar a situação do pedido | T12 | Pending |
 | PEDI-99 | P1: Tentar o estorno de novo | - | Later |
 | PEDI-100 | P2: Imprimir a ficha e o cartão | - | Later |

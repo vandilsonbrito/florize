@@ -2,12 +2,14 @@ import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'no
 import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
 import type { DayOrder } from '../src/app/painel/pedidos/day-orders';
+import type { Order } from '../src/app/painel/pedidos/order';
 import { createAreas, createPickup, followAreas, followPickup, lookupCep } from './fake-areas';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
 import {
   answerPayment,
   listDayOrders,
+  readOrder,
   ORDER_TOKEN,
   PAYMENT,
   placeOrder,
@@ -201,6 +203,9 @@ export class FakeApi {
   /** The orders of the store of the signed in person, by the date of their time. */
   dayOrders = new Map<string, DayOrder[]>();
 
+  /** The orders that can be opened, by their id. */
+  orders = new Map<string, Order>();
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
@@ -264,6 +269,7 @@ export class FakeApi {
     this.payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
     this.schedule = createSchedule();
     this.dayOrders.clear();
+    this.orders.clear();
     this.areas = createAreas();
     this.pickup = createPickup();
     this.photoCount = 0;
@@ -361,6 +367,7 @@ export class FakeApi {
         if (route.startsWith('GET /api/v1/store/orders/days/')) {
           return listDayOrders(this.dayOrders, route);
         }
+        if (route.startsWith('GET /api/v1/store/orders/')) return readOrder(this.orders, route);
         if (route.startsWith('GET /api/v1/store/areas/lookup?')) {
           return lookupCep(this.areas, this.pickup, route);
         }
