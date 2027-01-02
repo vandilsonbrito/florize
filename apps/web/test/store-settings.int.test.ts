@@ -213,6 +213,7 @@ describe('the store settings', () => {
         timezone: 'America/Manaus',
         maxAdvanceDays: 45,
         brandColor: 'rose',
+        logoPhotoId: null,
       },
     ]);
     expect(await readField(page, 'Endereço para retirada')).toBe('Rua das Rosas, 10');

@@ -2,16 +2,21 @@ import { useId } from 'react';
 import { Card } from '../../../components/card/card';
 import { BRAND_COLORS, type BrandColor } from '../../../lib/brand-colors';
 import styles from './brand-card.module.css';
+import { LogoField } from './logo-field';
+import type { useLogoUpload } from './use-logo-upload';
 
 interface BrandCardProps {
   color: BrandColor;
   colorError?: string;
+  upload: ReturnType<typeof useLogoUpload>;
+  logoError?: string;
 }
 
-export function BrandCard({ color, colorError }: BrandCardProps) {
+export function BrandCard({ color, colorError, upload, logoError }: BrandCardProps) {
   return (
     <Card title="Aparência da vitrine">
       <div className={styles.brand}>
+        <LogoField upload={upload} saveError={logoError} />
         <Colours saved={color} error={colorError} />
       </div>
     </Card>

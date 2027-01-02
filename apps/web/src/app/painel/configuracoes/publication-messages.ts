@@ -25,6 +25,7 @@ const FIELDS_ON_SCREEN = [
   'timezone',
   'maxAdvanceDays',
   'brandColor',
+  'logoPhotoId',
 ];
 
 /** `path` is what is missing, as the api names it. */

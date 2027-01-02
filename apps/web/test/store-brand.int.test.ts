@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { startBrowser, type TestBrowser } from './browser';
@@ -6,6 +7,23 @@ import { isFocused, readDescription } from './forms';
 
 const PATH = '/painel/configuracoes';
 const PUT_SETTINGS = 'PUT /api/v1/store/settings';
+
+const AUTHORIZE = 'POST /api/v1/product-photos';
+const MB_10 = 10 * 1024 * 1024;
+
+const picture = await readFile(
+  new URL('../src/app/componentes/photos/cravos.jpg', import.meta.url),
+);
+const file = (name: string, buffer: Buffer = picture) => ({
+  name,
+  mimeType: 'image/jpeg',
+  buffer,
+});
+// What comes after the end of a JPG does not change the picture.
+const sized = (name: string, size: number) =>
+  file(name, Buffer.concat([picture, Buffer.alloc(size - picture.length)]));
+
+const NO_LOGO = 'Sem logo, a vitrine mostra o nome da loja.';
 
 const COLOURS = [
   ['Rosa', 'rgb(168, 63, 101)'],
@@ -151,6 +169,220 @@ describe('the brand of the store in the settings', () => {
     expect(await readDescription(findColours(page))).toContain(message);
     expect(await isFocused(findColour(page, 'Azul'))).toBe(true);
     expect(await findColour(page, 'Azul').getAttribute('aria-invalid')).toBe('true');
+    expect(await page.getByText('Confira os dados e tente de novo.').count()).toBe(0);
+  });
+
+  /** A store that already has a logo. */
+  function giveLogo(): void {
+    api.settings = { ...api.settings, logoPhotoId: 'saved', logoUrl: `${api.url}/storage/saved` };
+  }
+
+  const findLogo = (page: Page) => findCard(page).getByRole('img', { name: 'Logo da loja' });
+  const readSource = (page: Page) => findLogo(page).getAttribute('src');
+  const choose = (page: Page, chosen: ReturnType<typeof file>) =>
+    findCard(page).locator('input[type="file"]').setInputFiles(chosen);
+  const findButton = (page: Page, name: string) =>
+    findCard(page).getByRole('button', { name, exact: true });
+  const readSentLogo = () => readSent().map(({ logoPhotoId }) => logoPhotoId);
+
+  async function waitForSaved(page: Page): Promise<void> {
+    await page.getByText('Alterações salvas.').waitFor();
+  }
+
+  /** Until it is released, the api keeps every answer. */
+  function holdApi(): () => void {
+    let release = () => {};
+    api.hold = new Promise<void>((resolve) => (release = resolve));
+    return () => {
+      api.hold = undefined;
+      release();
+    };
+  }
+
+  it('MARC-02 says what the store shows without a logo', async () => {
+    const page = await open();
+
+    expect(await findCard(page).getByText(NO_LOGO).isVisible()).toBe(true);
+    expect(await findButton(page, 'Enviar logo').isVisible()).toBe(true);
+    expect(await findButton(page, 'Remover').count()).toBe(0);
+    expect(await findLogo(page).count()).toBe(0);
+    expect(await findCard(page).innerText()).toContain(
+      'JPG ou PNG, até 10 MB. Prefira fundo transparente ou branco.',
+    );
+  });
+
+  it('MARC-05 keeps the saved logo when saving the other settings', async () => {
+    giveLogo();
+    const page = await open();
+
+    expect(await readSource(page)).toBe(`${api.url}/storage/saved`);
+    expect(await findButton(page, 'Trocar logo').isVisible()).toBe(true);
+    await save(page);
+
+    await waitForSaved(page);
+    expect(readSentLogo()).toEqual(['saved']);
+  });
+
+  it('MARC-03 MARC-05 shows the chosen logo, and saves it only with the settings', async () => {
+    const page = await open();
+    const chooser = page.waitForEvent('filechooser');
+
+    await findButton(page, 'Enviar logo').click();
+    await (await chooser).setFiles(file('jacinta.jpg'));
+
+    await findLogo(page).waitFor();
+    expect(await readSource(page)).toMatch(/^blob:/);
+    await findLogo(page).evaluate((image: HTMLImageElement) => image.decode());
+    expect(api.received(AUTHORIZE)).toHaveLength(1);
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+    await save(page);
+    await waitForSaved(page);
+    expect(readSentLogo()).toEqual(['photo-1']);
+    expect(await findLogo(page).isVisible()).toBe(true);
+  });
+
+  it('MARC-06 removes the logo when the settings are saved', async () => {
+    giveLogo();
+    const page = await open();
+
+    await findButton(page, 'Remover').click();
+
+    expect(await findCard(page).getByText(NO_LOGO).isVisible()).toBe(true);
+    expect(await isFocused(findButton(page, 'Enviar logo'))).toBe(true);
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+    await save(page);
+    await waitForSaved(page);
+    expect(readSentLogo()).toEqual([null]);
+    expect(await findLogo(page).count()).toBe(0);
+  });
+
+  it.each([
+    ['MARC-08', 'logo.png', file('logo.png', Buffer.from('not a picture')), 'não é JPG nem PNG'],
+    ['MARC-08', 'quebrada.jpg', file('quebrada.jpg', picture.subarray(0, 20)), 'não é JPG nem PNG'],
+    ['MARC-09', 'grande.jpg', sized('grande.jpg', MB_10 + 1), 'passa de 10 MB'],
+  ])('%s refuses %s and keeps the logo', async (_, name, chosen, reason) => {
+    giveLogo();
+    const page = await open();
+
+    await choose(page, chosen);
+
+    await findCard(page)
+      .getByRole('alert')
+      .getByText(`${name} ${reason}`, { exact: true })
+      .waitFor();
+    expect(await readSource(page)).toBe(`${api.url}/storage/saved`);
+    expect(api.received(AUTHORIZE)).toHaveLength(0);
+  });
+
+  it('MARC-09 takes a file of exactly 10 MB', async () => {
+    const page = await open();
+
+    await choose(page, sized('grande.jpg', MB_10));
+
+    await findLogo(page).waitFor();
+    expect(await findCard(page).getByRole('alert').count()).toBe(0);
+  });
+
+  it('MARC-08 takes a picture by what is inside, whatever its name', async () => {
+    const page = await open();
+
+    await choose(page, { name: 'logo.txt', mimeType: 'text/plain', buffer: picture });
+
+    await findLogo(page).waitFor();
+    expect(await findCard(page).getByRole('alert').count()).toBe(0);
+  });
+
+  it.each([
+    ['the api', AUTHORIZE],
+    ['the storage', 'PUT /storage/photo-1-small'],
+  ])('MARC-10 keeps the logo when %s fails, and takes the file again', async (_, route) => {
+    giveLogo();
+    const page = await open();
+    api.answer(route, { status: 500, body: { code: 'INTERNAL_ERROR' } });
+
+    await choose(page, file('jacinta.jpg'));
+
+    const message = 'Não foi possível enviar jacinta.jpg. Escolha o arquivo de novo.';
+    await findCard(page).getByRole('alert').getByText(message, { exact: true }).waitFor();
+    expect(await readSource(page)).toBe(`${api.url}/storage/saved`);
+    api.followContractOn(route);
+    await choose(page, file('jacinta.jpg'));
+    await expect.poll(() => readSource(page)).toMatch(/^blob:/);
+    expect(await findCard(page).getByRole('alert').count()).toBe(0);
+  });
+
+  it('MARC-11 says that the logo is being sent, and does not save meanwhile', async () => {
+    const page = await open();
+    const release = holdApi();
+
+    await choose(page, file('jacinta.jpg'));
+
+    await findCard(page).getByRole('status').getByText('Enviando a logo…').waitFor();
+    const button = page.getByRole('button', { name: 'Salvar alterações' });
+    expect(await button.getAttribute('aria-disabled')).toBe('true');
+    expect(await findButton(page, 'Enviar logo').getAttribute('aria-disabled')).toBe('true');
+    await button.click({ force: true });
+    await page.getByLabel('Nome da loja', { exact: true }).press('Enter');
+    release();
+    await findLogo(page).waitFor();
+    expect(api.received(PUT_SETTINGS)).toHaveLength(0);
+    expect(await findCard(page).getByText('Enviando a logo…').count()).toBe(0);
+    await save(page);
+    await waitForSaved(page);
+    expect(readSentLogo()).toEqual(['photo-1']);
+  });
+
+  it('MARC-05 keeps the logo removed while the settings were being saved', async () => {
+    giveLogo();
+    const page = await open();
+    const release = holdApi();
+
+    await save(page);
+    await page.getByRole('button', { name: 'Salvando' }).waitFor();
+    await findButton(page, 'Remover').click();
+    release();
+
+    await waitForSaved(page);
+    await page.waitForLoadState('networkidle');
+    expect(await findLogo(page).count()).toBe(0);
+    await save(page);
+    await expect.poll(readSentLogo).toEqual(['saved', null]);
+  });
+
+  it('MARC-05 keeps the logo sent while the settings were being saved', async () => {
+    const page = await open();
+    let release = () => {};
+    const after = new Promise<void>((resolve) => (release = resolve));
+    api.answer(PUT_SETTINGS, { status: 200, body: api.settings, after });
+
+    await save(page);
+    await page.getByRole('button', { name: 'Salvando' }).waitFor();
+    await choose(page, file('jacinta.jpg'));
+    await findLogo(page).waitFor();
+    release();
+
+    await waitForSaved(page);
+    await page.waitForLoadState('networkidle');
+    expect(await readSource(page)).toMatch(/^blob:/);
+    api.followContractOn(PUT_SETTINGS);
+    await save(page);
+    await expect.poll(readSentLogo).toEqual([null, 'photo-1']);
+  });
+
+  it('MARC-13 shows in the card that the api refused the logo', async () => {
+    const page = await open();
+    await choose(page, file('jacinta.jpg'));
+    await findLogo(page).waitFor();
+    api.answer(PUT_SETTINGS, {
+      status: 422,
+      body: { code: 'VALIDATION_FAILED', fields: [{ path: 'logoPhotoId', code: 'INVALID_PHOTO' }] },
+    });
+
+    await save(page);
+
+    const message = 'A logo não foi aceita. Envie o arquivo de novo.';
+    await findCard(page).getByRole('alert').getByText(message).waitFor();
+    expect(await isFocused(findButton(page, 'Trocar logo'))).toBe(true);
     expect(await page.getByText('Confira os dados e tente de novo.').count()).toBe(0);
   });
 });

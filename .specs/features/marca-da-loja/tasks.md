@@ -235,10 +235,10 @@ T21
 
 **Done when**:
 
-- [ ] Um arquivo com nome `.png` e outro conteúdo é recusado
-- [ ] Durante o envio, "Salvar alterações" não funciona
-- [ ] Um envio que cai mantém a logo anterior
-- [ ] A verificação `full` passa
+- [x] Um arquivo com nome `.png` e outro conteúdo é recusado
+- [x] Durante o envio, "Salvar alterações" não funciona
+- [x] Um envio que cai mantém a logo anterior
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

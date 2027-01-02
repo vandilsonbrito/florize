@@ -13,6 +13,7 @@ import { SettingsHeader } from './settings-header';
 import styles from './settings.module.css';
 import type { StoreSettings } from './store-settings';
 import { usePublication } from './use-publication';
+import { useLogoUpload } from './use-logo-upload';
 import { useSaveSettings } from './use-save-settings';
 
 export function SettingsForm({ settings }: { settings: StoreSettings }) {
@@ -20,6 +21,10 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
   const save = useSaveSettings(settings.slug);
   const publication = usePublication(settings.isPublished);
   const { form, isSaving, message } = save;
+  const { logoPhotoId, logoUrl } = settings;
+  const upload = useLogoUpload(
+    logoPhotoId && logoUrl ? { photoId: logoPhotoId, url: logoUrl } : null,
+  );
   const getFieldError = (name: string) =>
     save.getFieldError(name) ?? publication.getFieldError(name);
 
@@ -37,7 +42,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
   return (
     <form ref={form} method="post" noValidate className={styles.page} onSubmit={submit}>
       <SettingsHeader>
-        <Button type="submit" disabled={!isReady} saving={isSaving}>
+        <Button type="submit" disabled={!isReady} saving={isSaving} unavailable={upload.isSending}>
           Salvar alterações
         </Button>
       </SettingsHeader>
@@ -48,7 +53,12 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
           <DateFields settings={settings} getFieldError={getFieldError} />
         </div>
         <div className={styles.side}>
-          <BrandCard color={settings.brandColor} colorError={getFieldError('brandColor')} />
+          <BrandCard
+            color={settings.brandColor}
+            colorError={getFieldError('brandColor')}
+            upload={upload}
+            logoError={getFieldError('logoPhotoId')}
+          />
           <PublicationCard
             isPublished={settings.isPublished}
             isReady={isReady}

@@ -12,6 +12,9 @@ export interface StoreSettings {
   maxAdvanceDays: number;
   isPublished: boolean;
   brandColor: BrandColor;
+  /** `null` without a logo, as `logoUrl`. */
+  logoPhotoId: string | null;
+  logoUrl: string | null;
 }
 
 /** The text of each field, by its name, which is its name in the api. */
@@ -31,7 +34,12 @@ export function toFieldValues(settings: StoreSettings) {
 export function readFormValues(form: HTMLFormElement): Record<string, unknown> {
   const values = Object.fromEntries(new FormData(form));
   // A text that is not a number becomes 0, which the api refuses as out of range.
-  return { ...values, maxAdvanceDays: Number(values.maxAdvanceDays) || 0 };
+  return {
+    ...values,
+    maxAdvanceDays: Number(values.maxAdvanceDays) || 0,
+    // Empty is without a logo.
+    logoPhotoId: values.logoPhotoId || null,
+  };
 }
 
 /** Shows what was saved, except in a field that the person changed after it was `sent`. */
