@@ -1,31 +1,31 @@
 .page {
-  composes: page from '../carrinho/cart.module.css';
+  composes: wide from '../carrinho/cart.module.css';
+}
+
+.main {
+  composes: main from '../carrinho/cart.module.css';
+}
+
+.loading {
+  composes: loading from '../carrinho/cart.module.css';
 }
 
 .content {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--espaco-24);
-  padding: var(--espaco-12) var(--espaco-20) var(--espaco-24);
+  gap: var(--espaco-20);
 }
 
 .schedule {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-16);
-  margin-top: var(--espaco-8);
+  gap: var(--espaco-20);
 }
 
 .title {
   margin: 0;
   font-size: 22px;
   line-height: 1.25;
-}
-
-/* The day and its times stand apart from the grid. */
-.dayHeading {
-  margin-top: var(--espaco-16);
 }
 
 .weeks {
@@ -59,13 +59,62 @@
   gap: var(--espaco-16);
 }
 
-.again .schedule,
-.again .dayHeading:first-child {
-  margin-top: 0;
-}
-
 .dayBlocks {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--espaco-8);
+}
+
+.chosen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-16);
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.missing {
+  margin: 0;
+  color: var(--perigo-texto);
+  font-weight: 600;
+}
+
+/* The choices of this page are marked on the light colour of the store, as drawn. */
+.schedule button[aria-pressed='true'] {
+  border-color: var(--destaque);
+  background: var(--destaque-fundo);
+  color: var(--destaque-texto);
+}
+
+.schedule [role='group'] button:disabled {
+  border: 2px dashed var(--borda-controle);
+}
+
+/* The vacancies below the hours. */
+.schedule [role='group']:not([aria-label='Dia']) button > span {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+  .content,
+  .schedule {
+    gap: var(--espaco-24);
+  }
+
+  .again {
+    gap: var(--espaco-16);
+  }
+
+  .schedule [role='group']:not([aria-label='Dia']) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

@@ -62,6 +62,8 @@ export function useTimeChoice(slug: string, store: Store, quantity: number, afte
     availability,
     days,
     selection,
+    /** The hours of the selection, once the days are known. */
+    times: availability.data ? findTimes(availability.data.days, selection) : undefined,
     select: setWanted,
     changeWeek: setDate,
   };

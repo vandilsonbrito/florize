@@ -7,7 +7,7 @@ import { AddressFields } from './address-fields';
 import { BuyerFields } from './buyer-fields';
 import type { ChosenTime } from './chosen-time';
 import styles from './customer.module.css';
-import { OrderValues } from './order-values';
+import { OrderValues } from '../carrinho/order-values';
 import { PurchaseRefusal } from './purchase-refusal';
 import { RecipientFields } from './recipient-fields';
 import { useCustomerForm } from './use-customer-form';

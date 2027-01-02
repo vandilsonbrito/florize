@@ -376,9 +376,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/entrega-e-horario-computador.png` e `.specs/features/marca-da-loja/captures/entrega-e-horario-celular.png`
-- [ ] Quem perdeu o horário continua escolhendo só outro
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/entrega-e-horario-computador.png` e `.specs/features/marca-da-loja/captures/entrega-e-horario-celular.png`
+- [x] Quem perdeu o horário continua escolhendo só outro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

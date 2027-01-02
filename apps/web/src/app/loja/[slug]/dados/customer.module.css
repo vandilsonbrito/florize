@@ -109,30 +109,6 @@
   composes: footer from '../carrinho/cart.module.css';
 }
 
-.values {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-8);
-  margin: 0;
-}
-
-.values div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espaco-16);
-}
-
-.values dd {
-  margin: 0;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.total {
-  font-size: 22px;
-  font-weight: 700;
-}
-
 .changes {
   margin: 0;
   padding-left: var(--espaco-20);

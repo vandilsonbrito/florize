@@ -76,7 +76,7 @@ describe('the time that was lost', () => {
       'Sexta, 7 de maio',
       '14h às 16h',
       'Ou outro dia',
-      'Sexta, 7 de maio, 14h às 16h',
+      'sex., 7 de maio, das 14h às 16h',
       'Usar este horário',
     ];
     // Each one after the one before.
