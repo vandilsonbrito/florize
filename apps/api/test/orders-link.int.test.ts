@@ -55,7 +55,7 @@ describe('the payment of an order, by its secret link', () => {
       code: '1001',
       isSimulated: true,
       totalCents: 32600,
-      buyerEmail: 'rafael@exemplo.com',
+      buyerEmail: 'ra•••@exemplo.com',
       paymentEndsAt: at(15 * MINUTE),
       reservationEndsAt: at(20 * MINUTE),
       serverNow: at(3 * MINUTE),

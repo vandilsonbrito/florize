@@ -13,7 +13,7 @@ export const PAYMENT = {
   status: 'pending_payment' as OrderStatus,
   isSimulated: true,
   totalCents: 32600,
-  buyerEmail: 'rafael@exemplo.com',
+  buyerEmail: 'ra•••@exemplo.com',
   paymentEndsAt: '2027-05-06T16:27:00.000Z' as string | null,
   reservationEndsAt: '2027-05-06T16:32:00.000Z',
   serverNow: '2027-05-06T16:12:00.000Z',

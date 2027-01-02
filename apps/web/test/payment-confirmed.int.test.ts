@@ -156,7 +156,7 @@ describe('the simulated payment', () => {
       'Pedido 1042',
       '2 arranjos para Célia',
       'sex., 7 de maio, 10h às 12h',
-      'Enviamos o link do pedido para rafael@exemplo.com.',
+      'Enviamos o link do pedido para ra•••@exemplo.com.',
     ]) {
       expect(text).toContain(part);
     }
