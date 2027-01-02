@@ -43,7 +43,7 @@ describe('the payment of an order, by its secret link', () => {
     return fake.requests.at(-1)!.returnUrl.split('/').at(-1)!;
   }
 
-  it('CHEC-70 shows the payment of the order to who has its link', async () => {
+  it('CHEC-70 ACOM-18 shows the payment of the order to who has its link', async () => {
     const token = await buy();
     vi.setSystemTime(new Date(at(3 * MINUTE)));
 
@@ -55,6 +55,7 @@ describe('the payment of an order, by its secret link', () => {
       code: '1001',
       isSimulated: true,
       totalCents: 32600,
+      buyerEmail: 'rafael@exemplo.com',
       paymentEndsAt: at(15 * MINUTE),
       reservationEndsAt: at(20 * MINUTE),
       serverNow: at(3 * MINUTE),

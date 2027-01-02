@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService, type TenantTransaction } from '../../shared/database/database.service.js';
 import { ConflictError, NotFoundError } from '../../shared/errors/app-errors.js';
+import { OutboxService } from '../../shared/outbox/outbox.service.js';
 import { MembershipsService } from '../../tenants/index.js';
 import { getNextStatus, type OrderStatus } from '../domain/next-status.js';
 import { OrderPanelRepository } from '../infrastructure/order-panel.repository.js';
@@ -28,6 +29,7 @@ export class AdvanceOrder {
     private readonly orders: OrderRepository,
     private readonly panel: OrderPanelRepository,
     private readonly memberships: MembershipsService,
+    private readonly outbox: OutboxService,
   ) {}
 
   async execute(tenantId: string, orderId: string, change: StatusChange): Promise<void> {
@@ -52,7 +54,13 @@ export class AdvanceOrder {
     await this.orders.setStatus(tx, orderId, status);
     const step = { fromStatus: order.status, toStatus: status, actorUserId: userId };
     await this.orders.addHistory(tx, orderId, { ...step, createdAt: new Date() });
+    if (status === 'out_for_delivery') await this.scheduleNotice(tx, orderId);
     return null;
+  }
+
+  private scheduleNotice(tx: TenantTransaction, orderId: string): Promise<void> {
+    const email = { type: 'order.dispatched_email', recordId: orderId, tenantId: tx.tenantId };
+    return this.outbox.add(tx, email);
   }
 
   private async findNewer(

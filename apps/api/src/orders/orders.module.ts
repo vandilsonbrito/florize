@@ -11,6 +11,7 @@ import { OpenPayment } from './application/open-payment.js';
 import { OrderAttempts } from './application/order-attempts.js';
 import { PlaceOrder } from './application/place-order.js';
 import { ReadDayOrders } from './application/read-day-orders.js';
+import { ReadOrderTracking } from './application/read-order-tracking.js';
 import { ReadOrder } from './application/read-order.js';
 import { ReadPaymentStatus } from './application/read-payment-status.js';
 import { SimulatePayment } from './application/simulate-payment.js';
@@ -38,6 +39,7 @@ import { StoreOrdersController } from './presentation/store-orders.controller.js
     CreateOrder,
     OpenPayment,
     ReadPaymentStatus,
+    ReadOrderTracking,
     ConfirmOrder,
     SimulatePayment,
     ReadDayOrders,

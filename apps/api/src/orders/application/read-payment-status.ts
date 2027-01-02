@@ -13,6 +13,7 @@ export interface PaymentStatus {
   code: string;
   isSimulated: boolean;
   totalCents: number;
+  buyerEmail: string;
   /** `null` if no page of payment was made. */
   paymentEndsAt: Date | null;
   reservationEndsAt: Date;
