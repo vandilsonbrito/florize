@@ -374,6 +374,22 @@ describe('the frame of the pages of a store', () => {
     );
 
     it.each([STORE, `${STORE}/produtos/astromelias`])(
+      'MARC-36 ends a wide footer with the credit, and underlines no link: %s',
+      async (path) => {
+        const page = await visit(path);
+        const footer = page.getByRole('contentinfo');
+
+        const credit = (await footer.getByText('Feito com Florize').boundingBox())!;
+        const talk = footer.getByRole('link', { name: 'Falar com a loja' });
+
+        expect(credit.x + credit.width).toBe(1200);
+        expect(await talk.evaluate((node) => getComputedStyle(node).textDecorationLine)).toBe(
+          'none',
+        );
+      },
+    );
+
+    it.each([STORE, `${STORE}/produtos/astromelias`])(
       'MARC-37 shows the address only with the pickup on: %s',
       async (path) => {
         const address = 'Rua das Camélias, 210';

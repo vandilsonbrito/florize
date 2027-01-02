@@ -76,6 +76,7 @@
   min-height: 44px;
   color: var(--destaque-texto);
   font-weight: 600;
+  text-decoration: none;
 }
 
 .madeWith {
@@ -104,7 +105,8 @@
     gap: var(--espaco-12) var(--espaco-32);
   }
 
-  .madeWith {
+  /* Stronger than the rule that takes the margins of the lines away. */
+  .footerLines .madeWith {
     margin-left: auto;
   }
 }
