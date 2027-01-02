@@ -162,8 +162,8 @@ T9
 
 **Done when**:
 
-- [ ] Cada célula da tabela de textos tem um caso de teste
-- [ ] A verificação `quick` passa
+- [x] Cada célula da tabela de textos tem um caso de teste
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
