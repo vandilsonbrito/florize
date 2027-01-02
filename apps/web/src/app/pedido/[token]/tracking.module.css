@@ -29,13 +29,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--espaco-16);
-  padding: var(--espaco-24) var(--espaco-20) var(--espaco-32);
+  gap: var(--espaco-12);
+  padding: 28px var(--espaco-20);
   font-size: 17px;
 }
 
 .situation p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 .confirmed,
@@ -59,14 +60,15 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-32);
+  gap: 28px;
   padding: var(--espaco-24) var(--espaco-20);
 }
 
 .heading {
   margin: 0 0 var(--espaco-16);
   font-size: 22px;
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .items {
@@ -82,6 +84,7 @@
   display: flex;
   align-items: center;
   gap: var(--espaco-12);
+  line-height: 1.4;
 }
 
 .photo {
@@ -100,8 +103,8 @@
 
 .destination {
   display: flex;
-  gap: var(--espaco-12);
-  margin: var(--espaco-20) 0 0;
+  gap: 10px;
+  margin: var(--espaco-16) 0 0;
 }
 
 .destination svg {
@@ -114,17 +117,15 @@
   display: flex;
   justify-content: space-between;
   gap: var(--espaco-16);
-  margin: var(--espaco-20) 0 0;
-  font-size: 17px;
-  font-weight: 700;
+  margin: var(--espaco-16) 0 0;
+  font-weight: 600;
 }
 
 .footer {
   composes: footer from '../../loja/[slug]/carrinho/cart.module.css';
-  gap: var(--espaco-16);
+  gap: 10px;
 }
 
 .footer p {
   margin: 0;
-  font-size: 17px;
 }
