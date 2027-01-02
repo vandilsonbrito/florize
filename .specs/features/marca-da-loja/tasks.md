@@ -270,8 +270,8 @@ T21
 
 **Done when**:
 
-- [ ] Publicar e despublicar mudam o menu sem novo login
-- [ ] A verificação `full` passa
+- [x] Publicar e despublicar mudam o menu sem novo login
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

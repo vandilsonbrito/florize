@@ -16,12 +16,20 @@ const ROLE_LABELS: Record<Role, string> = {
 
 interface DashboardFrameProps {
   storeName: string;
+  /** The public page of the store, when there is one to open. */
+  storeHref?: string;
   personName: string;
   role: Role;
   children: ReactNode;
 }
 
-export function DashboardFrame({ storeName, personName, role, children }: DashboardFrameProps) {
+export function DashboardFrame({
+  storeName,
+  storeHref,
+  personName,
+  role,
+  children,
+}: DashboardFrameProps) {
   const currentPath = usePathname();
   const { signOut, isSigningOut, error } = useSignOut();
   const items = getMenuItems(role).map(({ href, label, Icon }) => ({
@@ -36,6 +44,7 @@ export function DashboardFrame({ storeName, personName, role, children }: Dashbo
     <div className={styles.screen}>
       <DashboardMenu
         storeName={storeName}
+        storeHref={storeHref}
         personName={personName}
         roleLabel={ROLE_LABELS[role]}
         items={items}

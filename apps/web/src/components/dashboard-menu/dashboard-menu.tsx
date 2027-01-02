@@ -1,5 +1,6 @@
 'use client';
 
+import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Button } from '../button/button';
@@ -8,6 +9,8 @@ import styles from './dashboard-menu.module.css';
 
 export interface DashboardMenuProps {
   storeName: string;
+  /** Gives "Ver minha loja", which opens in another tab. */
+  storeHref?: string;
   personName: string;
   /** As in "dona ou dono". */
   roleLabel?: string;
@@ -24,6 +27,7 @@ export interface DashboardMenuProps {
  */
 export function DashboardMenu({
   storeName,
+  storeHref,
   personName,
   roleLabel,
   items,
@@ -49,6 +53,13 @@ export function DashboardMenu({
         ))}
       </nav>
       <div className={styles.account}>
+        {storeHref && (
+          // Not `Link`: the public page is another site for who is in the dashboard.
+          <a className={styles.store} href={storeHref} target="_blank" rel="noopener">
+            <ExternalLink />
+            Ver minha loja
+          </a>
+        )}
         <div className={styles.names}>
           <strong>{storeName}</strong>
           <span className={styles.person}>

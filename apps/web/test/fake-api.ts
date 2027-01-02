@@ -333,7 +333,7 @@ export class FakeApi {
           return { status: 200, body: OTHER_OWNER };
         }
         return isSignedIn
-          ? { status: 200, body: this.person }
+          ? { status: 200, body: this.readMe() }
           : { status: 401, body: { code: 'UNAUTHENTICATED', message: 'No session' } };
       case 'POST /api/v1/session':
         return { status: 204, headers: newSession };
@@ -539,6 +539,12 @@ export class FakeApi {
     const pageSize = Math.min(Number(query.get('pageSize') ?? 20), 100);
     const slice = items.slice((page - 1) * pageSize, page * pageSize);
     return { status: 200, body: { items: slice, page, pageSize, totalItems: items.length } };
+  }
+
+  /** As the api, it tells if the store is published now. */
+  private readMe(): unknown {
+    const { user, store } = this.person!;
+    return { user, store: store && { ...store, isPublished: this.settings.isPublished } };
   }
 
   /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */

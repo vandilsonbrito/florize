@@ -3,7 +3,7 @@ import type { Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
-import { FakeApi, SIGNED_IN } from './fake-api';
+import { FakeApi, SIGNED_IN, STAFF } from './fake-api';
 import { isFocused, readDescription } from './forms';
 
 const PATH = '/painel/configuracoes';
@@ -479,4 +479,58 @@ describe('the brand of the store in the settings', () => {
     await page.keyboard.press('Tab');
     await expect.poll(() => isFocused(findColour(page, 'Rosa'))).toBe(true);
   });
+
+  const findStoreLink = (page: Page) =>
+    page.getByRole('complementary').getByRole('link', { name: 'Ver minha loja' });
+
+  function publishStore(): void {
+    api.settings = { ...api.settings, isPublished: true };
+  }
+
+  it.each([
+    ['owner', PATH],
+    ['staff', '/painel/pedidos'],
+  ])('MARC-22 MARC-23 opens the published store in another tab, for the %s', async (role, path) => {
+    publishStore();
+    if (role === 'staff') api.person = STAFF;
+    const page = await browser.openPage({ ...SIGNED_IN, path });
+    pages.push(page);
+    const opened = page.context().waitForEvent('page');
+
+    await findStoreLink(page).click();
+
+    const store = await opened;
+    await store.waitForURL(`${browser.url}/loja/casa-jacinta`);
+    expect(page.url()).toBe(`${browser.url}${path}`);
+  });
+
+  it('MARC-24 does not offer a store that is not published', async () => {
+    const page = await open();
+
+    expect(await findStoreLink(page).count()).toBe(0);
+  });
+
+  it('MARC-25 shows and hides the store as it is published and unpublished', async () => {
+    const page = await open();
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+
+    await page.getByRole('button', { name: 'Publicar loja', exact: true }).click();
+    await findStoreLink(page).waitFor();
+    await page.getByRole('button', { name: 'Despublicar loja' }).click();
+    await findStoreLink(page).waitFor({ state: 'detached' });
+
+    expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true);
+  });
+
+  it.each([320, 390, 1280])(
+    'MARC-78 offers the store in a menu that fits in %i px',
+    async (width) => {
+      publishStore();
+      const page = await open();
+      await page.setViewportSize({ width, height: 800 });
+
+      await expectUsable(page, `menu with the store at ${width} px`);
+      await tabTo(page, findStoreLink(page));
+    },
+  );
 });

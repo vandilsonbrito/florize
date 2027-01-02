@@ -12,6 +12,8 @@ export interface Store {
   slug: string;
   role: Role;
   ownerName: string;
+  /** Without it, the public pages of the store answer 404. */
+  isPublished: boolean;
   /** As "America/Sao_Paulo". */
   timezone: string;
 }
