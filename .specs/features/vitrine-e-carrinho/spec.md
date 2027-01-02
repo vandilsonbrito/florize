@@ -62,13 +62,13 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 **Acceptance Criteria**:
 
-1. WHEN alguém abre `/loja/[slug]` de uma loja publicada em uma tela de 390 px THEN o sistema SHALL mostrar a página da loja como em `.specs/features/vitrine-e-carrinho/captures/vitrine-01-loja-celular.png`, com as diferenças listadas nesta spec. (RF-10) `VITR-01`
-2. WHEN alguém abre `/loja/[slug]` de uma loja publicada em uma tela de 1280 px THEN o sistema SHALL mostrar a página da loja como em `.specs/features/vitrine-e-carrinho/captures/vitrine-01-loja-computador.png`, com as diferenças listadas nesta spec. (RF-10) `VITR-02`
+1. WHEN alguém abre `/loja/[slug]` de uma loja publicada em uma tela de 390 px THEN o sistema SHALL mostrar a página da loja como em `.specs/features/vitrine-e-carrinho/captures/vitrine-01-loja-celular.png`, com as diferenças listadas nesta spec. (RF-10) `VITR-01` Substituído por MARC-27 (marca-da-loja).
+2. WHEN alguém abre `/loja/[slug]` de uma loja publicada em uma tela de 1280 px THEN o sistema SHALL mostrar a página da loja como em `.specs/features/vitrine-e-carrinho/captures/vitrine-01-loja-computador.png`, com as diferenças listadas nesta spec. (RF-10) `VITR-02` Substituído por MARC-26 (marca-da-loja).
 3. The system SHALL mostrar os produtos à venda em uma seção com o título "Nossos arranjos", do cadastrado mais recentemente ao mais antigo. (AD-009) `VITR-03`
 4. The system SHALL mostrar em cada arranjo a foto principal, o nome e o preço atual, no formato "R$ 189,00". (RF-10) `VITR-04`
 5. The system SHALL omitir da página da loja todo produto indisponível ou arquivado. (RN-16) `VITR-05`
 6. WHEN o cliente toca em qualquer parte do cartão de um arranjo THEN o sistema SHALL abrir a página desse produto. (RF-11) `VITR-06`
-7. The system SHALL mostrar o nome da loja em texto na página da loja, no celular e no computador, e usar a logo e a cor do Florize. (AD-002) `VITR-07`
+7. The system SHALL mostrar o nome da loja em texto na página da loja, no celular e no computador, e usar a logo e a cor do Florize. (AD-002) `VITR-07` Substituído por MARC-29 a MARC-35 (marca-da-loja).
 8. WHILE há itens no carrinho desta loja o sistema SHALL mostrar no ícone do carrinho a soma das quantidades. (RF-12) `VITR-08`
 9. WHEN o cliente toca no ícone do carrinho THEN o sistema SHALL abrir o carrinho desta loja. (RF-12) `VITR-09`
 10. WHILE os arranjos carregam o sistema SHALL mostrar o cabeçalho, o topo e o rodapé da loja já prontos e, no lugar da lista, os blocos de `.specs/features/vitrine-e-carrinho/captures/estado-vitrine-carregando.png`, com as diferenças listadas nesta spec, anunciados a leitores de tela como "Carregando os arranjos". (RF-10, AD-046) `VITR-10`
@@ -86,7 +86,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 22. WHILE a loja não tem como ligar ou desligar a retirada, o que chega com `areas-de-entrega`, o sistema SHALL não mostrar o endereço da loja no rodapé. (AD-024 item 5) `VITR-66`
 23. WHILE a retirada está desligada o sistema SHALL não mostrar o endereço da loja no rodapé nem devolvê-lo na consulta pública da página. (AD-024 item 5) `VITR-67`
 24. The system SHALL não mostrar horário de funcionamento no rodapé. (AD-024 item 4) `VITR-68`
-25. The system SHALL usar a mesma foto grande, o título "Flores na hora que você marcar." e o mesmo texto de apoio em todas as lojas. (AD-024 item 7) `VITR-69`
+25. The system SHALL usar a mesma foto grande, o título "Flores na hora que você marcar." e o mesmo texto de apoio em todas as lojas. (AD-024 item 7) `VITR-69` Substituído por MARC-28 (marca-da-loja).
 26. The system SHALL mostrar no rodapé da página da loja, no celular e no computador, o link "Falar com a loja", que abre uma conversa no WhatsApp com o telefone da loja, sem número de pedido. (AD-003, AD-045) `VITR-94`
 
 **Independent Test**: Publicar uma loja com 3 produtos à venda, 1 indisponível e 1 arquivado: a página mostra 3, na ordem do mais novo ao mais antigo.
@@ -122,7 +122,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 **Acceptance Criteria**:
 
-1. WHEN o cliente abre a página de um produto à venda THEN o sistema SHALL mostrá-la como em `.specs/features/vitrine-e-carrinho/captures/vitrine-02-produto.png`. (RF-11) `VITR-19`
+1. WHEN o cliente abre a página de um produto à venda THEN o sistema SHALL mostrá-la como em `.specs/features/vitrine-e-carrinho/captures/vitrine-02-produto.png`. (RF-11) `VITR-19` Substituído por MARC-40 e MARC-41 (marca-da-loja).
 2. WHILE o produto tem mais de uma foto, WHEN o cliente passa para outra foto, por toque ou por teclado, o sistema SHALL mostrá-la e atualizar a posição no formato "2 de 3". (RF-11) `VITR-20`
 3. WHEN o cliente usa a seta de voltar THEN o sistema SHALL abrir a página da loja. (RF-11) `VITR-21`
 4. The system SHALL iniciar a quantidade em 1 e não permitir valor menor que 1. (RF-11) `VITR-22`
@@ -149,7 +149,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 
 **Acceptance Criteria**:
 
-1. WHILE há itens no carrinho, WHEN o cliente o abre o sistema SHALL mostrá-lo como em `.specs/features/vitrine-e-carrinho/captures/vitrine-03-carrinho.png`. (RF-12) `VITR-30`
+1. WHILE há itens no carrinho, WHEN o cliente o abre o sistema SHALL mostrá-lo como em `.specs/features/vitrine-e-carrinho/captures/vitrine-03-carrinho.png`. (RF-12) `VITR-30` Composição da tela substituída por MARC-42 e MARC-43 (marca-da-loja).
 2. The system SHALL mostrar no título a soma das quantidades, com "1 arranjo no carrinho" no singular e "2 arranjos no carrinho" no plural. (RF-12) `VITR-31`
 3. WHEN o cliente aumenta ou diminui a quantidade de um item THEN o sistema SHALL atualizar na hora o valor do item, a soma do título e o subtotal. (RF-12) `VITR-32`
 4. WHILE a quantidade de um item é 1 o sistema SHALL manter "Diminuir" desabilitado; tirar o item é papel de "Remover". (RF-12) `VITR-33`
@@ -209,7 +209,7 @@ Decisões do usuário em 24/12/2026. "Item" é o número em `.specs/DETALHES-ACE
 - IF nome, descrição ou mensagem contém marcação HTML THEN o sistema SHALL mostrá-la como texto, sem executá-la. `VITR-48`
 - WHEN uma foto não carrega THEN o sistema SHALL manter o espaço dela e mostrar o nome do arranjo. `VITR-49`
 - WHEN a loja é despublicada com um cliente navegando THEN o sistema SHALL responder 404 na próxima página de loja, produto ou carrinho e não apagar o carrinho do navegador. (RN-27) `VITR-50`
-- WHILE a tela é mais larga que 560 px o sistema SHALL mostrar as páginas de produto e carrinho em uma coluna central de até 560 px. (COMECE-AQUI) `VITR-51`
+- WHILE a tela é mais larga que 560 px o sistema SHALL mostrar as páginas de produto e carrinho em uma coluna central de até 560 px. (COMECE-AQUI) `VITR-51` Substituído por MARC-48 e MARC-49 (marca-da-loja).
 - IF a API recebe um pedido de mais de 100 produtos por página THEN o sistema SHALL devolver no máximo 100. (RNF-03) `VITR-52`
 - WHILE a pessoa pede menos movimento no sistema dela o sistema SHALL mostrar os blocos de carregamento sem animação. `VITR-53`
 - The system SHALL registrar as falhas de leitura da vitrine em log estruturado, com ID de correlação e sem o conteúdo do carrinho. (RNF-06) `VITR-54`

@@ -62,7 +62,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 **Acceptance Criteria**:
 
-1. WHEN o cliente usa "Escolher entrega e horário" no carrinho THEN the system SHALL mostrar a etapa de `.specs/features/escolha-de-horario/captures/vitrine-04-entrega-e-horario.png`, com a quantidade de arranjos do carrinho **HORA-01** (RF-13)
+1. WHEN o cliente usa "Escolher entrega e horário" no carrinho THEN the system SHALL mostrar a etapa de `.specs/features/escolha-de-horario/captures/vitrine-04-entrega-e-horario.png`, com a quantidade de arranjos do carrinho **HORA-01** (RF-13) Composição da tela substituída por MARC-44 e MARC-45 (marca-da-loja).
 2. The system SHALL calcular as vagas livres de um horário em uma data como vagas menos arranjos reservados do registro próprio e, sem registro, como as vagas da semana padrão **HORA-02** (RN-02, RN-09)
 3. The system SHALL contar como reservados os arranjos de pedidos que ainda aguardam pagamento **HORA-03** (RN-03, RN-10)
 4. WHEN um horário tem vagas livres iguais ou maiores que os arranjos do carrinho e cumpre as demais regras THEN the system SHALL mostrá-lo como possível, com a quantidade de vagas **HORA-04** (RF-13)

@@ -74,7 +74,7 @@ Linha com `y`: resposta do usuário, com a AD. Linha com `n`: padrão menor esco
 **Why P1**: O telefone é exigido para publicar (RN-23, AD-003). Atende RF-05.
 
 **Acceptance Criteria**:
-1. WHEN um `owner` abre "Configurações" THEN o sistema SHALL mostrar a tela de `captures/painel-07b-configuracoes.png`, com as mudanças de "Differences from the source" e o subtítulo "Dados da loja online" (CONF-01)
+1. WHEN um `owner` abre "Configurações" THEN o sistema SHALL mostrar a tela de `captures/painel-07b-configuracoes.png`, com as mudanças de "Differences from the source" e o subtítulo "Dados da loja online" (CONF-01) Substituído por MARC-01 (marca-da-loja).
 2. WHEN a tela termina de carregar THEN o sistema SHALL preencher os campos com os valores salvos e deixar "Telefone" e "Endereço para retirada" vazios se a loja não os informou (CONF-02)
 3. WHEN o `owner` usa "Salvar alterações" com dados válidos THEN o sistema SHALL gravar os campos e confirmar na tela que foram salvos (CONF-03)
 4. WHILE as alterações estão sendo enviadas o sistema SHALL mostrar "Salvando" no botão e ignorar novos cliques nele (CONF-04)
