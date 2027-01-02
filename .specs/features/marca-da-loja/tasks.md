@@ -183,8 +183,8 @@ T21
 
 **Done when**:
 
-- [ ] `owner` e `staff` recebem o estado atual
-- [ ] A verificação `full` passa
+- [x] `owner` e `staff` recebem o estado atual
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
