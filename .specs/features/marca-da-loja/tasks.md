@@ -343,9 +343,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/carrinho-computador.png` e `.specs/features/marca-da-loja/captures/carrinho-celular.png`
-- [ ] Preço mudado, item fora de venda e falha continuam como estão
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/carrinho-computador.png` e `.specs/features/marca-da-loja/captures/carrinho-celular.png`
+- [x] Preço mudado, item fora de venda e falha continuam como estão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

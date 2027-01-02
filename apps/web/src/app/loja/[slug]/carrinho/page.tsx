@@ -28,7 +28,7 @@ export default async function CartPage({
       store={store}
       back={{ href: `/loja/${slug}${from}`, label: 'Voltar', title: 'Carrinho' }}
     >
-      <div className={styles.page}>
+      <div className={styles.wide}>
         <CartView slug={slug} storeId={store.id} suggestions={await readSuggestions(slug)} />
       </div>
     </StoreFrame>

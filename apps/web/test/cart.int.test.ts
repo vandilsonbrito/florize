@@ -1,6 +1,6 @@
-import type { Page, Request } from 'playwright';
+import type { Locator, Page, Request } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { expectFocusOn } from './accessibility';
+import { expectFocusOn, expectUsable } from './accessibility';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { PHOTO_URL, product } from './fake-products';
@@ -357,12 +357,77 @@ describe('the cart', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 
-  it('VITR-51 keeps to a column of 560 px in the middle of a wide screen', async () => {
+  const boxOf = async (part: Locator) => (await part.boundingBox())!;
+  const scrollWidth = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth);
+  const findKeepBuying = (page: Page) => page.getByRole('link', { name: 'Continuar comprando' });
+  const findSummaryTitle = (page: Page) => page.getByRole('heading', { name: 'Resumo' });
+
+  it.each([900, 1280, 1920])(
+    'MARC-48 MARC-42 puts the summary beside the items on a window of %i px',
+    async (width) => {
+      const page = await open(undefined, { width });
+
+      const item = await boxOf(findItems(page).first());
+      const summary = await boxOf(findSummaryTitle(page));
+      const button = await boxOf(findContinue(page));
+
+      expect(summary.x).toBeGreaterThan(item.x + item.width);
+      expect(button.x).toBe(summary.x);
+      expect(summary.y).toBeLessThan(item.y);
+      expect(await scrollWidth(page)).toBe(width);
+    },
+  );
+
+  it('MARC-42 takes the widths of the design on a window of 1280 px', async () => {
     const page = await open(undefined, { width: 1280 });
 
-    const box = (await findMain(page).boundingBox())!;
+    const item = await boxOf(findItems(page).first());
+    const button = await boxOf(findContinue(page));
+
+    expect([item.x, item.width]).toEqual([80, 616]);
+    expect([button.x, button.width]).toEqual([808, 392]);
+  });
+
+  it.each([320, 390, 899])(
+    'MARC-49 MARC-43 puts the summary after the items on a window of %i px',
+    async (width) => {
+      const page = await open(undefined, { width });
+
+      const last = await boxOf(findItems(page).last());
+      const button = await boxOf(findContinue(page));
+
+      expect(button.y).toBeGreaterThan(last.y + last.height);
+      expect(await findSummaryTitle(page).count()).toBe(0);
+      expect(await findKeepBuying(page).count()).toBe(0);
+      expect(await scrollWidth(page)).toBe(width);
+    },
+  );
+
+  it('MARC-42 keeps buying from the store on a wide window', async () => {
+    const page = await open(undefined, { width: 1280, path: `${PATH}?de=zinias` });
+
+    await findKeepBuying(page).click();
+
+    await page.waitForURL(`${browser.url}${STORE}`);
+  });
+
+  it('MARC-58 shows the empty cart in one column, with the brand of the store', async () => {
+    const page = await open([], { width: 1280 });
+
+    const box = await boxOf(findMain(page));
 
     expect([box.x, box.width]).toEqual([360, 560]);
+    expect(await findSummaryTitle(page).count()).toBe(0);
+    expect(await page.getByRole('banner').innerText()).toContain('Casa Jacinta');
+  });
+
+  it.each([320, 390, 1280])('MARC-78 the cart is usable at %i px', async (width) => {
+    const page = await open(undefined, { width });
+    await expect.poll(() => findContinue(page).isEnabled()).toBe(true);
+    await expectUsable(page, 'with items');
+
+    const empty = await open([], { width });
+    await expectUsable(empty, 'empty');
   });
 
   describe('checking the prices', () => {

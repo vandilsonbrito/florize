@@ -61,8 +61,7 @@ export function CartLine({
         {!isGone &&
           (item.message ? (
             <>
-              <p>Cartão: “{item.message}”</p>
-              {editLink('Editar cartão')}
+              <p className={styles.message}>Cartão: “{item.message}”</p> {editLink('Editar cartão')}
             </>
           ) : (
             <p>Sem mensagem. {editLink('Escrever cartão')}</p>
@@ -75,6 +74,7 @@ export function CartLine({
             max={max}
             onChange={onQuantity}
             of={item.name}
+            bordered
           />
         )}
         <IconButton label={`Remover ${item.name}`} icon={<Trash2 />} onClick={onRemove} />
