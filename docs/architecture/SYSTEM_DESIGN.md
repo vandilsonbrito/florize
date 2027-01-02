@@ -103,6 +103,7 @@ Hoje o provedor é simulado (`PAYMENT_PROVIDER=simulated`): a "URL de pagamento"
 | Rota | Sucesso | Erros |
 |---|---|---|
 | `POST /stores/{slug}/orders`, com `Idempotency-Key` (UUID) | 201 `{ "paymentUrl" }`, também na repetição | 400; 404; 409; 422; 429; 503 |
+| `GET /order-links/{token}` | 200, o pedido como a página de acompanhamento o mostra | 404 |
 | `GET /order-links/{token}/payment` | 200 | 404 |
 | `POST /order-links/{token}/simulated-payment`, só com o pagamento simulado | 200, com o corpo da situação do pagamento | 404; 409 `ORDER_EXPIRED` |
 | `GET /stores/{slug}` | 200, com `isPaymentSimulated` | 404 |
@@ -110,7 +111,9 @@ Hoje o provedor é simulado (`PAYMENT_PROVIDER=simulated`): a "URL de pagamento"
 
 O corpo da compra leva `items` (`productId`, `quantity`, `message`, `seenPriceCents`), `slot` (`windowId`, `date`), `fulfillment` (`delivery` ou `pickup`), `seenFeeCents`, `buyer` (`name`, `email`, `phone`), `recipient` (`name`, `phone`, ou `null` se é o comprador) e `address` (`cep`, `street`, `number`, `complement`, `neighborhood`, `city`, ou `null` na retirada).
 
-A situação do pagamento responde `code`, `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow` e `store` (`id`, `slug`, `name`, `timezone`).
+A situação do pagamento responde `code`, `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow`, `buyerEmail` e `store` (`id`, `slug`, `name`, `timezone`).
+
+**Acompanhamento pelo link.** `/pedido/[token]` abre sem login e sem prazo de validade, mesmo com a loja despublicada, e não se atualiza sozinha. Com o pedido em `pending_payment` ou `expired`, ela leva à página de pagamento; no caminho inverso, a página de pagamento mostra o pedido confirmado e, das situações seguintes, leva ao acompanhamento. `GET /order-links/{token}` responde `code`, `status`, `fulfillment`, `date`, `startsAt`, `endsAt`, `items` (`id`, `productName`, `quantity`, `hasMessage`, `photoUrl`), `itemsTotalCents`, `deliveryFeeCents`, `totalCents`, `recipientName`, `isBuyerRecipient`, `neighborhood`, `history` (`status`, `at`, do mais novo ao mais antigo) e `store` (`slug`, `name`, `timezone`, `phone`, `pickupAddress`). Endereço de entrega, e-mail e telefone de pessoas e texto do cartão não saem por essa rota. `neighborhood` é `null` na retirada, `pickupAddress` é `null` na entrega, e uma loja despublicada pode ter `phone` e `pickupAddress` nulos.
 
 | HTTP e código | Quando | `details` |
 |---|---|---|
@@ -232,6 +235,8 @@ O worker:
 3. executa a tarefa e registra o resultado;
 4. em caso de erro, tenta de novo com espera crescente;
 5. após o limite de tentativas, marca `dead_at` e gera um alerta.
+
+Os e-mails de um pedido são duas tarefas. `order.confirmed_email` é agendada na transação que confirma o pedido, e `order.dispatched_email` na que o marca como saído para entrega. A tarefa guarda só o ID do pedido: o worker lê o pedido e refaz o link na hora de enviar, com o primeiro endereço de `WEB_ORIGIN`. Os dois vão só para o comprador, e um pedido já cancelado não recebe nenhum.
 
 A entrega é **ao menos uma vez**: uma mensagem pode ser executada em duplicidade. Por isso, todo consumidor confere o estado atual antes de agir. O `locked_until` precisa ser maior que o tempo limite das chamadas externas.
 
