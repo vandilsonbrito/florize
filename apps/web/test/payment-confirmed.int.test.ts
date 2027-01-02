@@ -247,6 +247,19 @@ describe('the simulated payment', () => {
     },
   );
 
+  it('ACOM-52 goes back to where the buyer was, and not to the payment page', async () => {
+    api.payments.set(ORDER_TOKEN, { ...PAYMENT, status: 'in_preparation' });
+    changeOrder({ status: 'in_preparation' });
+    const page = await browser.openPage({ path: STORE });
+    pages.push(page);
+    await page.goto(`${browser.url}${PATH}`);
+    await page.waitForURL(`${browser.url}/pedido/${ORDER_TOKEN}`);
+
+    await page.goBack();
+
+    await page.waitForURL(`${browser.url}${STORE}`);
+  });
+
   it('ACOM-52 empties the cart on the way, when it is the first time the order is seen', async () => {
     const page = await open();
     await keepPurchase(page);
