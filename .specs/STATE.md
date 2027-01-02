@@ -10,13 +10,13 @@
 - **Date**: 2026-12-24
 - **Status**: superseded by AD-002
 
-### AD-002 (active)
+### AD-002 (superseded by AD-064)
 - **Decision**: A loja tem telefone na v1.0, editável em Configurações e usado pelo botão "Falar com a loja". Logo própria e cor própria continuam fora: a vitrine usa a marca e a cor do Florize, com o nome da loja em texto.
 - **Reason**: Sem telefone, o botão "Falar com a loja" ficaria sem destino em `vitrine-07-acompanhamento`, `estado-vitrine-pago-com-atraso` e `estado-vitrine-erro`. Pergunta: "o que fazer com esse botão?" Opção escolhida pelo usuário: "B) Voltar só com o telefone" ("b").
 - **Trade-off**: Um campo novo em `tenants` e nos requisitos. `painel-07b-configuracoes` perde só o cartão "Aparência da vitrine".
 - **Scope**: configuracao-da-loja, vitrine-e-carrinho, escolha-de-horario, pagamento-asaas, acompanhamento
 - **Date**: 2026-12-24
-- **Status**: active
+- **Status**: superseded by AD-064
 
 ### AD-003 (active)
 - **Decision**: "Falar com a loja" abre uma conversa no WhatsApp com o telefone da loja, com o número do pedido já escrito quando houver um. O telefone é obrigatório para publicar a loja.
@@ -503,6 +503,30 @@
 - **Reason**: O link do pedido pode ser encaminhado, e com ele se chega a essa tela. Resposta do usuário às três opções (esconder parte, tirar, deixar como está): "1".
 - **Trade-off**: O comprador não confere o endereço inteiro nessa tela.
 - **Scope**: acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-064 (active)
+- **Decision**: A loja define a própria logo e escolhe a cor em uma paleta pronta de 8 cores. As duas valem em todas as telas do cliente, da vitrine ao acompanhamento. Sem logo, aparece o nome da loja. O Florize aparece só como "Feito com Florize" no rodapé. A página da loja perde a frase grande e a foto do topo. O telefone continua como a AD-002 definiu. Mudam também os itens 3, 7 e 11 da AD-024.
+- **Reason**: Depois de testar, o usuário disse: "sendo multitenant não tem como a loja ter sua vitrine dentro e mesmo assim ter logo da florize e cores, isso teria que ser personalizado". Entre paleta pronta e cor livre, e com o nome Florize só no rodapé, respondeu: "sim, pode preparar o desenho com a paleta pronta".
+- **Trade-off**: Uma loja com cor fora da paleta usa a mais próxima.
+- **Scope**: marca-da-loja, configuracao-da-loja, vitrine-e-carrinho, escolha-de-horario, checkout-e-reserva, pagamento-asaas, acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-065 (active)
+- **Decision**: As telas do cliente seguem o desenho de `marca-da-loja`, com duas colunas a partir de 900 px. A tela de pagamento mostra também os arranjos, o dia e o horário do pedido.
+- **Reason**: No computador, a compra ficava em uma coluna estreita com o resto da tela branco. Depois de ver o desenho, com a recomendação de incluir os arranjos no pagamento, o usuário respondeu: "sim, pode escrever a spec com os arranjos no pagamento".
+- **Trade-off**: As capturas antigas dessas telas deixam de valer.
+- **Scope**: marca-da-loja, vitrine-e-carrinho, escolha-de-horario, checkout-e-reserva, pagamento-asaas, acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-066 (active)
+- **Decision**: O serviço de fotos passa de `catalog` para `shared/photos`, e as rotas da loja ficam em um módulo que só a api carrega. O banco guarda o nome da cor da loja, não o código dela. A página de pagamento lê os arranjos pela rota do acompanhamento.
+- **Reason**: A logo usa o mesmo envio das fotos de produto, sem um segundo caminho e sem dar ao worker as variáveis do armazenamento. As três escolhas foram apresentadas com o plano de `marca-da-loja`. Resposta do usuário: "sim, aprovo o plano, pode passar aos agentes".
+- **Trade-off**: Arquivos de fotos mudam de pasta, e `tenants` passa a ter dois módulos.
+- **Scope**: marca-da-loja, produtos, acompanhamento
 - **Date**: 2027-01-02
 - **Status**: active
 
