@@ -154,7 +154,7 @@ As lojas que já existem ficam com `rose` e sem logo.
 | A api nova e a web antiga juntas durante a entrega | Os campos novos são opcionais no `PUT`, e a web antiga ignora os que não conhece |
 | A página do pagamento entregar dado de quem recebe | O resumo é montado no servidor. O teste procura nome, bairro e cartão no que chega ao navegador (MARC-65) |
 | A mudança de layout quebrar textos e regras da compra | Os testes que já existem continuam. Só mudam os dos critérios substituídos na spec |
-| A logo deixar a página da loja lenta | Vai a cópia pequena, de até 800 px. O Lighthouse mede com logo (MARC-79) |
+| A logo deixar a página da loja lenta | Vai a cópia pequena, de até 480 px (AD-067). O Lighthouse mede com logo (MARC-79) |
 
 ## Tech Decisions
 

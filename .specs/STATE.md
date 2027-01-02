@@ -346,13 +346,13 @@
 - **Date**: 2026-12-25
 - **Status**: active
 
-### AD-044 (active)
+### AD-044 (superseded by AD-067)
 - **Decision**: Cada foto tem também uma cópia JPG de até 800 pixels, criada no navegador ao enviar e usada nas listas da vitrine. A velocidade da página da loja é medida com o Lighthouse na suíte de testes.
 - **Reason**: A lista de 24 arranjos cai de cerca de 9,6 MB para 1,7 MB sem gastar o servidor, e uma mudança que deixe a página lenta reprova o PR. Resposta do usuário: "aprovo o plano, pode seguir e mergear os três PRs".
 - **Trade-off**: Dois arquivos por foto, e as fotos enviadas antes precisam ser enviadas de novo.
 - **Scope**: produtos, vitrine-e-carrinho, publicacao-aws
 - **Date**: 2026-12-25
-- **Status**: active
+- **Status**: superseded by AD-067
 
 ### AD-045 (active)
 - **Decision**: O rodapé da página da loja tem o link "Falar com a loja", no celular e no computador. Ele abre o WhatsApp da loja, sem número de pedido.
@@ -527,6 +527,14 @@
 - **Reason**: A logo usa o mesmo envio das fotos de produto, sem um segundo caminho e sem dar ao worker as variáveis do armazenamento. As três escolhas foram apresentadas com o plano de `marca-da-loja`. Resposta do usuário: "sim, aprovo o plano, pode passar aos agentes".
 - **Trade-off**: Arquivos de fotos mudam de pasta, e `tenants` passa a ter dois módulos.
 - **Scope**: marca-da-loja, produtos, acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
+### AD-067 (active)
+- **Decision**: A cópia pequena de cada foto passa de 800 para até 480 pixels, em JPG com qualidade 0,80. Ela continua sendo criada no navegador ao enviar e usada nas listas da vitrine e na logo. A velocidade da página da loja continua medida com o Lighthouse na suíte de testes, com as cópias que o painel gera.
+- **Reason**: Sem a foto do topo, a maior imagem da página passou a ser a do primeiro arranjo. Com rede lenta aplicada no navegador, ela levou 3,8 s com 800 px, 2,3 s com 600 px e 1,9 s com 480 px. A meta é 2,5 s. Resposta do usuário à proposta: "sim, pode reduzir para 480 px e registrar".
+- **Trade-off**: Em telas de altíssima definição, as fotos da lista ficam um pouco mais suaves. As fotos enviadas antes só ficam leves se forem enviadas de novo.
+- **Scope**: produtos, vitrine-e-carrinho, marca-da-loja, publicacao-aws
 - **Date**: 2027-01-02
 - **Status**: active
 

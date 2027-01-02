@@ -303,4 +303,4 @@ Três pull requests para a `develop`, um por onda. Testes pesados rodam um por v
 
 **Registrado no `STATE.md`** como AD-044:
 
-- Cada foto tem uma cópia JPG de até 800 px, criada no navegador ao enviar e usada nas listas da vitrine. *Alcance: produtos, vitrine-e-carrinho e publicacao-aws.*
+- (Substituído pela AD-067: até 480 px.) Cada foto tem uma cópia JPG de até 800 px, criada no navegador ao enviar e usada nas listas da vitrine. *Alcance: produtos, vitrine-e-carrinho e publicacao-aws.*
