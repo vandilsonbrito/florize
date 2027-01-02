@@ -1,7 +1,7 @@
 import { GetObjectCommand, NoSuchKey, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Inject, Injectable } from '@nestjs/common';
-import { ENV, type ApiEnv } from '../shared/config/env.js';
+import { ENV, type ApiEnv } from '../config/env.js';
 import type { PhotoFile, PhotoStorage } from './photo-storage.js';
 
 const UPLOAD_SECONDS = 300;

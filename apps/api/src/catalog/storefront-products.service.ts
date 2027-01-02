@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DatabaseService } from '../shared/database/database.service.js';
 import { NotFoundError } from '../shared/errors/app-errors.js';
 import { toSkipTake, type Page } from '../shared/http/pagination.js';
-import { PhotosService } from './photos.service.js';
+import { PhotosService } from '../shared/photos/photos.service.js';
 import { ProductRepository, type OnSaleProduct } from './product.repository.js';
 import type { StorefrontListQuery } from './product.schemas.js';
 

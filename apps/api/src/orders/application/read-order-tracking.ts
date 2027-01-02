@@ -4,6 +4,7 @@ import { Reservations, type SlotTime } from '../../scheduling/index.js';
 import { DatabaseService, type TenantTransaction } from '../../shared/database/database.service.js';
 import { NotFoundError } from '../../shared/errors/app-errors.js';
 import { hashLinkToken } from '../../shared/links/link-token.js';
+import { PhotosService } from '../../shared/photos/photos.service.js';
 import { StoresService, type StoreContact } from '../../tenants/index.js';
 import { OrderPanelRepository } from '../infrastructure/order-panel.repository.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
@@ -30,7 +31,7 @@ export interface OrderTracking extends SlotTime {
   /** From the newest change, without who made it. */
   history: { status: string; at: Date }[];
   /** As the store is now. `pickupAddress` is `null` in a delivery. */
-  store: StoreContact;
+  store: Omit<StoreContact, 'logoPhotoId'> & { logoUrl: string | null };
 }
 
 /** Shows how an order goes to who has its link. */
@@ -43,6 +44,7 @@ export class ReadOrderTracking {
     private readonly reservations: Reservations,
     private readonly products: OrderProductsService,
     private readonly stores: StoresService,
+    private readonly photos: PhotosService,
   ) {}
 
   async execute(token: string): Promise<OrderTracking> {
@@ -55,7 +57,6 @@ export class ReadOrderTracking {
     );
     const productIds = order.items.map(({ productId }) => productId);
     const photoUrls = await this.products.findPhotoUrls(link.tenantId, productIds);
-    const store = await this.stores.findContact(link.tenantId);
     const isPickup = order.fulfillmentType === 'pickup';
     return {
       code: order.code,
@@ -74,8 +75,15 @@ export class ReadOrderTracking {
       isBuyerRecipient: order.isBuyerRecipient,
       neighborhood: order.deliveryNeighborhood,
       history: history.map(({ toStatus, createdAt }) => ({ status: toStatus, at: createdAt })),
-      store: { ...store, pickupAddress: isPickup ? store.pickupAddress : null },
+      store: await this.findStore(link.tenantId, isPickup),
     };
+  }
+
+  /** The address to fetch at is only for a pickup: in a delivery it may be the home of a person. */
+  private async findStore(tenantId: string, isPickup: boolean): Promise<OrderTracking['store']> {
+    const { logoPhotoId, pickupAddress, ...store } = await this.stores.findContact(tenantId);
+    const logoUrl = await this.photos.findLogoUrl(tenantId, logoPhotoId);
+    return { ...store, logoUrl, pickupAddress: isPickup ? pickupAddress : null };
   }
 
   private async read(tx: TenantTransaction, orderId: string) {

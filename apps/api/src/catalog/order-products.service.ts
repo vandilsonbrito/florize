@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { DatabaseService, type TenantTransaction } from '../shared/database/database.service.js';
 import { NotFoundError } from '../shared/errors/app-errors.js';
-import { PhotosService } from './photos.service.js';
+import { PhotosService } from '../shared/photos/photos.service.js';
 import { ProductRepository } from './product.repository.js';
 
 /** What an order needs to know about each of its products. */
