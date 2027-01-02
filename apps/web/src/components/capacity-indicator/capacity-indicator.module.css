@@ -24,6 +24,6 @@
 }
 
 .petals .full {
-  fill: var(--rosa-antigo);
-  stroke: var(--rosa-antigo);
+  fill: var(--destaque);
+  stroke: var(--destaque);
 }

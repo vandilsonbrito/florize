@@ -9,6 +9,8 @@
   --rosa-nevoa: #FBF2F5;
   --destaque: var(--rosa-antigo);
   --destaque-texto: var(--rosa-link);
+  --destaque-fundo: var(--rosa-claro);
+  --destaque-nevoa: var(--rosa-nevoa);
   --loja-rosa: #A83F65;
   --loja-vinho: #7A1F3D;
   --loja-terracota: #A8482B;

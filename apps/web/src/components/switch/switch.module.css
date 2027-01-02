@@ -35,8 +35,8 @@
 
 .switch[aria-checked='true'] .track {
   justify-content: flex-end;
-  border-color: var(--rosa-antigo);
-  background: var(--rosa-antigo);
+  border-color: var(--destaque);
+  background: var(--destaque);
 }
 
 .switch[aria-checked='true'] .track::before {

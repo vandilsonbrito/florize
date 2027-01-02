@@ -18,7 +18,7 @@
 }
 
 .number[aria-current='page'] {
-  border-color: var(--rosa-antigo);
-  background: var(--rosa-antigo);
+  border-color: var(--destaque);
+  background: var(--destaque);
   color: var(--branco);
 }

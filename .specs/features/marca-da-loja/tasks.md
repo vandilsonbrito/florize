@@ -288,10 +288,10 @@ T21
 
 **Done when**:
 
-- [ ] Uma logo de 2000 × 100 px e outra de 100 × 2000 px cabem sem deformar
-- [ ] Um nome de 80 letras não cobre o menu nem o carrinho
-- [ ] Uma logo que não carrega dá lugar ao nome
-- [ ] A verificação `full` passa
+- [x] Uma logo de 2000 × 100 px e outra de 100 × 2000 px cabem sem deformar
+- [x] Um nome de 80 letras não cobre o menu nem o carrinho
+- [x] Uma logo que não carrega dá lugar ao nome
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -34,7 +34,7 @@
 
 .method[aria-pressed='true'] {
   border-color: var(--destaque);
-  background: var(--rosa-claro);
+  background: var(--destaque-fundo);
 }
 
 .method svg,

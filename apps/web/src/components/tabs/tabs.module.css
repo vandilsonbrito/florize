@@ -21,6 +21,6 @@
 }
 
 .tab[aria-selected='true'] {
-  border-color: var(--rosa-antigo);
-  color: var(--rosa-antigo);
+  border-color: var(--destaque);
+  color: var(--destaque);
 }

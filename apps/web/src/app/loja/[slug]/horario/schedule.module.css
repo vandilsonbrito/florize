@@ -2,20 +2,12 @@
   composes: page from '../carrinho/cart.module.css';
 }
 
-.header {
-  composes: header from '../carrinho/cart.module.css';
-}
-
-.heading {
-  composes: heading from '../carrinho/cart.module.css';
-}
-
 .content {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: var(--espaco-24);
-  padding: 0 var(--espaco-20) var(--espaco-24);
+  padding: var(--espaco-12) var(--espaco-20) var(--espaco-24);
 }
 
 .schedule {

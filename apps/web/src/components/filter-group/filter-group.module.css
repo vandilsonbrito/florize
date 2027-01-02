@@ -19,7 +19,7 @@
 }
 
 .filter[aria-pressed='true'] {
-  border-color: var(--rosa-antigo);
-  background: var(--rosa-antigo);
+  border-color: var(--destaque);
+  background: var(--destaque);
   color: var(--branco);
 }

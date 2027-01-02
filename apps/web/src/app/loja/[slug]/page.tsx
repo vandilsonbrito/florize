@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
+import { StoreFrame } from '../../../components/store-frame/store-frame';
 import { Hero } from './hero';
 import { MoreProducts } from './more-products';
 import { readProducts } from './read-products';
 import { readStore } from './read-store';
 import { StoreFooter } from './store-footer';
-import { StorefrontHeader } from './storefront-header';
 import { StorefrontSkeleton } from './storefront-skeleton';
 import styles from './storefront.module.css';
 
@@ -13,26 +13,25 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
   const store = await readStore(slug);
 
   return (
-    <div className={styles.page}>
-      {/* Outside the wait, so that the photo of the top is painted before the list asks for its own. */}
-      <div id="inicio">
-        <StorefrontHeader slug={slug} store={store} />
+    <StoreFrame slug={slug} store={store} current="Início">
+      <div className={styles.page}>
+        {/* Outside the wait, so that the photo of the top is painted before the list asks for its own. */}
         <Hero slug={slug} />
+        <main>
+          <section id="arranjos" className={styles.products} aria-labelledby="products-title">
+            <div className={styles.content}>
+              <h2 id="products-title" className={styles.sectionTitle}>
+                Nossos arranjos
+              </h2>
+              <Suspense fallback={<StorefrontSkeleton />}>
+                <Arrangements slug={slug} />
+              </Suspense>
+            </div>
+          </section>
+        </main>
+        <StoreFooter {...store} />
       </div>
-      <main>
-        <section id="arranjos" className={styles.products} aria-labelledby="products-title">
-          <div className={styles.content}>
-            <h2 id="products-title" className={styles.sectionTitle}>
-              Nossos arranjos
-            </h2>
-            <Suspense fallback={<StorefrontSkeleton />}>
-              <Arrangements slug={slug} />
-            </Suspense>
-          </div>
-        </section>
-      </main>
-      <StoreFooter {...store} />
-    </div>
+    </StoreFrame>
   );
 }
 

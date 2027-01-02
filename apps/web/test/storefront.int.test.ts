@@ -223,7 +223,7 @@ describe('the page of a store', () => {
     it('VITR-10 VITR-56 shows the top of the page at once, and blocks in place of the list', async () => {
       const { page, status, release } = await openLoading();
 
-      await page.locator('#inicio picture img').waitFor();
+      await page.locator('picture img').waitFor();
       await page.getByRole('heading', { level: 1 }).waitFor();
       await page.getByRole('heading', { level: 2, name: 'Nossos arranjos' }).waitFor();
       expect(await status.count()).toBe(1);
@@ -548,12 +548,12 @@ describe('the page of a store', () => {
 
   describe('the header, the top and the footer', () => {
     it.each([390, 1280])(
-      'VITR-07 shows the name of the store and the logo of Florize (%i px)',
+      'VITR-07 names the store on the tab and the footer (%i px)',
       async (width) => {
         const page = await open({ width });
 
         expect(await page.getByRole('contentinfo').innerText()).toContain('Casa Jacinta');
-        expect(await findHeader(page).getByRole('img', { name: 'Florize' }).isVisible()).toBe(true);
+        expect(await findHeader(page).getByText('Casa Jacinta').isVisible()).toBe(true);
         expect(await page.title()).toBe('Casa Jacinta');
       },
     );
@@ -652,7 +652,7 @@ describe('the page of a store', () => {
         const page = await open({ width });
 
         expect(await page.getByRole('contentinfo').innerText()).toMatch(
-          /^Casa Jacinta\s+Falar com a loja$/,
+          /^Casa Jacinta\s+Falar com a loja\s+Feito com Florize$/,
         );
         expect(await (await request(PATH)).text()).not.toContain('Camélias');
       },
@@ -673,7 +673,7 @@ describe('the page of a store', () => {
       const page = await open({ width: 390 });
 
       expect(await page.getByRole('contentinfo').innerText()).toMatch(
-        /^Casa Jacinta\s+Falar com a loja$/,
+        /^Casa Jacinta\s+Falar com a loja\s+Feito com Florize$/,
       );
     });
 
@@ -693,7 +693,7 @@ describe('the page of a store', () => {
       api.stores.set('outra', { ...api.stores.get(SLUG)!, id: 'outra', name: 'Outra' });
       const read = async (path: string) => {
         const page = await open({ path, width: 1280 });
-        const top = page.locator('#inicio');
+        const top = page.locator('picture').locator('..');
         return [await top.innerText(), await top.locator('img[alt=""]').getAttribute('src')];
       };
 
@@ -710,7 +710,7 @@ describe('the page of a store', () => {
     ])('VITR-56 downloads the photo of the top made for %i px', async (width, file) => {
       const page = await open({ width });
 
-      const source = await page.locator('#inicio picture img').evaluate((img) => {
+      const source = await page.locator('picture img').evaluate((img) => {
         return (img as HTMLImageElement).currentSrc;
       });
 

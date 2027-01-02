@@ -24,7 +24,7 @@
   gap: var(--espaco-16);
   margin-top: var(--espaco-24);
   padding: var(--espaco-24) var(--espaco-20);
-  background: var(--rosa-claro);
+  background: var(--destaque-fundo);
 }
 
 .cardTitle {

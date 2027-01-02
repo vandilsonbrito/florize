@@ -2,14 +2,6 @@
   composes: page from '../carrinho/cart.module.css';
 }
 
-.header {
-  composes: header from '../carrinho/cart.module.css';
-}
-
-.heading {
-  composes: heading from '../carrinho/cart.module.css';
-}
-
 .loading {
   composes: loading from '../carrinho/cart.module.css';
 }
@@ -22,6 +14,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  padding-top: var(--espaco-12);
 }
 
 .top {
@@ -64,7 +57,7 @@
 }
 
 .recipient {
-  background: var(--rosa-claro);
+  background: var(--destaque-fundo);
 }
 
 .recipient fieldset > div {
