@@ -184,10 +184,10 @@ T13
 
 **Done when**:
 
-- [ ] Todos os pares de situação têm teste, para entrega e retirada
-- [ ] Em 20 rodadas com duas mudanças simultâneas, uma é aplicada e a outra recebe 409
-- [ ] Quem perdeu o vínculo recebe 403
-- [ ] A verificação `full` passa
+- [x] Todos os pares de situação têm teste, para entrega e retirada
+- [x] Em 20 rodadas com duas mudanças simultâneas, uma é aplicada e a outra recebe 409
+- [x] Quem perdeu o vínculo recebe 403
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

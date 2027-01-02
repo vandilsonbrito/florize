@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction, Transaction } from '../../shared/database/database.service.js';
+import type { Fulfillment, OrderStatus } from '../domain/next-status.js';
 
 const FIRST_CODE = 1001;
 
@@ -29,6 +30,13 @@ export interface NewOrder {
   deliveryCity?: string;
   createdAt: Date;
   reservationEndsAt: Date;
+}
+
+/** What decides whether a person may change an order. */
+export interface LockedOrder {
+  status: OrderStatus;
+  version: number;
+  fulfillment: Fulfillment;
 }
 
 export interface KeptOrder {
@@ -82,6 +90,29 @@ export class OrderRepository {
       SELECT status FROM orders
       WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
     return order?.status ?? null;
+  }
+
+  /** As `lockStatus`, with what else a change made by a person depends on. */
+  async lockForChange(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+  ): Promise<LockedOrder | null> {
+    const [order] = await client.$queryRaw<LockedOrder[]>`
+      SELECT status, version, fulfillment_type AS fulfillment FROM orders
+      WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
+    return order ?? null;
+  }
+
+  async setStatus(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    status: OrderStatus,
+  ): Promise<void> {
+    await client.order.update({
+      where: { tenantId_id: { tenantId, id } },
+      data: { status, version: { increment: 1 } },
+      select: { id: true },
+    });
   }
 
   /** `order_links` has no row-level security: it is read before the store is known. */
@@ -139,11 +170,11 @@ export class OrderRepository {
     });
   }
 
-  /** Without an actor: it is the system that changes the status. */
+  /** Without an actor, it is the system that changes the status. */
   async addHistory(
     { client, tenantId }: TenantTransaction,
     orderId: string,
-    change: { fromStatus?: string; toStatus: string; createdAt: Date },
+    change: { fromStatus?: string; toStatus: string; actorUserId?: string; createdAt: Date },
   ): Promise<void> {
     const data = { ...change, tenantId, orderId };
     await client.orderStatusHistory.create({ data, select: { id: true } });

@@ -28,8 +28,15 @@ export class ChangeLogInterceptor implements NestInterceptor {
     const change = this.reflector.get(LoggedChange, context.getHandler());
     if (!change) return next.handle();
 
-    const { access } = context.switchToHttp().getRequest<AccessRequest>();
-    const ids = { tenantId: access?.store?.tenantId, userId: access?.user?.id };
+    const { access, params } = context
+      .switchToHttp()
+      .getRequest<AccessRequest & { params: { orderId?: string } }>();
+    // The logger drops an id that is not a UUID.
+    const ids = {
+      tenantId: access?.store?.tenantId,
+      userId: access?.user?.id,
+      orderId: params.orderId,
+    };
     return next.handle().pipe(
       tap({
         next: () => this.log.log(ids, `${change} saved`),

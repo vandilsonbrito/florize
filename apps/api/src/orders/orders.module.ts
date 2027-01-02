@@ -4,6 +4,7 @@ import { PaymentsModule } from '../payments/index.js';
 import { SchedulingModule } from '../scheduling/index.js';
 import { OutboxModule } from '../shared/outbox/outbox.module.js';
 import { TenantsModule } from '../tenants/index.js';
+import { AdvanceOrder } from './application/advance-order.js';
 import { ConfirmOrder } from './application/confirm-order.js';
 import { CreateOrder } from './application/create-order.js';
 import { OpenPayment } from './application/open-payment.js';
@@ -41,6 +42,7 @@ import { StoreOrdersController } from './presentation/store-orders.controller.js
     SimulatePayment,
     ReadDayOrders,
     ReadOrder,
+    AdvanceOrder,
     OrderRepository,
     OrderPanelRepository,
   ],
