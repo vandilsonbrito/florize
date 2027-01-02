@@ -11,9 +11,18 @@ export interface PhotoProps {
   className: string;
   alt?: string;
   lazy?: boolean;
+  /** For the largest thing of a page: asked for before the others. */
+  priority?: boolean;
 }
 
-export function Photo({ src, name, className, alt = '', lazy = false }: PhotoProps) {
+export function Photo({
+  src,
+  name,
+  className,
+  alt = '',
+  lazy = false,
+  priority = false,
+}: PhotoProps) {
   const [missing, setMissing] = useState(false);
 
   if (missing) {
@@ -40,6 +49,7 @@ export function Photo({ src, name, className, alt = '', lazy = false }: PhotoPro
       src={src}
       alt={alt}
       loading={lazy ? 'lazy' : undefined}
+      fetchPriority={priority ? 'high' : undefined}
       onError={() => setMissing(true)}
     />
   );

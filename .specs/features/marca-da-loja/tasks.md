@@ -306,10 +306,10 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
-- [ ] O teste de velocidade mede a página com logo
-- [ ] A foto do topo sai de `apps/web`, e continua em `docs/design`
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
+- [x] O teste de velocidade mede a página com logo
+- [x] A foto do topo sai de `apps/web`, e continua em `docs/design`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

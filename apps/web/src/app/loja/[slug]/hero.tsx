@@ -1,40 +1,30 @@
 import { Button } from '../../../components/button/button';
-import photo from '../../entrar/buque-astromelias.webp';
-import smallPhoto from './buque-celular.webp';
 import styles from './hero.module.css';
 import { NextSlot } from './next-slot';
 
-/** The same for every store: there is no field for it. */
+/** The top of the page of a store: what to do here, in the colour of the store. */
 export function Hero({ slug }: { slug: string }) {
   return (
-    <div className={styles.hero}>
-      <div className={styles.text}>
-        <h1 className={styles.title}>Flores na hora que você marcar.</h1>
-        <p className={styles.lead}>
-          Escolha o arranjo, o dia e o horário. Só aparecem horários em que a floricultura consegue
-          preparar seu pedido.
-        </p>
-        <div className={styles.actions}>
-          <Button href="#arranjos" size="large">
-            Comprar flores
-          </Button>
-          <Button href={`/loja/${slug}/horario`} size="large" variant="outline">
-            Ver horários
-          </Button>
+    <section className={styles.hero}>
+      <div className={styles.content}>
+        <div>
+          <h1 className={styles.title}>Escolha o arranjo, o dia e o horário.</h1>
+          <p className={styles.lead}>
+            Só aparecem horários em que a floricultura consegue preparar seu pedido.
+          </p>
         </div>
-        <NextSlot slug={slug} />
+        <div className={styles.side}>
+          <div className={styles.actions}>
+            <Button href="#arranjos" size="large">
+              Comprar flores
+            </Button>
+            <Button href={`/loja/${slug}/horario`} size="large" variant="outline">
+              Ver horários
+            </Button>
+          </div>
+          <NextSlot slug={slug} />
+        </div>
       </div>
-      <picture className={styles.picture}>
-        <source media="(max-width: 899px)" srcSet={smallPhoto.src} />
-        {/* The largest thing of the page: it is asked for before the others. */}
-        <img
-          src={photo.src}
-          alt=""
-          width={photo.width}
-          height={photo.height}
-          fetchPriority="high"
-        />
-      </picture>
-    </div>
+    </section>
   );
 }

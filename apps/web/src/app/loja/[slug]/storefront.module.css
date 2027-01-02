@@ -6,8 +6,7 @@
 }
 
 .products {
-  padding: var(--espaco-32) var(--espaco-20) var(--espaco-48);
-  background: var(--destaque-nevoa);
+  padding: var(--espaco-32) var(--espaco-20) 56px;
 }
 
 .content {
@@ -17,7 +16,7 @@
 
 .sectionTitle {
   margin: 0 0 var(--espaco-24);
-  font-size: 32px;
+  font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -86,12 +85,11 @@
 
 @media (min-width: 900px) {
   .products {
-    padding: 84px var(--espaco-32) var(--espaco-96);
+    padding: var(--espaco-48) var(--espaco-32) 80px;
   }
 
   .sectionTitle {
-    margin-bottom: var(--espaco-48);
-    font-size: 34px;
+    font-size: 30px;
   }
 
   .footer {
