@@ -4,7 +4,7 @@ import type { Tracking } from '../src/app/pedido/[token]/read-tracking';
 import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
-import { ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
+import { awayFromUtc, ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
 
 const PATH = `/pedido/${ORDER_TOKEN}`;
 const ROUTE = `GET /api/v1/order-links/${ORDER_TOKEN}`;
@@ -111,6 +111,15 @@ describe('the page of an order', () => {
       'Saiu para entrega',
       'Entregue',
     ]);
+  });
+
+  it('ACOM-39 says "hoje" by the date of the store, not by the one of the server', async () => {
+    const { timezone, today } = awayFromUtc();
+    change({ date: today, store: { ...TRACKING.store, timezone } });
+
+    const page = await open();
+
+    expect(await read(page)).toContain('A entrega sai para chegar hoje, entre 10h e 12h.');
   });
 
   it('ACOM-06 marks only the current step', async () => {
