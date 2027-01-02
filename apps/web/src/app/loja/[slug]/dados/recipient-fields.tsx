@@ -66,7 +66,7 @@ function OtherPerson({
     form.change('recipient', { ...recipient, ...part });
 
   return (
-    <>
+    <div className={styles.pair}>
       <Field
         label={words.name}
         // Not the data of who buys, which the browser would offer.
@@ -91,6 +91,6 @@ function OtherPerson({
         }}
         error={form.getError('recipient.phone')}
       />
-    </>
+    </div>
   );
 }

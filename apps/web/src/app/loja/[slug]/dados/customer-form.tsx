@@ -1,17 +1,16 @@
-import { Calendar, ExternalLink } from 'lucide-react';
-import { Button } from '../../../../components/button/button';
 import { CheckoutSteps } from '../../../../components/checkout-steps/checkout-steps';
+import { TwoColumns } from '../../../../components/two-columns/two-columns';
 import type { CartItem } from '../../../../lib/cart/cart';
-import { formatDate, formatWindow } from '../../../../lib/date-texts';
 import { AddressFields } from './address-fields';
 import { BuyerFields } from './buyer-fields';
 import type { ChosenTime } from './chosen-time';
+import { CustomerSummary } from './customer-summary';
 import styles from './customer.module.css';
-import { OrderValues } from '../carrinho/order-values';
-import { PurchaseRefusal } from './purchase-refusal';
 import { RecipientFields } from './recipient-fields';
 import { useCustomerForm } from './use-customer-form';
 import { usePurchase } from './use-purchase';
+
+const FORM_ID = 'customer-form';
 
 export function CustomerForm({
   slug,
@@ -31,48 +30,33 @@ export function CustomerForm({
   const purchase = usePurchase(slug, storeId, items, choice, onFeeChange);
   const { formRef, form } = useCustomerForm(storeId, choice, purchase);
 
-  return (
-    <main className={styles.content}>
-      <div className={styles.top}>
-        <CheckoutSteps current={2} />
-        <div className={styles.when}>
-          <Calendar aria-hidden />
-          <div>
-            <strong>
-              {formatDate(choice.date)}, {formatWindow(choice.startsAt, choice.endsAt)}
-            </strong>
-            <p>Ao tocar em “Pagar com Pix”, o horário fica reservado por 20 minutos.</p>
-          </div>
-        </div>
-      </div>
-      <form ref={formRef} noValidate onSubmit={form.submit}>
+  const content = (
+    <>
+      <CheckoutSteps current={2} />
+      <form id={FORM_ID} ref={formRef} className={styles.form} noValidate onSubmit={form.submit}>
         <BuyerFields form={form} />
         <RecipientFields form={form} method={choice.method}>
           {choice.method === 'delivery' && (
             <AddressFields slug={slug} form={form} choice={choice} />
           )}
         </RecipientFields>
-        <div className={styles.footer}>
-          <OrderValues items={items} method={choice.method} feeCents={choice.feeCents} />
-          {purchase.failure && purchase.failure.fields.length === 0 && (
-            <PurchaseRefusal slug={slug} failure={purchase.failure} />
-          )}
-          <Button
-            type="submit"
-            size="large"
-            fullWidth
-            saving={purchase.isSending}
-            savingText="Abrindo o pagamento"
-          >
-            Pagar com Pix <ExternalLink aria-hidden className={styles.external} />
-          </Button>
-          <p className={styles.note}>
-            {isPaymentSimulated
-              ? 'Pagamento simulado. Nada será cobrado.'
-              : 'O CPF e o Pix ficam na página do Asaas. Depois você volta para cá.'}
-          </p>
-        </div>
       </form>
+    </>
+  );
+  const summary = (
+    <CustomerSummary
+      slug={slug}
+      items={items}
+      choice={choice}
+      purchase={purchase}
+      isPaymentSimulated={isPaymentSimulated}
+      formId={FORM_ID}
+    />
+  );
+
+  return (
+    <main className={styles.main}>
+      <TwoColumns tinted content={content} summary={summary} />
     </main>
   );
 }

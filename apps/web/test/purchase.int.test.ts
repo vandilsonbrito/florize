@@ -101,6 +101,15 @@ describe('paying for the order', () => {
     expect(sent()).toMatchObject([{ fulfillment: 'pickup', seenFeeCents: 0, address: null }]);
   });
 
+  it('MARC-59 sends the purchase with Enter in a field, with the button beside the form', async () => {
+    const page = await open({ width: 1280 });
+
+    await page.getByLabel('Nome completo').press('Enter');
+
+    await waitForPayment(page);
+    expect(sent()).toHaveLength(1);
+  });
+
   it('CHEC-34 sends one purchase for two taps, and says that it is opening', async () => {
     const page = await open();
     let release = () => {};

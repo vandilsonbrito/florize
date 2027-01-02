@@ -393,9 +393,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/dados-computador.png` e `.specs/features/marca-da-loja/captures/dados-celular.png`
-- [ ] Dois toques seguidos continuam criando um pedido só
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/dados-computador.png` e `.specs/features/marca-da-loja/captures/dados-celular.png`
+- [x] Dois toques seguidos continuam criando um pedido só
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
