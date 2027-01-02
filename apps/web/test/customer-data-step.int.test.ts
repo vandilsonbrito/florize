@@ -271,18 +271,19 @@ describe('the step of the data', () => {
   });
 
   it.each([true, false])(
-    'CHEC-121 promises the e-mail of the order only when it can arrive, simulated %s',
+    'ACOM-54 promises the e-mail of the order below the e-mail, simulated %s',
     async (simulated) => {
       api.stores.get(SLUG)!.isPaymentSimulated = simulated;
-      const promise = 'Enviamos aqui o link para acompanhar o pedido.';
 
       const page = await open();
 
+      // The field is described by what is written below it.
       const email = page.getByLabel('E-mail', { exact: true });
-      expect((await readMain(page)).includes(promise)).toBe(!simulated);
-      // Without the text, the field points to no description.
-      const described = await email.evaluate((input) => input.getAttribute('aria-describedby'));
-      expect(described === null).toBe(simulated);
+      const described = await email.evaluate((input) => {
+        const id = input.getAttribute('aria-describedby');
+        return id && document.getElementById(id)!.textContent;
+      });
+      expect(described).toBe('Enviamos aqui o link para acompanhar o pedido.');
     },
   );
 

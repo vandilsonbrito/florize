@@ -11,13 +11,7 @@ export function writePhone(text: string): string {
   return digits.length === 11 ? formatPhone(digits) : text;
 }
 
-export function BuyerFields({
-  form,
-  isPaymentSimulated,
-}: {
-  form: CustomerFormState;
-  isPaymentSimulated: boolean;
-}) {
+export function BuyerFields({ form }: { form: CustomerFormState }) {
   const { buyer } = form.data;
   const change = (part: Partial<CustomerData['buyer']>) =>
     form.change('buyer', { ...buyer, ...part });
@@ -39,8 +33,7 @@ export function BuyerFields({
         label="E-mail"
         type="email"
         autoComplete="email"
-        // A simulated payment confirms no order, so that e-mail never comes.
-        help={isPaymentSimulated ? undefined : 'Enviamos aqui o link para acompanhar o pedido.'}
+        help="Enviamos aqui o link para acompanhar o pedido."
         value={buyer.email}
         onChange={(event) => change({ email: event.target.value })}
         onBlur={() => form.leave('buyer.email')}

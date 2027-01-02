@@ -46,7 +46,7 @@ export function CustomerForm({
         </div>
       </div>
       <form ref={formRef} noValidate onSubmit={form.submit}>
-        <BuyerFields form={form} isPaymentSimulated={isPaymentSimulated} />
+        <BuyerFields form={form} />
         <RecipientFields form={form} method={choice.method}>
           {choice.method === 'delivery' && (
             <AddressFields slug={slug} form={form} choice={choice} />

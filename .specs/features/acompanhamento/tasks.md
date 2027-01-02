@@ -212,8 +212,8 @@ T9
 
 **Done when**:
 
-- [ ] O teste que escondia a frase passa a exigir a frase
-- [ ] A verificação `full` passa
+- [x] O teste que escondia a frase passa a exigir a frase
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
