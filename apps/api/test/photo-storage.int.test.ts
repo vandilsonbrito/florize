@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { S3PhotoStorage } from '../src/catalog/s3-photo-storage.js';
+import { S3PhotoStorage } from '../src/shared/photos/s3-photo-storage.js';
 import { startSeaweedfs, STORAGE_CREDENTIALS, type TestStorage } from './seaweedfs.js';
 import { loadTestEnv } from './test-env.js';
 

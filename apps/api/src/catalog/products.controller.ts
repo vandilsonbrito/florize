@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
 import { idPipe } from '../shared/http/id-param.js';
-import type { Actor } from './actor.js';
+import type { Actor } from '../shared/photos/actor.js';
 import {
   availabilitySchema,
   createProductSchema,
