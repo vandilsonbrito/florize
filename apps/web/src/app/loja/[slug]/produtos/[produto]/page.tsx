@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { StoreFrame } from '../../../../../components/store-frame/store-frame';
+import { TwoColumns } from '../../../../../components/two-columns/two-columns';
 import { formatPrice } from '../../../../../lib/format-price';
 import { readStore } from '../../read-store';
 import { StoreFooter } from '../../store-footer';
@@ -40,21 +41,29 @@ export default async function ProductPage(props: Props) {
     >
       <main className={styles.page}>
         {/* On a phone, the arrow of the header does this. */}
-        <Link href={`/loja/${slug}`} className={styles.back}>
-          <ArrowLeft aria-hidden />
-          Voltar para a loja
-        </Link>
-        <PhotoGallery name={product.name} photos={product.photos} />
-        <div className={styles.details}>
-          <h1 className={styles.name}>{product.name}</h1>
-          <p className={styles.price}>{formatPrice(product.priceCents)}</p>
-          {product.description && <p className={styles.description}>{product.description}</p>}
+        <div className={styles.top}>
+          <Link href={`/loja/${slug}`} className={styles.back}>
+            <ArrowLeft aria-hidden />
+            Voltar para a loja
+          </Link>
         </div>
-        <ProductOptions
-          slug={slug}
-          storeId={store.id}
-          product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
-          lineId={item}
+        <TwoColumns
+          content={<PhotoGallery name={product.name} photos={product.photos} />}
+          summary={
+            <div className={styles.details}>
+              <div>
+                <h1 className={styles.name}>{product.name}</h1>
+                <p className={styles.price}>{formatPrice(product.priceCents)}</p>
+              </div>
+              {product.description && <p className={styles.description}>{product.description}</p>}
+              <ProductOptions
+                slug={slug}
+                storeId={store.id}
+                product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
+                lineId={item}
+              />
+            </div>
+          }
         />
       </main>
       <StoreFooter {...store} />

@@ -17,7 +17,7 @@
 .photo {
   flex: 0 0 100%;
   width: 100%;
-  aspect-ratio: 39 / 40;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   background-color: var(--cinza-claro);
   scroll-snap-align: start;
@@ -68,4 +68,14 @@
   background: var(--branco);
   font-size: 14px;
   font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .strip {
+    border-radius: var(--raio-cartao);
+  }
+
+  .photo {
+    aspect-ratio: 1;
+  }
 }

@@ -324,9 +324,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/arranjo-computador.png` e `.specs/features/marca-da-loja/captures/arranjo-celular.png`
-- [ ] O teste da coluna de 560 px passa a exigir as duas colunas
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/arranjo-computador.png` e `.specs/features/marca-da-loja/captures/arranjo-celular.png`
+- [x] O teste da coluna de 560 px passa a exigir as duas colunas
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

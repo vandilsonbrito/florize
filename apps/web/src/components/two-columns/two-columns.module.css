@@ -1,0 +1,21 @@
+.columns {
+  display: flex;
+  flex-direction: column;
+}
+
+.column {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--espaco-64);
+    width: 100%;
+    max-width: 1184px;
+    margin: 0 auto;
+    padding: var(--espaco-8) var(--espaco-32) 72px;
+  }
+}
