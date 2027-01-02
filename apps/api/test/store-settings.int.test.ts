@@ -544,6 +544,8 @@ describe('store settings', () => {
         phone,
         pickupAddress,
         isDeliveryOffered: false,
+        logoUrl: null,
+        brandColor: 'rose',
         isPaymentSimulated: true,
       });
     });
