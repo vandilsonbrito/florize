@@ -1,9 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OrderEmails } from '../src/orders/application/order-emails.js';
-import { OrderRepository } from '../src/orders/infrastructure/order.repository.js';
-import { Reservations } from '../src/scheduling/index.js';
-import { DatabaseService } from '../src/shared/database/database.service.js';
-import { StoresService } from '../src/tenants/index.js';
+import type { OrderEmails } from '../src/orders/application/order-emails.js';
+import { orderEmailsOf } from './order-email-api.js';
 import { DATE, NOW, OrdersApi } from './orders-api.js';
 
 describe('an order, as its e-mails write it', () => {
@@ -12,14 +9,7 @@ describe('an order, as its e-mails write it', () => {
 
   beforeAll(async () => {
     shop = await OrdersApi.start();
-    const get = <T>(type: abstract new (...args: never[]) => T) =>
-      shop.api.app.app.get(type, { strict: false });
-    emails = new OrderEmails(
-      get(DatabaseService),
-      get(OrderRepository),
-      get(Reservations),
-      get(StoresService),
-    );
+    emails = orderEmailsOf(shop);
   });
 
   beforeEach(async () => {

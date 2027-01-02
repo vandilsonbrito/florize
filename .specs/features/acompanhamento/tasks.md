@@ -125,10 +125,10 @@ T9
 
 **Done when**:
 
-- [ ] 50 confirmações ao mesmo tempo agendam um e-mail
-- [ ] Um servidor que recusa o endereço não o leva para o log
-- [ ] Entrega e retirada têm o texto do design
-- [ ] A verificação `full` passa
+- [x] 50 confirmações ao mesmo tempo agendam um e-mail
+- [x] Um servidor que recusa o endereço não o leva para o log
+- [x] Entrega e retirada têm o texto do design
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Payments } from '../../payments/index.js';
 import { DatabaseService, type TenantTransaction } from '../../shared/database/database.service.js';
 import { ConflictError } from '../../shared/errors/app-errors.js';
+import { OutboxService } from '../../shared/outbox/outbox.service.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
 
 const ALREADY_CONFIRMED = ['confirmed', 'in_preparation', 'ready', 'out_for_delivery', 'completed'];
@@ -13,6 +14,7 @@ export class ConfirmOrder {
     private readonly database: DatabaseService,
     private readonly orders: OrderRepository,
     private readonly payments: Payments,
+    private readonly outbox: OutboxService,
   ) {}
 
   execute(tenantId: string, orderId: string): Promise<void> {
@@ -32,5 +34,7 @@ export class ConfirmOrder {
     await this.payments.markPaid(tx, orderId);
     const change = { fromStatus: status, toStatus: 'confirmed', createdAt: now };
     await this.orders.addHistory(tx, orderId, change);
+    const email = { type: 'order.confirmed_email', recordId: orderId, tenantId: tx.tenantId };
+    await this.outbox.add(tx, email);
   }
 }

@@ -5,6 +5,7 @@ import type { WorkerEnv } from '../shared/config/env.js';
 import { TenantsModule } from '../tenants/index.js';
 import { EmailSender } from './email-sender.js';
 import { InvitationEmailTask } from './invitation-email.task.js';
+import { OrderConfirmedEmailTask } from './order-confirmed-email.task.js';
 import { PasswordResetEmailTask } from './password-reset-email.task.js';
 import { SmtpEmailSender } from './smtp-email-sender.js';
 
@@ -19,8 +20,9 @@ export class NotificationsModule {
         { provide: EmailSender, useFactory: () => new SmtpEmailSender(env) },
         InvitationEmailTask,
         PasswordResetEmailTask,
+        OrderConfirmedEmailTask,
       ],
-      exports: [InvitationEmailTask, PasswordResetEmailTask],
+      exports: [InvitationEmailTask, PasswordResetEmailTask, OrderConfirmedEmailTask],
     };
   }
 }
