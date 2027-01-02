@@ -143,9 +143,9 @@ T9
 
 **Done when**:
 
-- [ ] As outras situações não agendam e-mail
-- [ ] Uma mudança recusada não agenda e-mail
-- [ ] A verificação `full` passa
+- [x] As outras situações não agendam e-mail
+- [x] Uma mudança recusada não agenda e-mail
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

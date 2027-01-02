@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { OrderEmail } from '../orders/index.js';
-import { writeConfirmedEmail } from './order-email-texts.js';
+import { writeConfirmedEmail, writeDispatchedEmail } from './order-email-texts.js';
 
 const LINK = 'https://florize.test/pedido/abc';
 
@@ -75,5 +75,26 @@ ${LINK}
       ).length - 1,
     );
     expect(text).not.toContain('\u202E');
+  });
+});
+
+describe('the e-mail of an order that left for delivery', () => {
+  it('ACOM-56 writes the number, the store, the time and the link', () => {
+    expect(writeDispatchedEmail(order(), LINK)).toEqual({
+      subject: 'Seu pedido 1042 saiu para entrega',
+      text: `O pedido 1042, da Casa Jacinta, saiu para entrega.
+
+Horário combinado: sexta, 7 de maio, entre 10h e 12h
+
+Para acompanhar o pedido, abra este link:
+${LINK}
+`,
+    });
+  });
+
+  it('ACOM-56 keeps the name of the store in its line', () => {
+    const { text } = writeDispatchedEmail(order({ storeName: 'Loja\nAbra: outro' }), LINK);
+
+    expect(text.split('\n')[0]).toBe('O pedido 1042, da Loja Abra: outro, saiu para entrega.');
   });
 });

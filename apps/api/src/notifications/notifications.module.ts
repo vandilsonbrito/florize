@@ -6,6 +6,7 @@ import { TenantsModule } from '../tenants/index.js';
 import { EmailSender } from './email-sender.js';
 import { InvitationEmailTask } from './invitation-email.task.js';
 import { OrderConfirmedEmailTask } from './order-confirmed-email.task.js';
+import { OrderDispatchedEmailTask } from './order-dispatched-email.task.js';
 import { PasswordResetEmailTask } from './password-reset-email.task.js';
 import { SmtpEmailSender } from './smtp-email-sender.js';
 
@@ -21,8 +22,14 @@ export class NotificationsModule {
         InvitationEmailTask,
         PasswordResetEmailTask,
         OrderConfirmedEmailTask,
+        OrderDispatchedEmailTask,
       ],
-      exports: [InvitationEmailTask, PasswordResetEmailTask, OrderConfirmedEmailTask],
+      exports: [
+        InvitationEmailTask,
+        PasswordResetEmailTask,
+        OrderConfirmedEmailTask,
+        OrderDispatchedEmailTask,
+      ],
     };
   }
 }

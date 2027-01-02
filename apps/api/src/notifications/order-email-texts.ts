@@ -51,3 +51,14 @@ Total pago: ${REAIS.format(order.totalCents / 100)}
 ${writeLink(link)}`,
   };
 }
+
+export function writeDispatchedEmail(order: OrderEmail, link: string) {
+  return {
+    subject: `Seu pedido ${order.code} saiu para entrega`,
+    text: `O pedido ${order.code}, da ${inOneLine(order.storeName)}, saiu para entrega.
+
+Horário combinado: ${writeSchedule(order)}
+
+${writeLink(link)}`,
+  };
+}
