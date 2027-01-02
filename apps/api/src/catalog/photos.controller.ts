@@ -1,7 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { Access, Current, type CurrentAccess } from '../shared/http/access.js';
-import { photoUploadSchema, type PhotoUploadInput } from './photo.schemas.js';
-import { PhotosService, type PhotoUpload } from './photos.service.js';
+import { photoUploadSchema, type PhotoUploadInput } from '../shared/photos/photo.schemas.js';
+import { PhotosService, type PhotoUpload } from '../shared/photos/photos.service.js';
 
 @Access('owner')
 @Controller('product-photos')

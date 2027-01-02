@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { UnavailableError, ValidationError, type FieldError } from '../shared/errors/app-errors.js';
+import { UnavailableError, ValidationError, type FieldError } from '../errors/app-errors.js';
 import type { Actor } from './actor.js';
 import { hasPhotoSignature, SIGNATURE_BYTES } from './photo-content.js';
 import { PHOTO_STORAGE, type PhotoFile, type PhotoStorage } from './photo-storage.js';

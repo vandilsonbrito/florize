@@ -113,9 +113,9 @@ T21
 
 **Done when**:
 
-- [ ] Os testes de fotos e de produtos passam sem mudar o que conferem
-- [ ] O worker sobe sem as variáveis do armazenamento
-- [ ] A verificação `full` passa
+- [x] Os testes de fotos e de produtos passam sem mudar o que conferem
+- [x] O worker sobe sem as variáveis do armazenamento
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
