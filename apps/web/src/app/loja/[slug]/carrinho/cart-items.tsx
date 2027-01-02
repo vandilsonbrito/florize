@@ -1,7 +1,9 @@
-import { CalendarClock } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import type { Ref } from 'react';
 import { Alert } from '../../../../components/alert/alert';
 import { Button } from '../../../../components/button/button';
+import { TwoColumns } from '../../../../components/two-columns/two-columns';
 import { countArrangements, MAX_ARRANGEMENTS, subtotalCents } from '../../../../lib/cart/cart';
 import type { CartItem } from '../../../../lib/cart/cart';
 import {
@@ -10,8 +12,8 @@ import {
   describeSlots,
   LIMIT_TEXT,
 } from '../../../../lib/cart/cart-texts';
-import { formatPrice } from '../../../../lib/format-price';
 import { CartLine } from './cart-line';
+import { CartSummary } from './cart-summary';
 import styles from './cart.module.css';
 import type { CheckStatus, Offers } from './use-price-check';
 
@@ -40,70 +42,58 @@ export function CartItems(props: CartItemsProps) {
     })),
   );
 
-  return (
+  const content = (
     <>
-      <div className={styles.content}>
-        <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
-          {describeCart(count)}
-        </h1>
-        {check.status === 'failed' && (
-          <div className={styles.failed}>
-            <Alert
-              tone="attention"
-              title="Não foi possível confirmar os preços"
-              actions={
-                <Button variant="outline" onClick={onRetry}>
-                  Tentar de novo
-                </Button>
-              }
-            >
-              Você pode seguir: eles são conferidos de novo antes da reserva.
-            </Alert>
-          </div>
-        )}
-        <ul className={styles.items} aria-label="Itens do carrinho">
-          {items.map((item) => (
-            <CartLine
-              key={item.id}
-              slug={slug}
-              item={item}
-              offer={offerOf(item)}
-              max={MAX_ARRANGEMENTS - count + item.quantity}
-              onQuantity={(quantity) => onQuantity(item.id, quantity)}
-              onRemove={() => onRemove(item.id)}
-            />
-          ))}
-        </ul>
-        {count >= MAX_ARRANGEMENTS && (
-          <p className={styles.limit} role="status">
-            {LIMIT_TEXT}
-          </p>
-        )}
-        {slots && (
-          <p className={styles.slots}>
-            <CalendarClock />
-            {slots}
-          </p>
-        )}
-      </div>
-      <div className={styles.footer}>
-        <p className={styles.subtotal}>
-          <span>Subtotal</span> <span>{formatPrice(subtotal)}</span>
-        </p>
-        <p className={styles.note}>A taxa de entrega aparece na próxima etapa.</p>
-        <p className={`${styles.note} ${styles.hold}`} role="status" id="cart-hold">
-          {check.status === 'checking' ? 'Conferindo os preços' : blocked}
-        </p>
-        <Button
-          size="large"
-          fullWidth
-          disabled={check.status === 'checking' || blocked !== undefined}
-          aria-describedby="cart-hold"
-          onClick={onProceed}
+      {/* On a phone, the arrow of the header goes back. */}
+      <Link href={`/loja/${slug}`} className={styles.keepBuying}>
+        <ArrowLeft aria-hidden />
+        Continuar comprando
+      </Link>
+      <h1 ref={titleRef} tabIndex={-1} className={styles.title}>
+        {describeCart(count)}
+      </h1>
+      {check.status === 'failed' && (
+        <Alert
+          tone="attention"
+          title="Não foi possível confirmar os preços"
+          actions={
+            <Button variant="outline" onClick={onRetry}>
+              Tentar de novo
+            </Button>
+          }
         >
-          Escolher entrega e horário
-        </Button>
-      </div>
+          Você pode seguir: eles são conferidos de novo antes da reserva.
+        </Alert>
+      )}
+      <ul className={styles.items} aria-label="Itens do carrinho">
+        {items.map((item) => (
+          <CartLine
+            key={item.id}
+            slug={slug}
+            item={item}
+            offer={offerOf(item)}
+            max={MAX_ARRANGEMENTS - count + item.quantity}
+            onQuantity={(quantity) => onQuantity(item.id, quantity)}
+            onRemove={() => onRemove(item.id)}
+          />
+        ))}
+      </ul>
+      {count >= MAX_ARRANGEMENTS && (
+        <p className={styles.limit} role="status">
+          {LIMIT_TEXT}
+        </p>
+      )}
     </>
   );
+  const summary = (
+    <CartSummary
+      slots={slots}
+      subtotalCents={subtotal}
+      isChecking={check.status === 'checking'}
+      blocked={blocked}
+      onProceed={onProceed}
+    />
+  );
+
+  return <TwoColumns tinted content={content} summary={summary} />;
 }

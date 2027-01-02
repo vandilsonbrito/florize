@@ -68,7 +68,7 @@ Na primeira entrega, os critérios que citam também `cancelled` valem para as o
 
 **Acceptance Criteria**:
 
-1. WHEN o cliente abre `/pedido/[token]` de um pedido em `in_preparation` THEN a web SHALL mostrar a tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`. `ACOM-01` (RF-18, US-10)
+1. WHEN o cliente abre `/pedido/[token]` de um pedido em `in_preparation` THEN a web SHALL mostrar a tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`. `ACOM-01` (RF-18, US-10) Substituído por MARC-72 e MARC-73 (marca-da-loja).
 2. WHEN o cliente abre `/pedido/[token]` de um pedido em `confirmed`, `ready`, `out_for_delivery` ou `completed` THEN a web SHALL mostrar a situação atual com o texto do componente Situacao, o número do pedido, o dia, o horário, os itens e o total pago. `ACOM-02` (RF-18, US-10)
 3. WHERE o pedido é para entrega, a web SHALL mostrar as etapas "Pagamento confirmado", "Em preparo", "Pronto", "Saiu para entrega" e "Entregue", nessa ordem. `ACOM-03` (RF-18, RN-17)
 4. WHERE o pedido é para retirada, a web SHALL mostrar as etapas "Pagamento confirmado", "Em preparo", "Pronto para retirar" e "Retirado", nessa ordem. `ACOM-04` (RF-18, RN-17)
@@ -88,8 +88,8 @@ Na primeira entrega, os critérios que citam também `cancelled` valem para as o
 18. The api SHALL aceitar esse link só para leitura, com a única exceção da aprovação simulada do pagamento. `ACOM-18` (RF-18, AD-057)
 19. IF a busca do pedido falha por erro no servidor ou falta de conexão THEN a web SHALL dizer que não conseguiu carregar o pedido e oferecer nova tentativa. `ACOM-19` (RNF-07)
 20. WHILE a busca está em andamento, a web SHALL mostrar o componente de carregamento do design system. `ACOM-20` (RNF-07)
-21. WHILE a janela tem mais de 560 px de largura, a web SHALL manter o conteúdo em uma coluna central de até 560 px. `ACOM-21` (RNF-07)
-22. The web SHALL mostrar o nome da loja em texto na página do pedido. `ACOM-40` (AD-002, AD-024)
+21. WHILE a janela tem mais de 560 px de largura, a web SHALL manter o conteúdo em uma coluna central de até 560 px. `ACOM-21` (RNF-07) Substituído por MARC-48 e MARC-49 (marca-da-loja).
+22. The web SHALL mostrar o nome da loja em texto na página do pedido. `ACOM-40` (AD-002, AD-024) Substituído por MARC-70 (marca-da-loja).
 23. The link do pedido SHALL continuar abrindo o pedido sem prazo de validade na v1.0. `ACOM-41` (RF-18, AD-024)
 24. WHILE a loja está despublicada, a web SHALL continuar abrindo `/pedido/[token]`. `ACOM-42` (RN-27, AD-015)
 25. WHEN o cliente abre `/pedido/[token]` THEN a web SHALL mostrar o título e a frase da tabela "Textos de cada situação" para aquela situação e forma de receber. `ACOM-58` (RF-18, AD-062)
@@ -173,7 +173,7 @@ No dia do pedido, "hoje" entra no lugar da data (ACOM-39).
 
 **Acceptance Criteria**:
 
-1. WHEN o pedido está em `confirmed` THEN a página de pagamento SHALL mostrar a tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`, com as mudanças de "Differences from the source". `ACOM-48` (RF-16, PAGA-50)
+1. WHEN o pedido está em `confirmed` THEN a página de pagamento SHALL mostrar a tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`, com as mudanças de "Differences from the source". `ACOM-48` (RF-16, PAGA-50) Substituído por MARC-68 e MARC-69 (marca-da-loja).
 2. WHERE o pedido é para retirada, WHEN está em `confirmed` a web SHALL mostrar nessa tela o dia, o horário e o endereço de retirada da loja, sem a linha "Entrega" nos valores. `ACOM-49` (RF-16, PAGA-51)
 3. WHEN o cliente toca em "Acompanhar pedido" THEN a web SHALL abrir `/pedido/[token]` do mesmo pedido. `ACOM-50` (RF-18, PAGA-52)
 4. WHEN o cliente toca em "Voltar para a loja" THEN a web SHALL abrir `/loja/[slug]`. `ACOM-51` (RF-10, PAGA-53)

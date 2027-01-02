@@ -1,10 +1,10 @@
 .line {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
-  column-gap: var(--espaco-12);
+  column-gap: var(--espaco-16);
   row-gap: var(--espaco-4);
-  padding: var(--espaco-16) 0;
+  padding: var(--espaco-20) 0;
   border-bottom: 1px solid var(--linha);
 }
 
@@ -14,8 +14,8 @@
   align-items: center;
   justify-content: center;
   align-self: start;
-  width: 92px;
-  height: 115px;
+  width: 88px;
+  height: 110px;
   overflow: hidden;
   border-radius: var(--raio-cartao);
   background: var(--cinza-claro);
@@ -42,26 +42,39 @@ span.photo {
   flex: 1 1 100px;
   min-width: 0;
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.5;
 }
 
 .value {
+  font-size: 17px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.card {
-  color: var(--texto-suave);
-  font-size: 15px;
+@media (min-width: 900px) {
+  .line {
+    grid-template-columns: 120px minmax(0, 1fr);
+    row-gap: var(--espaco-12);
+  }
+
+  .photo {
+    width: 120px;
+    height: 132px;
+  }
 }
 
 .card p {
   margin: 0;
   /* The lines of the card as the person typed them. */
   white-space: pre-wrap;
+}
+
+/* The link to edit follows the last word of the card. */
+.card .message {
+  display: inline;
 }
 
 .card .notice {
@@ -71,12 +84,13 @@ span.photo {
 
 .edit {
   display: inline-block;
+  /* A larger place to touch, without making the line taller. */
+  margin: calc(-1 * var(--espaco-4)) 0;
   padding: var(--espaco-4) 0;
   color: var(--destaque-texto);
   font-weight: 600;
 }
 
-/* The buttons are wider than their drawings, which line up with the text. */
 .controls {
   display: flex;
   align-self: end;
@@ -84,5 +98,4 @@ span.photo {
   justify-content: space-between;
   /* Only the button to remove is left in an item that is gone. */
   min-width: 0;
-  margin-left: calc(var(--espaco-12) * -1);
 }

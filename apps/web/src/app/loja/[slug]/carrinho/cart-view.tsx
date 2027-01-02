@@ -67,7 +67,7 @@ export function CartView({
   }
 
   return (
-    <main className={styles.main}>
+    <main className={cart.items.length === 0 ? styles.narrow : styles.main}>
       {!cart.isKept && (
         <p className={styles.notKept} role="status">
           O carrinho não será guardado ao fechar a página.

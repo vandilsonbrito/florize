@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { readTracking } from '../../../../../pedido/[token]/read-tracking';
 import { LeaveForTracking } from './leave-for-tracking';
 import { PaymentConfirmed } from './payment-confirmed';
+import { PaymentSummary } from './payment-summary';
 import { PaymentView } from './payment-view';
 import { readPayment } from './read-payment';
 import type { Payment } from './use-payment';
@@ -30,9 +31,19 @@ export default async function PaymentPage({ params }: { params: Promise<{ token:
   if (PAST_CONFIRMATION.has(status)) {
     return <LeaveForTracking token={token} storeId={store.id} code={code} />;
   }
-  if (status !== 'confirmed') return <PaymentView token={token} first={payment} />;
-
   const order = await readTracking(token);
   if (!order) notFound();
-  return <PaymentConfirmed token={token} payment={payment} order={order} />;
+  if (status === 'confirmed') {
+    return <PaymentConfirmed token={token} payment={payment} order={order} />;
+  }
+
+  const { name, logoUrl, brandColor } = order.store;
+  return (
+    <PaymentView
+      token={token}
+      first={payment}
+      brand={{ name, logoUrl, brandColor }}
+      summary={<PaymentSummary order={order} />}
+    />
+  );
 }

@@ -1,10 +1,9 @@
-import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Store } from '../../app/loja/[slug]/read-store';
 import { joinClasses } from '../../lib/join-classes';
 import { whatsappAddress } from '../../lib/whatsapp-address';
-import { IconButton } from '../icon-button/icon-button';
+import { BackTitle, type Back } from './back-title';
 import { CartLink } from './cart-link';
 import styles from './store-frame.module.css';
 import { StoreLogo } from './store-logo';
@@ -18,7 +17,7 @@ interface Props {
    * On every page but the one of the store. On a phone, the way back and the name of the page take
    * the place of the menu and of the cart.
    */
-  back?: { href: string; label: string; title: string };
+  back?: Back;
   children: ReactNode;
 }
 
@@ -30,12 +29,7 @@ export function StoreFrame({ slug, store, current, back, children }: Props) {
     <div className={styles.frame} data-brand={store.brandColor}>
       <header id="inicio" className={joinClasses(styles.header, back && styles.inner)}>
         <div className={styles.bar}>
-          {back && (
-            <div className={styles.back}>
-              <IconButton href={back.href} label={back.label} icon={<ArrowLeft />} />
-              <span>{back.title}</span>
-            </div>
-          )}
+          {back && <BackTitle {...back} />}
           <Link href={home} className={styles.brand}>
             <StoreLogo name={store.name} url={store.logoUrl} />
           </Link>

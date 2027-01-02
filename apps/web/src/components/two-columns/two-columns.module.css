@@ -7,6 +7,28 @@
   min-width: 0;
 }
 
+.band {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.split {
+  flex: 1;
+}
+
+.split > .column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+  padding: var(--espaco-20);
+}
+
+.split > .column:last-child {
+  flex: 1;
+  background: var(--destaque-nevoa);
+}
+
 @media (min-width: 900px) {
   .columns {
     display: grid;
@@ -17,5 +39,22 @@
     max-width: 1184px;
     margin: 0 auto;
     padding: var(--espaco-8) var(--espaco-32) 72px;
+  }
+
+  /* The colour starts half way between the two columns and goes to the edge of the window. */
+  .band {
+    background: linear-gradient(90deg, transparent calc(50% + 120px), var(--destaque-nevoa) 0);
+  }
+
+  .columns.split {
+    grid-template-columns: calc(50% + 56px) calc(50% - 168px);
+    gap: 112px;
+    padding-block: 40px 72px;
+  }
+
+  .split > .column {
+    gap: var(--espaco-24);
+    padding: 0;
+    background: none;
   }
 }

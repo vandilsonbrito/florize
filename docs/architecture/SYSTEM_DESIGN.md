@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Status** | Proposto. Ainda não há código |
-| **Atualizado em** | 24/12/2026 |
+| **Atualizado em** | 02/01/2027 |
 
 Este documento explica como as partes do sistema vão trabalhar juntas e o que acontece quando algo falha. O **porquê** de cada escolha está nos [ADRs](ADR/README.md), os diagramas estruturais no [modelo C4](C4_MODEL.md) e as tabelas em [banco de dados](DATABASE_DESIGN.md).
 
@@ -33,12 +33,12 @@ Web e api ficam no mesmo domínio, então não há CORS (liberação de acesso e
 |---|---|
 | `identity` | Usuários, senhas e sessões |
 | `tenants` | Lojas, configurações, vínculos e convites |
-| `catalog` | Produtos e imagens |
+| `catalog` | Produtos e suas imagens |
 | `scheduling` | Agenda, capacidade e áreas de entrega. Expõe `reserve` e `release` |
 | `orders` | Pedidos, status e **orquestração do checkout** |
 | `payments` | Cobrança e estorno, pela porta `PaymentProvider` |
 | `notifications` | E-mails, pela porta `EmailSender` |
-| `shared` | Conexão com o banco, outbox e contexto da loja |
+| `shared` | Conexão com o banco, outbox, contexto da loja e envio de fotos |
 
 Uma **porta** é uma interface que esconde o serviço externo. `PaymentProvider` terá duas implementações: `AsaasProvider` e `FakePaymentProvider`, usada nos testes.
 
@@ -113,7 +113,7 @@ O corpo da compra leva `items` (`productId`, `quantity`, `message`, `seenPriceCe
 
 A situação do pagamento responde `code`, `status`, `isSimulated`, `totalCents`, `paymentEndsAt` (`null` enquanto não há página), `reservationEndsAt`, `serverNow`, `buyerEmail` (com parte escondida, como `ra•••@exemplo.com`, porque o link pode ser encaminhado) e `store` (`id`, `slug`, `name`, `timezone`).
 
-**Acompanhamento pelo link.** `/pedido/[token]` abre sem login e sem prazo de validade, mesmo com a loja despublicada, e não se atualiza sozinha. Com o pedido em `pending_payment` ou `expired`, ela leva à página de pagamento; no caminho inverso, a página de pagamento mostra o pedido confirmado e, das situações seguintes, leva ao acompanhamento. `GET /order-links/{token}` responde `code`, `status`, `fulfillment`, `date`, `startsAt`, `endsAt`, `items` (`id`, `productName`, `quantity`, `hasMessage`, `photoUrl`), `itemsTotalCents`, `deliveryFeeCents`, `totalCents`, `recipientName`, `isBuyerRecipient`, `neighborhood`, `history` (`status`, `at`, do mais novo ao mais antigo) e `store` (`slug`, `name`, `timezone`, `phone`, `pickupAddress`). Endereço de entrega, e-mail e telefone de pessoas e texto do cartão não saem por essa rota. `neighborhood` é `null` na retirada, `pickupAddress` é `null` na entrega, e uma loja despublicada pode ter `phone` e `pickupAddress` nulos.
+**Acompanhamento pelo link.** `/pedido/[token]` abre sem login e sem prazo de validade, mesmo com a loja despublicada, e não se atualiza sozinha. Com o pedido em `pending_payment` ou `expired`, ela leva à página de pagamento; no caminho inverso, a página de pagamento mostra o pedido confirmado e, das situações seguintes, leva ao acompanhamento. `GET /order-links/{token}` responde `code`, `status`, `fulfillment`, `date`, `startsAt`, `endsAt`, `items` (`id`, `productName`, `quantity`, `hasMessage`, `photoUrl`), `itemsTotalCents`, `deliveryFeeCents`, `totalCents`, `recipientName`, `isBuyerRecipient`, `neighborhood`, `history` (`status`, `at`, do mais novo ao mais antigo) e `store` (`slug`, `name`, `timezone`, `phone`, `pickupAddress`, `logoUrl`, `brandColor`). Endereço de entrega, e-mail e telefone de pessoas e texto do cartão não saem por essa rota. `neighborhood` é `null` na retirada, `pickupAddress` é `null` na entrega, e uma loja despublicada pode ter `phone` e `pickupAddress` nulos.
 
 | HTTP e código | Quando | `details` |
 |---|---|---|
@@ -223,6 +223,12 @@ O pagamento só vira `refunded` com a confirmação do provedor. A recusa pode v
 ### 4.5 Concorrência entre fluxos
 
 Expiração, confirmação e cancelamento podem disputar o mesmo pedido. Todos travam **primeiro o pedido, depois o horário**, conferem o status atual e só então agem. No checkout, o horário vem antes, mas o pedido ainda não é visível para ninguém. O campo `holds_capacity` garante que as vagas voltem uma única vez.
+
+### 4.6 Marca da loja e telas de compra
+
+- Cada loja tem a própria logo e uma cor, escolhida entre 8, em Configurações. A tabela `tenants` guarda o ID da foto e o nome da cor, e a web transforma o nome em cor. As duas valem da vitrine ao acompanhamento, e do Florize fica só o texto "Feito com Florize" no rodapé.
+- A logo usa o envio das fotos de produto. Cada foto tem uma cópia de até 480 px, criada no navegador, usada na logo e nas listas.
+- A partir de 900 px de largura, as telas de compra, do arranjo ao acompanhamento, têm duas colunas, com o resumo ao lado; abaixo disso, uma.
 
 ## 5. Outbox e worker
 

@@ -7,12 +7,15 @@ import { Alert } from '../../../../../../components/alert/alert';
 import { Button } from '../../../../../../components/button/button';
 import { Photo } from '../../../../../../components/photo/photo';
 import { StatusBadge } from '../../../../../../components/status-badge/status-badge';
+import { OrderFrame } from '../../../../../../components/store-frame/order-frame';
+import { TwoColumns } from '../../../../../../components/two-columns/two-columns';
 import { countArrangements, describeArrangements } from '../../../../../../lib/cart/cart';
-import { formatDate, formatWindow, todayIn } from '../../../../../../lib/date-texts';
+import { todayIn } from '../../../../../../lib/date-texts';
 import { getFirstName } from '../../../../../../lib/first-name';
-import { formatPrice } from '../../../../../../lib/format-price';
 import { describeConfirmed } from './confirmed-texts';
+import { describeWindow } from './describe-window';
 import { forgetPurchase } from './forget-purchase';
+import { OrderAmounts } from './order-amounts';
 import styles from './payment-confirmed.module.css';
 import type { Payment } from './use-payment';
 
@@ -23,100 +26,38 @@ interface Props {
 }
 
 export function PaymentConfirmed({ token, payment, order }: Props) {
-  const { id, slug, timezone } = payment.store;
+  const { id, timezone } = payment.store;
   useEffect(() => forgetPurchase(id, payment.code), [id, payment.code]);
-  const today = todayIn(timezone);
-  const { title, sentence } = describeConfirmed(order, today);
 
   return (
-    <div className={styles.page}>
+    <OrderFrame store={order.store}>
       <main className={styles.main}>
-        <div className={styles.hero}>
-          <p className={styles.store}>{order.store.name}</p>
-          <span className={styles.check}>
-            <Check aria-hidden />
-          </span>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.sentence}>
-            {/* So that a line does not end between the number of the day and its month. */}
-            {sentence.replace(/(\d+) de /, '$1\u00a0de\u00a0')}
-          </p>
-        </div>
-        <div className={styles.content}>
-          <StatusBadge status="confirmed" />
-          <Summary order={order} today={today} />
-          <Values order={order} />
-          <Notes payment={payment} order={order} />
-        </div>
-        <div className={styles.footer}>
-          <Button href={`/pedido/${token}`} size="large" fullWidth>
-            Acompanhar pedido
-          </Button>
-          <Button href={`/loja/${slug}`} variant="quiet" fullWidth>
-            Voltar para a loja
-          </Button>
-        </div>
+        <TwoColumns
+          tinted
+          content={<Confirmation token={token} payment={payment} order={order} />}
+          summary={<Summary order={order} timeZone={timezone} isSimulated={payment.isSimulated} />}
+        />
       </main>
-    </div>
+    </OrderFrame>
   );
 }
 
-const countUnits = (order: Tracking): string =>
-  describeArrangements(countArrangements(order.items));
-
-function Summary({ order, today }: { order: Tracking; today: string }) {
-  const photoUrl = order.items[0]?.photoUrl;
-  const forWhom = order.isBuyerRecipient ? '' : ` para ${getFirstName(order.recipientName)}`;
-
-  return (
-    <div className={styles.summary}>
-      {photoUrl ? (
-        <Photo src={photoUrl} name="" className={styles.photo!} />
-      ) : (
-        <span className={styles.photo} aria-hidden />
-      )}
-      <div>
-        <h2 className={styles.code}>Pedido {order.code}</h2>
-        <p>
-          {countUnits(order)}
-          {forWhom}
-        </p>
-        <p>
-          {order.date === today ? 'hoje' : formatDate(order.date)},{' '}
-          {formatWindow(order.startsAt, order.endsAt)}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Values({ order }: { order: Tracking }) {
-  return (
-    <dl className={styles.values}>
-      <div>
-        <dt>{countUnits(order)}</dt>
-        <dd>{formatPrice(order.itemsTotalCents)}</dd>
-      </div>
-      {order.fulfillment === 'delivery' && (
-        <div>
-          <dt>Entrega</dt>
-          <dd>{formatPrice(order.deliveryFeeCents)}</dd>
-        </div>
-      )}
-      <div className={styles.total}>
-        <dt>Total pago</dt>
-        <dd>{formatPrice(order.totalCents)}</dd>
-      </div>
-    </dl>
-  );
-}
-
-function Notes({ payment, order }: { payment: Payment; order: Tracking }) {
+function Confirmation({ token, payment, order }: Props) {
+  const { slug, timezone } = payment.store;
+  const { title, sentence } = describeConfirmed(order, todayIn(timezone));
   // `null` in a delivery, and once an unpublished store takes it away.
   const { pickupAddress } = order.store;
 
   return (
-    <div className={styles.notes}>
+    <>
+      <span className={styles.check}>
+        <Check aria-hidden />
+      </span>
+      <h1 className={styles.title}>{title}</h1>
+      <p className={styles.sentence}>
+        {/* So that a line does not end between the number of the day and its month. */}
+        {sentence.replace(/(\d+) de /, '$1\u00a0de\u00a0')}
+      </p>
       {order.fulfillment === 'pickup' && pickupAddress && (
         <p className={styles.note}>
           <MapPin aria-hidden />
@@ -127,7 +68,49 @@ function Notes({ payment, order }: { payment: Payment; order: Tracking }) {
         <Mail aria-hidden />
         <span>Enviamos o link do pedido para {payment.buyerEmail}.</span>
       </p>
-      {payment.isSimulated && <Alert tone="info" title="Pagamento simulado. Nada foi cobrado." />}
-    </div>
+      <Button href={`/pedido/${token}`} size="large" fullWidth>
+        Acompanhar pedido
+      </Button>
+      <Button href={`/loja/${slug}`} variant="quiet" fullWidth>
+        Voltar para a loja
+      </Button>
+    </>
+  );
+}
+
+function Summary({
+  order,
+  timeZone,
+  isSimulated,
+}: {
+  order: Tracking;
+  timeZone: string;
+  isSimulated: boolean;
+}) {
+  const photoUrl = order.items[0]?.photoUrl;
+  const count = describeArrangements(countArrangements(order.items));
+  const forWhom = order.isBuyerRecipient ? '' : ` para ${getFirstName(order.recipientName)}`;
+
+  return (
+    <section className={styles.summary}>
+      <StatusBadge status="confirmed" />
+      <h2 className={styles.code}>Pedido {order.code}</h2>
+      <div className={styles.what}>
+        {photoUrl ? (
+          <Photo src={photoUrl} name="" className={styles.photo!} />
+        ) : (
+          <span className={styles.photo} aria-hidden />
+        )}
+        <p>
+          <strong>
+            {count}
+            {forWhom}
+          </strong>
+          <span>{describeWindow(order, timeZone)}</span>
+        </p>
+      </div>
+      <OrderAmounts order={order} totalLabel="Total pago" />
+      {isSimulated && <Alert tone="info" title="Pagamento simulado. Nada foi cobrado." />}
+    </section>
   );
 }

@@ -2,9 +2,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
   font-size: 16px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -16,17 +13,22 @@
   flex-direction: column;
 }
 
-.loading {
-  padding: var(--espaco-20);
+/* One column in the middle: the empty cart and what comes before the cart is read. */
+.narrow {
+  composes: main;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
 }
 
-.content {
-  padding: var(--espaco-12) var(--espaco-20) var(--espaco-20);
+.loading {
+  composes: narrow;
+  padding: var(--espaco-20);
 }
 
 .title {
   margin: 0;
-  font-size: 32px;
+  font-size: 30px;
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -39,15 +41,40 @@
 }
 
 .limit {
-  padding-inline: 0;
+  padding: 0;
 }
 
-.failed {
-  margin-top: var(--espaco-16);
+/* Shown only beside the items. */
+.keepBuying,
+.summaryTitle {
+  display: none;
 }
 
-.items {
+.keepBuying {
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--espaco-8);
+  min-height: 44px;
+  color: var(--destaque-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.keepBuying svg {
+  width: 20px;
+  height: 20px;
+}
+
+.summaryTitle {
   margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Close to the title, as the first item has its own space above. */
+.items {
+  margin: calc(-1 * var(--espaco-12)) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -55,10 +82,10 @@
 .slots {
   display: flex;
   gap: var(--espaco-12);
-  margin: var(--espaco-16) 0 0;
+  margin: 0;
   padding: var(--espaco-16);
   border-radius: var(--raio-cartao);
-  background: var(--destaque-fundo);
+  background: var(--branco);
 }
 
 .slots svg {
@@ -82,14 +109,14 @@
   justify-content: space-between;
   gap: var(--espaco-12);
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
 .note {
   margin: 0;
   color: var(--texto-suave);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .empty {
@@ -129,5 +156,30 @@
 
 /* Kept on the page to be announced when it gets a text: empty, it takes no space. */
 .hold:empty {
-  margin-top: calc(var(--espaco-8) * -1);
+  margin-top: calc(var(--espaco-20) * -1);
+}
+
+@media (min-width: 900px) {
+  .notKept {
+    width: 100%;
+    max-width: 1184px;
+    margin: 0 auto;
+    padding-inline: var(--espaco-32);
+  }
+
+  .keepBuying {
+    display: inline-flex;
+  }
+
+  .summaryTitle {
+    display: block;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .hold:empty {
+    margin-top: calc(var(--espaco-24) * -1);
+  }
 }

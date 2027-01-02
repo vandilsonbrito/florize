@@ -173,10 +173,10 @@ Nada desta tabela é fato até o teste da etapa 6. Os critérios valem nos dois 
 16. IF o token foi alterado, está incompleto ou não existe THEN a web SHALL responder 404, qualquer que seja o endereço de loja usado. `PAGA-56` (RN-01)
 17. IF a busca da situação falha THEN a web SHALL manter a última situação mostrada, dizer que não conseguiu atualizar e oferecer nova tentativa. `PAGA-57` (RNF-07)
 18. WHILE a primeira busca da situação está em andamento, a web SHALL mostrar o componente de carregamento do design system. `PAGA-58` (RNF-07)
-19. WHILE a janela tem mais de 560 px de largura, a web SHALL manter o conteúdo em uma coluna central de até 560 px. `PAGA-59` (RNF-07)
+19. WHILE a janela tem mais de 560 px de largura, a web SHALL manter o conteúdo em uma coluna central de até 560 px. `PAGA-59` (RNF-07) Substituído por MARC-48 e MARC-49 (marca-da-loja).
 20. WHEN o pedido está em `confirmed` e o nome de quem recebe ou retira é diferente do nome do comprador THEN a web SHALL mostrar o título "As flores de [primeiro nome] estão garantidas." `PAGA-101` (RF-16, AD-024)
 21. WHEN o pedido está em `confirmed` e o nome de quem recebe ou retira é igual ao do comprador THEN a web SHALL mostrar o título "Suas flores estão garantidas." `PAGA-102` (RF-16, AD-024)
-22. The web SHALL mostrar o nome da loja em texto em todas as situações da página de pagamento. `PAGA-103` (AD-002, AD-024)
+22. The web SHALL mostrar o nome da loja em texto em todas as situações da página de pagamento. `PAGA-103` (AD-002, AD-024) Substituído por MARC-70 (marca-da-loja).
 23. WHEN o cliente toca em "Voltar" THEN a web SHALL abrir `/loja/[slug]`, mantendo o pedido, a reserva e o checkout como estão. `PAGA-104` (RN-17, AD-024)
 24. WHEN a página de pagamento encontra pela primeira vez, naquele navegador, o pedido em `confirmed` ou em uma situação posterior do preparo THEN a web SHALL esvaziar o carrinho daquela loja. `PAGA-105` (RF-12, AD-024)
 25. WHEN a página de pagamento encontra pela primeira vez, naquele navegador, o pedido em `confirmed` ou em uma situação posterior do preparo THEN a web SHALL apagar os dados do comprador e do destinatário guardados no navegador. `PAGA-106` (RNF-06, AD-024)

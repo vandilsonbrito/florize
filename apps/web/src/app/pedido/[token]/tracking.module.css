@@ -1,28 +1,8 @@
-.page {
-  composes: page from '../../loja/[slug]/carrinho/cart.module.css';
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espaco-16);
-  min-height: 62px;
-  padding: var(--espaco-12) var(--espaco-20);
-}
-
-.header img {
-  flex: none;
-}
-
-.store {
-  color: var(--texto-suave);
-  font-weight: 600;
-  text-align: right;
-}
-
 .main {
   composes: main from '../../loja/[slug]/carrinho/cart.module.css';
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .situation {
@@ -30,6 +10,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--espaco-12);
+  width: 100%;
+  max-width: 1184px;
+  margin: 0 auto;
   padding: 28px var(--espaco-20);
   font-size: 17px;
 }
@@ -55,77 +38,69 @@
 
 .title {
   composes: title from '../../loja/[slug]/carrinho/cart.module.css';
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: var(--espaco-24) var(--espaco-20);
+  font-size: 30px;
 }
 
 .heading {
-  margin: 0 0 var(--espaco-16);
+  margin: 0;
   font-size: 22px;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.items {
+/* The heading of the steps has no gap of its own around it. */
+.progress {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-16);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.item {
+.contents {
   display: flex;
-  align-items: center;
-  gap: var(--espaco-12);
-  line-height: 1.4;
-}
-
-.photo {
-  flex: none;
-  width: 64px;
-  height: 80px;
-  border-radius: var(--raio-controle);
-  background: var(--cinza-claro);
-  object-fit: cover;
-}
-
-.card {
-  display: block;
-  color: var(--texto-suave);
+  flex-direction: column;
+  gap: var(--espaco-20);
 }
 
 .destination {
   display: flex;
   gap: 10px;
-  margin: var(--espaco-16) 0 0;
+  margin: 0;
 }
 
 .destination svg {
   flex: none;
   width: 20px;
   height: 20px;
+  color: var(--destaque);
 }
 
 .total {
   display: flex;
   justify-content: space-between;
   gap: var(--espaco-16);
-  margin: var(--espaco-16) 0 0;
-  font-weight: 600;
-}
-
-.footer {
-  composes: footer from '../../loja/[slug]/carrinho/cart.module.css';
-  gap: 10px;
-}
-
-.footer p {
   margin: 0;
+  padding-top: var(--espaco-12);
+  border-top: 1px solid color-mix(in srgb, var(--destaque) 25%, var(--branco));
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+}
+
+.talk p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .situation {
+    padding-inline: var(--espaco-32);
+  }
+
+  .title {
+    font-size: 34px;
+  }
 }

@@ -190,7 +190,7 @@ describe('the journey of choosing a time, with the real api and database', () =>
     await findCep().fill(CEP);
 
     await waitForText('Batel, Curitiba. Entrega por R$ 18,00.');
-    await waitForText('Entrega, total\nR$ 396,00');
+    await waitForText('Total\nR$ 396,00');
     expect(asked).toEqual([`/ws/${CEP}/json/`]);
   });
 
@@ -219,7 +219,7 @@ describe('the journey of choosing a time, with the real api and database', () =>
 
     // The CEP was kept, so the step asks for it again.
     await waitForText('Entrega por R$ 18,00.');
-    await waitForText('Entrega, total\nR$ 396,00');
+    await waitForText('Total\nR$ 396,00');
     await expect.poll(() => asked).toEqual([`/ws/${CEP}/json/`]);
     expect(await readMain()).not.toContain('Curitiba');
 
@@ -234,7 +234,7 @@ describe('the journey of choosing a time, with the real api and database', () =>
     await customer.goto(`${browser.url}${STORE}/horario`);
 
     await waitForText('Rua das Camélias, 210. Sem taxa.');
-    await waitForText('Retirada na loja, total\nR$ 378,00');
+    await waitForText('Retirada na loja\nSem taxa\nTotal\nR$ 378,00');
     expect(await findButton('Entrega').count()).toBe(0);
     expect(await findCep().count()).toBe(0);
   });

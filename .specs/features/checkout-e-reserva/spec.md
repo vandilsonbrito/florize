@@ -68,7 +68,7 @@ Todas as linhas foram confirmadas pelo usuário. Os itens citados são os do pac
 
 **Acceptance Criteria**:
 
-1. WHEN o cliente usa "Usar este horário" na etapa anterior THEN the system SHALL mostrar a etapa de `.specs/features/checkout-e-reserva/captures/vitrine-05-dados.png`, com o horário, os arranjos, a entrega e o total escolhidos **CHEC-01** (RF-14)
+1. WHEN o cliente usa "Usar este horário" na etapa anterior THEN the system SHALL mostrar a etapa de `.specs/features/checkout-e-reserva/captures/vitrine-05-dados.png`, com o horário, os arranjos, a entrega e o total escolhidos **CHEC-01** (RF-14) Composição da tela substituída por MARC-46 e MARC-47 (marca-da-loja).
 2. The system SHALL exigir nome completo, e-mail e celular com DDD de quem compra **CHEC-02** (RF-14)
 3. WHEN o cliente marca "Outra pessoa, é um presente" THEN the system SHALL pedir o nome de quem recebe e, como opcional, o celular **CHEC-03** (RF-14)
 4. WHEN o cliente marca "Eu mesmo" THEN the system SHALL esconder nome e celular de quem recebe e gravar no pedido os do comprador como destinatário, com a indicação de que são a mesma pessoa **CHEC-04** (RF-14, AD-024)

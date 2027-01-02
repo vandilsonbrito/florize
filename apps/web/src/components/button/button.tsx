@@ -30,7 +30,10 @@ type ActionProps = {
   savingText?: string;
   /** Does nothing for now, as while another button saves. */
   unavailable?: boolean;
-} & Pick<ComponentProps<'button'>, 'type' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'>;
+} & Pick<
+  ComponentProps<'button'>,
+  'type' | 'form' | 'disabled' | 'onClick' | 'ref' | 'aria-describedby'
+>;
 
 export type ButtonProps = ButtonBaseProps & (LinkProps | ActionProps);
 

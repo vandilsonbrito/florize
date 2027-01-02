@@ -343,9 +343,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/carrinho-computador.png` e `.specs/features/marca-da-loja/captures/carrinho-celular.png`
-- [ ] Preço mudado, item fora de venda e falha continuam como estão
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/carrinho-computador.png` e `.specs/features/marca-da-loja/captures/carrinho-celular.png`
+- [x] Preço mudado, item fora de venda e falha continuam como estão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -360,8 +360,8 @@ T21
 
 **Done when**:
 
-- [ ] Sem preço recebido, a lista não mostra preço
-- [ ] A verificação `full` passa
+- [x] Sem preço recebido, a lista não mostra preço
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -376,9 +376,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/entrega-e-horario-computador.png` e `.specs/features/marca-da-loja/captures/entrega-e-horario-celular.png`
-- [ ] Quem perdeu o horário continua escolhendo só outro
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/entrega-e-horario-computador.png` e `.specs/features/marca-da-loja/captures/entrega-e-horario-celular.png`
+- [x] Quem perdeu o horário continua escolhendo só outro
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -393,9 +393,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/dados-computador.png` e `.specs/features/marca-da-loja/captures/dados-celular.png`
-- [ ] Dois toques seguidos continuam criando um pedido só
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/dados-computador.png` e `.specs/features/marca-da-loja/captures/dados-celular.png`
+- [x] Dois toques seguidos continuam criando um pedido só
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -412,10 +412,10 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/pagamento-computador.png` e `.specs/features/marca-da-loja/captures/pagamento-celular.png`
-- [ ] O HTML e as respostas que chegam ao navegador não têm nome de quem recebe, bairro nem texto do cartão
-- [ ] Quando a reserva expira com a tela aberta, o resumo sai
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/pagamento-computador.png` e `.specs/features/marca-da-loja/captures/pagamento-celular.png`
+- [x] O HTML e as respostas que chegam ao navegador não têm nome de quem recebe, bairro nem texto do cartão
+- [x] Quando a reserva expira com a tela aberta, o resumo sai
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -430,9 +430,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/confirmado-computador.png` e `.specs/features/marca-da-loja/captures/confirmado-celular.png`
-- [ ] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/confirmado-computador.png` e `.specs/features/marca-da-loja/captures/confirmado-celular.png`
+- [x] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -447,9 +447,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/acompanhamento-computador.png` e `.specs/features/marca-da-loja/captures/acompanhamento-celular.png`
-- [ ] Na entrega, o endereço da loja não aparece
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/acompanhamento-computador.png` e `.specs/features/marca-da-loja/captures/acompanhamento-celular.png`
+- [x] Na entrega, o endereço da loja não aparece
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -466,10 +466,10 @@ T21
 
 **Done when**:
 
-- [ ] Uma loja compra em 1280 px e a outra em 390 px
-- [ ] Nenhuma tela do cliente tem a logo do Florize
-- [ ] As specs antigas marcam os critérios substituídos
-- [ ] `SYSTEM_DESIGN.md` e o README descrevem o que passou a existir
+- [x] Uma loja compra em 1280 px e a outra em 390 px
+- [x] Nenhuma tela do cliente tem a logo do Florize
+- [x] As specs antigas marcam os critérios substituídos
+- [x] `SYSTEM_DESIGN.md` e o README descrevem o que passou a existir
 - [ ] A verificação `full` passa
 
 **Tests**: integration

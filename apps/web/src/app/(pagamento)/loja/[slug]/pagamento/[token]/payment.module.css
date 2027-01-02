@@ -1,13 +1,51 @@
-.page {
-  composes: page from '../../../../../loja/[slug]/carrinho/cart.module.css';
+.main {
+  composes: main from '../../../../../loja/[slug]/carrinho/cart.module.css';
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.header {
-  composes: header from '../../../../../loja/[slug]/carrinho/cart.module.css';
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.heading {
-  composes: heading from '../../../../../loja/[slug]/carrinho/cart.module.css';
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-20);
+}
+
+.code {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.when svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--destaque);
+}
+
+.expired {
+  composes: main;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
 }
 
 .content {
@@ -16,26 +54,6 @@
   flex-direction: column;
   gap: var(--espaco-24);
   padding: var(--espaco-12) var(--espaco-20) var(--espaco-24);
-}
-
-.title {
-  margin: 0;
-  font-size: 28px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.total {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espaco-16);
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-}
-
-.expired {
-  composes: main from '../../../../../loja/[slug]/carrinho/cart.module.css';
 }
 
 .kept {
@@ -50,4 +68,14 @@
 
 .footer {
   composes: footer from '../../../../../loja/[slug]/carrinho/cart.module.css';
+}
+
+@media (min-width: 900px) {
+  .title {
+    font-size: 34px;
+  }
+
+  .summary {
+    gap: var(--espaco-24);
+  }
 }

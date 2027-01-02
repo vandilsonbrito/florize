@@ -76,7 +76,7 @@ describe('the time that was lost', () => {
       'Sexta, 7 de maio',
       '14h às 16h',
       'Ou outro dia',
-      'Sexta, 7 de maio, 14h às 16h',
+      'sex., 7 de maio, das 14h às 16h',
       'Usar este horário',
     ];
     // Each one after the one before.
@@ -138,7 +138,7 @@ describe('the time that was lost', () => {
     await findUse(page).click();
     await findPay(page).waitFor();
 
-    expect(await read(page)).toContain('sex., 7 de maio, 14h às 16h');
+    expect(await read(page)).toContain('sex., 7 de maio, das 14h às 16h');
     expect(await page.getByLabel('Nome de quem recebe').inputValue()).toBe('Célia Nogueira');
     expect(await page.getByLabel('Número', { exact: true }).inputValue()).toBe('85');
   });

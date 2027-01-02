@@ -2,6 +2,9 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
 }
 
 .message {

@@ -1,3 +1,4 @@
+/* The page takes the whole window for its two columns; what comes before the form does not. */
 .page {
   composes: page from '../carrinho/cart.module.css';
 }
@@ -7,57 +8,23 @@
 }
 
 .empty {
+  composes: narrow from '../carrinho/cart.module.css';
+}
+
+.main {
   composes: main from '../carrinho/cart.module.css';
 }
 
-.content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding-top: var(--espaco-12);
-}
-
-.top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-16);
-  padding: 0 var(--espaco-20);
-}
-
-.when {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-16);
-  padding: var(--espaco-16);
-  border-radius: var(--raio-cartao);
-  background: var(--cinza-claro);
-  line-height: 1.375;
-}
-
-.when svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-}
-
-.when div {
-  min-width: 0;
-}
-
-.when p {
-  margin: 0;
-}
-
+.form,
 .section,
 .recipient {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-16);
-  padding: var(--espaco-24) var(--espaco-20);
+  gap: var(--espaco-20);
 }
 
 .recipient {
-  background: var(--destaque-fundo);
+  margin-top: var(--espaco-16);
 }
 
 .recipient fieldset > div {
@@ -65,9 +32,17 @@
   gap: 0;
 }
 
+/* Two short fields, side by side on a wide window. */
+.pair,
+.numbers {
+  display: grid;
+  align-items: start;
+  gap: var(--espaco-16);
+}
+
 .title {
   margin: 0;
-  font-size: 28px;
+  font-size: 30px;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -79,7 +54,7 @@
   gap: var(--espaco-16);
   padding: var(--espaco-16);
   border-radius: var(--raio-cartao);
-  background: var(--branco);
+  background: var(--destaque-fundo);
 }
 
 .address p {
@@ -98,41 +73,6 @@
   font-weight: 600;
 }
 
-.numbers {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  align-items: start;
-  gap: var(--espaco-12);
-}
-
-.footer {
-  composes: footer from '../carrinho/cart.module.css';
-}
-
-.values {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-8);
-  margin: 0;
-}
-
-.values div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--espaco-16);
-}
-
-.values dd {
-  margin: 0;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.total {
-  font-size: 22px;
-  font-weight: 700;
-}
-
 .changes {
   margin: 0;
   padding-left: var(--espaco-20);
@@ -144,4 +84,33 @@
 
 .note {
   composes: note from '../carrinho/cart.module.css';
+}
+
+.hold {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .form,
+  .section,
+  .recipient {
+    gap: var(--espaco-24);
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .recipient fieldset > div {
+    flex-direction: row;
+    gap: var(--espaco-24);
+  }
+
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .numbers {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
 }
