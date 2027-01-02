@@ -1,0 +1,45 @@
+/* The colour that each store chose. It is only valid inside `[data-brand]`. */
+[data-brand] {
+  --destaque-fundo: color-mix(in srgb, var(--destaque) 12%, var(--branco));
+  --destaque-nevoa: color-mix(in srgb, var(--destaque) 7%, var(--branco));
+}
+
+[data-brand='rose'] {
+  --destaque: var(--loja-rosa);
+  --destaque-texto: var(--loja-rosa);
+}
+
+[data-brand='wine'] {
+  --destaque: var(--loja-vinho);
+  --destaque-texto: var(--loja-vinho);
+}
+
+[data-brand='terracotta'] {
+  --destaque: var(--loja-terracota);
+  --destaque-texto: var(--loja-terracota);
+}
+
+[data-brand='mustard'] {
+  --destaque: var(--loja-mostarda);
+  --destaque-texto: var(--loja-mostarda);
+}
+
+[data-brand='leaf'] {
+  --destaque: var(--loja-folha);
+  --destaque-texto: var(--loja-folha);
+}
+
+[data-brand='blue'] {
+  --destaque: var(--loja-azul);
+  --destaque-texto: var(--loja-azul);
+}
+
+[data-brand='lavender'] {
+  --destaque: var(--loja-lavanda);
+  --destaque-texto: var(--loja-lavanda);
+}
+
+[data-brand='graphite'] {
+  --destaque: var(--loja-grafite);
+  --destaque-texto: var(--loja-grafite);
+}

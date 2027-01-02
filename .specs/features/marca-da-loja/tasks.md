@@ -201,9 +201,9 @@ T21
 
 **Done when**:
 
-- [ ] O teste calcula o contraste das 8 cores sobre branco, a 7% e a 12%, e com texto branco
-- [ ] Painel e login continuam com as cores de hoje
-- [ ] A verificação `quick` passa
+- [x] O teste calcula o contraste das 8 cores sobre branco, a 7% e a 12%, e com texto branco
+- [x] Painel e login continuam com as cores de hoje
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
