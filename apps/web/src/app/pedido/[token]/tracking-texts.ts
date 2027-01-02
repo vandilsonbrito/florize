@@ -43,16 +43,27 @@ const DELIVERY: Record<Exclude<TrackedStatus, 'completed'>, string> = {
 /** `today` is the date in the time zone of the store, as "2027-05-07". */
 export function describeStatus(order: TrackedOrder, today: string) {
   const { status, fulfillment } = order;
-  return { title: TITLES[status][fulfillment], sentence: describeWhen(order, today) };
+  const title = TITLES[status][fulfillment];
+  const sentence = describeWhen(order, today);
+  // The sentence of an order that is done thanks, and says no day.
+  const agreed = status === 'completed' ? describeAgreed(order, today) : null;
+  return { title, sentence, agreed };
+}
+
+const describeAgreed = (order: TrackedOrder, today: string): string =>
+  `${order.fulfillment === 'pickup' ? 'Retirada' : 'Entrega'} de ${describeTime(order, today)}.`;
+
+function describeTime({ date, startsAt, endsAt }: TrackedOrder, today: string): string {
+  const day = date === today ? 'hoje' : formatLongDate(date);
+  return `${day}, entre ${formatTime(startsAt)} e ${formatTime(endsAt)}`;
 }
 
 function describeWhen(order: TrackedOrder, today: string): string {
-  const { status, fulfillment, date, startsAt, endsAt, storeName } = order;
+  const { status, fulfillment, storeName } = order;
   if (status === 'completed') return `Obrigado por comprar na ${storeName}.`;
 
-  const day = date === today ? 'hoje' : formatLongDate(date);
   const how = fulfillment === 'pickup' ? 'Retire' : DELIVERY[status];
-  return `${how} ${day}, entre ${formatTime(startsAt)} e ${formatTime(endsAt)}.`;
+  return `${how} ${describeTime(order, today)}.`;
 }
 
 export const CHANGE_NOTICE = 'Algo mudou? Fale com a loja antes de sair para entrega.';

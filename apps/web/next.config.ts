@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
       },
       {
+        source: '/pedido/:token',
+        headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+      },
+      {
         source: '/loja/:slug/pagamento/:token',
         headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
       },
@@ -27,6 +31,7 @@ const nextConfig: NextConfig = {
       ignore: [
         /^\/(convite|recuperar-senha)\/./,
         /^\/loja\/[^/]+\/pagamento\/./,
+        /^\/pedido\/./,
         /^\/api\/v1\/(invitation|password-reset|order)-links\//,
       ],
     },

@@ -178,9 +178,9 @@ T9
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`
-- [ ] A resposta a um link errado tem o código 404
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`
+- [x] A resposta a um link errado tem o código 404
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

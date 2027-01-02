@@ -5,7 +5,7 @@ import {
 } from '../../../../components/timeline/build-order-timeline';
 import { ORDER_STEP_ICONS } from '../../../../components/timeline/order-step-icons';
 import { formatRecentMoment } from '../../../../lib/date-texts';
-import { getFirstName } from '../advance-texts';
+import { getFirstName } from '../../../../lib/first-name';
 import type { Order, OrderChange } from '../order';
 
 const UNPAID_OR_STOPPED = ['pending_payment', 'expired', 'cancelled'];

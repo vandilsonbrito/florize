@@ -33,9 +33,13 @@ describe('what the page of an order says', () => {
     ['completed', 'delivery', 'Seu pedido foi entregue', THANKS],
     ['completed', 'pickup', 'Seu pedido foi retirado', THANKS],
   ] as const)('ACOM-58 says %s of a %s', (status, fulfillment, title, sentence) => {
+    const day = 'sexta, 7 de maio, entre 10h e 12h.';
+    const agreed = `${fulfillment === 'delivery' ? 'Entrega' : 'Retirada'} de ${day}`;
+
     expect(describeStatus({ ...ORDER, status, fulfillment }, '2027-05-06')).toEqual({
       title,
       sentence,
+      agreed: status === 'completed' ? agreed : null,
     });
   });
 
@@ -45,6 +49,18 @@ describe('what the page of an order says', () => {
   ] as const)('ACOM-39 writes "hoje" in place of the date of a %s', (fulfillment, sentence) => {
     expect(describeStatus({ ...ORDER, fulfillment }, '2027-05-07').sentence).toBe(sentence);
   });
+
+  it.each([
+    ['delivery', '2027-05-06', 'Entrega de sexta, 7 de maio, entre 10h e 12h.'],
+    ['pickup', '2027-05-07', 'Retirada de hoje, entre 10h e 12h.'],
+  ] as const)(
+    'ACOM-02 keeps the day and the time of a %s that is done',
+    (fulfillment, today, agreed) => {
+      const done = { ...ORDER, status: 'completed' as const, fulfillment };
+
+      expect(describeStatus(done, today).agreed).toBe(agreed);
+    },
+  );
 
   it.each(['confirmed', 'in_preparation', 'ready'] as const)(
     'ACOM-43 asks to talk before a delivery that is %s leaves',

@@ -127,6 +127,7 @@ https://.../pedido/...
 
 - `history` vem da mais recente para a mais antiga, sem o nome de quem mudou.
 - `neighborhood` é `null` na retirada. `photoUrl` é `null` sem foto. `store.pickupAddress` é `null` na entrega.
+- `store.phone` e `store.pickupAddress` também podem ser `null` em uma loja despublicada que apagou o dado nas Configurações. Sem telefone, a web omite "Falar com a loja" e "Algo mudou?"; sem endereço na retirada, omite a linha do endereço.
 - O preço de cada item não sai: nenhuma das duas telas o mostra.
 
 ## Data Models

@@ -1,7 +1,7 @@
 import { CloudOff, MessageCircle, RefreshCw } from 'lucide-react';
 import { Button } from '../../../../components/button/button';
 import { ScreenState } from '../../../../components/screen-state/screen-state';
-import { whatsappAddress } from '../whatsapp-address';
+import { whatsappAddress } from '../../../../lib/whatsapp-address';
 import styles from './schedule-failure.module.css';
 
 export function ScheduleFailure({ phone, retry }: { phone: string | null; retry: () => void }) {
