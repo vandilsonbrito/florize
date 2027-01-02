@@ -2,7 +2,7 @@
 export const PHOTO_TYPES = ['image/jpeg', 'image/png'];
 
 const MAX_MEGABYTES = 10;
-const MAX_BYTES = MAX_MEGABYTES * 1024 * 1024;
+export const MAX_PHOTO_BYTES = MAX_MEGABYTES * 1024 * 1024;
 
 export interface RejectedPhoto {
   fileName: string;
@@ -29,6 +29,6 @@ export function validatePhotos(files: File[]): PhotoValidation {
 
 function findReason(file: File): string | null {
   if (!PHOTO_TYPES.includes(file.type)) return 'não é JPG nem PNG';
-  if (file.size > MAX_BYTES) return `passa de ${MAX_MEGABYTES} MB`;
+  if (file.size > MAX_PHOTO_BYTES) return `passa de ${MAX_MEGABYTES} MB`;
   return null;
 }

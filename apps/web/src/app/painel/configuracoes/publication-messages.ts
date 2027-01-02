@@ -17,7 +17,16 @@ const MISSING_MESSAGES: Record<RefusedAction, Record<string, string>> = {
   },
 };
 
-const FIELDS_ON_SCREEN = ['name', 'slug', 'phone', 'pickupAddress', 'timezone', 'maxAdvanceDays'];
+const FIELDS_ON_SCREEN = [
+  'name',
+  'slug',
+  'phone',
+  'pickupAddress',
+  'timezone',
+  'maxAdvanceDays',
+  'brandColor',
+  'logoPhotoId',
+];
 
 /** `path` is what is missing, as the api names it. */
 export function getMissingMessage(action: RefusedAction, path: string): string | undefined {

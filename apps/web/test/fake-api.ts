@@ -96,6 +96,9 @@ export const SETTINGS = {
   timezone: 'America/Sao_Paulo',
   maxAdvanceDays: 30,
   isPublished: false,
+  logoPhotoId: null as string | null,
+  logoUrl: null as string | null,
+  brandColor: 'rose',
 };
 
 /** The items of the team lists, as in `equipe-e-senha/design.md`. */
@@ -330,7 +333,7 @@ export class FakeApi {
           return { status: 200, body: OTHER_OWNER };
         }
         return isSignedIn
-          ? { status: 200, body: this.person }
+          ? { status: 200, body: this.readMe() }
           : { status: 401, body: { code: 'UNAUTHENTICATED', message: 'No session' } };
       case 'POST /api/v1/session':
         return { status: 204, headers: newSession };
@@ -538,11 +541,24 @@ export class FakeApi {
     return { status: 200, body: { items: slice, page, pageSize, totalItems: items.length } };
   }
 
+  /** As the api, it tells if the store is published now. */
+  private readMe(): unknown {
+    const { user, store } = this.person!;
+    return { user, store: store && { ...store, isPublished: this.settings.isPublished } };
+  }
+
   /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */
   private saveSettings(body: string): typeof SETTINGS {
     const values = JSON.parse(body) as typeof SETTINGS;
+    // As in `marca-da-loja/design.md`: without the field, what is saved stays.
+    const { logoPhotoId = this.settings.logoPhotoId, brandColor = this.settings.brandColor } =
+      values;
+    const logoUrl = logoPhotoId && `${this.url}${STORAGE_PATH}${logoPhotoId}-small`;
     this.settings = {
       ...values,
+      logoPhotoId,
+      logoUrl,
+      brandColor,
       phone: values.phone?.replace(/[()\s-]/g, '') || null,
       pickupAddress: values.pickupAddress?.trim() || null,
       isPublished: this.settings.isPublished,

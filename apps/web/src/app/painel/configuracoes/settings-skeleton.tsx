@@ -9,12 +9,12 @@ export function SettingsSkeleton() {
       <div className={styles.columns}>
         <div className={styles.main}>
           <Loading label="Carregando as configurações">
-            <Skeleton height="261px" />
-            <Skeleton height="191px" />
+            <Skeleton height="441px" />
+            <Skeleton height="197px" />
           </Loading>
         </div>
         <div className={styles.side}>
-          <Skeleton height="202px" />
+          <Skeleton height="539px" />
         </div>
       </div>
     </div>

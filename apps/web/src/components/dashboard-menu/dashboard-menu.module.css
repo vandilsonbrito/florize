@@ -67,6 +67,28 @@
   border-top: 1px solid var(--linha);
 }
 
+.store {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-8);
+  min-height: 44px;
+  padding: var(--espaco-8) var(--espaco-12);
+  border: 1.5px solid var(--destaque-texto);
+  border-radius: var(--raio-controle);
+  color: var(--destaque-texto);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.store svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
 .names {
   display: flex;
   flex-direction: column;

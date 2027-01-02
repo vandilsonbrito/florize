@@ -24,8 +24,10 @@ export function useSaveSettings(slug: string) {
 
   // Safari does not focus a clicked button, so the focus cannot depend on where it was.
   useEffect(() => {
-    // The first field with an error or, when no field has one, the way to the delivery areas.
-    const selector = '[aria-invalid="true"], a[href="/painel/areas"]';
+    // The first field or logo with an error or, when there is none, the way to the delivery areas.
+    // Of a group of radios, only the chosen one.
+    const invalid = '[aria-invalid="true"]:not([type="radio"]:not(:checked))';
+    const selector = `${invalid}, [data-refused] button, a[href="/painel/areas"]`;
     if (failure) form.current?.querySelector<HTMLElement>(selector)?.focus();
   }, [failure]);
 

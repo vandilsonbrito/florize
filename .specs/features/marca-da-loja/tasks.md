@@ -201,9 +201,9 @@ T21
 
 **Done when**:
 
-- [ ] O teste calcula o contraste das 8 cores sobre branco, a 7% e a 12%, e com texto branco
-- [ ] Painel e login continuam com as cores de hoje
-- [ ] A verificação `quick` passa
+- [x] O teste calcula o contraste das 8 cores sobre branco, a 7% e a 12%, e com texto branco
+- [x] Painel e login continuam com as cores de hoje
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -218,9 +218,9 @@ T21
 
 **Done when**:
 
-- [ ] As setas do teclado mudam a cor, e o nome aparece em texto
-- [ ] A cor recusada pela api mostra o erro no cartão
-- [ ] A verificação `full` passa
+- [x] As setas do teclado mudam a cor, e o nome aparece em texto
+- [x] A cor recusada pela api mostra o erro no cartão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -235,10 +235,10 @@ T21
 
 **Done when**:
 
-- [ ] Um arquivo com nome `.png` e outro conteúdo é recusado
-- [ ] Durante o envio, "Salvar alterações" não funciona
-- [ ] Um envio que cai mantém a logo anterior
-- [ ] A verificação `full` passa
+- [x] Um arquivo com nome `.png` e outro conteúdo é recusado
+- [x] Durante o envio, "Salvar alterações" não funciona
+- [x] Um envio que cai mantém a logo anterior
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -253,9 +253,9 @@ T21
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/marca-da-loja/captures/configuracoes-computador.png`
-- [ ] O link novo aparece depois de salvar, sem recarregar
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/marca-da-loja/captures/configuracoes-computador.png`
+- [x] O link novo aparece depois de salvar, sem recarregar
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -270,8 +270,8 @@ T21
 
 **Done when**:
 
-- [ ] Publicar e despublicar mudam o menu sem novo login
-- [ ] A verificação `full` passa
+- [x] Publicar e despublicar mudam o menu sem novo login
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -6,7 +6,12 @@ import { DashboardFrame } from './dashboard-frame';
 export async function DashboardShell({ children }: { children: ReactNode }) {
   const { user, store } = await requireStore();
   return (
-    <DashboardFrame storeName={store.name} personName={user.name} role={store.role}>
+    <DashboardFrame
+      storeName={store.name}
+      storeHref={store.isPublished ? `/loja/${store.slug}` : undefined}
+      personName={user.name}
+      role={store.role}
+    >
       {children}
     </DashboardFrame>
   );
