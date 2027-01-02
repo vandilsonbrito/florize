@@ -166,9 +166,9 @@ T21
 
 **Done when**:
 
-- [ ] Uma loja despublicada continua com logo e cor
-- [ ] O conjunto de campos da resposta é exatamente o do contrato
-- [ ] A verificação `full` passa
+- [x] Uma loja despublicada continua com logo e cor
+- [x] O conjunto de campos da resposta é exatamente o do contrato
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -49,6 +49,8 @@ export interface StoreContact {
   timezone: string;
   phone: string | null;
   pickupAddress: string | null;
+  logoPhotoId: string | null;
+  brandColor: string;
 }
 
 /** What the schedule of the store depends on. */
@@ -96,7 +98,15 @@ export class StoreRepository {
   }
 
   findContact({ client }: Transaction, id: string): Promise<StoreContact> {
-    const select = { slug: true, name: true, timezone: true, phone: true, pickupAddress: true };
+    const select = {
+      slug: true,
+      name: true,
+      timezone: true,
+      phone: true,
+      pickupAddress: true,
+      logoPhotoId: true,
+      brandColor: true,
+    };
     return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 
