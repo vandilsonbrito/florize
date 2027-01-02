@@ -246,7 +246,7 @@ T13
 **Gate**: full
 **Commit**: `feat(web): show the orders of a day`
 
-#### T10: Trocar de data e filtrar
+#### T10: Trocar de data e filtrar ✅
 
 **What**: Dias, filtros e atalhos
 **Where**: `apps/web/src/app/painel/pedidos/day-navigation.tsx`
@@ -255,9 +255,9 @@ T13
 
 **Done when**:
 
-- [ ] A data fica no endereço
-- [ ] Uma resposta atrasada de outra data é ignorada
-- [ ] A verificação `full` passa
+- [x] A data fica no endereço
+- [x] Uma resposta atrasada de outra data é ignorada
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

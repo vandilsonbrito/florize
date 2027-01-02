@@ -1,12 +1,22 @@
 'use client';
 
 import { CloudOff, RefreshCw } from 'lucide-react';
+import { useState } from 'react';
 import { Button } from '../../../components/button/button';
+import { FilterGroup } from '../../../components/filter-group/filter-group';
 import { Loading, Skeleton } from '../../../components/loading/loading';
 import { ScreenState } from '../../../components/screen-state/screen-state';
 import { formatClock, formatLongDate } from '../../../lib/date-texts';
 import { useList } from '../../../lib/use-list';
-import { filterOrders, getDayOrdersPath, groupBySlot, type DayOrder } from './day-orders';
+import { DayNavigation } from './day-navigation';
+import {
+  countByFilter,
+  filterOrders,
+  getDayOrdersPath,
+  groupBySlot,
+  type DayOrder,
+  type FilterId,
+} from './day-orders';
 import { EmptyDay } from './empty-day';
 import styles from './orders.module.css';
 import { PrepareSummary } from './prepare-summary';
@@ -20,6 +30,8 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
     getDayOrdersPath(date),
     true,
   );
+  // Here, and not with the list, so that "Atualizar" keeps the filter.
+  const [filter, setFilter] = useState<FilterId>('all');
   const updatedAt =
     loadedAt === null ? null : formatClock(new Date(loadedAt).toISOString(), timezone);
   const title = formatLongDate(date);
@@ -39,9 +51,12 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
               <h2 className={styles.date}>{title}</h2>
               {updatedAt && <p className={styles.soft}>Atualizado às {updatedAt}</p>}
             </div>
-            <Button variant="secondary" icon={<RefreshCw />} onClick={reload}>
-              Atualizar
-            </Button>
+            <div className={styles.actions}>
+              <DayNavigation date={date} />
+              <Button variant="secondary" icon={<RefreshCw />} onClick={reload}>
+                Atualizar
+              </Button>
+            </div>
           </header>
           {!items || isLoading ? (
             <Loading label="Carregando pedidos">
@@ -50,7 +65,14 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
               ))}
             </Loading>
           ) : (
-            <DayContent orders={items} date={date} title={title} timezone={timezone} />
+            <DayContent
+              orders={items}
+              filter={filter}
+              onFilter={setFilter}
+              date={date}
+              title={title}
+              timezone={timezone}
+            />
           )}
         </>
       )}
@@ -60,18 +82,28 @@ export function OrdersScreen({ date, timezone }: { date: string; timezone: strin
 
 interface DayContentProps {
   orders: DayOrder[];
+  filter: FilterId;
+  onFilter(filter: FilterId): void;
   date: string;
   title: string;
   timezone: string;
 }
 
-function DayContent({ orders, date, title, timezone }: DayContentProps) {
+function DayContent({ orders, filter, onFilter, date, title, timezone }: DayContentProps) {
   if (!orders.length) return <EmptyDay date={date} title={title} />;
+  const groups = groupBySlot(filterOrders(orders, filter));
 
   return (
     <>
       <PrepareSummary orders={orders} />
-      {groupBySlot(filterOrders(orders, 'all')).map((group) => (
+      <FilterGroup
+        label="Filtrar por situação"
+        filters={countByFilter(orders)}
+        selected={filter}
+        onSelect={onFilter}
+      />
+      {!groups.length && <p>Não há pedidos nessa situação.</p>}
+      {groups.map((group) => (
         <TimeGroup key={group.slot.id} group={group} timezone={timezone} />
       ))}
     </>

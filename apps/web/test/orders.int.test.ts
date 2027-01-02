@@ -61,7 +61,8 @@ describe('the orders of a day', () => {
 
   const clean = (text: string) => text.replaceAll('\u00a0', ' ').replace(/\s+/g, ' ').trim();
   const read = async (page: Page) => clean(await page.getByRole('main').innerText());
-  const findDate = (page: Page, name: string) => page.getByRole('heading', { level: 2, name });
+  const findDate = (page: Page, name: string) =>
+    page.getByRole('heading', { level: 2, name: new RegExp(`^${name}$`, 'i') });
   const findRow = (page: Page, code: string) =>
     page.getByRole('row').filter({ has: page.getByRole('rowheader', { name: code }) });
   const readRow = async (page: Page, code: string) => clean(await findRow(page, code).innerText());
@@ -333,6 +334,96 @@ describe('the orders of a day', () => {
       );
     expect(isCut).toBe(false);
     expect(await readRow(page, first!.code)).toContain(`Entrega, ${long}`);
+  });
+
+  const findLink = (page: Page, name: string) => page.getByRole('link', { name, exact: true });
+  const findFilter = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+  const listCodes = (page: Page) => page.getByRole('rowheader').allInnerTexts();
+
+  it('PEDI-09 shows the day before, the day after and today, kept in the address', async () => {
+    const page = await open();
+    await waitForList(page);
+
+    await findLink(page, 'Próximo dia').click();
+    await findDate(page, 'Sábado, 8 de maio').waitFor();
+    expect(page.url()).toBe(`${browser.url}/painel/pedidos?data=2027-05-08`);
+    await findLink(page, 'Dia anterior').click();
+    await waitForList(page);
+    await findLink(page, 'Dia anterior').click();
+    await findDate(page, 'Quinta, 6 de maio').waitFor();
+    expect(page.url()).toBe(`${browser.url}/painel/pedidos?data=2027-05-06`);
+
+    await findLink(page, 'Hoje').click();
+
+    await page.waitForURL(`${browser.url}/painel/pedidos`);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: OWNER.store!.timezone }).format();
+    await expect.poll(() => api.received(askFor(today)).length).toBe(1);
+  });
+
+  it('PEDI-09 ignores the late answer of another date', async () => {
+    let release = () => {};
+    const [first] = designDay();
+    api.answer(askFor('2027-05-08'), {
+      status: 200,
+      body: { items: [{ ...first!, code: '7777' }], page: 1, pageSize: 100, totalItems: 1 },
+      after: new Promise<void>((resolve) => (release = resolve)),
+    });
+    api.dayOrders.set('2027-05-09', [{ ...first!, code: '9999' }]);
+    const page = await open();
+    await waitForList(page);
+    await findLink(page, 'Próximo dia').click();
+    await findDate(page, 'Sábado, 8 de maio').waitFor();
+    await findLink(page, 'Próximo dia').click();
+    await findRow(page, '9999').waitFor();
+
+    const late = page.waitForResponse((response) => response.url().includes('days/2027-05-08'), {
+      timeout: 2_000,
+    });
+    release();
+    // The screen that asked is gone, so the browser may drop the answer instead of taking it.
+    await late.catch(() => undefined);
+    await waitForReact(page);
+
+    expect(await listCodes(page)).toEqual(['9999']);
+    await findDate(page, 'Domingo, 9 de maio').waitFor();
+  });
+
+  it('PEDI-11 shows only the orders of one situation at a time', async () => {
+    const page = await open();
+    await waitForList(page);
+    expect(await findFilter(page, 'Todos (11)').getAttribute('aria-pressed')).toBe('true');
+
+    await findFilter(page, 'Prontos (1)').click();
+    expect(await listCodes(page)).toEqual(['1033']);
+    await findFilter(page, 'Concluídos (1)').click();
+
+    expect(await listCodes(page)).toEqual(['1034']);
+    const pressed = page.getByRole('button', { pressed: true });
+    expect(await pressed.allInnerTexts()).toEqual(['Concluídos (1)']);
+    // What there is to prepare is of the whole date.
+    expect(await read(page)).toContain('14 arranjos para preparar');
+  });
+
+  it('PEDI-13 says that no order is in the situation and keeps the filters', async () => {
+    api.dayOrders.set(DATE, [designDay()[0]!]);
+    const page = await open();
+    await findRow(page, '1031').waitFor();
+
+    await findFilter(page, 'Prontos (0)').click();
+
+    await page.getByText('Não há pedidos nessa situação.').waitFor();
+    expect(await page.getByRole('table').count()).toBe(0);
+    await findFilter(page, 'Todos (1)').click();
+    await findRow(page, '1031').waitFor();
+  });
+
+  it('PEDI-16 opens the order from its number', async () => {
+    const page = await open();
+    await waitForList(page);
+
+    await findLink(page, '1036').click();
+
+    await page.waitForURL(`${browser.url}/painel/pedidos/order-1036`);
   });
 
   it('PEDI-01 shows the orders to the staff too', async () => {

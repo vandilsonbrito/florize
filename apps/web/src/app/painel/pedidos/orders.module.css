@@ -13,6 +13,12 @@
   gap: var(--espaco-12) var(--espaco-24);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+}
+
 .date {
   margin: 0;
   font-size: 28px;
@@ -88,6 +94,11 @@
 /* A long name breaks inside its column instead of widening the table. */
 .cells table {
   table-layout: fixed;
+}
+
+.code {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .units {

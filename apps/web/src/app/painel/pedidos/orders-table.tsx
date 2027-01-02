@@ -1,6 +1,7 @@
 'use client';
 
 import { Mail, Store, Truck } from 'lucide-react';
+import Link from 'next/link';
 import { StatusBadge } from '../../../components/status-badge/status-badge';
 import { Table, type TableProps } from '../../../components/table/table';
 import { formatClock } from '../../../lib/date-texts';
@@ -15,7 +16,16 @@ interface OrdersTableProps {
 
 export function OrdersTable({ label, orders, timezone }: OrdersTableProps) {
   const columns: TableProps<DayOrder>['columns'] = [
-    { id: 'code', header: 'Pedido', width: '90px', render: (order) => order.code },
+    {
+      id: 'code',
+      header: 'Pedido',
+      width: '90px',
+      render: (order) => (
+        <Link className={styles.code} href={`/painel/pedidos/${order.id}`}>
+          {order.code}
+        </Link>
+      ),
+    },
     {
       id: 'units',
       header: 'Qtd.',
