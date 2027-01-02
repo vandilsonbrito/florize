@@ -11,9 +11,10 @@ import { formatPrice } from '../../../../lib/format-price';
 import { joinClasses } from '../../../../lib/join-classes';
 import type { LostTime } from '../../../../lib/lost-time';
 import type { Store } from '../read-store';
+import { TwoColumns } from '../../../../components/two-columns/two-columns';
 import { DayAndTime } from './day-and-time';
 import { LostTimeAlert } from './lost-time-alert';
-import { EmptyCartSummary, OrderSummary } from './order-summary';
+import { EmptyCartSummary, OrderSummary, type Chosen } from './order-summary';
 import { ReceiveChoice } from './receive-choice';
 import { ScheduleFailure } from './schedule-failure';
 import { ScheduleSkeleton } from './schedule-skeleton';
@@ -33,7 +34,7 @@ export function ScheduleView({ slug, store, lost }: Props) {
   // The cart is in the browser: nothing can be asked before it is read.
   if (!items) {
     return (
-      <main className={styles.content}>
+      <main className={styles.loading}>
         <ScheduleSkeleton />
       </main>
     );
@@ -58,13 +59,11 @@ function Schedule({ slug, store, lost, items }: Props & { items: CartItem[] }) {
   const subtotal = subtotalCents(
     items.map((item) => ({ quantity: item.quantity, priceCents: item.seenPriceCents })),
   );
-  const day = days?.find((item) => item.date === selection?.date);
-  const slot = day?.slots.find((item) => item.id === selection?.slotId);
   // Who lost a time only picks another one, unless the way to receive has to be fixed too.
   const isPickingAgain = Boolean(lost?.after) && arrangements > 0;
 
-  return (
-    <main className={joinClasses(styles.content, isPickingAgain && styles.again)}>
+  const content = (
+    <div className={joinClasses(styles.content, isPickingAgain && styles.again)}>
       <CheckoutSteps current={1} />
       {/* Drawn once with all of its text, so that it is read whole. */}
       {lost && (lost.reason === 'pagamento' || availability.data) && (
@@ -99,19 +98,33 @@ function Schedule({ slug, store, lost, items }: Props & { items: CartItem[] }) {
       ) : (
         <ScheduleSkeleton />
       )}
-      {days && arrangements === 0 && <EmptyCartSummary slug={slug} />}
-      {day && slot && arrangements > 0 && (
-        <OrderSummary
-          slug={slug}
-          when={`${day.heading}, ${slot.label}`}
-          method={choice.method}
-          subtotalCents={subtotal}
-          feeCents={choice.feeCents}
-          withTotal={!isPickingAgain}
-        />
-      )}
+    </div>
+  );
+  const summary =
+    arrangements > 0 ? (
+      <OrderSummary
+        slug={slug}
+        items={items}
+        chosen={chosenTime(choice)}
+        method={choice.method}
+        feeCents={choice.feeCents}
+        isPickingAgain={isPickingAgain}
+      />
+    ) : (
+      days && <EmptyCartSummary slug={slug} />
+    );
+
+  return (
+    <main className={styles.main}>
+      <TwoColumns tinted content={content} summary={summary} />
     </main>
   );
+}
+
+function chosenTime({ days, selection, times }: ReturnType<typeof useTimeChoice>): Chosen | null {
+  const day = days?.find((item) => item.date === selection?.date);
+  const isOffered = day?.slots.some((item) => item.id === selection?.slotId);
+  return isOffered && times ? { date: day!.date, ...times } : null;
 }
 
 /** Stays `true` once the delivery could not be confirmed, so that its fields do not leave. */

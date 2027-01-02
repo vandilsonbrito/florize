@@ -1,6 +1,6 @@
-import type { Page } from 'playwright';
+import type { Locator, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { expectUsable } from './accessibility';
+import { expectFocusOn, expectUsable } from './accessibility';
 import { startBrowser, type PageOptions, type TestBrowser } from './browser';
 import { FakeApi } from './fake-api';
 import { fakeWindow } from './fake-availability';
@@ -402,6 +402,125 @@ describe('the choice of the day and the time', () => {
   const waitForText = (page: Page, text: string) =>
     expect.poll(() => readText(page)).toContain(text);
 
+  describe('the summary beside the choice', () => {
+    const findSummary = (page: Page) => page.getByRole('heading', { name: 'Seu pedido' });
+    const findArrangements = (page: Page) =>
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'astromélias' });
+    const boxOf = async (part: Locator) => (await part.boundingBox())!;
+    /** From the title of the summary on. */
+    const readSummary = async (page: Page) => {
+      const text = await readText(page);
+      return text.slice(text.indexOf('Seu pedido'));
+    };
+
+    it.each([900, 1280, 1920])(
+      'MARC-48 MARC-44 puts the summary beside the choice on a window of %i px',
+      async (width) => {
+        const page = await open(2, { width });
+        await findCep(page).fill('80420000');
+
+        const days = await boxOf(page.getByRole('group', { name: 'Dia' }));
+        const title = await boxOf(findSummary(page));
+        const use = await boxOf(findUse(page));
+
+        expect(title.x).toBeGreaterThan(days.x + days.width);
+        expect(use.x).toBe(title.x);
+        expect(title.y).toBeLessThan(days.y);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      },
+    );
+
+    it('MARC-44 takes the widths of the design on a window of 1280 px', async () => {
+      const page = await open(2, { width: 1280 });
+      await findCep(page).fill('80420000');
+
+      const days = await boxOf(page.getByRole('group', { name: 'Dia' }));
+      const use = await boxOf(findUse(page));
+
+      expect([days.x, days.width]).toEqual([80, 616]);
+      expect([use.x, use.width]).toEqual([808, 392]);
+    });
+
+    it.each([320, 390, 899])(
+      'MARC-49 MARC-45 puts the summary after the choice, without the list, on %i px',
+      async (width) => {
+        const page = await open(2, { width });
+
+        const slots = await boxOf(page.getByRole('group', { name: 'Quinta, 6 de maio' }));
+        const title = await boxOf(findSummary(page));
+
+        expect(title.y).toBeGreaterThan(slots.y + slots.height);
+        expect(await findArrangements(page).count()).toBe(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      },
+    );
+
+    it('MARC-52 shows each arrangement with its photo, its price and its card', async () => {
+      const page = await open(2, { width: 1280 });
+
+      const item = findArrangements(page);
+      await item.locator('img').waitFor();
+
+      expect((await item.innerText()).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n')).toBe(
+        '2 × Buquê de astromélias\nSem cartão\nR$ 378,00',
+      );
+    });
+
+    it('MARC-55 shows the arrangements and the subtotal before a time is chosen', async () => {
+      for (const day of store().days) {
+        day.windows = day.windows.map((item) => ({ ...item, vacancies: 0 }));
+      }
+
+      const page = await open(2, { width: 1280 });
+
+      expect(await readSummary(page)).toContain('Subtotal\nR$ 378,00');
+      expect(await readSummary(page)).not.toMatch(/das |Total|Informe um CEP/);
+      expect(await findArrangements(page).count()).toBe(1);
+      expect(await findUse(page).count()).toBe(0);
+    });
+
+    it('MARC-56 asks for a served CEP where the button would be', async () => {
+      const page = await open(2, { width: 1280 });
+
+      const message = await boxOf(page.getByText('Informe um CEP atendido para continuar.'));
+      const title = await boxOf(findSummary(page));
+
+      expect(message.x).toBe(title.x);
+      expect(await readSummary(page)).not.toContain('Entrega\n');
+      expect(await findUse(page).count()).toBe(0);
+    });
+
+    it('MARC-57 offers the arrangements in the place of the summary', async () => {
+      const page = await open(0, { width: 1280 });
+
+      const offer = await boxOf(page.getByRole('link', { name: 'Escolher arranjos' }));
+
+      expect([offer.x, offer.width]).toEqual([808, 392]);
+      expect(await findSummary(page).count()).toBe(0);
+    });
+
+    it('MARC-81 writes the pickup in the summary, and no line of delivery', async () => {
+      store().pickupAddress = PICKUP;
+      const page = await open(2);
+
+      await findMethod(page, 'Retirada').click();
+
+      await expect.poll(() => readSummary(page)).toContain('Retirada na loja\nSem taxa');
+      expect(await readSummary(page)).not.toContain('Entrega\n');
+    });
+
+    it('MARC-60 moves the focus through the choice and then the summary', async () => {
+      const page = await open(2, { width: 1280 });
+      await findCep(page).fill('80420000');
+      await findUse(page).waitFor();
+
+      await findSlot(page, '14h às 16h').focus();
+      await page.keyboard.press('Tab');
+
+      await expectFocusOn(page, findUse(page));
+    });
+  });
+
   it('HORA-16 looks the CEP up at its eighth number, with nothing else to touch', async () => {
     const page = await open();
     expect(await readMain(page)).toContain('Como quer receber?');
@@ -511,16 +630,16 @@ describe('the choice of the day and the time', () => {
     });
     const page = await open(2);
     await findCep(page).fill('80420000');
-    await waitForText(page, 'Entrega, total\nR$ 396,00');
+    await waitForText(page, 'Total\nR$ 396,00');
 
     await findCep(page).fill('80010000');
     await expect.poll(() => api.received(`${DELIVERY}?cep=80010000`).length).toBe(1);
 
-    await waitForText(page, 'Entrega, total\nR$ 378,00');
+    await waitForText(page, 'Total\nR$ 378,00');
     expect(await readText(page)).not.toContain('18,00');
     expect(await findUse(page).count()).toBe(0);
     release();
-    await waitForText(page, 'Entrega, total\nR$ 393,00');
+    await waitForText(page, 'Total\nR$ 393,00');
     await findUse(page).waitFor();
   });
 
@@ -622,11 +741,11 @@ describe('the choice of the day and the time', () => {
 
   it('HORA-17 adds the fee of the area to the total', async () => {
     const page = await open(2);
-    await waitForText(page, 'Entrega, total\nR$ 378,00');
+    await waitForText(page, 'Total\nR$ 378,00');
 
     await findCep(page).fill('80420000');
 
-    await waitForText(page, 'Entrega, total\nR$ 396,00');
+    await waitForText(page, 'Total\nR$ 396,00');
   });
 
   it('HORA-21 takes the fee out of the total of a pickup', async () => {
@@ -636,7 +755,7 @@ describe('the choice of the day and the time', () => {
 
     await findMethod(page, 'Retirada').click();
 
-    await waitForText(page, 'Retirada na loja, total\nR$ 378,00');
+    await waitForText(page, 'Retirada na loja\nSem taxa\nTotal\nR$ 378,00');
     expect(await findUse(page).count()).toBe(1);
   });
 
@@ -656,13 +775,16 @@ describe('the choice of the day and the time', () => {
   it('HORA-34 writes in the summary what is chosen', async () => {
     store().pickupAddress = PICKUP;
     const page = await open();
-    await waitForText(page, 'Quinta, 6 de maio, 10h às 12h\nEntrega, total');
+    await waitForText(page, 'qui., 6 de maio, das 10h às 12h\n');
 
     await choose(page);
-    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nEntrega, total\nR$ 396,00');
+    await waitForText(
+      page,
+      'sex., 7 de maio, das 14h às 16h\n2 arranjos\nR$ 378,00\nEntrega\nR$ 18,00\nTotal\nR$ 396,00',
+    );
     await findMethod(page, 'Retirada').click();
 
-    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nRetirada na loja, total');
+    await waitForText(page, 'sex., 7 de maio, das 14h às 16h\n');
   });
 
   it('HORA-35 opens the step of the data with what was chosen', async () => {
@@ -700,7 +822,7 @@ describe('the choice of the day and the time', () => {
     const page = await open();
 
     expect(await findUse(page).count()).toBe(0);
-    expect(await readText(page)).not.toContain('total');
+    expect(await readText(page)).not.toContain('Total');
   });
 
   it('HORA-68 offers the arrangements, and not to go on, with the cart empty', async () => {
@@ -751,7 +873,10 @@ describe('the choice of the day and the time', () => {
     const before = asked().length;
 
     await page.getByRole('link', { name: 'Voltar' }).click();
-    await waitForText(page, 'Sexta, 7 de maio, 14h às 16h\nEntrega, total\nR$ 396,00');
+    await waitForText(
+      page,
+      'sex., 7 de maio, das 14h às 16h\n2 arranjos\nR$ 378,00\nEntrega\nR$ 18,00\nTotal\nR$ 396,00',
+    );
 
     expect(await findCep(page).inputValue()).toBe('80420-000');
     expect(await isPressed(findDay(page, 7))).toBe('true');
@@ -783,7 +908,7 @@ describe('the choice of the day and the time', () => {
 
     await page.getByRole('link', { name: 'Voltar' }).click();
 
-    await waitForText(page, 'Sexta, 7 de maio, 10h às 12h\nEntrega, total');
+    await waitForText(page, 'sex., 7 de maio, das 10h às 12h\n');
   });
 
   it.each([320, 390, 1280])('HORA-59 has a usable step with a choice at %i px', async (width) => {

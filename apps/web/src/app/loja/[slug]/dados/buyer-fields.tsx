@@ -29,29 +29,31 @@ export function BuyerFields({ form }: { form: CustomerFormState }) {
         onBlur={() => form.leave('buyer.name')}
         error={form.getError('buyer.name')}
       />
-      <Field
-        label="E-mail"
-        type="email"
-        autoComplete="email"
-        help="Enviamos aqui o link para acompanhar o pedido."
-        value={buyer.email}
-        onChange={(event) => change({ email: event.target.value })}
-        onBlur={() => form.leave('buyer.email')}
-        error={form.getError('buyer.email')}
-      />
-      <Field
-        label="Celular com DDD"
-        type="tel"
-        autoComplete="tel-national"
-        placeholder="(00) 00000-0000"
-        value={buyer.phone}
-        onChange={(event) => change({ phone: event.target.value })}
-        onBlur={() => {
-          change({ phone: writePhone(buyer.phone) });
-          form.leave('buyer.phone');
-        }}
-        error={form.getError('buyer.phone')}
-      />
+      <div className={styles.pair}>
+        <Field
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          help="Enviamos aqui o link para acompanhar o pedido."
+          value={buyer.email}
+          onChange={(event) => change({ email: event.target.value })}
+          onBlur={() => form.leave('buyer.email')}
+          error={form.getError('buyer.email')}
+        />
+        <Field
+          label="Celular com DDD"
+          type="tel"
+          autoComplete="tel-national"
+          placeholder="(00) 00000-0000"
+          value={buyer.phone}
+          onChange={(event) => change({ phone: event.target.value })}
+          onBlur={() => {
+            change({ phone: writePhone(buyer.phone) });
+            form.leave('buyer.phone');
+          }}
+          error={form.getError('buyer.phone')}
+        />
+      </div>
     </section>
   );
 }

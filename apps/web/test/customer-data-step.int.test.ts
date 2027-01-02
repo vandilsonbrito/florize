@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { Locator, Page } from 'playwright';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { TimeChoice } from '../src/lib/time-choice';
 import { expectFocusOn, expectUsable, tabTo } from './accessibility';
@@ -134,7 +134,7 @@ describe('the step of the data', () => {
     expect(await page.title()).toBe('Seus dados');
     expect(await page.getByRole('img', { name: 'Etapa 2 de 3' }).count()).toBe(1);
     const text = await readMain(page);
-    expect(text).toContain('qui., 6 de maio, 14h às 16h');
+    expect(text).toContain('qui., 6 de maio, das 14h às 16h');
     expect(text).toContain('o horário fica reservado por 20 minutos.');
     expect(text).toContain('2 arranjos\nR$ 308,00\nEntrega\nR$ 18,00\nTotal\nR$ 326,00');
   });
@@ -196,6 +196,87 @@ describe('the step of the data', () => {
     await findPay(page).click();
 
     await waitForPayment(page);
+  });
+
+  const findSummary = (page: Page) => page.getByRole('heading', { name: 'Seu pedido' });
+  const findArrangements = (page: Page) =>
+    page.getByRole('main').getByRole('listitem').filter({ hasText: 'astromélias' });
+  const boxOf = async (part: Locator) => (await part.boundingBox())!;
+
+  it.each([900, 1280, 1920])(
+    'MARC-48 MARC-46 puts the summary beside the form on a window of %i px',
+    async (width) => {
+      const page = await open({ width });
+
+      const name = await boxOf(findName(page));
+      const title = await boxOf(findSummary(page));
+      const pay = await boxOf(findPay(page));
+
+      expect(title.x).toBeGreaterThan(name.x + name.width);
+      expect(pay.x).toBe(title.x);
+      expect(title.y).toBeLessThan(name.y);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    },
+  );
+
+  it('MARC-46 takes the widths of the design, with the short fields in pairs', async () => {
+    const page = await open({ width: 1280 });
+
+    const name = await boxOf(findName(page));
+    const email = await boxOf(findEmail(page));
+    const phone = await boxOf(findPhone(page));
+    const pay = await boxOf(findPay(page));
+
+    expect([name.x, name.width]).toEqual([80, 616]);
+    expect([phone.y, phone.width]).toEqual([email.y, 300]);
+    expect((await boxOf(findRecipientPhone(page))).y).toBe((await boxOf(findRecipient(page))).y);
+    expect([pay.x, pay.width]).toEqual([808, 392]);
+  });
+
+  it.each([320, 390, 899])(
+    'MARC-49 MARC-47 puts the summary after the form, without the list, on %i px',
+    async (width) => {
+      const page = await open({ width });
+
+      const complement = await boxOf(findComplement(page));
+      const title = await boxOf(findSummary(page));
+
+      expect(title.y).toBeGreaterThan(complement.y + complement.height);
+      expect(complement.y).toBeGreaterThan((await boxOf(findNumber(page))).y);
+      expect((await boxOf(findPhone(page))).y).toBeGreaterThan((await boxOf(findEmail(page))).y);
+      expect(await findArrangements(page).count()).toBe(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    },
+  );
+
+  it('MARC-52 shows each arrangement with its photo, its price and its card', async () => {
+    const page = await open({ width: 1280 });
+
+    const item = findArrangements(page);
+    await item.locator('img').waitFor();
+
+    expect((await item.innerText()).replaceAll('\u00a0', ' ').replace(/\n+/g, '\n')).toBe(
+      '2 × Buquê de astromélias\nSem cartão\nR$ 308,00',
+    );
+  });
+
+  it('MARC-81 writes the pickup in the summary, and no line of delivery', async () => {
+    const page = await open({ choice: PICKUP });
+
+    const text = await readMain(page);
+    const summary = text.slice(text.indexOf('Seu pedido'));
+
+    expect(summary).toContain('Retirada na loja\nSem taxa\nTotal\nR$ 308,00');
+    expect(summary).not.toContain('Entrega');
+  });
+
+  it('MARC-60 moves the focus through the form and then the summary', async () => {
+    const page = await open({ width: 1280 });
+
+    await findComplement(page).focus();
+    await page.keyboard.press('Tab');
+
+    await expectFocusOn(page, findPay(page));
   });
 
   it('CHEC-03 asks for who receives the gift, with the phone as optional', async () => {
