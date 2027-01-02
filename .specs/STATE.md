@@ -522,4 +522,12 @@
 - **Date**: 2027-01-02
 - **Status**: active
 
+### AD-066 (active)
+- **Decision**: O serviço de fotos passa de `catalog` para `shared/photos`, e as rotas da loja ficam em um módulo que só a api carrega. O banco guarda o nome da cor da loja, não o código dela. A página de pagamento lê os arranjos pela rota do acompanhamento.
+- **Reason**: A logo usa o mesmo envio das fotos de produto, sem um segundo caminho e sem dar ao worker as variáveis do armazenamento. As três escolhas foram apresentadas com o plano de `marca-da-loja`. Resposta do usuário: "sim, aprovo o plano, pode passar aos agentes".
+- **Trade-off**: Arquivos de fotos mudam de pasta, e `tenants` passa a ter dois módulos.
+- **Scope**: marca-da-loja, produtos, acompanhamento
+- **Date**: 2027-01-02
+- **Status**: active
+
 ## Handoff
