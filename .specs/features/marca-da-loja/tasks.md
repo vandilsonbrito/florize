@@ -218,9 +218,9 @@ T21
 
 **Done when**:
 
-- [ ] As setas do teclado mudam a cor, e o nome aparece em texto
-- [ ] A cor recusada pela api mostra o erro no cartão
-- [ ] A verificação `full` passa
+- [x] As setas do teclado mudam a cor, e o nome aparece em texto
+- [x] A cor recusada pela api mostra o erro no cartão
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

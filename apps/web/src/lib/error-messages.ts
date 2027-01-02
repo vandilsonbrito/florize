@@ -56,6 +56,7 @@ const FIELD_MESSAGES = new Map([
   ['password TOO_LONG', 'Use até 128 caracteres.'],
   ['INVALID_PHONE', 'Informe o DDD e o número, com 10 ou 11 dígitos. Exemplo: (41) 90000-0210.'],
   ['pickupAddress TOO_LONG', 'Use até 200 caracteres.'],
+  ['INVALID_COLOR', 'Escolha uma das cores da lista.'],
   ['INVALID_TIMEZONE', 'Escolha um fuso horário da lista.'],
   ['OUT_OF_RANGE', 'Use um número inteiro de 1 a 365.'],
   ['ALREADY_IN_TEAM', 'Esta pessoa já está na equipe.'],

@@ -96,6 +96,9 @@ export const SETTINGS = {
   timezone: 'America/Sao_Paulo',
   maxAdvanceDays: 30,
   isPublished: false,
+  logoPhotoId: null as string | null,
+  logoUrl: null as string | null,
+  brandColor: 'rose',
 };
 
 /** The items of the team lists, as in `equipe-e-senha/design.md`. */
@@ -541,8 +544,15 @@ export class FakeApi {
   /** Stores the values as the api does: the phone only with digits, and nothing as `null`. */
   private saveSettings(body: string): typeof SETTINGS {
     const values = JSON.parse(body) as typeof SETTINGS;
+    // As in `marca-da-loja/design.md`: without the field, what is saved stays.
+    const { logoPhotoId = this.settings.logoPhotoId, brandColor = this.settings.brandColor } =
+      values;
+    const logoUrl = logoPhotoId && `${this.url}${STORAGE_PATH}${logoPhotoId}-small`;
     this.settings = {
       ...values,
+      logoPhotoId,
+      logoUrl,
+      brandColor,
       phone: values.phone?.replace(/[()\s-]/g, '') || null,
       pickupAddress: values.pickupAddress?.trim() || null,
       isPublished: this.settings.isPublished,

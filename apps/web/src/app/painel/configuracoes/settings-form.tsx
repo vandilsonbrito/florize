@@ -6,6 +6,7 @@ import { Button } from '../../../components/button/button';
 import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
 import { Toast } from '../../../components/toast/toast';
 import { useIsReady } from '../../../lib/use-is-ready';
+import { BrandCard } from './brand-card';
 import { PublicationCard } from './publication-card';
 import { DateFields, StoreFields } from './settings-fields';
 import { SettingsHeader } from './settings-header';
@@ -47,6 +48,7 @@ export function SettingsForm({ settings }: { settings: StoreSettings }) {
           <DateFields settings={settings} getFieldError={getFieldError} />
         </div>
         <div className={styles.side}>
+          <BrandCard color={settings.brandColor} colorError={getFieldError('brandColor')} />
           <PublicationCard
             isPublished={settings.isPublished}
             isReady={isReady}

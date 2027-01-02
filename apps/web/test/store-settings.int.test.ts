@@ -57,6 +57,7 @@ describe('the store settings', () => {
     expect(await main.getByRole('heading', { level: 2 }).allInnerTexts()).toEqual([
       'Loja',
       'Datas dos pedidos',
+      'Aparência da vitrine',
       'Publicação',
     ]);
     expect(await main.getByRole('button', { name: 'Salvar alterações' }).isVisible()).toBe(true);
@@ -211,6 +212,7 @@ describe('the store settings', () => {
         pickupAddress: '  Rua das Rosas, 10  ',
         timezone: 'America/Manaus',
         maxAdvanceDays: 45,
+        brandColor: 'rose',
       },
     ]);
     expect(await readField(page, 'Endereço para retirada')).toBe('Rua das Rosas, 10');
