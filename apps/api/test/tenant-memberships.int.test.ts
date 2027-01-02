@@ -121,6 +121,7 @@ describe('memberships', () => {
     expect(await memberships.findStore(casa)).toEqual({
       name: 'Loja casa',
       slug: 'casa',
+      timezone: 'America/Sao_Paulo',
       ownerId: marina,
     });
 
