@@ -233,7 +233,7 @@ T9
 - [x] O link aberto é o que chegou no e-mail
 - [x] O axe não acha violação de nível AA em 320, 390 e 1280 px
 - [x] `SYSTEM_DESIGN.md` e os README descrevem o que passou a existir
-- [ ] A verificação `full` passa
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -392,3 +392,9 @@ Proof: run integration | ✓ ACOM-38
 
 **C50** - WHEN o horário do pedido é no dia atual da loja THEN a web SHALL escrever "hoje" no lugar da data. (ACOM-39, Edge Cases)
 Proof: run unit | ✓ ACOM-39
+
+---
+
+## Handoff
+
+**Walked:** 2027-01-02, passeio automatizado no navegador, sobre o build de produção. `tracking-journey.int.test.ts`, com api, worker, banco e SMTP reais: comprar em entrega e em retirada, simular o pagamento, ver o pedido confirmado, receber o e-mail, abrir o link e avançar pelo painel até o fim. Para as fotos: `/pedido/[token]` de um pedido em preparo para hoje, e `/loja/casa-jacinta/pagamento/[token]` de um pedido confirmado, com a api falsa.
