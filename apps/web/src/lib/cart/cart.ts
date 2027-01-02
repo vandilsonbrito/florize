@@ -13,8 +13,12 @@ export interface CartItem {
   seenPriceCents: number;
 }
 
-export const countArrangements = (items: CartItem[]) =>
+export const countArrangements = (items: { quantity: number }[]) =>
   items.reduce((total, item) => total + item.quantity, 0);
+
+/** As in "1 arranjo" and "2 arranjos". */
+export const describeArrangements = (count: number): string =>
+  count === 1 ? '1 arranjo' : `${count} arranjos`;
 
 /** As the api does: an emoji is one, and not the two of `length`. */
 export const countCharacters = (text: string) => [...text].length;

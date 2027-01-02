@@ -57,7 +57,7 @@ A tarefa guarda só o ID do pedido. O worker lê o pedido e refaz o link na hora
 - **Onde:** `apps/api/src/orders/application/read-order-tracking.ts`, com a rota em `order-links.controller.ts`.
 - Acha o link pelo hash do token, lê o pedido dentro da loja e devolve o contrato abaixo. Token desconhecido: `NotFoundError`.
 - `StoresService.findContact(tenantId)` dá nome, endereço da loja, telefone e endereço de retirada atuais, com a loja publicada ou não.
-- `GET /order-links/{token}/payment` ganha `buyerEmail`, que só a tela de pedido confirmado mostra.
+- `GET /order-links/{token}/payment` ganha `buyerEmail`, com parte escondida (AD-063), que só a tela de pedido confirmado mostra.
 
 ### E-mails (api e worker)
 
@@ -111,7 +111,7 @@ https://.../pedido/...
 | Rota | Quem | Sucesso | Erro |
 |---|---|---|---|
 | `GET /order-links/{token}` | quem tem o link | 200 | 404 |
-| `GET /order-links/{token}/payment` | quem tem o link | 200, agora também com `buyerEmail` | 404 |
+| `GET /order-links/{token}/payment` | quem tem o link | 200, agora também com `buyerEmail`, como `ra•••@exemplo.com` | 404 |
 
 ```json
 {
@@ -127,6 +127,7 @@ https://.../pedido/...
 
 - `history` vem da mais recente para a mais antiga, sem o nome de quem mudou.
 - `neighborhood` é `null` na retirada. `photoUrl` é `null` sem foto. `store.pickupAddress` é `null` na entrega.
+- `store.phone` e `store.pickupAddress` também podem ser `null` em uma loja despublicada que apagou o dado nas Configurações. Sem telefone, a web omite "Falar com a loja" e "Algo mudou?"; sem endereço na retirada, omite a linha do endereço.
 - O preço de cada item não sai: nenhuma das duas telas o mostra.
 
 ## Data Models
@@ -148,7 +149,7 @@ Nada muda. `outbox_messages.type` já aceita os dois tipos novos, e `order_links
 | Risco | Como é tratado |
 |---|---|
 | A mensagem de erro do servidor de e-mail pode citar o endereço do cliente | Teste com um servidor que recusa o endereço e procura por ele no log (ACOM-31) |
-| Quem recebe o link encaminhado vê o pedido | A rota do pedido não traz endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão. O e-mail do comprador só existe na rota do pagamento |
+| Quem recebe o link encaminhado vê o pedido | A rota do pedido não traz endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão. O e-mail do comprador só existe na rota do pagamento, que o mesmo link abre, e sai da api com parte escondida (AD-063) |
 | E-mail repetido se o worker cair entre enviar e registrar | Aceito (ADR 0007) |
 | Uma tela de carregamento na primeira abertura impediria o 404 | O servidor responde a página pronta. O carregamento aparece em "Tentar de novo" |
 

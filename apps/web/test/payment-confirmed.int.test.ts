@@ -4,14 +4,14 @@ import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { CART, DELIVERY, KEYS, STORE, TYPED } from './checkout-visit';
 import { FakeApi } from './fake-api';
-import { ORDER_TOKEN, PAYMENT } from './fake-orders';
+import { awayFromUtc, ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
 
 const PATH = `${STORE}/pagamento/${ORDER_TOKEN}`;
 const ROUTE = `GET /api/v1/order-links/${ORDER_TOKEN}/payment`;
 const SIMULATE = `POST /api/v1/order-links/${ORDER_TOKEN}/simulated-payment`;
 const CONFIRMED = { ...PAYMENT, status: 'confirmed' as const };
 const BUTTON = 'Simular pagamento aprovado';
-const TITLE = 'Seu pedido está confirmado';
+const TITLE = 'As flores de Célia estão garantidas.';
 const REFUSED = 'Não foi possível simular o pagamento';
 const NOTICE = 'Pagamento simulado. Nada foi cobrado.';
 const PURCHASE_KEY = 'florize:purchase-key:store-casa-jacinta';
@@ -27,7 +27,10 @@ describe('the simulated payment', () => {
     browser = await startBrowser(api.url);
   });
 
-  beforeEach(() => api.reset());
+  beforeEach(() => {
+    api.reset();
+    api.trackings.set(ORDER_TOKEN, { ...TRACKING, status: 'confirmed' });
+  });
 
   afterEach(async () => {
     await Promise.all(pages.map((page) => page.context().close()));
@@ -137,31 +140,147 @@ describe('the simulated payment', () => {
     expect(api.received(SIMULATE)).toHaveLength(1);
   });
 
-  it('PEDI-112 shows the number, the total, the notice and the way to the store', async () => {
+  const changeOrder = (order: Partial<typeof TRACKING>) =>
+    api.trackings.set(ORDER_TOKEN, { ...TRACKING, status: 'confirmed', ...order });
+
+  it('ACOM-48 shows the confirmed order as in the design', async () => {
     confirm();
     const page = await open();
 
     await findTitle(page).waitFor();
     const text = await read(page);
-    expect(text).toContain('Pedido 1042');
-    expect(text).toContain('R$ 326,00');
-    expect(text).toContain(NOTICE);
+    for (const part of [
+      'Casa Jacinta',
+      'Entregamos na sexta, 7 de maio, entre 10h e 12h.',
+      'Confirmado',
+      'Pedido 1042',
+      '2 arranjos para Célia',
+      'sex., 7 de maio, 10h às 12h',
+      'Enviamos o link do pedido para ra•••@exemplo.com.',
+    ]) {
+      expect(text).toContain(part);
+    }
+    expect(text).toMatch(/2 arranjos\s+R\$ 308,00\s+Entrega\s+R\$ 18,00\s+Total pago\s+R\$ 326,00/);
     expect(await findButton(page).count()).toBe(0);
     expect(await page.getByRole('timer').count()).toBe(0);
+    expect(await page.getByRole('link', { name: 'Voltar', exact: true }).count()).toBe(0);
+  });
+
+  it('ACOM-48 counts every unit and leaves out who bought for themselves', async () => {
+    confirm();
+    const [first, second] = TRACKING.items;
+    changeOrder({ isBuyerRecipient: true, items: [{ ...first!, quantity: 2 }, second!] });
+    const page = await open();
+
+    await page.getByRole('heading', { name: 'Suas flores estão garantidas.' }).waitFor();
+    const text = await read(page);
+    expect(text).toContain('3 arranjos');
+    expect(text).not.toContain('arranjos para');
+  });
+
+  it('ACOM-39 says "hoje" by the date of the store, in the sentence and in the summary', async () => {
+    const { timezone, today } = awayFromUtc();
+    api.payments.set(ORDER_TOKEN, { ...CONFIRMED, store: { ...PAYMENT.store, timezone } });
+    changeOrder({ date: today, store: { ...TRACKING.store, timezone } });
+    const page = await open();
+
+    await findTitle(page).waitFor();
+    const text = await read(page);
+    expect(text).toContain('Entregamos hoje, entre 10h e 12h.');
+    expect(text).toContain('hoje, 10h às 12h');
+  });
+
+  it('ACOM-49 shows the day, the time and the address of a pickup, without a fee', async () => {
+    confirm();
+    changeOrder({
+      fulfillment: 'pickup',
+      neighborhood: null,
+      deliveryFeeCents: 0,
+      totalCents: 30800,
+      store: { ...TRACKING.store, pickupAddress: 'Rua das Camélias, 210' },
+    });
+    const page = await open();
+
+    await findTitle(page).waitFor();
+    const text = await read(page);
+    expect(text).toContain('Retire na sexta, 7 de maio, entre 10h e 12h.');
+    expect(text).toContain('Retirada: Rua das Camélias, 210');
+    expect(text).not.toMatch(/Entrega\s+R\$/);
+  });
+
+  it('ACOM-08 leaves the address of a pickup out when the store has none', async () => {
+    confirm();
+    changeOrder({ fulfillment: 'pickup', neighborhood: null });
+    const page = await open();
+
+    await findTitle(page).waitFor();
+    expect(await read(page)).not.toContain('Retirada:');
+  });
+
+  it('ACOM-50 takes the buyer to the page of the same order', async () => {
+    confirm();
+    const page = await open();
+
+    await page.getByRole('link', { name: 'Acompanhar pedido' }).click();
+
+    await page.waitForURL(`${browser.url}/pedido/${ORDER_TOKEN}`);
+  });
+
+  it('ACOM-51 takes the buyer back to the store', async () => {
+    confirm();
+    const page = await open();
+
     await page.getByRole('link', { name: 'Voltar para a loja' }).click();
+
     await page.waitForURL(`${browser.url}${STORE}`);
   });
 
   it.each(['in_preparation', 'ready', 'out_for_delivery', 'completed'] as const)(
-    'PEDI-112 shows it as confirmed once the order is %s',
+    'ACOM-52 takes an order that is %s to its page',
     async (status) => {
       api.payments.set(ORDER_TOKEN, { ...PAYMENT, status });
+      changeOrder({ status });
 
       const page = await open();
 
-      await findTitle(page).waitFor();
+      await page.waitForURL(`${browser.url}/pedido/${ORDER_TOKEN}`);
     },
   );
+
+  it('ACOM-52 goes back to where the buyer was, and not to the payment page', async () => {
+    api.payments.set(ORDER_TOKEN, { ...PAYMENT, status: 'in_preparation' });
+    changeOrder({ status: 'in_preparation' });
+    const page = await browser.openPage({ path: STORE });
+    pages.push(page);
+    await page.goto(`${browser.url}${PATH}`);
+    await page.waitForURL(`${browser.url}/pedido/${ORDER_TOKEN}`);
+
+    await page.goBack();
+
+    await page.waitForURL(`${browser.url}${STORE}`);
+  });
+
+  it('ACOM-52 empties the cart on the way, when it is the first time the order is seen', async () => {
+    const page = await open();
+    await keepPurchase(page);
+    api.payments.set(ORDER_TOKEN, { ...PAYMENT, status: 'in_preparation' });
+    changeOrder({ status: 'in_preparation' });
+
+    await page.reload();
+
+    await page.waitForURL(`${browser.url}/pedido/${ORDER_TOKEN}`);
+    await expect.poll(async () => (await readKept(page)).cart).toBe('{"version":1,"items":[]}');
+    expect((await readKept(page)).customer).toBeNull();
+  });
+
+  it('ACOM-53 says that a simulated payment charged nothing', async () => {
+    confirm();
+    const page = await open();
+
+    await findTitle(page).waitFor();
+
+    expect(await read(page)).toContain(NOTICE);
+  });
 
   it('PEDI-112 does not speak of a simulation for a real payment', async () => {
     api.payments.set(ORDER_TOKEN, { ...CONFIRMED, isSimulated: false });
@@ -274,6 +393,7 @@ describe('the simulated payment', () => {
 
     await findTitle(page).waitFor();
     await expectUsable(page, 'confirmed');
+    await tabTo(page, page.getByRole('link', { name: 'Acompanhar pedido' }));
     await tabTo(page, page.getByRole('link', { name: 'Voltar para a loja' }));
   });
 });

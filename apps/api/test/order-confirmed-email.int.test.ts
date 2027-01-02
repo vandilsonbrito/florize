@@ -163,6 +163,22 @@ describe('the e-mail of a confirmed order', () => {
     expect(await tasks()).toEqual([]);
   });
 
+  it('ACOM-26 does not confirm the order when the e-mail cannot be scheduled', async () => {
+    const id = await buy();
+    await shop.query(`CREATE FUNCTION refuse_task() RETURNS trigger LANGUAGE plpgsql
+      AS $$ BEGIN RAISE EXCEPTION 'refused by the test'; END $$`);
+    await shop.query(`CREATE TRIGGER refuse BEFORE INSERT ON outbox_messages
+      FOR EACH ROW EXECUTE FUNCTION refuse_task()`);
+
+    try {
+      await expect(confirm(id)).rejects.toThrow('refused by the test');
+    } finally {
+      await shop.query('DROP FUNCTION refuse_task CASCADE');
+    }
+
+    expect(await shop.query('SELECT status FROM orders')).toEqual([{ status: 'pending_payment' }]);
+  });
+
   it('ACOM-28 keeps the token out of the task, and makes it again when it sends', async () => {
     const id = await buyPaid();
     const { task, sent } = createTask();

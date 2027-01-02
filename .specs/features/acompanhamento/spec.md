@@ -244,64 +244,64 @@ No dia do pedido, "hoje" entra no lugar da data (ACOM-39).
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| ACOM-01 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-02 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-03 | P1: Ver o andamento pelo link | T5 | Pending |
-| ACOM-04 | P1: Ver o andamento pelo link | T5 | Pending |
-| ACOM-05 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-06 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-07 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-08 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-09 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-10 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-11 | P1: Ver o andamento pelo link | T1 | Pending |
+| ACOM-01 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-02 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-03 | P1: Ver o andamento pelo link | T5 | Verified |
+| ACOM-04 | P1: Ver o andamento pelo link | T5 | Verified |
+| ACOM-05 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-06 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-07 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-08 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-09 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-10 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-11 | P1: Ver o andamento pelo link | T1 | Verified |
 | ACOM-12 | P1: Ver o andamento pelo link | - | Later |
-| ACOM-13 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-14 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-15 | P1: Ver o andamento pelo link | T1 | Pending |
-| ACOM-16 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-17 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-18 | P1: Ver o andamento pelo link | T1 | Pending |
-| ACOM-19 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-20 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-21 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-22 | P1: Falar com a loja | T6 | Pending |
-| ACOM-23 | P1: Falar com a loja | T5 | Pending |
-| ACOM-24 | P1: Falar com a loja | T6 | Pending |
-| ACOM-25 | P1: Falar com a loja | T1 | Pending |
-| ACOM-26 | P1: Receber a confirmação por e-mail | T3 | Pending |
-| ACOM-27 | P1: Receber a confirmação por e-mail | T3 | Pending |
-| ACOM-28 | P1: Receber a confirmação por e-mail | T3 | Pending |
-| ACOM-29 | P1: Receber a confirmação por e-mail | T2 | Pending |
-| ACOM-30 | P1: Receber a confirmação por e-mail | T3 | Pending |
-| ACOM-31 | P1: Receber a confirmação por e-mail | T3 | Pending |
-| ACOM-32 | P1: Receber a confirmação por e-mail | T3 | Pending |
+| ACOM-13 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-14 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-15 | P1: Ver o andamento pelo link | T1 | Verified |
+| ACOM-16 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-17 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-18 | P1: Ver o andamento pelo link | T1 | Verified |
+| ACOM-19 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-20 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-21 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-22 | P1: Falar com a loja | T6 | Verified |
+| ACOM-23 | P1: Falar com a loja | T5 | Verified |
+| ACOM-24 | P1: Falar com a loja | T6 | Verified |
+| ACOM-25 | P1: Falar com a loja | T1 | Verified |
+| ACOM-26 | P1: Receber a confirmação por e-mail | T3 | Verified |
+| ACOM-27 | P1: Receber a confirmação por e-mail | T3 | Verified |
+| ACOM-28 | P1: Receber a confirmação por e-mail | T3 | Verified |
+| ACOM-29 | P1: Receber a confirmação por e-mail | T2 | Verified |
+| ACOM-30 | P1: Receber a confirmação por e-mail | T3 | Verified |
+| ACOM-31 | P1: Receber a confirmação por e-mail | T3 | Verified |
+| ACOM-32 | P1: Receber a confirmação por e-mail | T3 | Verified |
 | ACOM-33 | P1: Saber que o sistema cancelou o pedido | - | Later |
 | ACOM-34 | P1: Saber que o sistema cancelou o pedido | - | Later |
 | ACOM-35 | P1: Saber que o sistema cancelou o pedido | - | Later |
 | ACOM-36 | P1: Saber que o sistema cancelou o pedido | - | Later |
-| ACOM-37 | Edge Cases | T6 | Pending |
-| ACOM-38 | Edge Cases | T3 | Pending |
-| ACOM-39 | Edge Cases | T5 | Pending |
-| ACOM-40 | P1: Ver o andamento pelo link | T6 | Pending |
-| ACOM-41 | P1: Ver o andamento pelo link | T1 | Pending |
-| ACOM-42 | P1: Ver o andamento pelo link | T1 | Pending |
-| ACOM-43 | P1: Falar com a loja | T5 | Pending |
-| ACOM-44 | P1: Falar com a loja | T5 | Pending |
+| ACOM-37 | Edge Cases | T6 | Verified |
+| ACOM-38 | Edge Cases | T3 | Verified |
+| ACOM-39 | Edge Cases | T5 | Verified |
+| ACOM-40 | P1: Ver o andamento pelo link | T6 | Verified |
+| ACOM-41 | P1: Ver o andamento pelo link | T1 | Verified |
+| ACOM-42 | P1: Ver o andamento pelo link | T1 | Verified |
+| ACOM-43 | P1: Falar com a loja | T5 | Verified |
+| ACOM-44 | P1: Falar com a loja | T5 | Verified |
 | ACOM-45 | P1: Saber que o dinheiro voltou | - | Later |
 | ACOM-46 | P1: Saber que o dinheiro voltou | - | Later |
 | ACOM-47 | P1: Saber que o dinheiro voltou | - | Later |
-| ACOM-48 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-49 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-50 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-51 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-52 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-53 | P1: Ver o pedido confirmado depois de pagar | T7 | Pending |
-| ACOM-54 | P1: Ver o pedido confirmado depois de pagar | T8 | Pending |
-| ACOM-55 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
-| ACOM-56 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
-| ACOM-57 | P1: Saber que o pedido saiu para entrega | T4 | Pending |
-| ACOM-58 | P1: Ver o andamento pelo link | T5 | Pending |
+| ACOM-48 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-49 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-50 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-51 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-52 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-53 | P1: Ver o pedido confirmado depois de pagar | T7 | Verified |
+| ACOM-54 | P1: Ver o pedido confirmado depois de pagar | T8 | Verified |
+| ACOM-55 | P1: Saber que o pedido saiu para entrega | T4 | Verified |
+| ACOM-56 | P1: Saber que o pedido saiu para entrega | T4 | Verified |
+| ACOM-57 | P1: Saber que o pedido saiu para entrega | T4 | Verified |
+| ACOM-58 | P1: Ver o andamento pelo link | T5 | Verified |
 
 **Coverage:** 58 total, 50 na primeira entrega e em tarefas, 8 para depois (ver "Entregas")
 
@@ -317,6 +317,7 @@ No dia do pedido, "hoje" entra no lugar da data (ACOM-39).
 | `vitrine-06b-pagamento-confirmado`: "As flores da Célia estão garantidas." | "As flores de Célia estão garantidas.", ou "Suas flores estão garantidas." quando o comprador é quem recebe | y - AD-024 |
 | `vitrine-06b-pagamento-confirmado` não mostra o nome da loja | Nome da loja em texto | y - AD-024 |
 | `vitrine-06b-pagamento-confirmado` não fala em simulação | Aviso "Pagamento simulado. Nada foi cobrado." enquanto o pagamento é simulado | y - AD-057 |
+| `vitrine-06b-pagamento-confirmado` mostra o e-mail inteiro do comprador | Parte do e-mail, como "ra•••@exemplo.com" | y - AD-063 |
 
 ## Sources
 

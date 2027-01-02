@@ -33,6 +33,22 @@ describe('the log of next dev', () => {
     });
   });
 
+  it.each(['/pedido/abc_123', '/api/v1/order-links/abc_123'])(
+    'ACOM-17 does not write %s',
+    (path) => {
+      expect(isIgnored(path)).toBe(true);
+    },
+  );
+
+  it('ACOM-17 sends the address of the order to no one as Referer', async () => {
+    const rules = await config.headers!();
+
+    expect(rules).toContainEqual({
+      source: '/pedido/:token',
+      headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
+    });
+  });
+
   it.each(['/entrar', '/recuperar-senha', '/api/v1/password-resets', '/painel/equipe'])(
     'TEAM-70 still writes %s',
     (path) => {

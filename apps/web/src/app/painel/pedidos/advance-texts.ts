@@ -1,3 +1,4 @@
+import { getFirstName } from '../../../lib/first-name';
 import {
   getNextOrderStep,
   type OrderStep,
@@ -47,8 +48,6 @@ const BY_THE_SYSTEM: Partial<Record<OrderStatus, string>> = {
   expired: 'A reserva deste pedido já expirou',
   cancelled: 'Este pedido já foi cancelado',
 };
-
-export const getFirstName = (name: string): string => name.split(' ')[0]!;
 
 /** As in "Júlio já iniciou este preparo às 9h50". */
 export function describeOtherChange(change: OtherChange, timezone: string): string {

@@ -8,6 +8,8 @@ import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fak
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
 import {
   answerPayment,
+  answerTracking,
+  TRACKING,
   advanceOrder,
   listDayOrders,
   readOrder,
@@ -201,6 +203,9 @@ export class FakeApi {
   /** The orders, by the token of their link. */
   payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
 
+  /** What the page of an order reads, by the token of its link. */
+  trackings = new Map([[ORDER_TOKEN, { ...TRACKING }]]);
+
   /** The orders of the store of the signed in person, by the date of their time. */
   dayOrders = new Map<string, DayOrder[]>();
 
@@ -268,6 +273,7 @@ export class FakeApi {
     this.products = catalog();
     this.stores = publishedStores();
     this.payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
+    this.trackings = new Map([[ORDER_TOKEN, { ...TRACKING }]]);
     this.schedule = createSchedule();
     this.dayOrders.clear();
     this.orders.clear();
@@ -351,7 +357,9 @@ export class FakeApi {
       default: {
         if (route.startsWith('GET /api/v1/stores/')) return answerStorefront(this.stores, route);
         if (route.startsWith('GET /api/v1/order-links/')) {
-          return answerPayment(this.payments, route);
+          return route.endsWith('/payment')
+            ? answerPayment(this.payments, route)
+            : answerTracking(this.trackings, route);
         }
         if (route.startsWith('POST /api/v1/order-links/')) {
           return simulatePayment(this.payments, route);

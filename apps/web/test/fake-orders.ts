@@ -2,6 +2,7 @@
 import type { IncomingHttpHeaders } from 'node:http';
 import type { DayOrder, Slot } from '../src/app/painel/pedidos/day-orders';
 import type { Order } from '../src/app/painel/pedidos/order';
+import type { Tracking } from '../src/app/pedido/[token]/read-tracking';
 import type { OrderStatus } from '../src/lib/order-types';
 
 export const ORDER_TOKEN = 'token-of-the-order_43';
@@ -12,6 +13,7 @@ export const PAYMENT = {
   status: 'pending_payment' as OrderStatus,
   isSimulated: true,
   totalCents: 32600,
+  buyerEmail: 'ra•••@exemplo.com',
   paymentEndsAt: '2027-05-06T16:27:00.000Z' as string | null,
   reservationEndsAt: '2027-05-06T16:32:00.000Z',
   serverNow: '2027-05-06T16:12:00.000Z',
@@ -22,6 +24,64 @@ export const PAYMENT = {
     timezone: 'America/Sao_Paulo',
   },
 };
+
+/** A time zone whose date is never the one of UTC now, and that date. */
+export function awayFromUtc(): { timezone: string; today: string } {
+  const timezone = new Date().getUTCHours() < 11 ? 'Pacific/Pago_Pago' : 'Pacific/Kiritimati';
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: timezone }).format(new Date());
+  return { timezone, today };
+}
+
+/** What `GET /order-links/{token}` answers: the order of the design, a delivery being made. */
+export const TRACKING: Tracking = {
+  code: '1042',
+  status: 'in_preparation',
+  fulfillment: 'delivery',
+  date: '2027-05-07',
+  startsAt: '10:00',
+  endsAt: '12:00',
+  items: [
+    {
+      id: 'item-1',
+      productName: 'Buquê de astromélias',
+      quantity: 1,
+      hasMessage: true,
+      photoUrl: null,
+    },
+    {
+      id: 'item-2',
+      productName: 'Zínias do campo',
+      quantity: 1,
+      hasMessage: false,
+      photoUrl: null,
+    },
+  ],
+  itemsTotalCents: 30800,
+  deliveryFeeCents: 1800,
+  totalCents: 32600,
+  recipientName: 'Célia Nogueira',
+  isBuyerRecipient: false,
+  neighborhood: 'Batel',
+  history: [
+    { status: 'in_preparation', at: '2027-05-07T12:50:00.000Z' },
+    { status: 'confirmed', at: '2027-05-06T16:15:00.000Z' },
+  ],
+  store: {
+    slug: 'casa-jacinta',
+    name: 'Casa Jacinta',
+    timezone: 'America/Sao_Paulo',
+    phone: '41900000210',
+    pickupAddress: null,
+  },
+};
+
+export function answerTracking(trackings: Map<string, Tracking>, route: string) {
+  const token = /^GET \/api\/v1\/order-links\/([^/]+)$/.exec(route)?.[1];
+  const tracking = trackings.get(token ?? '');
+  return tracking
+    ? { status: 200, body: tracking }
+    : { status: 404, body: { code: 'NOT_FOUND', message: 'Not found' } };
+}
 
 export function answerPayment(payments: Map<string, typeof PAYMENT>, route: string) {
   const token = /^GET \/api\/v1\/order-links\/([^/]+)\/payment$/.exec(route)?.[1];

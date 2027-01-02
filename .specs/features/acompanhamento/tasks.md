@@ -162,8 +162,8 @@ T9
 
 **Done when**:
 
-- [ ] Cada célula da tabela de textos tem um caso de teste
-- [ ] A verificação `quick` passa
+- [x] Cada célula da tabela de textos tem um caso de teste
+- [x] A verificação `quick` passa
 
 **Tests**: unit
 **Gate**: quick
@@ -178,9 +178,9 @@ T9
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`
-- [ ] A resposta a um link errado tem o código 404
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/acompanhamento/captures/vitrine-07-acompanhamento.png`
+- [x] A resposta a um link errado tem o código 404
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -195,9 +195,9 @@ T9
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`
-- [ ] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`
+- [x] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -212,8 +212,8 @@ T9
 
 **Done when**:
 
-- [ ] O teste que escondia a frase passa a exigir a frase
-- [ ] A verificação `full` passa
+- [x] O teste que escondia a frase passa a exigir a frase
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -230,10 +230,10 @@ T9
 
 **Done when**:
 
-- [ ] O link aberto é o que chegou no e-mail
-- [ ] O axe não acha violação de nível AA em 320, 390 e 1280 px
-- [ ] `SYSTEM_DESIGN.md` e os README descrevem o que passou a existir
-- [ ] A verificação `full` passa
+- [x] O link aberto é o que chegou no e-mail
+- [x] O axe não acha violação de nível AA em 320, 390 e 1280 px
+- [x] `SYSTEM_DESIGN.md` e os README descrevem o que passou a existir
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -392,3 +392,9 @@ Proof: run integration | ✓ ACOM-38
 
 **C50** - WHEN o horário do pedido é no dia atual da loja THEN a web SHALL escrever "hoje" no lugar da data. (ACOM-39, Edge Cases)
 Proof: run unit | ✓ ACOM-39
+
+---
+
+## Handoff
+
+**Walked:** 2027-01-02, passeio automatizado no navegador, sobre o build de produção. `tracking-journey.int.test.ts`, com api, worker, banco e SMTP reais: comprar em entrega e em retirada, simular o pagamento, ver o pedido confirmado, receber o e-mail, abrir o link e avançar pelo painel até o fim. Para as fotos: `/pedido/[token]` de um pedido em preparo para hoje, e `/loja/casa-jacinta/pagamento/[token]` de um pedido confirmado, com a api falsa.

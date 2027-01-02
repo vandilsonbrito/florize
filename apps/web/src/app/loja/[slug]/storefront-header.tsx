@@ -3,7 +3,7 @@ import { Logo } from '../../../components/logo/logo';
 import { CartLink } from './cart-link';
 import type { Store } from './read-store';
 import styles from './storefront-header.module.css';
-import { whatsappAddress } from './whatsapp-address';
+import { whatsappAddress } from '../../../lib/whatsapp-address';
 
 export function StorefrontHeader({ slug, store }: { slug: string; store: Store }) {
   return (

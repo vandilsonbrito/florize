@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react';
 import styles from './storefront.module.css';
-import { whatsappAddress } from './whatsapp-address';
+import { whatsappAddress } from '../../../lib/whatsapp-address';
 
 interface StoreFooterProps {
   name: string;

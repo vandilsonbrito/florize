@@ -5,6 +5,7 @@ import { DatabaseService } from '../../shared/database/database.service.js';
 import { NotFoundError } from '../../shared/errors/app-errors.js';
 import { hashLinkToken } from '../../shared/links/link-token.js';
 import { StoresService, type StoreHeading } from '../../tenants/index.js';
+import { hideEmail } from '../domain/hide-email.js';
 import { OrderRepository } from '../infrastructure/order.repository.js';
 
 export interface PaymentStatus {
@@ -13,6 +14,7 @@ export interface PaymentStatus {
   code: string;
   isSimulated: boolean;
   totalCents: number;
+  /** Partly hidden: who got the link forwarded would read it. */
   buyerEmail: string;
   /** `null` if no page of payment was made. */
   paymentEndsAt: Date | null;
@@ -44,6 +46,7 @@ export class ReadPaymentStatus {
     }));
     return {
       ...order,
+      buyerEmail: hideEmail(order.buyerEmail),
       isSimulated: this.env.PAYMENT_PROVIDER === 'simulated',
       paymentEndsAt: page?.checkoutExpiresAt ?? null,
       serverNow: new Date(),
