@@ -466,10 +466,10 @@ T21
 
 **Done when**:
 
-- [ ] Uma loja compra em 1280 px e a outra em 390 px
-- [ ] Nenhuma tela do cliente tem a logo do Florize
-- [ ] As specs antigas marcam os critérios substituídos
-- [ ] `SYSTEM_DESIGN.md` e o README descrevem o que passou a existir
+- [x] Uma loja compra em 1280 px e a outra em 390 px
+- [x] Nenhuma tela do cliente tem a logo do Florize
+- [x] As specs antigas marcam os critérios substituídos
+- [x] `SYSTEM_DESIGN.md` e o README descrevem o que passou a existir
 - [ ] A verificação `full` passa
 
 **Tests**: integration
