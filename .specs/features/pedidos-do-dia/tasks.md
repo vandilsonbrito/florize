@@ -95,10 +95,10 @@ T13
 
 **Done when**:
 
-- [ ] A aplicação altera `version` e continua sem alterar o que foi comprado
-- [ ] Expirar soma 1
-- [ ] `DATABASE_DESIGN.md` descreve a coluna
-- [ ] A verificação `full` passa
+- [x] A aplicação altera `version` e continua sem alterar o que foi comprado
+- [x] Expirar soma 1
+- [x] `DATABASE_DESIGN.md` descreve a coluna
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -113,10 +113,10 @@ T13
 
 **Done when**:
 
-- [ ] 50 confirmações ao mesmo tempo gravam um registro
-- [ ] Confirmar e expirar disputando, em 20 rodadas, deixam vagas iguais à soma dos pedidos
-- [ ] Pedido expirado, sem página ou com prazo vencido é recusado
-- [ ] A verificação `full` passa
+- [x] 50 confirmações ao mesmo tempo gravam um registro
+- [x] Confirmar e expirar disputando, em 20 rodadas, deixam vagas iguais à soma dos pedidos
+- [x] Pedido expirado, sem página ou com prazo vencido é recusado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -131,9 +131,9 @@ T13
 
 **Done when**:
 
-- [ ] Provedor que não é o simulado responde 404 antes de ler o pedido
-- [ ] A lista de rotas públicas do teste de acesso inclui a rota
-- [ ] A verificação `full` passa
+- [x] Provedor que não é o simulado responde 404 antes de ler o pedido
+- [x] A lista de rotas públicas do teste de acesso inclui a rota
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -148,10 +148,10 @@ T13
 
 **Done when**:
 
-- [ ] Com 101 pedidos, dois blocos sem repetir nem faltar
-- [ ] A loja A não recebe pedidos da loja B
-- [ ] Horário bloqueado e data fechada continuam na resposta
-- [ ] A verificação `full` passa
+- [x] Com 101 pedidos, dois blocos sem repetir nem faltar
+- [x] A loja A não recebe pedidos da loja B
+- [x] Horário bloqueado e data fechada continuam na resposta
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -166,10 +166,10 @@ T13
 
 **Done when**:
 
-- [ ] 404 igual para pedido de outra loja e inexistente
-- [ ] O autor que saiu da equipe continua com o nome
-- [ ] Nenhum dado pessoal no log
-- [ ] A verificação `full` passa
+- [x] 404 igual para pedido de outra loja e inexistente
+- [x] O autor que saiu da equipe continua com o nome
+- [x] Nenhum dado pessoal no log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -184,10 +184,10 @@ T13
 
 **Done when**:
 
-- [ ] Todos os pares de situação têm teste, para entrega e retirada
-- [ ] Em 20 rodadas com duas mudanças simultâneas, uma é aplicada e a outra recebe 409
-- [ ] Quem perdeu o vínculo recebe 403
-- [ ] A verificação `full` passa
+- [x] Todos os pares de situação têm teste, para entrega e retirada
+- [x] Em 20 rodadas com duas mudanças simultâneas, uma é aplicada e a outra recebe 409
+- [x] Quem perdeu o vínculo recebe 403
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

@@ -181,6 +181,17 @@ export class ProductRepository {
     });
   }
 
+  /** The first photo of each product that has one. */
+  listFirstPhotos({ client, tenantId }: TenantTransaction, productIds: string[]) {
+    return client.productImage.findMany({
+      where: { tenantId, productId: { in: productIds } },
+      select: { productId: true, s3Key: true },
+      orderBy: [{ productId: 'asc' }, { position: 'asc' }],
+      distinct: ['productId'],
+      take: productIds.length,
+    });
+  }
+
   /** `false` when the store already has this id. One at the same time waits and gets `false`. */
   async insertIfMissing(
     { client, tenantId }: TenantTransaction,

@@ -49,6 +49,13 @@ export class PaymentRepository {
     });
   }
 
+  async markPaid({ client, tenantId }: TenantTransaction, orderId: string): Promise<void> {
+    await client.payment.updateMany({
+      where: { tenantId, orderId, status: 'pending' },
+      data: { status: 'paid' },
+    });
+  }
+
   findByOrder({ client, tenantId }: TenantTransaction, orderId: string): Promise<Page | null> {
     return client.payment.findUnique({
       where: { tenantId_orderId: { tenantId, orderId } },

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { TenantTransaction, Transaction } from '../../shared/database/database.service.js';
+import type { Fulfillment, OrderStatus } from '../domain/next-status.js';
 
 const FIRST_CODE = 1001;
 
@@ -29,6 +30,13 @@ export interface NewOrder {
   deliveryCity?: string;
   createdAt: Date;
   reservationEndsAt: Date;
+}
+
+/** What decides whether a person may change an order. */
+export interface LockedOrder {
+  status: OrderStatus;
+  version: number;
+  fulfillment: Fulfillment;
 }
 
 export interface KeptOrder {
@@ -84,6 +92,29 @@ export class OrderRepository {
     return order?.status ?? null;
   }
 
+  /** As `lockStatus`, with what else a change made by a person depends on. */
+  async lockForChange(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+  ): Promise<LockedOrder | null> {
+    const [order] = await client.$queryRaw<LockedOrder[]>`
+      SELECT status, version, fulfillment_type AS fulfillment FROM orders
+      WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid FOR UPDATE`;
+    return order ?? null;
+  }
+
+  async setStatus(
+    { client, tenantId }: TenantTransaction,
+    id: string,
+    status: OrderStatus,
+  ): Promise<void> {
+    await client.order.update({
+      where: { tenantId_id: { tenantId, id } },
+      data: { status, version: { increment: 1 } },
+      select: { id: true },
+    });
+  }
+
   /** `order_links` has no row-level security: it is read before the store is known. */
   findLink(
     { client }: Transaction,
@@ -96,9 +127,17 @@ export class OrderRepository {
   readPaymentFields(
     { client, tenantId }: TenantTransaction,
     id: string,
-  ): Promise<{ status: string; totalCents: number; reservationEndsAt: Date }> {
-    const select = { status: true, totalCents: true, reservationEndsAt: true };
+  ): Promise<{ status: string; code: string; totalCents: number; reservationEndsAt: Date }> {
+    const select = { status: true, code: true, totalCents: true, reservationEndsAt: true };
     return client.order.findUniqueOrThrow({ where: { tenantId_id: { tenantId, id } }, select });
+  }
+
+  async confirm({ client, tenantId }: TenantTransaction, id: string): Promise<void> {
+    await client.order.update({
+      where: { tenantId_id: { tenantId, id } },
+      data: { status: 'confirmed', version: { increment: 1 } },
+      select: { id: true },
+    });
   }
 
   /** Keeps the end of the reservation of an order that expires after it. */
@@ -108,7 +147,7 @@ export class OrderRepository {
     now: Date,
   ): Promise<{ slotId: string; units: number }> {
     const [order] = await client.$queryRaw<{ slotId: string; units: number }[]>`
-      UPDATE orders SET status = 'expired', holds_capacity = false,
+      UPDATE orders SET status = 'expired', holds_capacity = false, version = version + 1,
         reservation_ends_at = LEAST(reservation_ends_at, ${now})
       WHERE tenant_id = ${tenantId}::uuid AND id = ${id}::uuid
       RETURNING slot_id AS "slotId", units`;
@@ -131,11 +170,11 @@ export class OrderRepository {
     });
   }
 
-  /** Without an actor: it is the system that changes the status. */
+  /** Without an actor, it is the system that changes the status. */
   async addHistory(
     { client, tenantId }: TenantTransaction,
     orderId: string,
-    change: { fromStatus?: string; toStatus: string; createdAt: Date },
+    change: { fromStatus?: string; toStatus: string; actorUserId?: string; createdAt: Date },
   ): Promise<void> {
     const data = { ...change, tenantId, orderId };
     await client.orderStatusHistory.create({ data, select: { id: true } });

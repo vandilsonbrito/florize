@@ -8,6 +8,7 @@ interface MyStore {
   slug: string;
   role: Role;
   ownerName: string;
+  timezone: string;
 }
 
 @Controller('me')
@@ -31,8 +32,8 @@ export class MeController {
     const membership = await this.memberships.findActive(userId);
     if (!membership) return null;
 
-    const { name, slug, ownerId } = await this.memberships.findStore(membership.tenantId);
+    const { name, slug, timezone, ownerId } = await this.memberships.findStore(membership.tenantId);
     const ownerName = await this.accounts.findName(ownerId);
-    return { name, slug, role: membership.role, ownerName };
+    return { name, slug, role: membership.role, ownerName, timezone };
   }
 }

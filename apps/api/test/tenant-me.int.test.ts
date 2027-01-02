@@ -2,6 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { StoreApi, type Person } from './store-api.js';
 import { createTwoStores, type TwoStores } from './tenant-tables.js';
 
+const TIMEZONE = 'America/Sao_Paulo';
+
 describe('GET /me', () => {
   let api: StoreApi;
   let stores: TwoStores;
@@ -25,11 +27,17 @@ describe('GET /me', () => {
   const readMe = ({ cookie }: Partial<Person>) => api.send('GET', '/me', { cookie });
 
   // `toEqual` on the whole body also proves that there is no e-mail, id or data of the session.
-  it('AUTH-51 tells the name of the person, the store and the role', async () => {
+  it('AUTH-51 PEDI-01 tells the person, the store with its time zone, and the role', async () => {
     expect(await readMe(marina)).toMatchObject({ status: 200 });
     expect((await readMe(marina)).body).toEqual({
       user: { name: 'Marina Lopes' },
-      store: { name: 'Loja A', slug: 'loja-a', role: 'owner', ownerName: 'Marina Lopes' },
+      store: {
+        name: 'Loja A',
+        slug: 'loja-a',
+        role: 'owner',
+        ownerName: 'Marina Lopes',
+        timezone: TIMEZONE,
+      },
     });
   });
 
@@ -38,7 +46,13 @@ describe('GET /me', () => {
 
     expect((await readMe(tiago)).body).toEqual({
       user: { name: 'Tiago Reis' },
-      store: { name: 'Loja A', slug: 'loja-a', role: 'staff', ownerName: 'Marina Lopes' },
+      store: {
+        name: 'Loja A',
+        slug: 'loja-a',
+        role: 'staff',
+        ownerName: 'Marina Lopes',
+        timezone: TIMEZONE,
+      },
     });
   });
 

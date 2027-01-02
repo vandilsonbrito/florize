@@ -9,6 +9,8 @@ import { OrderRepository } from '../infrastructure/order.repository.js';
 
 export interface PaymentStatus {
   status: string;
+  /** The number of the order. */
+  code: string;
   isSimulated: boolean;
   totalCents: number;
   /** `null` if no page of payment was made. */

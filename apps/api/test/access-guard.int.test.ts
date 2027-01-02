@@ -265,6 +265,8 @@ describe('public routes of the api', () => {
       'GET /stores/:slug/products/:id',
       'POST /invitation-links/:token/acceptance',
       'POST /invitation-links/:token/account',
+      // Open to who has the link, and answers 404 unless the payment is simulated.
+      'POST /order-links/:token/simulated-payment',
       'POST /password-reset-links/:token',
       'POST /password-resets',
       'POST /session',
