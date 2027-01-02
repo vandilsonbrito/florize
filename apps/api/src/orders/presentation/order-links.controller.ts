@@ -1,5 +1,6 @@
 import { Controller, Get, HttpCode, Param, Post } from '@nestjs/common';
 import { Access } from '../../shared/http/access.js';
+import { ReadOrderTracking, type OrderTracking } from '../application/read-order-tracking.js';
 import { ReadPaymentStatus, type PaymentStatus } from '../application/read-payment-status.js';
 import { SimulatePayment } from '../application/simulate-payment.js';
 
@@ -8,9 +9,15 @@ import { SimulatePayment } from '../application/simulate-payment.js';
 @Controller('order-links')
 export class OrderLinksController {
   constructor(
+    private readonly orderTracking: ReadOrderTracking,
     private readonly paymentStatus: ReadPaymentStatus,
     private readonly simulatePayment: SimulatePayment,
   ) {}
+
+  @Get(':token')
+  order(@Param('token') token: string): Promise<OrderTracking> {
+    return this.orderTracking.execute(token);
+  }
 
   @Get(':token/payment')
   payment(@Param('token') token: string): Promise<PaymentStatus> {

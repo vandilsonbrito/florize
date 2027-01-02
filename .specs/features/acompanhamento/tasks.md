@@ -90,10 +90,10 @@ T9
 
 **Done when**:
 
-- [ ] A resposta é a do Contrato HTTP, sem endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão
-- [ ] Token alterado, cortado ou de outra finalidade recebe 404
-- [ ] O token não aparece no log
-- [ ] A verificação `full` passa
+- [x] A resposta é a do Contrato HTTP, sem endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão
+- [x] Token alterado, cortado ou de outra finalidade recebe 404
+- [x] O token não aparece no log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -108,9 +108,9 @@ T9
 
 **Done when**:
 
-- [ ] Pedido em `cancelled` devolve `null`
-- [ ] O worker não passa a carregar as rotas da api
-- [ ] A verificação `full` passa
+- [x] Pedido em `cancelled` devolve `null`
+- [x] O worker não passa a carregar as rotas da api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -125,10 +125,10 @@ T9
 
 **Done when**:
 
-- [ ] 50 confirmações ao mesmo tempo agendam um e-mail
-- [ ] Um servidor que recusa o endereço não o leva para o log
-- [ ] Entrega e retirada têm o texto do design
-- [ ] A verificação `full` passa
+- [x] 50 confirmações ao mesmo tempo agendam um e-mail
+- [x] Um servidor que recusa o endereço não o leva para o log
+- [x] Entrega e retirada têm o texto do design
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -143,9 +143,9 @@ T9
 
 **Done when**:
 
-- [ ] As outras situações não agendam e-mail
-- [ ] Uma mudança recusada não agenda e-mail
-- [ ] A verificação `full` passa
+- [x] As outras situações não agendam e-mail
+- [x] Uma mudança recusada não agenda e-mail
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

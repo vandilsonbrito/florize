@@ -37,6 +37,15 @@ export interface StoreHeading {
   timezone: string;
 }
 
+/** Who a customer talks to about something bought, and where it is fetched. */
+export interface StoreContact {
+  slug: string;
+  name: string;
+  timezone: string;
+  phone: string | null;
+  pickupAddress: string | null;
+}
+
 /** What the schedule of the store depends on. */
 export interface StoreSchedule {
   timezone: string;
@@ -76,6 +85,11 @@ export class StoreRepository {
 
   findHeading({ client }: Transaction, id: string): Promise<StoreHeading> {
     const select = { id: true, slug: true, name: true, timezone: true };
+    return client.tenant.findUniqueOrThrow({ where: { id }, select });
+  }
+
+  findContact({ client }: Transaction, id: string): Promise<StoreContact> {
+    const select = { slug: true, name: true, timezone: true, phone: true, pickupAddress: true };
     return client.tenant.findUniqueOrThrow({ where: { id }, select });
   }
 
