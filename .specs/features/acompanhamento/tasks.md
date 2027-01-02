@@ -90,10 +90,10 @@ T9
 
 **Done when**:
 
-- [ ] A resposta é a do Contrato HTTP, sem endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão
-- [ ] Token alterado, cortado ou de outra finalidade recebe 404
-- [ ] O token não aparece no log
-- [ ] A verificação `full` passa
+- [x] A resposta é a do Contrato HTTP, sem endereço de entrega, e-mail nem telefone de pessoas, nem texto do cartão
+- [x] Token alterado, cortado ou de outra finalidade recebe 404
+- [x] O token não aparece no log
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

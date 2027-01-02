@@ -4,7 +4,12 @@ import { DatabaseService, type Transaction } from '../shared/database/database.s
 import { ConflictError } from '../shared/errors/app-errors.js';
 import { ActiveDeliveryAreas } from './active-delivery-areas.js';
 import { MembershipRepository } from './membership.repository.js';
-import { StoreRepository, type StoreProfile, type StoreHeading } from './store.repository.js';
+import {
+  StoreRepository,
+  type StoreContact,
+  type StoreHeading,
+  type StoreProfile,
+} from './store.repository.js';
 
 const SLUG_CHARACTERS = /^[a-z0-9-]+$/;
 
@@ -67,6 +72,11 @@ export class StoresService {
   /** Published or not: what was bought stays with its link. */
   findHeading(tenantId: string): Promise<StoreHeading> {
     return this.stores.findHeading(this.database, tenantId);
+  }
+
+  /** As `findHeading`, published or not. */
+  findContact(tenantId: string): Promise<StoreContact> {
+    return this.stores.findContact(this.database, tenantId);
   }
 
   async findPublicProfile(tenantId: string): Promise<PublicStore> {

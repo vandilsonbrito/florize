@@ -56,6 +56,24 @@ export interface NewOrderItem {
   message: string | null;
 }
 
+/** What the link of an order shows. No delivery address, contact of a person or text of a card. */
+const TRACKED = {
+  slotId: true,
+  code: true,
+  status: true,
+  fulfillmentType: true,
+  items: {
+    select: { id: true, productId: true, productName: true, quantity: true, message: true },
+    orderBy: { id: 'asc' },
+  },
+  itemsTotalCents: true,
+  deliveryFeeCents: true,
+  totalCents: true,
+  recipientName: true,
+  isBuyerRecipient: true,
+  deliveryNeighborhood: true,
+} as const;
+
 @Injectable()
 export class OrderRepository {
   /** One statement, so that two orders of a store never take the same number. */
@@ -124,11 +142,28 @@ export class OrderRepository {
     return client.orderLink.findUnique({ where: { tokenHash }, select });
   }
 
+  findTracked({ client, tenantId }: TenantTransaction, id: string) {
+    const where = { tenantId_id: { tenantId, id } };
+    return client.order.findUniqueOrThrow({ where, select: TRACKED });
+  }
+
   readPaymentFields(
     { client, tenantId }: TenantTransaction,
     id: string,
-  ): Promise<{ status: string; code: string; totalCents: number; reservationEndsAt: Date }> {
-    const select = { status: true, code: true, totalCents: true, reservationEndsAt: true };
+  ): Promise<{
+    status: string;
+    code: string;
+    totalCents: number;
+    buyerEmail: string;
+    reservationEndsAt: Date;
+  }> {
+    const select = {
+      status: true,
+      code: true,
+      totalCents: true,
+      buyerEmail: true,
+      reservationEndsAt: true,
+    };
     return client.order.findUniqueOrThrow({ where: { tenantId_id: { tenantId, id } }, select });
   }
 
