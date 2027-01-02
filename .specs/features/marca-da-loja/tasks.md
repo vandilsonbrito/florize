@@ -430,9 +430,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/confirmado-computador.png` e `.specs/features/marca-da-loja/captures/confirmado-celular.png`
-- [ ] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/confirmado-computador.png` e `.specs/features/marca-da-loja/captures/confirmado-celular.png`
+- [x] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

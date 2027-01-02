@@ -149,13 +149,13 @@ describe('the simulated payment', () => {
 
     await findTitle(page).waitFor();
     const text = await read(page);
+    expect(await page.getByRole('banner').innerText()).toBe('Casa Jacinta');
     for (const part of [
-      'Casa Jacinta',
       'Entregamos na sexta, 7 de maio, entre 10h e 12h.',
       'Confirmado',
       'Pedido 1042',
       '2 arranjos para Célia',
-      'sex., 7 de maio, 10h às 12h',
+      'sex., 7 de maio, das 10h às 12h',
       'Enviamos o link do pedido para ra•••@exemplo.com.',
     ]) {
       expect(text).toContain(part);
@@ -187,7 +187,33 @@ describe('the simulated payment', () => {
     await findTitle(page).waitFor();
     const text = await read(page);
     expect(text).toContain('Entregamos hoje, entre 10h e 12h.');
-    expect(text).toContain('hoje, 10h às 12h');
+    expect(text).toContain('hoje, das 10h às 12h');
+  });
+
+  it.each([
+    [1280, 'beside'],
+    [390, 'below'],
+  ])('MARC-68 MARC-69 shows the order %s px wide, its summary %s', async (width, where) => {
+    confirm();
+    const page = await open(width);
+
+    await findTitle(page).waitFor();
+    const title = (await findTitle(page).boundingBox())!;
+    const summary = (await page.getByRole('heading', { name: 'Pedido 1042' }).boundingBox())!;
+    const follow = (await page.getByRole('link', { name: 'Acompanhar pedido' }).boundingBox())!;
+    if (where === 'beside') expect(summary.x).toBeGreaterThan(title.x + title.width);
+    else expect(summary.y).toBeGreaterThan(follow.y);
+  });
+
+  it('MARC-70 shows the name of the store without a link, a menu or a way back', async () => {
+    confirm();
+    const page = await open();
+
+    await findTitle(page).waitFor();
+
+    const header = page.getByRole('banner');
+    expect(await header.innerText()).toBe('Casa Jacinta');
+    expect(await header.getByRole('link').count()).toBe(0);
   });
 
   it('ACOM-49 shows the day, the time and the address of a pickup, without a fee', async () => {
