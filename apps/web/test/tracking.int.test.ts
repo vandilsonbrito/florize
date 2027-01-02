@@ -11,6 +11,8 @@ const ROUTE = `GET /api/v1/order-links/${ORDER_TOKEN}`;
 const FAILED = 'Não conseguimos carregar seu pedido';
 const NOTICE = 'Algo mudou? Fale com a loja antes de sair para entrega.';
 const TALK = 'Falar com a loja';
+const LOGO = 'https://logos.test/casa.svg';
+const LEAF = 'rgb(31, 107, 74)';
 const MESSAGE = encodeURIComponent('Olá! Quero falar sobre o pedido 1042.');
 
 const PICKUP: Partial<Tracking> = {
@@ -54,7 +56,12 @@ describe('the page of an order', () => {
   const clean = (text: string) => text.replaceAll('\u00a0', ' ').replace(/\n+/g, '\n');
   const read = async (page: Page) => clean(await page.getByRole('main').innerText());
   const steps = (page: Page) => page.getByRole('main').locator('ol > li');
-  const findTalk = (page: Page) => page.getByRole('link', { name: TALK });
+  // The footer has its own way to talk.
+  const findTalk = (page: Page) => page.getByRole('main').getByRole('link', { name: TALK });
+  const findHeader = (page: Page) => page.getByRole('banner');
+  const findFooter = (page: Page) => page.getByRole('contentinfo');
+  const boxOfHeading = async (page: Page, name: string) =>
+    (await page.getByRole('heading', { level: 2, name }).boundingBox())!;
   const findRetry = (page: Page) => page.getByRole('button', { name: 'Tentar de novo' });
 
   it('ACOM-01 shows the delivery being made as in the design', async () => {
@@ -62,7 +69,7 @@ describe('the page of an order', () => {
 
     const title = page.getByRole('heading', { level: 1, name: 'Estamos montando seus arranjos' });
     expect(await title.count()).toBe(1);
-    expect(await page.getByRole('img', { name: 'Florize' }).count()).toBe(1);
+    expect(await page.getByRole('img', { name: 'Florize' }).count()).toBe(0);
     const text = await read(page);
     expect(text).toContain('Em preparo');
     expect(text).toContain('A entrega sai para chegar sexta, 7 de maio, entre 10h e 12h.');
@@ -187,7 +194,7 @@ describe('the page of an order', () => {
     const item = page.getByRole('listitem').filter({ hasText: 'Zínias do campo' });
     expect(await item.getByRole('img').count()).toBe(0);
     const space = await item.locator('[aria-hidden="true"]').first().boundingBox();
-    expect(space).toMatchObject({ width: 64, height: 80 });
+    expect(space).toMatchObject({ width: 56, height: 68 });
   });
 
   it.each(['pending_payment', 'expired'] as const)(
@@ -258,13 +265,33 @@ describe('the page of an order', () => {
     await page.getByRole('heading', { name: FAILED }).waitFor();
   });
 
-  it('ACOM-21 keeps the page in a central column of 560 px', async () => {
+  it('MARC-72 puts the steps and what goes side by side, on the colour of the store', async () => {
     const page = await open(1280);
 
-    const box = (await page.getByRole('main').boundingBox())!;
+    const progress = await boxOfHeading(page, 'Pedido 1042');
+    const contents = await boxOfHeading(page, 'O que vai');
+    expect(progress).toMatchObject({ x: 80 });
+    expect(contents).toMatchObject({ x: 808, y: progress.y });
+    const band = await page
+      .getByRole('heading', { level: 2, name: 'O que vai' })
+      .evaluate((heading) => {
+        let element = heading.parentElement!;
+        while (getComputedStyle(element).backgroundImage === 'none')
+          element = element.parentElement!;
+        const { width } = element.getBoundingClientRect();
+        return { width, image: getComputedStyle(element).backgroundImage };
+      });
+    expect(band.width).toBe(await page.evaluate(() => document.body.clientWidth));
+    expect(band.image).toContain('calc(50% + 120px)');
+  });
 
-    expect(box.width).toBe(560);
-    expect(box.x).toBe(((await page.evaluate(() => document.body.clientWidth)) - 560) / 2);
+  it('MARC-73 puts what goes below the steps on a phone', async () => {
+    const page = await open(390);
+
+    const progress = await boxOfHeading(page, 'Pedido 1042');
+    const contents = await boxOfHeading(page, 'O que vai');
+    expect(contents.x).toBe(progress.x);
+    expect(contents.y).toBeGreaterThan((await steps(page).last().boundingBox())!.y);
   });
 
   it('ACOM-22 opens a conversation with the store, with the number of the order', async () => {
@@ -304,10 +331,65 @@ describe('the page of an order', () => {
     expect(await findTalk(page).getAttribute('href')).toContain('wa.me/5541988887777?');
   });
 
-  it('ACOM-40 says the name of the store', async () => {
+  it('MARC-70 shows the name of the store without a link, a menu or a cart', async () => {
+    const page = await open(1280);
+
+    expect(await findHeader(page).innerText()).toBe('Casa Jacinta');
+    expect(await findHeader(page).getByRole('link').count()).toBe(0);
+    expect(await findHeader(page).getByRole('navigation').count()).toBe(0);
+  });
+
+  it('MARC-71 keeps the logo and the colour of an unpublished store', async () => {
+    change({
+      store: { ...TRACKING.store, phone: null, logoUrl: LOGO, brandColor: 'leaf' },
+    });
+    const page = await browser.openPage({ path: '/healthz' });
+    pages.push(page);
+    await page.route(LOGO, (route) =>
+      route.fulfill({
+        contentType: 'image/svg+xml',
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60"/>',
+      }),
+    );
+    await page.goto(`${browser.url}${PATH}`);
+
+    const logo = findHeader(page).getByRole('img', { name: 'Casa Jacinta' });
+    expect(await logo.getAttribute('src')).toBe(LOGO);
+    const color = await page
+      .locator('[aria-current="step"]')
+      .evaluate((step) => getComputedStyle(step).getPropertyValue('--destaque').trim());
+    const leaf = await page.evaluate((expected) => {
+      const probe = document.body.appendChild(document.createElement('span'));
+      probe.style.color = 'var(--loja-folha)';
+      return getComputedStyle(probe).color === expected;
+    }, LEAF);
+    expect(leaf).toBe(true);
+    expect(color.toLowerCase()).toBe('#1f6b4a');
+  });
+
+  it('MARC-36 ends the page with the store, the way to talk and who made it', async () => {
     const page = await open();
 
-    expect(await page.getByText('Casa Jacinta', { exact: true }).count()).toBe(1);
+    const footer = findFooter(page);
+    expect(await footer.innerText()).toContain('Casa Jacinta');
+    expect(await footer.getByRole('link', { name: TALK }).count()).toBe(1);
+    expect(await footer.innerText()).toContain('Feito com Florize');
+  });
+
+  it('MARC-74 leaves the address of the store out of the footer of a delivery', async () => {
+    change({ store: { ...TRACKING.store, pickupAddress: 'Rua das Camélias, 210' } });
+
+    const page = await open();
+
+    expect(await page.locator('body').innerText()).not.toContain('Rua das Camélias');
+  });
+
+  it('MARC-74 keeps the address in the footer of a pickup', async () => {
+    change(PICKUP);
+
+    const page = await open();
+
+    expect(await findFooter(page).innerText()).toContain('Rua das Camélias, 210');
   });
 
   it.each([320, 390, 1280])('ACOM-21 fits the order at %i px', async (width) => {

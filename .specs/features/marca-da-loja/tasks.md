@@ -447,9 +447,9 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/acompanhamento-computador.png` e `.specs/features/marca-da-loja/captures/acompanhamento-celular.png`
-- [ ] Na entrega, o endereço da loja não aparece
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/acompanhamento-computador.png` e `.specs/features/marca-da-loja/captures/acompanhamento-celular.png`
+- [x] Na entrega, o endereço da loja não aparece
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

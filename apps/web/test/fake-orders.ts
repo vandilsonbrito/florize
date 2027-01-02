@@ -72,6 +72,8 @@ export const TRACKING: Tracking = {
     timezone: 'America/Sao_Paulo',
     phone: '41900000210',
     pickupAddress: null,
+    logoUrl: null,
+    brandColor: 'rose',
   },
 };
 

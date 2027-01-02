@@ -1,4 +1,5 @@
 import { apiFetch } from '../../../lib/api-fetch';
+import type { BrandColor } from '../../../lib/brand-colors';
 import { isLinkToken } from '../../../lib/link-token';
 import type { FulfillmentType, OrderStatus } from '../../../lib/order-types';
 
@@ -37,6 +38,9 @@ export interface Tracking {
     /** `null` for both once an unpublished store takes them away. */
     phone: string | null;
     pickupAddress: string | null;
+    /** `null` without a logo: the name takes its place. */
+    logoUrl: string | null;
+    brandColor: BrandColor;
   };
 }
 
