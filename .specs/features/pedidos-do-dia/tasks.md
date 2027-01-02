@@ -308,8 +308,8 @@ T13
 
 **Done when**:
 
-- [ ] Uma entrega e uma retirada chegam a `completed`
-- [ ] O axe não acha violação de nível AA nas telas novas
+- [x] Uma entrega e uma retirada chegam a `completed`
+- [x] O axe não acha violação de nível AA nas telas novas
 - [ ] A verificação `full` passa
 
 **Tests**: integration
