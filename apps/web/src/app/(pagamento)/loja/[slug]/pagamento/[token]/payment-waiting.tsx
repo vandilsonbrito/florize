@@ -27,6 +27,7 @@ export function PaymentWaiting({
   const [hasRunOut, setRunOut] = useState(false);
   // Without a page of payment, or after its time, the api refuses the simulation.
   const canSimulate =
+    payment.status === 'pending_payment' &&
     payment.isSimulated &&
     paymentEndsAt !== null &&
     Date.parse(payment.serverNow) < Date.parse(paymentEndsAt) &&

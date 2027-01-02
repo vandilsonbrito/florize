@@ -196,7 +196,7 @@ describe('the journey of an order, with the real api and database', () => {
     await findButton(page, 'Pagar com Pix').click();
     await page.waitForURL(`**${STORE}/pagamento/*`);
     await findButton(page, 'Simular pagamento aprovado').click();
-    await page.getByRole('heading', { name: 'Seu pedido está confirmado' }).waitFor();
+    await page.getByRole('heading', { name: /estão garantidas/ }).waitFor();
     return page;
   }
 

@@ -195,9 +195,9 @@ T9
 
 **Done when**:
 
-- [ ] Tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`
-- [ ] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
-- [ ] A verificação `full` passa
+- [x] Tela de `.specs/features/acompanhamento/captures/vitrine-06b-pagamento-confirmado.png`
+- [x] O carrinho continua sendo limpo uma vez só (PEDI-113, PEDI-114)
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
