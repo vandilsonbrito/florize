@@ -105,6 +105,7 @@ describe('migrations', () => {
       { migration_name: '20261230000000_orders', applied_steps_count: 1, finished: true },
       { migration_name: '20261231000000_payments', applied_steps_count: 1, finished: true },
       { migration_name: '20270101000000_order_version', applied_steps_count: 1, finished: true },
+      { migration_name: '20270102000000_store_brand', applied_steps_count: 1, finished: true },
       { migration_name: '99990101000000_slow', applied_steps_count: 1, finished: true },
     ]);
   });

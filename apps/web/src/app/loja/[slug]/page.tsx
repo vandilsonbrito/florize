@@ -15,7 +15,7 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
   return (
     <StoreFrame slug={slug} store={store} current="Início">
       <div className={styles.page}>
-        {/* Outside the wait, so that the photo of the top is painted before the list asks for its own. */}
+        {/* Outside the wait, so that the top is painted before the list is read. */}
         <Hero slug={slug} />
         <main>
           <section id="arranjos" className={styles.products} aria-labelledby="products-title">

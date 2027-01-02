@@ -11,8 +11,10 @@ export interface PreparedPhoto {
 }
 
 const LARGEST_SIDE = 1600;
-const SMALL_SIDE = 800;
+const SMALL_SIDE = 480;
 const JPG_QUALITY = 0.85;
+// The small one is what a list downloads many of, on a phone.
+const SMALL_QUALITY = 0.8;
 
 // The first bytes of each format, the same that the api checks.
 const SIGNATURES = [
@@ -29,7 +31,7 @@ export async function preparePhoto(file: File): Promise<PreparedPhoto | { error:
 
   const side = Math.max(bitmap.width, bitmap.height);
   const sent = side > LARGEST_SIDE ? await draw(bitmap, LARGEST_SIDE / side, contentType) : file;
-  const small = await draw(bitmap, Math.min(1, SMALL_SIDE / side), 'image/jpeg');
+  const small = await draw(bitmap, Math.min(1, SMALL_SIDE / side), 'image/jpeg', SMALL_QUALITY);
   bitmap.close();
   return {
     file: sent,
@@ -45,7 +47,12 @@ async function readContentType(file: File): Promise<string | null> {
   return found ? found[0] : null;
 }
 
-function draw(bitmap: ImageBitmap, scale: number, type: string): Promise<Blob> {
+function draw(
+  bitmap: ImageBitmap,
+  scale: number,
+  type: string,
+  quality = JPG_QUALITY,
+): Promise<Blob> {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -61,7 +68,7 @@ function draw(bitmap: ImageBitmap, scale: number, type: string): Promise<Blob> {
     canvas.toBlob(
       (blob) => (blob ? resolve(blob) : reject(new Error('The canvas gave no file'))),
       type,
-      JPG_QUALITY,
+      quality,
     );
   });
 }

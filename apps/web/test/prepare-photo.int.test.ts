@@ -117,9 +117,10 @@ describe('preparePhoto', () => {
   }
 
   it.each([
-    [1600, 1200, 800, 600],
-    [900, 1600, 450, 800],
-    [600, 400, 600, 400],
+    [1600, 1200, 480, 360],
+    [900, 1600, 270, 480],
+    [600, 400, 480, 320],
+    [400, 300, 400, 300],
   ])(
     'VITR-56 makes of a photo of %i by %i a JPG copy of %i by %i',
     async (width, height, smallWidth, smallHeight) => {

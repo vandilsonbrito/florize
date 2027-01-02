@@ -113,9 +113,9 @@ T21
 
 **Done when**:
 
-- [ ] Os testes de fotos e de produtos passam sem mudar o que conferem
-- [ ] O worker sobe sem as variáveis do armazenamento
-- [ ] A verificação `full` passa
+- [x] Os testes de fotos e de produtos passam sem mudar o que conferem
+- [x] O worker sobe sem as variáveis do armazenamento
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -130,11 +130,11 @@ T21
 
 **Done when**:
 
-- [ ] A logo enviada por outra loja recebe 422, e a anterior fica
-- [ ] Uma cor fora da paleta não grava nenhum campo
-- [ ] Com o armazenamento fora do ar, salvar sem trocar a logo funciona
-- [ ] Uma loja que já existia fica com `rose`
-- [ ] A verificação `full` passa
+- [x] A logo enviada por outra loja recebe 422, e a anterior fica
+- [x] Uma cor fora da paleta não grava nenhum campo
+- [x] Com o armazenamento fora do ar, salvar sem trocar a logo funciona
+- [x] Uma loja que já existia fica com `rose`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -149,9 +149,9 @@ T21
 
 **Done when**:
 
-- [ ] Duas lojas recebem, cada uma, a própria logo e a própria cor
-- [ ] Uma loja não publicada continua em 404, sem nenhum dado
-- [ ] A verificação `full` passa
+- [x] Duas lojas recebem, cada uma, a própria logo e a própria cor
+- [x] Uma loja não publicada continua em 404, sem nenhum dado
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -166,9 +166,9 @@ T21
 
 **Done when**:
 
-- [ ] Uma loja despublicada continua com logo e cor
-- [ ] O conjunto de campos da resposta é exatamente o do contrato
-- [ ] A verificação `full` passa
+- [x] Uma loja despublicada continua com logo e cor
+- [x] O conjunto de campos da resposta é exatamente o do contrato
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -183,8 +183,8 @@ T21
 
 **Done when**:
 
-- [ ] `owner` e `staff` recebem o estado atual
-- [ ] A verificação `full` passa
+- [x] `owner` e `staff` recebem o estado atual
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
@@ -306,10 +306,10 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
-- [ ] O teste de velocidade mede a página com logo
-- [ ] A foto do topo sai de `apps/web`, e continua em `docs/design`
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/loja-computador.png` e `.specs/features/marca-da-loja/captures/loja-celular.png`
+- [x] O teste de velocidade mede a página com logo
+- [x] A foto do topo sai de `apps/web`, e continua em `docs/design`
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

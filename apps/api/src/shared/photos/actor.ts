@@ -1,4 +1,4 @@
-/** Who is changing the catalog, and of which store. */
+/** Who is changing something of a store, and of which store. */
 export interface Actor {
   tenantId: string;
   userId: string;

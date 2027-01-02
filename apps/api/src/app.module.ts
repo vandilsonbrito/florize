@@ -8,7 +8,7 @@ import { ActiveDeliveryAreasModule, SchedulingModule } from './scheduling/index.
 import type { Env } from './shared/config/env.js';
 import { DatabaseModule } from './shared/database/database.module.js';
 import { OriginGuard } from './shared/http/origin.guard.js';
-import { AccessGuard, TenantsModule } from './tenants/index.js';
+import { AccessGuard, StorePagesModule, TenantsModule } from './tenants/index.js';
 
 /** The api. It takes the environment validated by the entry point. */
 @Module({})
@@ -21,6 +21,7 @@ export class AppModule {
         ActiveDeliveryAreasModule,
         IdentityModule,
         TenantsModule,
+        StorePagesModule,
         CatalogModule,
         SchedulingModule,
         OrdersModule,

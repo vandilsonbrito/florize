@@ -1,84 +1,63 @@
 .hero {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-24);
-  padding: var(--espaco-12) var(--espaco-20) var(--espaco-24);
+  background: var(--destaque-fundo);
+  padding: 28px var(--espaco-20);
+  line-height: 1.5;
 }
 
-.text {
+.content {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-16);
+  gap: var(--espaco-20);
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .title {
   margin: 0;
-  font-size: 38px;
+  font-size: 28px;
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .lead {
-  margin: 0;
-  color: var(--texto-suave);
-  font-size: 17px;
-  line-height: 1.5;
+  max-width: 52ch;
+  margin: var(--espaco-8) 0 0;
+}
+
+.side {
+  display: grid;
+  gap: 14px;
 }
 
 .actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-12);
 }
 
-.picture {
-  display: flex;
-  justify-content: center;
-}
-
-.picture img {
-  display: block;
-  width: 100%;
-  max-width: 340px;
-  height: auto;
+/* The outline button is white on the colour of the top. */
+.actions a:last-child {
+  background: var(--branco);
 }
 
 @media (min-width: 900px) {
   .hero {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--espaco-32);
-    padding: 0 var(--espaco-96) var(--espaco-32);
+    padding: 36px var(--espaco-32);
   }
 
-  .text {
-    flex: 1;
-    gap: var(--espaco-24);
-    min-width: 0;
+  .content {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--espaco-16) var(--espaco-64);
   }
 
   .title {
-    font-size: clamp(44px, 4.6vw, 58px);
-    line-height: 1.12;
-  }
-
-  .lead {
-    max-width: 440px;
-    font-size: 18px;
+    font-size: 34px;
   }
 
   .actions {
     display: flex;
-    flex-wrap: wrap;
-  }
-
-  .picture {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .picture img {
-    max-width: 600px;
   }
 }

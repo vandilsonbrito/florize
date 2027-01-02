@@ -82,6 +82,8 @@ describe('an order, followed by its secret link', () => {
       timezone: 'America/Sao_Paulo',
       phone: '41900000210',
       pickupAddress: null,
+      logoUrl: null,
+      brandColor: 'rose',
     },
   });
 
@@ -246,6 +248,27 @@ describe('an order, followed by its secret link', () => {
     await shop.query('UPDATE tenants SET is_published = false');
 
     expect((await read(token)).status).toBe(200);
+  });
+
+  it('MARC-71 keeps the logo and the colour of a store out of the air', async () => {
+    const token = await buy();
+    const logoPhotoId = randomUUID();
+    await shop.query(
+      `UPDATE tenants SET is_published = false, logo_photo_id = $2, brand_color = 'leaf'
+       WHERE id = $1`,
+      [shop.stores.a, logoPhotoId],
+    );
+
+    const { store } = (await read(token)).body as { store: { logoUrl: string } };
+
+    expect(store).toEqual({
+      ...tracked().store,
+      brandColor: 'leaf',
+      logoUrl: expect.any(String) as string,
+    });
+    expect(new URL(store.logoUrl).pathname).toMatch(
+      new RegExp(`/${shop.stores.a}/${logoPhotoId}-small$`),
+    );
   });
 
   it('ACOM-15 does not write the token in the logs', async () => {
