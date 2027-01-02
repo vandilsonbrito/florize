@@ -24,7 +24,7 @@ const PATIENCE = { timeout: 20_000, interval: 100 };
 // Above the patience, so that a failure says what was missing.
 const CASE_LIMIT_MS = 90_000;
 // The longest side of the two copies that the panel sends of these photos, all of 1,024 px.
-const SMALL_SIDE = 800;
+const SMALL_SIDE = 480;
 const LARGE_SIDE = 1024;
 
 const photo = (name: string) =>
