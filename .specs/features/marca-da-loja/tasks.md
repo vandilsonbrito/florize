@@ -412,10 +412,10 @@ T21
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/marca-da-loja/captures/pagamento-computador.png` e `.specs/features/marca-da-loja/captures/pagamento-celular.png`
-- [ ] O HTML e as respostas que chegam ao navegador não têm nome de quem recebe, bairro nem texto do cartão
-- [ ] Quando a reserva expira com a tela aberta, o resumo sai
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/marca-da-loja/captures/pagamento-computador.png` e `.specs/features/marca-da-loja/captures/pagamento-celular.png`
+- [x] O HTML e as respostas que chegam ao navegador não têm nome de quem recebe, bairro nem texto do cartão
+- [x] Quando a reserva expira com a tela aberta, o resumo sai
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

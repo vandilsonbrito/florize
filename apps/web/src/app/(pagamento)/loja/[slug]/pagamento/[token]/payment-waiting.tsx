@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Alert } from '../../../../../../components/alert/alert';
 import { Button } from '../../../../../../components/button/button';
 import { CheckoutSteps } from '../../../../../../components/checkout-steps/checkout-steps';
 import { PaymentDeadline } from '../../../../../../components/payment-deadline/payment-deadline';
+import { TwoColumns } from '../../../../../../components/two-columns/two-columns';
 import { formatClock } from '../../../../../../lib/date-texts';
-import { formatPrice } from '../../../../../../lib/format-price';
 import styles from './payment.module.css';
 import { SimulatePayment } from './simulate-payment';
 import type { Payment } from './use-payment';
@@ -15,12 +15,14 @@ export function PaymentWaiting({
   hasFailed,
   ask,
   onConfirmed,
+  summary,
 }: {
   token: string;
   payment: Payment;
   hasFailed: boolean;
   ask: () => void;
   onConfirmed: (body: unknown) => void;
+  summary: ReactNode;
 }) {
   const { paymentEndsAt } = payment;
   // The countdown reached zero with the page open.
@@ -38,8 +40,8 @@ export function PaymentWaiting({
     ask();
   }
 
-  return (
-    <main className={styles.content}>
+  const wait = (
+    <>
       <CheckoutSteps current={3} />
       <h1 className={styles.title}>Aguardando o pagamento</h1>
       {paymentEndsAt && (
@@ -52,10 +54,6 @@ export function PaymentWaiting({
           Seu horário está reservado.
         </PaymentDeadline>
       )}
-      <p className={styles.total}>
-        <span>Total</span>
-        <span>{formatPrice(payment.totalCents)}</span>
-      </p>
       {payment.isSimulated && <Alert tone="info" title="Pagamento simulado. Nada será cobrado." />}
       {canSimulate && <SimulatePayment token={token} onConfirmed={onConfirmed} />}
       {hasFailed && (
@@ -69,6 +67,12 @@ export function PaymentWaiting({
           }
         />
       )}
+    </>
+  );
+
+  return (
+    <main className={styles.main}>
+      <TwoColumns tinted content={wait} summary={summary} />
     </main>
   );
 }

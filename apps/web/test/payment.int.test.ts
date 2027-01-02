@@ -4,7 +4,7 @@ import { expectUsable, tabTo } from './accessibility';
 import { startBrowser, type TestBrowser } from './browser';
 import { CART, KEYS, STORE, TYPED } from './checkout-visit';
 import { FakeApi } from './fake-api';
-import { ORDER_TOKEN, PAYMENT } from './fake-orders';
+import { ORDER_TOKEN, PAYMENT, TRACKING } from './fake-orders';
 import { SLUG } from './fake-storefront';
 
 const PATH = `${STORE}/pagamento/${ORDER_TOKEN}`;
@@ -12,6 +12,17 @@ const ROUTE = `GET /api/v1/order-links/${ORDER_TOKEN}/payment`;
 const EXPIRED = { ...PAYMENT, status: 'expired' as const, serverNow: '2027-05-06T16:33:00.000Z' };
 const TITLE = 'Sua reserva de 20 minutos terminou';
 const PURCHASE_KEY = 'florize:purchase-key:store-casa-jacinta';
+// Of who receives, and what the card says. None of it may reach the browser.
+const PRIVATE = ['Célia', 'Nogueira', 'Batel', 'Rua Fictícia', '41900000999', 'Feliz aniversário'];
+const ORDER = {
+  ...TRACKING,
+  status: 'pending_payment' as const,
+  history: [],
+  // What the api does not send today must not pass either.
+  message: PRIVATE[5],
+  recipientPhone: PRIVATE[4],
+  address: PRIVATE[3],
+};
 
 describe('the page of the payment', () => {
   const api = new FakeApi();
@@ -23,7 +34,10 @@ describe('the page of the payment', () => {
     browser = await startBrowser(api.url);
   });
 
-  beforeEach(() => api.reset());
+  beforeEach(() => {
+    api.reset();
+    api.trackings.set(ORDER_TOKEN, ORDER);
+  });
 
   afterEach(async () => {
     await Promise.all(pages.map((page) => page.context().close()));
@@ -243,6 +257,119 @@ describe('the page of the payment', () => {
     const page = await open();
 
     await page.getByRole('timer').waitFor();
+  });
+
+  const findSummary = (page: Page) => page.getByRole('heading', { level: 2, name: 'Pedido 1042' });
+
+  it('MARC-63 shows the number, the arrangements, the day, the time and the values', async () => {
+    const [first, second] = TRACKING.items;
+    api.trackings.set(ORDER_TOKEN, { ...ORDER, items: [{ ...first!, quantity: 2 }, second!] });
+
+    const page = await open({ width: 1280 });
+
+    expect(await findSummary(page).count()).toBe(1);
+    const lines = (await page.getByRole('main').getByRole('listitem').allInnerTexts()).map((line) =>
+      line.replace(/\n+/g, ' | '),
+    );
+    expect(lines).toEqual([
+      '2 × Buquê de astromélias | Com cartão',
+      'Zínias do campo | Sem cartão',
+    ]);
+    const text = await read(page);
+    expect(text).toContain('sex., 7 de maio, das 10h às 12h');
+    expect(text).toMatch(/3 arranjos\s+R\$ 308,00\s+Entrega\s+R\$ 18,00\s+Total\s+R\$ 326,00/);
+  });
+
+  it('MARC-64 shows the names and the values kept with the order', async () => {
+    const [first] = TRACKING.items;
+    api.trackings.set(ORDER_TOKEN, {
+      ...ORDER,
+      items: [{ ...first!, productName: 'Nome de quando comprou' }],
+      itemsTotalCents: 11100,
+      deliveryFeeCents: 900,
+      totalCents: 12000,
+    });
+
+    const page = await open();
+
+    const text = await read(page);
+    expect(text).toContain('Nome de quando comprou');
+    expect(text).toMatch(/1 arranjo\s+R\$ 111,00\s+Entrega\s+R\$ 9,00\s+Total\s+R\$ 120,00/);
+  });
+
+  it('MARC-65 sends nothing of who receives, nor of the card, to the browser', async () => {
+    const page = await browser.openPage({ path: '/healthz' });
+    pages.push(page);
+    const bodies: Promise<string>[] = [];
+    page.on('response', (response) => void bodies.push(response.text().catch(() => '')));
+    await page.goto(`${browser.url}${PATH}`, { waitUntil: 'networkidle' });
+    await findSummary(page).waitFor();
+
+    const received = [await page.content(), ...(await Promise.all(bodies))].join('\n');
+
+    expect(received).toContain('Zínias do campo');
+    expect(PRIVATE.filter((text) => received.includes(text))).toEqual([]);
+  });
+
+  it('MARC-66 leaves the fee out of a pickup', async () => {
+    api.trackings.set(ORDER_TOKEN, {
+      ...ORDER,
+      fulfillment: 'pickup',
+      neighborhood: null,
+      deliveryFeeCents: 0,
+      totalCents: 30800,
+    });
+
+    const page = await open();
+
+    await findSummary(page).waitFor();
+    expect(await read(page)).not.toMatch(/Entrega\s+R\$/);
+  });
+
+  it('MARC-67 takes the summary away when the reservation ends with the page open', async () => {
+    const page = await open({ clockStoppedAt: '2027-05-06T16:12:00Z' });
+    await page.getByRole('timer').waitFor();
+    expect(await findSummary(page).count()).toBe(1);
+    expire();
+
+    await page.clock.runFor(10_000);
+
+    await findTitle(page).waitFor();
+    expect(await findSummary(page).count()).toBe(0);
+    expect(await page.getByRole('main').getByRole('listitem').count()).toBe(0);
+    expect(await page.getByRole('banner').innerText()).toContain('Casa Jacinta');
+  });
+
+  it.each([
+    ['waits', () => {}],
+    ['expired', expire],
+  ])(
+    'MARC-70 shows the name of the store without a link or a menu while it %s',
+    async (_, arrange) => {
+      arrange();
+
+      const page = await open({ width: 1280 });
+
+      const header = page.getByRole('banner');
+      expect(await header.innerText()).toBe('Casa Jacinta');
+      // The way back is only for a phone.
+      expect(await header.getByRole('link').count()).toBe(0);
+      expect(await header.getByRole('navigation').count()).toBe(0);
+      expect(await page.getByRole('img', { name: 'Florize' }).count()).toBe(0);
+    },
+  );
+
+  it('MARC-71 keeps the colour of an unpublished store', async () => {
+    api.stores.delete(SLUG);
+    api.trackings.set(ORDER_TOKEN, {
+      ...ORDER,
+      store: { ...TRACKING.store, phone: null, brandColor: 'leaf' },
+    });
+
+    const page = await open();
+
+    await page.getByRole('timer').waitFor();
+    expect(await page.locator('[data-brand="leaf"]').count()).toBe(1);
   });
 
   it('CHEC-70 answers 404 to a link that does not exist', async () => {

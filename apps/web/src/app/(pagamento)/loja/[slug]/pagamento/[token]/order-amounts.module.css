@@ -1,0 +1,25 @@
+.values {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--espaco-8);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.values div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-16);
+}
+
+.values dd {
+  margin: 0;
+}
+
+.values .total {
+  padding-top: var(--espaco-12);
+  border-top: 1px solid color-mix(in srgb, var(--destaque) 25%, var(--branco));
+  font-size: 22px;
+  font-weight: 700;
+}
