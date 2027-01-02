@@ -1,10 +1,18 @@
 import { createServer, type IncomingHttpHeaders, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { buffer } from 'node:stream/consumers';
+import type { DayOrder } from '../src/app/painel/pedidos/day-orders';
 import { createAreas, createPickup, followAreas, followPickup, lookupCep } from './fake-areas';
 import { answerStorage, authorizePhoto, STORAGE_CORS, STORAGE_PATH } from './fake-photos';
 import { catalog, followProduct, listProducts, type Product } from './fake-products';
-import { answerPayment, ORDER_TOKEN, PAYMENT, placeOrder, simulatePayment } from './fake-orders';
+import {
+  answerPayment,
+  listDayOrders,
+  ORDER_TOKEN,
+  PAYMENT,
+  placeOrder,
+  simulatePayment,
+} from './fake-orders';
 import { createSchedule, followSchedule } from './fake-schedule';
 import { answerStorefront, publishedStores } from './fake-storefront';
 
@@ -16,10 +24,22 @@ const COOKIE_RULES = 'Path=/; HttpOnly; Secure; SameSite=Lax';
 /** What `GET /me` answers. */
 export interface Person {
   user: { name: string };
-  store: { name: string; slug: string; role: 'owner' | 'staff'; ownerName: string } | null;
+  store: {
+    name: string;
+    slug: string;
+    role: 'owner' | 'staff';
+    ownerName: string;
+    timezone?: string;
+  } | null;
 }
 
-const STORE = { name: 'Casa Jacinta', slug: 'casa-jacinta', ownerName: 'Marina Lopes' };
+const TIMEZONE = 'America/Sao_Paulo';
+const STORE = {
+  name: 'Casa Jacinta',
+  slug: 'casa-jacinta',
+  ownerName: 'Marina Lopes',
+  timezone: TIMEZONE,
+};
 export const OWNER: Person = {
   user: { name: 'Marina Lopes' },
   store: { ...STORE, role: 'owner' },
@@ -27,7 +47,13 @@ export const OWNER: Person = {
 export const STAFF: Person = { user: { name: 'Tiago Reis' }, store: { ...STORE, role: 'staff' } };
 export const OTHER_OWNER: Person = {
   user: { name: 'Bia Souza' },
-  store: { name: 'Flores da Bia', slug: 'flores-da-bia', role: 'owner', ownerName: 'Bia Souza' },
+  store: {
+    name: 'Flores da Bia',
+    slug: 'flores-da-bia',
+    role: 'owner',
+    ownerName: 'Bia Souza',
+    timezone: TIMEZONE,
+  },
 };
 export const WITHOUT_STORE: Person = { user: { name: 'Tiago Reis' }, store: null };
 
@@ -172,6 +198,9 @@ export class FakeApi {
   /** The orders, by the token of their link. */
   payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
 
+  /** The orders of the store of the signed in person, by the date of their time. */
+  dayOrders = new Map<string, DayOrder[]>();
+
   /** The invitation links that still work. */
   invitationLinks = new Map<string, InvitationLink>();
 
@@ -234,6 +263,7 @@ export class FakeApi {
     this.stores = publishedStores();
     this.payments = new Map([[ORDER_TOKEN, { ...PAYMENT }]]);
     this.schedule = createSchedule();
+    this.dayOrders.clear();
     this.areas = createAreas();
     this.pickup = createPickup();
     this.photoCount = 0;
@@ -328,6 +358,9 @@ export class FakeApi {
         }
         if (route.includes('/products')) return this.followProductContract(route, body);
         if (route.includes('/store/schedule')) return followSchedule(this.schedule, route, body);
+        if (route.startsWith('GET /api/v1/store/orders/days/')) {
+          return listDayOrders(this.dayOrders, route);
+        }
         if (route.startsWith('GET /api/v1/store/areas/lookup?')) {
           return lookupCep(this.areas, this.pickup, route);
         }
@@ -503,7 +536,7 @@ export class FakeApi {
     const { storeName, slug } = JSON.parse(body) as { storeName: string; slug: string };
     this.person = {
       user: { name: ownerName },
-      store: { name: storeName, slug, role: 'owner', ownerName },
+      store: { name: storeName, slug, role: 'owner', ownerName, timezone: TIMEZONE },
     };
   }
 }

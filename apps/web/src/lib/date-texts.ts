@@ -27,3 +27,18 @@ export function formatClock(instant: string, timeZone: string): string {
   });
   return formatTime(clock.format(new Date(instant)));
 }
+
+const LONG = new Intl.DateTimeFormat('pt-BR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
+
+/** "2027-05-07" is "sexta, 7 de maio". */
+export const formatLongDate = (date: string): string =>
+  LONG.format(new Date(`${date}T00:00:00Z`)).replace('-feira', '');
+
+/** The date of now in the time zone of the store, as "2027-05-07". */
+export const todayIn = (timeZone: string): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone }).format(new Date());

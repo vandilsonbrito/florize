@@ -1,5 +1,6 @@
 /** The order routes of the fake api, as in the designs of `checkout-e-reserva` and `pedidos-do-dia`. */
 import type { IncomingHttpHeaders } from 'node:http';
+import type { DayOrder, Slot } from '../src/app/painel/pedidos/day-orders';
 import type { OrderStatus } from '../src/lib/order-types';
 
 export const ORDER_TOKEN = 'token-of-the-order_43';
@@ -72,3 +73,95 @@ export function placeOrder(slug: string, headers: IncomingHttpHeaders, body: str
   }
   return { status: 201, body: { paymentUrl: `/loja/${slug}/pagamento/${ORDER_TOKEN}` } };
 }
+
+export function listDayOrders(days: Map<string, DayOrder[]>, route: string) {
+  const url = new URL(route.split(' ')[1]!, 'http://localhost');
+  const all = days.get(url.pathname.split('/').at(-1)!) ?? [];
+  const page = Number(url.searchParams.get('page') ?? 1);
+  const pageSize = Math.min(Number(url.searchParams.get('pageSize') ?? 20), 100);
+  const items = all.slice((page - 1) * pageSize, page * pageSize);
+  return { status: 200, body: { items, page, pageSize, totalItems: all.length } };
+}
+
+const slot = (startsAt: string, endsAt: string, capacity: number, reserved: number): Slot => ({
+  id: `window-${startsAt}`,
+  startsAt,
+  endsAt,
+  capacity,
+  reserved,
+});
+
+const AT_8 = slot('08:00', '10:00', 6, 6);
+const AT_10 = slot('10:00', '12:00', 10, 7);
+const AT_14 = slot('14:00', '16:00', 8, 3);
+const AT_16 = slot('16:00', '18:00', 4, 3);
+
+const ASTROMELIAS = 'Buquê de astromélias';
+
+/** A product of an order, with its quantity and whether it has a card. */
+type FakeItem = [productName: string, quantity: number, hasMessage?: boolean];
+
+/** Who receives it. Without a neighborhood, who picks it up. */
+type FakeRecipient = [name: string, neighborhood?: string];
+
+interface FakeDayOrder {
+  code: string;
+  status: OrderStatus;
+  slot: Slot;
+  recipient: FakeRecipient;
+  items: FakeItem[];
+}
+
+export function dayOrder({ code, status, slot, recipient, items }: FakeDayOrder): DayOrder {
+  const [recipientName, neighborhood] = recipient;
+  return {
+    id: `order-${code}`,
+    code,
+    version: 1,
+    status,
+    units: items.reduce((total, [, quantity]) => total + quantity, 0),
+    fulfillment: neighborhood ? 'delivery' : 'pickup',
+    recipientName,
+    neighborhood: neighborhood ?? null,
+    // 9h55 in the store.
+    reservationEndsAt: '2027-05-06T12:55:00.000Z',
+    items: items.map(([productName, quantity, hasMessage = false]) => ({
+      productId: productName,
+      productName,
+      quantity,
+      hasMessage,
+    })),
+    slot,
+  };
+}
+
+type DesignRow = [string, OrderStatus, Slot, FakeRecipient, FakeItem[]];
+
+const DESIGN_ROWS: DesignRow[] = [
+  ['1031', 'out_for_delivery', AT_8, ['Helena Prado', 'Batel'], [[ASTROMELIAS, 1, true]]],
+  ['1033', 'ready', AT_8, ['Marcos Tanaka'], [['Zínias do campo', 2]]],
+  ['1034', 'completed', AT_8, ['Dora Lima', 'Água Verde'], [['Lavandas no vaso', 1]]],
+  ['1036', 'in_preparation', AT_8, ['Paulo Reis', 'Centro'], [[ASTROMELIAS, 2, true]]],
+  ['1037', 'confirmed', AT_10, ['Renata Alves', 'Batel'], [['Cravos rosa', 3]]],
+  ['1038', 'confirmed', AT_16, ['Sônia Ramos', 'Água Verde'], [['Cravos rosa', 3]]],
+  ['1039', 'confirmed', AT_10, ['Igor Mattos'], [['Tulipas', 1]]],
+  ['1040', 'confirmed', AT_14, ['Beatriz Souza', 'Centro'], [['Anêmonas', 2, true]]],
+  ['1041', 'confirmed', AT_14, ['Caio Freitas'], [['Lavandas no vaso', 1]]],
+  [
+    '1042',
+    'confirmed',
+    AT_10,
+    ['Célia Nogueira', 'Batel'],
+    [
+      [ASTROMELIAS, 1, true],
+      ['Zínias do campo', 1],
+    ],
+  ],
+  ['1043', 'pending_payment', AT_10, ['Lia Campos'], [['Anêmonas', 1, true]]],
+];
+
+/** The day of the capture of the design. */
+export const designDay = (): DayOrder[] =>
+  DESIGN_ROWS.map(([code, status, slot, recipient, items]) =>
+    dayOrder({ code, status, slot, recipient, items }),
+  );

@@ -11,23 +11,34 @@ export function useList<Item>(path: string, isShown: boolean) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [hasFailed, setHasFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [loadedAt, setLoadedAt] = useState<number | null>(null);
+  const [answered, setAnswered] = useState('');
+  const ask = `${attempt} ${path}`;
 
   useEffect(() => {
     if (!isShown) return;
     let isStale = false;
     void readAll<Item>(path).then((all) => {
       if (isStale) return;
-      if (all) setItems(all);
+      if (all) {
+        setItems(all);
+        setLoadedAt(Date.now());
+      }
       setHasFailed(!all);
+      setAnswered(ask);
     });
     return () => {
       isStale = true;
     };
-  }, [path, isShown, attempt]);
+  }, [path, isShown, ask]);
 
   return {
     items,
     hasFailed,
+    /** Also while it asks again for a list that is on the screen. */
+    isLoading: answered !== ask,
+    /** When the items on the screen came, by the clock of the device. */
+    loadedAt,
     reload: () => {
       setHasFailed(false);
       setAttempt((count) => count + 1);

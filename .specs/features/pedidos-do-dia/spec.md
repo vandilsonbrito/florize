@@ -309,28 +309,28 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| PEDI-01 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-01 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-02 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-03 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-03 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-04 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-05 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-06 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-07 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-08 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-08 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-09 | P1: Ver o que preparar no dia | T10 | Pending |
-| PEDI-10 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-10 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-11 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-12 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-13 | P1: Ver o que preparar no dia | T10 | Pending |
 | PEDI-14 | P1: Ver o que preparar no dia | T4 | Pending |
-| PEDI-15 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-15 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-16 | P1: Ver o que preparar no dia | T10 | Pending |
-| PEDI-17 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-17 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-18 | P1: Ver o que preparar no dia | T10 | Pending |
-| PEDI-19 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-20 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-21 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-22 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-19 | P1: Ver o que preparar no dia | T9 | Done |
+| PEDI-20 | P1: Ver o que preparar no dia | T9 | Done |
+| PEDI-21 | P1: Ver o que preparar no dia | T9 | Done |
+| PEDI-22 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-23 | P1: Ver o que preparar no dia | T4 | Pending |
 | PEDI-24 | P1: Ver o que preparar no dia | T4 | Pending |
 | PEDI-25 | P1: Abrir o detalhe do pedido | T11 | Pending |
@@ -396,15 +396,15 @@ Na primeira entrega, os critérios que citam também cancelamento, estorno ou im
 | PEDI-85 | Edge Cases | T5 | Pending |
 | PEDI-86 | Edge Cases | T6 | Pending |
 | PEDI-87 | Edge Cases | T4 | Pending |
-| PEDI-88 | Edge Cases | T9 | Pending |
-| PEDI-89 | Edge Cases | T9 | Pending |
+| PEDI-88 | Edge Cases | T9 | Done |
+| PEDI-89 | Edge Cases | T9 | Done |
 | PEDI-90 | P1: Ver o que preparar no dia | - | Later |
 | PEDI-91 | P1: Ver o que preparar no dia | T8 | Done |
 | PEDI-92 | P1: Ver o que preparar no dia | - | Later |
 | PEDI-93 | P1: Ver o que preparar no dia | - | Later |
 | PEDI-94 | P1: Ver o que preparar no dia | T8 | Done |
-| PEDI-95 | P1: Ver o que preparar no dia | T9 | Pending |
-| PEDI-96 | P1: Ver o que preparar no dia | T9 | Pending |
+| PEDI-95 | P1: Ver o que preparar no dia | T9 | Done |
+| PEDI-96 | P1: Ver o que preparar no dia | T9 | Done |
 | PEDI-97 | P1: Abrir o detalhe do pedido | T11 | Pending |
 | PEDI-98 | P1: Avançar a situação do pedido | T12 | Pending |
 | PEDI-99 | P1: Tentar o estorno de novo | - | Later |

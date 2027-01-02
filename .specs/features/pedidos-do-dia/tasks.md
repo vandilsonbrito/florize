@@ -229,7 +229,7 @@ T13
 **Gate**: quick
 **Commit**: `feat(web): group the orders of a day`
 
-#### T9: Mostrar os pedidos do dia
+#### T9: Mostrar os pedidos do dia ✅
 
 **What**: Lista, resumo, carregando, vazio e erro
 **Where**: `apps/web/src/app/painel/pedidos/orders-screen.tsx`
@@ -238,9 +238,9 @@ T13
 
 **Done when**:
 
-- [ ] Telas de `.specs/features/pedidos-do-dia/captures/painel-02-pedidos-do-dia.png`, `.specs/features/pedidos-do-dia/captures/estado-painel-dia-sem-pedidos.png` e `.specs/features/pedidos-do-dia/captures/estado-painel-erro.png`
-- [ ] Sem rolagem lateral em 320 px
-- [ ] A verificação `full` passa
+- [x] Telas de `.specs/features/pedidos-do-dia/captures/painel-02-pedidos-do-dia.png`, `.specs/features/pedidos-do-dia/captures/estado-painel-dia-sem-pedidos.png` e `.specs/features/pedidos-do-dia/captures/estado-painel-erro.png`
+- [x] Sem rolagem lateral em 320 px
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

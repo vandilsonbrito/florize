@@ -12,6 +12,8 @@ export interface Store {
   slug: string;
   role: Role;
   ownerName: string;
+  /** As "America/Sao_Paulo". */
+  timezone: string;
 }
 
 /** Who has the session, and the store where this person works. */

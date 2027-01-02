@@ -4,10 +4,12 @@ import { describeCapacity } from './describe-capacity';
 export interface CapacityIndicatorProps {
   occupied: number;
   total: number;
+  /** For a screen that says "Esgotado" by itself. */
+  countsWhenFull?: boolean;
 }
 
-export function CapacityIndicator({ occupied, total }: CapacityIndicatorProps) {
-  const { text, showPetals } = describeCapacity(occupied, total);
+export function CapacityIndicator({ occupied, total, countsWhenFull }: CapacityIndicatorProps) {
+  const { text, showPetals } = describeCapacity(occupied, total, countsWhenFull);
   return (
     <div className={styles.indicator}>
       {showPetals && <Petals occupied={occupied} total={total} />}
@@ -17,7 +19,7 @@ export function CapacityIndicator({ occupied, total }: CapacityIndicatorProps) {
 }
 
 /** Hidden from screen readers, because the text beside it says the same. */
-function Petals({ occupied, total }: CapacityIndicatorProps) {
+function Petals({ occupied, total }: Omit<CapacityIndicatorProps, 'countsWhenFull'>) {
   return (
     <span className={styles.petals} aria-hidden="true">
       {Array.from({ length: total }, (_, index) => (
