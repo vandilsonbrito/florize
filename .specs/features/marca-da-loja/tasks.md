@@ -360,8 +360,8 @@ T21
 
 **Done when**:
 
-- [ ] Sem preço recebido, a lista não mostra preço
-- [ ] A verificação `full` passa
+- [x] Sem preço recebido, a lista não mostra preço
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full
