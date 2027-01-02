@@ -4,7 +4,7 @@
 
 Plataforma SaaS para floriculturas venderem online **sem aceitar mais pedidos do que conseguem produzir**. Cada loja define quantos arranjos prepara por horário, e o cliente só consegue comprar onde ainda há vaga.
 
-> **Status:** planejamento. A base do projeto já roda, ainda sem as telas de negócio. Os documentos descrevem o que será construído.
+> **Status:** v1.0 em construção. Já funcionam o cadastro e a equipe, os produtos, as áreas de entrega, a agenda, a loja, a compra com pagamento simulado e os pedidos do dia no painel. Faltam o Pix pelo Asaas, o acompanhamento pelo cliente, o cancelamento com estorno, a impressão e a publicação. Os documentos descrevem a v1.0 inteira.
 >
 > O Florize é um projeto de portfólio conduzido como um produto real. Ele não tem clientes, e a demonstração usa dados fictícios e pagamentos em sandbox.
 
