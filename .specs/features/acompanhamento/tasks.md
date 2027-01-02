@@ -108,9 +108,9 @@ T9
 
 **Done when**:
 
-- [ ] Pedido em `cancelled` devolve `null`
-- [ ] O worker não passa a carregar as rotas da api
-- [ ] A verificação `full` passa
+- [x] Pedido em `cancelled` devolve `null`
+- [x] O worker não passa a carregar as rotas da api
+- [x] A verificação `full` passa
 
 **Tests**: integration
 **Gate**: full

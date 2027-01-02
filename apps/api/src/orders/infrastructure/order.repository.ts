@@ -147,6 +147,24 @@ export class OrderRepository {
     return client.order.findUniqueOrThrow({ where, select: TRACKED });
   }
 
+  findForEmail({ client, tenantId }: TenantTransaction, id: string) {
+    const where = { tenantId_id: { tenantId, id } };
+    const items = {
+      select: { productName: true, quantity: true },
+      orderBy: { id: 'asc' },
+    } as const;
+    const select = {
+      slotId: true,
+      code: true,
+      status: true,
+      fulfillmentType: true,
+      buyerEmail: true,
+      totalCents: true,
+      items,
+    };
+    return client.order.findUniqueOrThrow({ where, select });
+  }
+
   readPaymentFields(
     { client, tenantId }: TenantTransaction,
     id: string,

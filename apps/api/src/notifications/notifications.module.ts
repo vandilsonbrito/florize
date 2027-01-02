@@ -1,5 +1,6 @@
 import { Module, type DynamicModule } from '@nestjs/common';
 import { IdentityModule } from '../identity/index.js';
+import { OrderEmailsModule } from '../orders/index.js';
 import type { WorkerEnv } from '../shared/config/env.js';
 import { TenantsModule } from '../tenants/index.js';
 import { EmailSender } from './email-sender.js';
@@ -13,7 +14,7 @@ export class NotificationsModule {
   static forRoot(env: WorkerEnv): DynamicModule {
     return {
       module: NotificationsModule,
-      imports: [IdentityModule, TenantsModule],
+      imports: [IdentityModule, TenantsModule, OrderEmailsModule],
       providers: [
         { provide: EmailSender, useFactory: () => new SmtpEmailSender(env) },
         InvitationEmailTask,
