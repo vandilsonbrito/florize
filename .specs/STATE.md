@@ -538,4 +538,12 @@
 - **Date**: 2027-01-02
 - **Status**: active
 
+### AD-068 (active)
+- **Decision**: O teste de velocidade da página da loja mede com a rede e o processador freados durante a medição (`throttlingMethod: 'devtools'` do Lighthouse), em vez de estimar o tempo depois. A meta de 2,5 s, a mediana de três medições e o perfil de celular não mudam.
+- **Reason**: Com a página igual, a forma estimada variou de 1,7 a 2,7 s e reprovava por sorte. Com os freios aplicados, quatro medições ficaram entre 1,77 e 1,81 s, e as fotos antigas de 800 pixels deram 3,8 s, acima da meta. Resposta do usuário à proposta: "Sim".
+- **Trade-off**: O tempo medido depende mais da máquina que roda o teste.
+- **Scope**: vitrine-e-carrinho, marca-da-loja
+- **Date**: 2027-01-02
+- **Status**: active
+
 ## Handoff
