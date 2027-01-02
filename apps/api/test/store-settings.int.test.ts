@@ -12,6 +12,9 @@ const NEW_STORE_A = {
   timezone: 'America/Sao_Paulo',
   maxAdvanceDays: 30,
   isPublished: false,
+  logoPhotoId: null,
+  logoUrl: null,
+  brandColor: 'rose',
 };
 const COMPLETE = {
   name: 'Casa Jacinta',
@@ -541,6 +544,8 @@ describe('store settings', () => {
         phone,
         pickupAddress,
         isDeliveryOffered: false,
+        logoUrl: null,
+        brandColor: 'rose',
         isPaymentSimulated: true,
       });
     });

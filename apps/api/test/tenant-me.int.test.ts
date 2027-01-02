@@ -37,6 +37,7 @@ describe('GET /me', () => {
         role: 'owner',
         ownerName: 'Marina Lopes',
         timezone: TIMEZONE,
+        isPublished: false,
       },
     });
   });
@@ -52,8 +53,26 @@ describe('GET /me', () => {
         role: 'staff',
         ownerName: 'Marina Lopes',
         timezone: TIMEZONE,
+        isPublished: false,
       },
     });
+  });
+
+  it('MARC-22 MARC-24 tells owner and staff if the store is published now', async () => {
+    const tiago = await api.signUp('Tiago Reis', { tenantId: stores.a, role: 'staff' });
+    const publish = (isPublished: boolean) =>
+      api.service.client.tenant.update({
+        where: { id: stores.a },
+        data: { isPublished, phone: '41900000210', pickupAddress: 'Rua das Camélias, 210' },
+      });
+
+    for (const isPublished of [true, false]) {
+      await publish(isPublished);
+
+      for (const person of [marina, tiago]) {
+        expect((await readMe(person)).body).toMatchObject({ store: { isPublished } });
+      }
+    }
   });
 
   it('AUTH-63 tells that the person has no store', async () => {

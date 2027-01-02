@@ -12,6 +12,7 @@ export interface StoreWithOwner {
   name: string;
   slug: string;
   timezone: string;
+  isPublished: boolean;
   ownerId: string;
 }
 
@@ -83,7 +84,10 @@ export class MembershipRepository {
   async findStore({ client }: Transaction, tenantId: string): Promise<StoreWithOwner> {
     const { userId, tenant } = await client.membership.findFirstOrThrow({
       where: { tenantId, role: 'owner', revokedAt: null },
-      select: { userId: true, tenant: { select: { name: true, slug: true, timezone: true } } },
+      select: {
+        userId: true,
+        tenant: { select: { name: true, slug: true, timezone: true, isPublished: true } },
+      },
     });
     return { ...tenant, ownerId: userId };
   }

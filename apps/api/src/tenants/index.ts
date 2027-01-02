@@ -4,6 +4,7 @@ export { InvitationsService, type InvitationEmail } from './invitations.service.
 export { MembershipsService } from './memberships.service.js';
 export type { ActiveMembership, StoreWithOwner } from './membership.repository.js';
 export { PickupService } from './pickup.service.js';
+export { StorePagesModule } from './store-pages.module.js';
 export { StorePublicationService } from './store-publication.service.js';
 export type { LockedStore, StoreContact, StoreHeading, StoreSchedule } from './store.repository.js';
 export { StoreScheduleService } from './store-schedule.service.js';

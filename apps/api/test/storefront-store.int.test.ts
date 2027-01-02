@@ -34,6 +34,8 @@ describe('the public profile of a store', () => {
       ...PROFILE,
       isDeliveryOffered: false,
       isPaymentSimulated: true,
+      logoUrl: null,
+      brandColor: 'rose',
     };
   });
 

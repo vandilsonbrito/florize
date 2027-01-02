@@ -181,6 +181,8 @@ describe('the store settings, with the real api and database', () => {
       phone: '41900000210',
       pickupAddress: ADDRESS,
       isDeliveryOffered: false,
+      logoUrl: null,
+      brandColor: 'rose',
       isPaymentSimulated: true,
     };
     expect(await readStorefront(owner.slug)).toEqual({ status: 200, body: profile });

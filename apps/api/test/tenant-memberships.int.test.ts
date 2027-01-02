@@ -122,6 +122,7 @@ describe('memberships', () => {
       name: 'Loja casa',
       slug: 'casa',
       timezone: 'America/Sao_Paulo',
+      isPublished: false,
       ownerId: marina,
     });
 
